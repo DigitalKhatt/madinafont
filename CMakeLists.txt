@@ -57,8 +57,8 @@ if(EMSCRIPTEN)
   target_compile_options(${FONT_TARGET_NAME} PRIVATE "SHELL:-s SIDE_MODULE=1")
   target_link_options(${FONT_TARGET_NAME} PRIVATE "SHELL:-s SIDE_MODULE=1")
 
-  # Must match VisualMetaFontWasm's exception-handling ABI (see
-  # digitalkhattwasm/CMakeLists.txt) -- a mismatch here otherwise fails at
+  # Must match digitalkhattwasm's exception-handling ABI (see
+  # libdigitalkhatt/wasm/CMakeLists.txt) -- a mismatch here otherwise fails at
   # side-module instantiation with a LinkError on a missing invoke_*
   # import, since Madina's indirect calls through OtLayout/MPFont/GlyphVis
   # virtual interfaces need the same invoke_ trampoline ABI as the main
