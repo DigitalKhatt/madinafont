@@ -1,10 +1,9 @@
-%%  
- % This file is part of DigitalKhatt New Madinah Font which is licensed under the SIL Open Font License, Version 1.1.
- % Go to https://github.com/DigitalKhatt/madinafont/blob/main/LICENSE for full license details.
-%%
+%% Copyright (c) 2020-present DigitalKhatt contributors
+%% SPDX-License-Identifier: OFL-1.1
+%% See LICENSE in this directory for the full license text.
 
 nametable.familyName := "DigitalKhatt New Madina";
-nametable.copyright := "Copyright (c) 2020-2024 Amine Anane, Copyright © 2024 Tarteel Inc.";
+nametable.copyright := "Copyright (c) 2020-present DigitalKhatt contributors";
 lineheight := 88;
 penwidth := 88;
 joinvector := ljoinvector := rjoinvector := (16,lineheight);
