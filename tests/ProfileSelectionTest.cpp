@@ -1,8 +1,11 @@
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <memory>
 #include <stdexcept>
+#include <string_view>
 
 #include "digitalkhatt/project/FontProfile.h"
 #include "MPFont.h"
@@ -44,6 +47,60 @@ static void initialize(MPFont& font, const fs::path& project) {
   }
 }
 
+static void checkFeatureJustification(const fs::path& project) {
+  MPFont font;
+  initialize(font, project);
+  OtLayout layout(&font, true, true);
+  layout.useNormAxisValues = false;
+  layout.loadLookupFile("features.fea");
+
+  const std::unique_ptr<hb_font_t, decltype(&hb_font_destroy)> measurementFont(layout.createFont(1), hb_font_destroy);
+  const std::unique_ptr<hb_buffer_t, decltype(&hb_buffer_destroy)> buffer(hb_buffer_create(), hb_buffer_destroy);
+  const hb_feature_t withoutMarks[] = {
+      {HB_TAG('m', 'a', 'r', 'k'), 0, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END},
+      {HB_TAG('m', 'k', 'm', 'k'), 0, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END}};
+  const auto advance = [&](std::u16string_view text, const hb_feature_t* features, unsigned count) {
+    hb_buffer_reset(buffer.get());
+    hb_buffer_set_direction(buffer.get(), HB_DIRECTION_RTL);
+    hb_buffer_set_script(buffer.get(), HB_SCRIPT_ARABIC);
+    hb_buffer_set_language(buffer.get(), hb_language_from_string("ar", -1));
+    hb_buffer_add_utf16(buffer.get(), reinterpret_cast<const uint16_t*>(text.data()), static_cast<int>(text.size()), 0, -1);
+    hb_shape(measurementFont.get(), buffer.get(), features, count);
+    unsigned glyphCount = 0;
+    const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), &glyphCount);
+    int total = 0;
+    for (unsigned i = 0; i < glyphCount; ++i) total += positions[i].x_advance;
+    return total;
+  };
+  // These source excerpts exercise the alef, yeh-body, and hamza-below kerning.
+  for (const auto* text : {u"ٱمْرَا\u034Fٔ\u034Fَةࣱ", u"وَا\u034Fٔ\u034Fَيَّدْنَٰهُ", u"مَعَكُمْ إ\u034Fِنَّمَا"})
+    require(advance(text, nullptr, 0) == advance(text, withoutMarks, 2),
+            "Mark attachment must preserve the line advance");
+
+  const int width = 16400;
+  const auto shape = [&](const LineToJustify& input, JustStyle style, ShrinkType shrink) {
+    return layout.justifyPage(1, width, {input}, true, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
+                              {JustType::Experimental, style, shrink}, "qpc_v4_layout").front();
+  };
+
+  // Page 5 line 11 stretches with contextual kerning and six word spaces.
+  const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
+                                    width, LineJustification::Distribute, LineType::Line};
+  require(shape(stretchedLine, JustStyle::None, ShrinkType::Standard).currentLineWidth == width,
+          "Stretch spacing must distribute every remaining font unit");
+
+  // The hamza-below kerning must be accounted for when fitting the line.
+  for (const auto* text : {
+           u"وَلَا يَحِيقُ ٱلْمَكْرُ ٱلسَّيِّي\u034Fٔ\u034Fُ إ\u034Fِلَّا بِا\u034Fٔ\u034Fَهْلِهِۦۚ فَهَلْ يَنظُرُونَ إ\u034Fِلَّا سُنَّتَ",
+           u"مُحِيطࣱ ۝٩٢ وَيَٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إ\u034Fِنِّي عَٰمِلࣱۖ"}) {
+    const LineToJustify lineWithKerning{text, width, LineJustification::Distribute, LineType::Line};
+    const auto result = layout.justifyPage(1, width, {lineWithKerning}, false, false,
+        HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
+        {JustType::Experimental, JustStyle::None, ShrinkType::Standard}, "qpc_v4_layout").front();
+    require(std::abs(result.currentLineWidth - width) <= 1,
+            "Standard fitting must include contextual kerning");
+  }
+}
 
 int main(int argc, char** argv) {
   if (argc != 2) return 2;
@@ -136,8 +193,9 @@ feature test {
       }
       require(rejected, "Unknown profile names must reject plugin construction");
     }
+    checkFeatureJustification(project);
     fs::remove_all(temporary);
-    std::cout << "Madina profiles: defaults, explicit selection, feature conditionals, independent settings and errors passed\n";
+    std::cout << "Madina profile and justification checks passed\n";
   } catch (const std::exception& error) {
     fs::remove_all(temporary);
     std::cerr << error.what() << '\n';

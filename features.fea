@@ -1051,6 +1051,13 @@ lookup adjusttopmarkskern {
   pos /^alef.fina/ maddahabove space /^alef.isol/'lookup adjusttopmarks.l5 wasla';
 } adjusttopmarkskern;
 
+# Move the isolated alef and its advance together before attaching its marks.
+lookup positionmarkbases {
+  feature kern;
+  lookupflag UseMarkFilteringSet [@topmarks twodotsup];
+  pos /^alef.isol/'lookup adjusttopmarks.l4 hamzaabove' fatha' heh.isol' twodotsup' [damma dammatan dammatanidgham]';
+} positionmarkbases;
+
 lookup kafsubst {
 
   feature rclt;
@@ -1437,21 +1444,11 @@ lookup adjustlowmarks {
     <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;	
   } adjustlowmarks.l3;
 
-  lookup adjustlowmarks.l4 {
-    lookupflag RightToLeft IgnoreMarks;
-    pos cursive [waw.fina] <anchor NULL> <anchor 0 0>;
-    pos cursive [meem.isol.ii] <anchor 0 0> <anchor NULL>;
-  } adjustlowmarks.l4;
-
-
   pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l1 [ain.isol]';
 
   pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l2 [hah.isol]';
 
   pos /^reh|^waw/ /alef/ /^reh|^waw/' [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l3;
-
-  pos waw.fina'lookup adjustlowmarks.l4 meem.isol.ii'lookup adjustlowmarks.l4 kasra' smalllowmeem'; 
-
 
 } adjustlowmarks;
 
@@ -1582,27 +1579,6 @@ lookup adjustmkmk {
   pos hah.isol' dammatan' waqf.sad'lookup adjustmkmk.space.1 space' alef.isol' wasla'; # page 354 line 10 مِصْبَاحٌۖ ٱلْمِصْبَاحُ
 
   #pos /^alef.fina/'lookup adjustmkmk.space.1 maddahabove' space' /^alef.isol/' /^hamzaabove/;
-
-  # space alef hamzabelow
-
-  lookup adjustmkmk.hamzabelow {
-
-    feature mkmk;
-
-    lookupflag UseMarkFilteringSet [hamzabelow];
-
-    lookup adjustmkmk.hamzabelow.1 {
-      pos /^alef.isol/ <0 0 50 0>;
-    } adjustmkmk.hamzabelow.1;
-
-    pos [/^lam.fina/ /^noon.fina/ /^waw.isol/ /^meem/ /^yehshape/ /^seen.fina/ /^sad/ /^ain/ /^seen/ /^reh/] space /^alef.isol/'lookup adjustmkmk.hamzabelow.1 hamzabelow';
-
-
-  } adjustmkmk.hamzabelow;
-  
-
-
-
 
   # hah mkmk
 
@@ -1788,6 +1764,16 @@ lookup adjustmkmk {
   
 } adjustmkmk;
 
+lookup adjustmkmk.hamzabelow {
+  feature kern;
+  lookupflag UseMarkFilteringSet [hamzabelow];
+  lookup adjustmkmk.hamzabelow.1 {
+    pos /^alef.isol/ <0 0 50 0>;
+  } adjustmkmk.hamzabelow.1;
+
+  pos [/^lam.fina/ /^noon.fina/ /^waw.isol/ /^meem/ /^yehshape/ /^seen.fina/ /^sad/ /^ain/ /^seen/ /^reh/] space /^alef.isol/'lookup adjustmkmk.hamzabelow.1 hamzabelow';
+} adjustmkmk.hamzabelow;
+
 # TODO cleanup adjustinterlineoverlap all the waqf marks adjustment
 lookup adjustinterlineoverlap {
   feature mkmk;
@@ -1886,12 +1872,6 @@ lookup lowmarkafterwawandreh {
 
   pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2 kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
 
-  lookup lowmarkafterwawandreh.alefbeh.advance {
-    pos /^behshape.init/ <0 0 100 0>;
-  } lowmarkafterwawandreh.alefbeh.advance;
-
-  pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/'lookup lowmarkafterwawandreh.alefbeh.advance [twodotsdown hamzabelow]';
-
   lookup lowmarkafterwawandreh.alefbeh.kasra {
     pos [kasra] <0 -70 0 0 >;
   } lowmarkafterwawandreh.alefbeh.kasra;
@@ -1899,6 +1879,16 @@ lookup lowmarkafterwawandreh {
   pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/' onedotdown' [kasra]'lookup lowmarkafterwawandreh.alefbeh.kasra;
 
 } lowmarkafterwawandreh;
+
+lookup lowmarkafterwawandreh.kern {
+  feature kern;
+  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
+  lookup lowmarkafterwawandreh.alefbeh.advance {
+    pos /^behshape.init/ <0 0 100 0>;
+  } lowmarkafterwawandreh.alefbeh.advance;
+
+  pos /waw|reh/ [/alef.isol/ /smallalef.isol/]' /^behshape.init/'lookup lowmarkafterwawandreh.alefbeh.advance [twodotsdown hamzabelow]';
+} lowmarkafterwawandreh.kern;
 
 lookup kafswash {
 
@@ -2349,6 +2339,9 @@ feature kern {
   lookup meemkern;
   lookup adjustmkmkkern;
   lookup adjusttopmarkskern;
+  lookup positionmarkbases;
+  lookup lowmarkafterwawandreh.kern;
+  lookup adjustmkmk.hamzabelow;
 } kern;
 
 
@@ -2407,13 +2400,6 @@ lookup lowmarkafterwawandreh.mark {
     [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l6;
 } lowmarkafterwawandreh.mark;
 
-# Complete base placement before its marks attach, retaining the mark feature.
-lookup positionmarkbases {
-  feature mark;
-  lookupflag UseMarkFilteringSet [@topmarks twodotsup];
-  pos /^alef.isol/'lookup adjusttopmarks.l4 hamzaabove' fatha' heh.isol' twodotsup' [damma dammatan dammatanidgham]';
-} positionmarkbases;
-
 # Complete dot corrections before mark-to-dot attachment.
 lookup positionmarkdots {
   feature mark;
@@ -2431,7 +2417,6 @@ lookup positionmarkdots {
 } positionmarkdots;
 
 feature mark {    
-  lookup positionmarkbases;
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;
   lookup defaultwaqfmarktobase;
