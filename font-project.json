@@ -6,6 +6,9 @@
     "glyphs-general.mp",
     "glyphs-tracing.mp"
   ],
+  "featureFiles": [
+    "generated-shrink.fea"
+  ],
   "profiles": [
     {
       "id": "justification",

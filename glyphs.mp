@@ -5708,31 +5708,35 @@ fill
 
 
 endchar;
-beginchar(heh.isol,1607,-1,-1,-1);
+defchar(heh.isol,1607,-1,-1,-1);
 %%backgroundimage:images/heh.isol.jpg,-61.442,-1072.84,1,0,0,1
+
+%%beginverbatim
+minLeft := -0.5;
+%%endverbatim
 
 %%beginpaths
 
 fill
 (40.202,101.217) .. tension 1.20527 and 0.776444 ..
-(78.0357,233.571) .. tension 0.75 and 5.48944 ..
- {up}(92.323,263.181) .. tension 2.06497 and 1.00061 ..
- {up}(84.3669,271.038) .. tension 8.33879 and 6.26426 ..
- {right}(107.649,355.379) .. tension 40.1947 and 0.806054 ..
- {down}(303.189,187.046) .. tension 0.75 and 1.23187 ..
- {left}(121.617,27.6343) .. tension 0.993222 and 0.976878 ..
+bldmv ( (78.0357,233.571), (0,0), (-4,-5) ) .. tension 0.75 and 5.48944 ..
+ {up}bldmv ( (92.323,263.181), (0,0), (-6,-9) ) .. tension 2.06497 and 1.00061 ..
+ {up}bldmv ( (84.3669,271.038), (0,0), (-6,-9) ) .. tension 8.33879 and 6.26426 ..
+ {right}bldmv ( (107.649,355.379), (0,0), (-6,-16) ) .. tension 40.1947 and 0.806054 ..
+ {down}bldmv ( (303.189,187.046), (0,0), (-44,0) ) .. tension 0.75 and 1.23187 ..
+ {left}bldmv ( (121.617,27.6343), (0,0), (-7,0) ) .. tension 0.993222 and 0.976878 ..
  {up} cycle
 ;
 fill
-(110.406,256.807) {dir -121.708} .. tension 4.11826 and 1.30474 ..
+bldmv ( (110.406,256.807), (0,0), (-6,-9) ) {dir -121.708} .. tension 4.11826 and 1.30474 ..
  {down}(83.8257,171.351) .. tension 0.818459 and 1.12065 ..
- {right}(141.514,118.77) .. tension 1.06546 and 6.25177 ..
- {up}(257.72,151.244) .. tension 2.84335 and 0.75 ..
+ {right}bldmv ( (141.514,118.77), (0,0), (-9,0) ) .. tension 1.06546 and 6.25177 ..
+ {up}bldmv ( (257.72,151.244), (0,0), (-42,0) ) .. tension 2.84335 and 0.75 ..
  {dir 161.428} cycle
 ;
 
 %%endpaths
-endchar;
+enddefchar;
 defchar(heh.init,-1,-1,-1,-1);
 %%backgroundimage:images/heh.init.jpg,-839.657,-980.179,1,0,0,1
 

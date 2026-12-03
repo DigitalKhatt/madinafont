@@ -407,6 +407,7 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   layout->expandableGlyphs["reh.fina"] = {0.0, 0.0, 20, -0.5};
 
   // Heh
+  layout->expandableGlyphs["heh.isol"] = {0, -0.5, 0, 0};
   layout->expandableGlyphs["heh.init"] = {20, -0.5, 0, 0};
   layout->expandableGlyphs["heh.medi"] = {20, -0.5, 0, 0};
   layout->expandableGlyphs["heh.medi.beforeyeh"] = {0, 0, 20, -0.5};

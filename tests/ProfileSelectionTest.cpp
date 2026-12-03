@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <filesystem>
@@ -6,8 +8,11 @@
 #include <memory>
 #include <stdexcept>
 #include <string_view>
+#include <utility>
 
+#include "digitalkhatt/geometry/geometry.h"
 #include "digitalkhatt/project/FontProfile.h"
+#include "GlyphVis.h"
 #include "MPFont.h"
 #include "madina.h"
 
@@ -47,6 +52,23 @@ static void initialize(MPFont& font, const fs::path& project) {
   }
 }
 
+// Clip the convex ink pieces above the top of a known cursive stroke for the shoulder proof.
+static geometry::GeometrySet inkAbove(const geometry::GeometrySet& glyph, double y) {
+  geometry::PolySet pieces;
+  for (const auto& poly : glyph.polys()) {
+    geometry::Poly clipped;
+    auto previous = poly.back();
+    for (const auto point : poly) {
+      if ((previous.y < y) != (point.y < y))
+        clipped.push_back(previous + (point - previous) * ((y - previous.y) / (point.y - previous.y)));
+      if (point.y >= y) clipped.push_back(point);
+      previous = point;
+    }
+    if (clipped.size() >= 3) pieces.push_back(std::move(clipped));
+  }
+  return geometry::GeometrySet(std::move(pieces));
+}
+
 static void checkFeatureJustification(const fs::path& project) {
   MPFont font;
   initialize(font, project);
@@ -77,17 +99,54 @@ static void checkFeatureJustification(const fs::path& project) {
     require(advance(text, nullptr, 0) == advance(text, withoutMarks, 2),
             "Mark attachment must preserve the line advance");
 
+  // Page 507 line 6, using the source text with its CGJs. The body of kāf
+  // should stop advancing through the shrink steps when it reaches dhāl.
   const int width = 16400;
+  const LineToJustify line{u"ٱلَّذِينَ ءَامَنُوا۟ ٱتَّبَعُوا۟ ٱلْحَقَّ مِن رَّبِّهِمْۚ كَذَٰلِكَ يَضْرِبُ ٱللَّهُ لِلنَّاسِ ا\u034Fٔ\u034Fَمْثَٰلَهُمْ ۝٣",
+                           width, LineJustification::Distribute, LineType::Line};
   const auto shape = [&](const LineToJustify& input, JustStyle style, ShrinkType shrink) {
     return layout.justifyPage(1, width, {input}, true, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
                               {JustType::Experimental, style, shrink}, "qpc_v4_layout").front();
   };
+  const auto plain = shape(line, JustStyle::None, ShrinkType::None);
+  const auto compact = shape(line, JustStyle::None, ShrinkType::Standard);
+  const auto fitted = shape(line, JustStyle::XScale, ShrinkType::Standard);
+  require(compact.currentLineWidth < plain.currentLineWidth, "The generated features must narrow the line");
+  require(compact.xscale == 1 && compact.overfull == compact.currentLineWidth - width,
+          "No Style must expose the unscaled advance after the shrink features");
+  require(fitted.currentLineWidth == compact.currentLineWidth && fitted.renderedOverflow() <= 1,
+          "XScale must use the same feature shaping before page fitting");
 
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
-  require(shape(stretchedLine, JustStyle::None, ShrinkType::Standard).currentLineWidth == width,
-          "Stretch spacing must distribute every remaining font unit");
+  // On page 330 line 12, stretching the last kaf would lose the kerning after waw-sukun.
+  const LineToJustify kafLine{u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ",
+                              width, LineJustification::Distribute, LineType::Line};
+  const auto kafIndex = kafLine.text.rfind(u'ك');
+  for (const auto shrink : {ShrinkType::None, ShrinkType::Standard}) {
+    require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
+            "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
+    const auto result = shape(kafLine, JustStyle::None, shrink);
+    require(result.currentLineWidth == width &&
+                std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
+                  return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == "kaf.init.beforelam";
+                }),
+            "The kaf stretch must include the 350 units of kerning it would remove");
+  }
+
+  // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.
+  // Its interaction with the preceding meem changes the cost of cv03 from 945 to 1045.
+  const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
+  const auto medialKaf = beforeFeh.find(u'ك');
+  for (const auto& [target, expectedKaf] : {std::pair{16530, "kaf.medi.beforemeem"}, std::pair{16590, "kaf.medi.ii"}}) {
+    const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
+    const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
+        {JustType::Experimental, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front();
+    require(result.currentLineWidth == target && std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
+      return glyph.cluster == medialKaf && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf;
+    }), "The stretch threshold must include the contextual form of the next word's first base on any layout");
+  }
 
   // The hamza-below kerning must be accounted for when fitting the line.
   for (const auto* text : {
@@ -100,6 +159,25 @@ static void checkFeatureJustification(const fs::path& project) {
     require(std::abs(result.currentLineWidth - width) <= 1,
             "Standard fitting must include contextual kerning");
   }
+
+  const auto word = line.text.find(u"كَذَٰلِكَ");
+  std::array<geometry::GeometrySet, 2> parts;
+  int pen = 0;
+  for (const auto& glyph : compact.glyphs) {
+    pen -= glyph.x_advance;
+    if (glyph.cluster != word && glyph.cluster != word + 2) continue;
+    const auto* instance = layout.getGlyph(glyph);
+    const auto& name = instance->sourceGlyphCode ? layout.glyphNamePerCode.at(*instance->sourceGlyphCode) : instance->name;
+    const int part = name == "kaf.init" ? 0 : name == "dal.fina" ? 1 : -1;
+    if (part >= 0)
+      parts[part] = geometry::buildConvexPartsFromCubics(geometry::getGlyphCubic(instance->mpPath()), .1)
+                        .translated(pen + glyph.x_offset, glyph.y_offset);
+  }
+  require(!parts[0].empty() && !parts[1].empty(), "Missing kāf or dhāl in kadhalika");
+  require(geometry::getDistance(parts[0], parts[1], 1000).contact.intersect, "The kāf and dhāl must remain joined");
+  const auto shoulders = geometry::getDistance(inkAbove(parts[0], 100), inkAbove(parts[1], 100), 1000).contact;
+  require(!shoulders.intersect && shoulders.depth_or_gap >= 70,
+          "The generated shrink features must protect the kāf and dhāl above the join");
 }
 
 int main(int argc, char** argv) {
@@ -151,6 +229,10 @@ feature test {
       OtLayout liveLayout(&font, false, true);
       require(liveLayout.isOTVar, "Justification may export the SCLX axis");
       liveLayout.loadLookupFile("features.fea");
+      const auto minimum = liveLayout.expandableGlyphs.at("heh.isol").minLeft;
+      require(minimum < 0 && liveLayout.getGlyph("heh.isol", {.lefttatweel = minimum})->width <
+                                 liveLayout.getGlyph("heh.isol", {})->width,
+          "The isolated heh must have a real narrower outline at its declared minimum");
       require(liveLayout.lookupsIndexByName.contains("cv01") &&
                   liveLayout.lookupsIndexByName.contains("cv18"),
           "Justification must generate the production character variants");
@@ -163,10 +245,11 @@ feature test {
                     !exportLayout.lookupsIndexByName.contains("cv01") &&
                     !exportLayout.lookupsIndexByName.contains("cv18"),
             "Portable must skip the production character variant generator");
-        for (const auto* tag : {"sk01", "sk02", "sk03", "sk04"})
+        for (const auto* tag : {"sk01", "sk02", "sk03"})
           require(liveLayout.allFeatures.contains(tag) && !exportLayout.allFeatures.contains(tag),
-              "The four sk shrink features belong to Justification");
-        for (const auto* name : {"shrink1", "shrink2", "shrink3", "shrink4", "shrink1.l1", "othercalt.l2"})
+              "Generated shrink features belong to Justification");
+        require(!liveLayout.allFeatures.contains("sk04"), "The generated shrink policy uses three levels");
+        for (const auto* name : {"MadinaShrinkBodies", "MadinaShrinkWordSpace", "MadinaShrinkLetterSpace", "othercalt.l2"})
           require(liveLayout.lookupsIndexByName.contains(name) && !exportLayout.lookupsIndexByName.contains(name),
               "Portable must skip the associated lookup declarations");
       }
