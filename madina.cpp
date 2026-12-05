@@ -16,15 +16,15 @@
 using namespace std;
 
 void Madina::generateGlyphs() {
-  auto edgess = font->edges();
+  auto edgess = font->renderedGlyphs();
 
   glyphs.clear();
 
   for (auto edges : edgess) {
-    auto name = std::string(edges->charname);
+    auto name = edges->charname;
 
     if (name != "alternatechar") {
-      GlyphVis& glyph = glyphs.insert_or_assign(name, GlyphVis(m_layout, edges)).first->second;
+      GlyphVis& glyph = setSourceGlyph(name, edges);
 
       if (edges->glyphtype != (int)GlyphType::GlyphTypeColored && edges->glyphtype != (int)GlyphType::GlyphTypeTemp) {
         m_layout->glyphNamePerCode[glyph.charcode] = glyph.name;
@@ -45,24 +45,23 @@ void Madina::generateGlyphs() {
           m_layout->glyphGlobalClasses[glyph.charcode] = OtLayout::ComponentGlyph;
         }
 
-        for (int i = 0; i < edges->numAnchors; i++) {
-          AnchorPoint anchor = edges->anchors[i];
-          if (anchor.anchorName) {
+        for (const auto& anchor : edges->anchors()) {
+          if (!anchor.name.empty()) {
             switch (anchor.type) {
               case 1:
-                markAnchors[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                markAnchors[anchor.name][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
               case 2:
-                entryAnchors[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                entryAnchors[anchor.name][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
               case 3:
-                exitAnchors[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                exitAnchors[anchor.name][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
               case 4:
-                entryAnchorsRTL[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                entryAnchorsRTL[anchor.name][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
               case 5:
-                exitAnchorsRTL[anchor.anchorName][glyph.charcode] = Point(anchor.x, anchor.y);
+                exitAnchorsRTL[anchor.name][glyph.charcode] = Point(anchor.x, anchor.y);
                 break;
               default:
                 break;
@@ -75,7 +74,7 @@ void Madina::generateGlyphs() {
 
   auto addFake = [this](std::string glyphName, std::uint16_t unicode, std::uint16_t codechar) {
     auto code = unicode;  // codechar; //layout.glyphNamePerCode.lastKey();
-    GlyphVis& glyph = glyphs.insert_or_assign(glyphName, GlyphVis()).first->second;
+    GlyphVis& glyph = setSourceGlyph(glyphName);
     glyph.name = glyphName;
     glyph.charcode = code;
 
@@ -105,7 +104,6 @@ void Madina::generateGlyphs() {
   addFake("feh.onedotup.isol", 0x0641, m_layout->glyphNamePerCode.rbegin()->first + 1);
   addFake("qaf.twodotsup.isol", 0x0642, m_layout->glyphNamePerCode.rbegin()->first + 1);
 
-  m_layout->glyphs = glyphs;
 }
 
 void Madina::addchars() {
@@ -321,156 +319,6 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   addchars();
 
   generateGlyphs();
-
-  // Expandable glyphs
-  // Alef
-  layout->expandableGlyphs["alef.isol"] = {20, -3, 0, 0};
-  layout->expandableGlyphs["alef.fina"] = {20.0, -2, 20, -0.5};
-
-  // Behshape
-  ValueLimits behIsolLimits{2, -2, 0, 0};
-  font->pairVariable("behIsolLeftRange", behIsolLimits.minLeft, behIsolLimits.maxLeft);
-  layout->expandableGlyphs["behshape.isol"] = behIsolLimits;
-  layout->expandableGlyphs["behshape.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["behshape.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["behshape.init.beforenoon"] = {20, -1, 0, 0};
-  layout->expandableGlyphs["behshape.medi"] = {20, -1, 20, -1};
-  layout->expandableGlyphs["behshape.medi.afterlam"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["behshape.medi.beforeseen"] = {20, -1, 20, -1};
-  layout->expandableGlyphs["behshape.medi.beforereh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["behshape.medi.beforenoon"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["behshape.medi.expa"] = {20, -1, 20, -1};
-  layout->expandableGlyphs["behshape.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["behshape.fina"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["behshape.fina.expa"] = {20, 0, 20, -0.5};
-
-  // Seen
-  layout->expandableGlyphs["seen.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["seen.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["seen.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["seen.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["seen.medi.beforereh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["seen.fina"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["seen.fina.expa"] = {20, 0, 0, 0};
-
-  // Lam
-  layout->expandableGlyphs["lam.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["lam.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["lam.medi.afterkaf"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["lam.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["lam.medi.beforeheh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["lam.medi.laf"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["lam.fina"] = {0.0, 0.0, 20, -0.5};
-
-  // Meem
-  layout->expandableGlyphs["meem.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["meem.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["meem.medi.afterhah"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["meem.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["meem.fina"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["meem.fina.ii"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["meem.fina.basmala"] = {0, 0, 20, -0.5};
-
-  // Noon
-  layout->expandableGlyphs["noon.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["noon.fina"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["noon.fina.expa"] = {20, 0, 20, -0.5};
-  layout->expandableGlyphs["noon.fina.expa.afterbeh"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["noon.fina.basmala"] = {20, 0, 20, -0.5};
-
-  // Qaf
-  layout->expandableGlyphs["qaf.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["qaf.fina.expa"] = {20, 0, 0, 0};
-
-  // Feh
-  layout->expandableGlyphs["feh.isol"] = {7, -1, 0, 0};
-  layout->expandableGlyphs["feh.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["fehshape.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["fehshape.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["fehshape.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["feh.fina"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["feh.fina.expa"] = {20, 0, 0, 0};
-
-  // Hah
-  layout->expandableGlyphs["hah.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["hah.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["hah.medi.ii"] = {20, -1, 20, -0.5};
-  layout->expandableGlyphs["hah.medi.afterbeh"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["hah.medi.lam_hah"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["hah.medi.aftermeem"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["hah.medi.afterfeh"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["hah.medi.beforeyeh"] = {0, 0, 20, -1};
-  layout->expandableGlyphs["hah.fina"] = {0.0, 0.0, 20, -0.5};
-
-  // Dal
-  layout->expandableGlyphs["dal.fina"] = {0.0, 0.0, 20, -0.5};
-
-  // Reh
-  layout->expandableGlyphs["reh.fina"] = {0.0, 0.0, 20, -0.5};
-
-  // Heh
-  layout->expandableGlyphs["heh.isol"] = {0, -0.5, 0, 0};
-  layout->expandableGlyphs["heh.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["heh.medi"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["heh.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["heh.fina"] = {0.0, 0.0, 20, -0.5};
-
-  // Sad
-
-  layout->expandableGlyphs["sad.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["sad.medi"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["sad.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["sad.fina.expa"] = {20, 0, 0, 0};
-
-  // Ain
-
-  layout->expandableGlyphs["ain.init"] = {20, -0.5, 0, 0};
-  layout->expandableGlyphs["ain.medi"] = {20, -0.5, 20, -0.5};
-  layout->expandableGlyphs["ain.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["ain.fina"] = {0, 0, 20, -0.5};
-
-  // Tah
-  layout->expandableGlyphs["tah.init"] = {20, -0.4, 0, 0};
-  layout->expandableGlyphs["tah.medi"] = {20, -0.4, 20, -0.5};
-  layout->expandableGlyphs["tah.medi.beforeyeh"] = {0, 0, 20, -0.4};
-
-  // Yeh
-  layout->expandableGlyphs["alefmaksura.isol"] = {2, -2, 0, 0};
-  layout->expandableGlyphs["yehshape.isol"] = {2, -2, 0, 0};
-  layout->expandableGlyphs["alefmaksura.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["yehshape.isol.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["yehshape.fina.afterbeh.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["yehshape.fina.ii.expa"] = {20, 0, 0, 0};
-  layout->expandableGlyphs["yehshape.fina.expa"] = {20, 0, 0, 0};
-
-  // Kaf
-  layout->expandableGlyphs["kaf.isol"] = {20, -2, 0, 0};
-  layout->expandableGlyphs["kaf.init"] = {20, -2, 0, 0};
-  layout->expandableGlyphs["kaf.init.ascent"] = {20, -2, 0, 0};
-  layout->expandableGlyphs["kaf.init.ii"] = {20, -2.5, 0, 0};
-  layout->expandableGlyphs["kaf.medi"] = {20, -1, 20, -1};
-  layout->expandableGlyphs["kaf.medi.beforelam"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["kaf.medi.beforemeem"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["kaf.medi.beforeyeh"] = {0, 0, 20, -0.5};
-  layout->expandableGlyphs["kaf.medi.ii"] = {20, -2, 20, -0.5};
-  layout->expandableGlyphs["kaf.fina"] = {0.0, 0.0, 20, -0.5};
-  layout->expandableGlyphs["kaf.fina.expa"] = {20, 0, 20, -0.5};
-  layout->expandableGlyphs["kaf.fina.afterlam.expa"] = {20, 0, 0, 0};
-
-  // Marks
-  layout->expandableGlyphs["fatha"] = {10, -1.5, 0, 0};
-  layout->expandableGlyphs["kasra"] = layout->expandableGlyphs["fatha"];
-  layout->expandableGlyphs["space"] = {20, -0.8, 0.0, 0.0};
-
-  // Basmala
-  layout->expandableGlyphs["behshape.medi.basmala"] = {20, -1, 0, 0};
-  layout->expandableGlyphs["seen.medi.basmala"] = {20, -1, 0, 0};
-
-  // The exporter assigns alternate glyph IDs in registry order.
-  ValueLimits qafIsolLimits;
-  if (font->pairVariable("qafIsolLeftRange", qafIsolLimits.minLeft, qafIsolLimits.maxLeft)) {
-    layout->expandableGlyphs["qaf.isol"] = qafIsolLimits;
-  }
 }
 
 PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*) {
