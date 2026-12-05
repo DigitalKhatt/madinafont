@@ -2233,49 +2233,44 @@ enddefchar;
 defchar(behshape.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/beh.isol.expa.min.jpg,-203.33,-1364.91,1,0,0,1
 %%beginparams
-z1 = (742.575,220.465);
-z2 = (-153.035,145.244);
-z2.temp = (-939,191);
+z1 = (742.575,223.953);
+z2 = (-170.722,140.667);
 
 %%beginverbatim
-glyphParamRange[0] := (0,20);
+% 1441 expanded beh bowl: page066:l14-w9:c7 (narrow), page041:l11-w3:c6 (wide).
+% Keep the crown at its font height and extend the left edge one nuqta per unit.
+minA0 := 0;
+maxA0 := 803.28693281 / nuqta;
+glyphParamRange[0] := (minA0,10);
 glyphParamRange[1] := (0,0);
-z2.max = z2.temp;
-%lefttatweel := lefttatweel - 1;
-minLeft := 0;
-maxLeft := (x2 - x2.max) / nuqta ;
-%lefttatweel := maxLeft;
-
+save params;
+params0 := max(xpart glyphParamRange[0],min(ypart glyphParamRange[0],lefttatweel));
 %%endverbatim
 
 %%beginpaths
 
 fill
-bldmvi ( (-146.457,151.993), (-788.38,43.4733) ) .. tension 2.29856 and 0.75 ..
-bldmvi ( (-79.494,122.989), (-706.691,-1.61757) ) .. tension bldmvi ( 1.15306, 0.1 ) and 1 ..
- {right}bldmvi ( (211.993,75.176), (-438.667,-27.8333) ) .. tension 1.23368 and bldmvi ( 1.12452, 0.2 ) ..
-bldmvi ( (574.885,129.359), (-100.175,-9.4837) ) .. tension bldmvi ( 0.75, 0 ) and bldmvi ( 9.76433, 0 ) ..
- {up}bldmvi ( (702.325,191.117), (-5.84773,3.1659) ) .. tension 0.900303 and 10.021 ..
-bldmvi ( (674.152,264.497), (-0.650687,-6.25257) ) .. tension 1.42471 and 4.69622 ..
- {up}(628.592,322.371) .. tension 8.55066 and 3.77969 ..
- {right}(657.251,399.378) .. tension 7.15977 and 0.75 ..
- {down}z1 .. tension 0.75 and 2.64397 ..
-bldmvi ( (714.271,134.724), (-2.88033,-6.73046) ) .. tension bldmvi ( 1.92122, 0.5 ) and bldmvi ( 1, 0.1 ) ..
- {left}bldmvi ( (202.195,-7.19458), (-466.56,-40.1277) ) .. tension bldmvi ( 0.999922, 0.1 ) and bldmvi ( 1, 0.1 ) ..
-bldmvi ( (-47.056,52.9519), (-682.405,-29.224) ) .. tension 0.814899 and 2.66684 ..
- {up}bldmvi ( z2, z2.max - z2 ) .. tension 0.75 and 1.15069 ..
- {right} cycle
+leii0 ( z2, (-maxA0 * nuqta,38.672) ) {up} ..
+ {right}leii0 ( (-163.876,146.246), (-804.221,38.471) ) ..
+ {dir iang0 ( -27.72, -4.35, 0 )}leii0 ( (-139.306,137.558), (-803.362,36.527) ) ..
+ {right}leii0 ( (197.612,67.683), (-535.944,-35.471) ) ..
+ {dir iang0 ( 4.74, -2.01, 0 )}leii0 ( (285.628,71.363), (-358.448,-30.408) ) .. tension 1 and itens0 ( 1.049, 1.947, 1 ) ..
+ {dir 31.5}leii0 ( (702.626,184.917), (-7.24,-1.212) ) {dir iang0 ( 92.81, 3.15, 0 )} .. tension 0.793 and 3.743 ..
+ {up}leii0 ( (626.954,322.491), (-7.305,-12.575) ) .. tension 32 and 1 ..
+ {dir iang0 ( 69.16, 5.32, 0 )}leii0 ( (648.609,390.498), (-9.661,-1.078) ) ..
+ {right}leii0 ( (655.336,399.378), (-8.929,0) ) .. tension 9.765 and 0.788 ..
+ {down}leii0 ( z1, (0,2.76) ) .. tension 1 and itens0 ( 0.922, 0.795, 1 ) ..
+ {dir -157.5}leii0 ( (649.349,79.099), (3.254,-1.01) ) .. tension 1 and itens0 ( 0.75, 2.311, 1 ) ..
+ {dir iang0 ( -174.45, -2.59, 0 )}leii0 ( (287.512,-11.112), (-356.43,-41.911) ) ..
+ {left}leii0 ( (206.607,-15.335), (-566.463,-47.443) ) .. tension 1 and itens0 ( 1.132, 0.913, 1 ) ..
+ {dir iang0 ( 130.29, -4.42, 0 )}leii0 ( (-159.42,120.134), (-803.026,36.46) ) ..
+ {up} cycle
 ;
 
 %%endpaths
 %%beginbody
 %%backgroundimage:images/beh.isol.expa.min.jpg,-203.33,-1364.91,1,0,0,1
 %%backgroundimage:images/beh.isol.expa.max.jpg,-990.526,-1166.19,1,0,0,1
-
-
-
-
-
 enddefchar;
 defchar(behshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init.jpg,-1976.48,-1288.94,1,0,0,1
