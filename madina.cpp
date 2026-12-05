@@ -465,6 +465,12 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   // Basmala
   layout->expandableGlyphs["behshape.medi.basmala"] = {20, -1, 0, 0};
   layout->expandableGlyphs["seen.medi.basmala"] = {20, -1, 0, 0};
+
+  // The exporter assigns alternate glyph IDs in registry order.
+  ValueLimits qafIsolLimits;
+  if (font->pairVariable("qafIsolLeftRange", qafIsolLimits.minLeft, qafIsolLimits.maxLeft)) {
+    layout->expandableGlyphs["qaf.isol"] = qafIsolLimits;
+  }
 }
 
 PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*) {

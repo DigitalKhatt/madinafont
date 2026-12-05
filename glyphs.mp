@@ -2197,12 +2197,12 @@ liii0 ( (0,130.769), (0,7.96836), (0,-9.86509) ) {up} .. tension itens0 ( 2.2226
  {right}liii0 ( (55.8777,294.193), (12.3485,18.3526), (-10.3224,-19.3889) ) .. tension itens0 ( 0.87067, 0.90224, 0.87652 ) and itens0 ( 4.28899, 2.98399, 2.50581 ) ..
  {dir iang0 ( -109.95, -3.4348, 2.8199 )}liii0 ( (56.5582,268.664), (9.41651,16.0577), (-8.88004,-15.1183) ) .. tension itens0 ( 1.03604, 0.9839, 1.06757 ) and itens0 ( 0.91852, 0.86792, 1.00242 ) ..
  {dir iang0 ( -46.7658, 7.4982, -11.6172 )}liii0 ( (72.5733,108.229), (18.7948,-2.91305), (-21.5111,1.82653) ) .. tension itens0 ( 1.05897, 1.13201, 0.93286 ) and itens0 ( 1.1388, 1.02017, 1.43721 ) ..
- {right}liii0 ( (291.004,43.6574), (66.8392,-1.23812), (-71.6395,-2.34616) ) .. tension itens0 ( 2.73706, 2.06475, 0.892393 ) and itens0 ( 3.19428, 3.89418, 3.34847 ) ..
+ {right}liii0 ( (291.004,43.6574), (66.8392,-1.23812), (-71.6395,-2.34616) ) .. tension itens0 ( 2.73706, 2.06475, 1.21099 ) and itens0 ( 3.19428, 3.89418, 3.34847 ) ..
  {up}liii0 ( (740.26,161.885), (92.1941,-7.23499), (-248.584,-20.042) ) .. tension itens0 ( 1.65138, 1.49095, 1.30173 ) and itens0 ( 6.22247, 6.19442, 3.87876 ) ..
  {up}liii0 ( (650.696,277.453), (88.0963,5.69009), (-234.589,-30.0454) ) .. tension itens0 ( 4.67674, 6.64809, 8.21429 ) and itens0 ( 4.25265, 4.35299, 4.45298 ) ..
  {right}liii0 ( (666.739,364.854), (93.7133,8.24317), (-226.714,-31.1573) ) .. tension itens0 ( 1.79897, 1.66701, 2.19975 ) and itens0 ( 1.20338, 1.26006, 1.43254 ) ..
  {down}liii0 ( (778.949,189.269), (maxA0 * nuqta,-4.32111), (minA0 * nuqta,1.85814) ) .. tension itens0 ( 0.75, 0.75802, 0.935 ) and itens0 ( 0.78053, 0.82969, 0.8593 ) ..
- {dir iang0 ( -156.994, 0.4109, 7.0842 )}liii0 ( (656.504,28.3825), (87.3037,-2.57848), (-199.738,-15.8308) ) .. tension itens0 ( 1.04324, 1.10398, 0.89216 ) and itens0 ( 1.06313, 0.95552, 0.892087 ) ..
+ {dir iang0 ( -156.994, 0.4109, 7.0842 )}liii0 ( (656.504,28.3825), (87.3037,-2.57848), (-221.738,-19.8308) ) .. tension itens0 ( 1.04324, 1.10398, 0.89216 ) and itens0 ( 1.06313, 0.95552, 4.43496 ) ..
  {left}liii0 ( (278.132,-47.8342), (59.2353,0), (-70.7522,0) ) .. tension itens0 ( 1.06484, 0.96017, 1.29712 ) and itens0 ( 1.03635, 1.07093, 0.97234 ) ..
  {dir iang0 ( 149.455, 4.5144, -8.5298 )}liii0 ( (76.8764,-4.48326), (21.8387,-1.13736), (-25.6713,2.85706) ) .. tension itens0 ( 0.92086, 0.94696, 0.9693 ) and itens0 ( 0.93258, 0.90711, 1.00114 ) ..
  {up} cycle
@@ -4354,33 +4354,47 @@ defAnchor(onedotup,z.mark1,MarkAnchor);
 
 enddefchar;
 defchar(qaf.isol,-1,-1,-1,-1);
-%%backgroundimage:images/qaf.isol,17.7804,-861.056,1,0,0,1
+%%backgroundimage:images/qaf.isol.jpg,17.7804,-861.056,1,0,0,1
 %%beginparams
 z.mark1 = (448,529);
+
+%%beginverbatim
+% Regular bowls from the 1441 Mushaf. Narrow page453:l3-w11:c7, wide page512:l1-w9:c4.
+% The point arguments of liii0 are neutral, wide delta, narrow delta.
+% Width changes by one nuqta per unit of lefttatweel. The head's right edge stays fixed.
+minA0 := -99.8474304 / nuqta;
+maxA0 := 86.0792626 / nuqta;
+% Set the permitted left extension here. The native layout also reads this pair.
+pair qafIsolLeftRange;
+qafIsolLeftRange := (-1.5,1.5);
+save params;
+params0 := max(xpart qafIsolLeftRange,min(ypart qafIsolLeftRange,lefttatweel));
+% iang0 and itens0 hold handle angles and tensions at the references.
+%%endverbatim
 
 %%beginpaths
 
 fill
-(67.138,88.8854) .. tension 1.00919 and 5.74175 ..
- {right}(128.54,270.993) .. tension 1 and 1 ..
- {down}(136.263,259.756) .. tension 6.26351 and 0.75 ..
- {down}(104.318,139.21) .. tension 0.932777 and 1 ..
- {right}(287.539,-12.4293) .. tension 0.76742 and 4.35231 ..
- {up}(606.498,139.274) .. tension 1.28243 and 8.22282 ..
- {left}(575.106,260.354) .. tension 10000 and 0.75 ..
- {left}(503.274,196.605) .. tension 0.966587 and 0.75 ..
- {up}(422.259,295.36) .. tension 1 and 1.97716 ..
- {right}(504.903,444.183) .. tension 1.78382 and 1.08318 ..
- {down}(638.829,204.761) .. tension 1.06672 and 0.850493 ..
-(573.399,14.5479) .. tension 1.38352 and 0.831988 ..
- {left}(261.065,-98.392) .. tension 0.983264 and 0.826305 ..
+liii0 ( (67.138,88.8854), (-maxA0 * nuqta,3.664), (-minA0 * nuqta,26.437) ) .. tension 1.00919 and 5.74175 ..
+ {right}liii0 ( (128.54,270.993), (-78.751,33.741), (93.6,23.626) ) .. tension 1 and 1 ..
+ {down}liii0 ( (136.263,259.756), (-80.002,34.584), (93.513,25.819) ) .. tension 6.26351 and 0.75 ..
+ {down}liii0 ( (104.318,139.21), (-80.359,10.101), (97.07,30.085) ) .. tension itens0 ( 0.932777, 0.8416, 0.8932 ) and itens0 ( 1, 1.009, 0.9683 ) ..
+ {right}liii0 ( (287.539,-12.4293), (-35.61,-24.728), (88.013,21.511) ) .. tension itens0 ( 0.76742, 1.1576, 0.9779 ) and itens0 ( 4.35231, 2.36488, 1.86526 ) ..
+liii0 ( (606.498,139.274), (-0.681,-15.632), (1.441,2.909) ) {up} .. tension itens0 ( 1.28243, 1.4402, 1.251 ) and itens0 ( 8.22282, 1.4579, 1.2741 ) ..
+ {dir iang0 ( 180, -60.006, -62.019 )}liii0 ( (575.106,260.354), (-12.072,-8.359), (0.902,5.393) ) {dir iang0 ( 180, 78.032, 74.67 )} .. tension itens0 ( 10000, 1.0513, 1.0823 ) and itens0 ( 0.75, 0.9252, 0.9707 ) ..
+ {left}liii0 ( (503.274,196.605), (-26.837,-28.764), (-7.346,-3.938) ) .. tension itens0 ( 0.966587, 0.8885, 0.8908 ) and itens0 ( 0.75, 0.9523, 1.0348 ) ..
+ {up}liii0 ( (422.259,295.36), (-39.454,-21.301), (-3.125,-8.214) ) .. tension itens0 ( 1, 1.6287, 1.687 ) and itens0 ( 1.97716, 1.2264, 1.2258 ) ..
+ {right}liii0 ( (504.903,444.183), (-33.595,0), (-4.108,0) ) .. tension 1.78382 and 1.08318 ..
+ {down}liii0 ( (638.829,204.761), (0,-44.477), (0,-24.395) ) .. tension 1.06672 and 0.850493 ..
+liii0 ( (573.399,14.5479), (-3.916,-22.747), (-5.818,-15.544) ) .. tension 1.38352 and 0.831988 ..
+ {left}liii0 ( (261.065,-98.392), (-15.968,-29.716), (105.085,18.899) ) .. tension itens0 ( 0.983264, 1.0055, 0.9342 ) and itens0 ( 0.826305, 0.8563, 0.916 ) ..
  {up} cycle
 ;
 fill
-(493.397,357.531) .. tension 1.33789 and 2.4594 ..
- {down}(455.689,315.567) .. tension 1.59598 and 1.03351 ..
- {right}(500.914,280.841) .. tension 1 and 8.1795 ..
- {up}(555.716,307.168) .. tension 8.13378 and 1.26325 ..
+liii0 ( (493.397,357.531), (-26.795,-5.272), (-3.766,-0.733) ) .. tension 1.33789 and 2.4594 ..
+ {down}liii0 ( (455.689,315.567), (-31.458,-20.271), (-3.28,-3.707) ) .. tension 1.59598 and 1.03351 ..
+ {right}liii0 ( (500.914,280.841), (-22.401,-22.764), (-2.029,-1.577) ) .. tension 1 and 8.1795 ..
+ {up}liii0 ( (555.716,307.168), (-19.993,-13.263), (-4.261,-0.452) ) .. tension 8.13378 and 1.26325 ..
  {left} cycle
 ;
 
@@ -4388,7 +4402,8 @@ fill
 %%beginbody
 
 savepicture:=1;
-defAnchor(defaultdotmarks_twodotsup   ,z.mark1,MarkAnchor);
+% Keep the dot anchor at its neutral offset from the counter centre.
+defAnchor(defaultdotmarks_twodotsup,liii0(z.mark1,(-25.725,-14.018),(-3.771,-1.155)),MarkAnchor);
 enddefchar;
 defchar(qaf.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.expa.max.jpg,-803.527,-801.486,1,0,0,1

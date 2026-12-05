@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <regex>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -30,11 +31,11 @@ static std::string read(const fs::path& path) {
   return {std::istreambuf_iterator<char>{file}, {}};
 }
 
-static void initialize(MPFont& font, const fs::path& project) {
+static void initialize(MPFont& font, const fs::path& project, std::string sources = {}) {
   const fs::path resources{MADINA_METAFONT_RESOURCES};
   font.initialize("MPGUI:=1;" + read(resources / "mfplain.mp") +
       read(resources / "mpost.mp") + read(resources / "vmf.mp") + read(project), project);
-  const auto sources = read(project.parent_path() / "glyphs.mp");
+  if (sources.empty()) sources = read(project.parent_path() / "glyphs.mp");
   for (std::size_t pos = 0; pos < sources.size();) {
     const auto begin = sources.find("beginchar", pos), def = sources.find("defchar", pos);
     const bool isDef = def != std::string::npos && (begin == std::string::npos || def < begin);
@@ -99,8 +100,7 @@ static void checkFeatureJustification(const fs::path& project) {
     require(advance(text, nullptr, 0) == advance(text, withoutMarks, 2),
             "Mark attachment must preserve the line advance");
 
-  // Page 507 line 6, using the source text with its CGJs. The body of kāf
-  // should stop advancing through the shrink steps when it reaches dhāl.
+  // Page 507 line 6, using the source text with its CGJs.
   const int width = 16400;
   const LineToJustify line{u"ٱلَّذِينَ ءَامَنُوا۟ ٱتَّبَعُوا۟ ٱلْحَقَّ مِن رَّبِّهِمْۚ كَذَٰلِكَ يَضْرِبُ ٱللَّهُ لِلنَّاسِ ا\u034Fٔ\u034Fَمْثَٰلَهُمْ ۝٣",
                            width, LineJustification::Distribute, LineType::Line};
@@ -111,7 +111,8 @@ static void checkFeatureJustification(const fs::path& project) {
   const auto plain = shape(line, JustStyle::None, ShrinkType::None);
   const auto compact = shape(line, JustStyle::None, ShrinkType::Standard);
   const auto fitted = shape(line, JustStyle::XScale, ShrinkType::Standard);
-  require(compact.currentLineWidth < plain.currentLineWidth, "The generated features must narrow the line");
+  require(plain.currentLineWidth > width && compact.currentLineWidth <= plain.currentLineWidth,
+          "Standard shrinking must not widen this overfull line");
   require(compact.xscale == 1 && compact.overfull == compact.currentLineWidth - width,
           "No Style must expose the unscaled advance after the shrink features");
   require(fitted.currentLineWidth == compact.currentLineWidth && fitted.renderedOverflow() <= 1,
@@ -148,15 +149,16 @@ static void checkFeatureJustification(const fs::path& project) {
     }), "The stretch threshold must include the contextual form of the next word's first base on any layout");
   }
 
-  // The hamza-below kerning must be accounted for when fitting the line.
-  for (const auto* text : {
-           u"وَلَا يَحِيقُ ٱلْمَكْرُ ٱلسَّيِّي\u034Fٔ\u034Fُ إ\u034Fِلَّا بِا\u034Fٔ\u034Fَهْلِهِۦۚ فَهَلْ يَنظُرُونَ إ\u034Fِلَّا سُنَّتَ",
-           u"مُحِيطࣱ ۝٩٢ وَيَٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إ\u034Fِنِّي عَٰمِلࣱۖ"}) {
-    const LineToJustify lineWithKerning{text, width, LineJustification::Distribute, LineType::Line};
-    const auto result = layout.justifyPage(1, width, {lineWithKerning}, false, false,
+  // Check hamza-below kerning at the natural width of page 439 line 11
+  // and the stretched width of page 232 line 8.
+  for (const auto& [text, target] : {
+           std::pair{u"وَلَا يَحِيقُ ٱلْمَكْرُ ٱلسَّيِّي\u034Fٔ\u034Fُ إ\u034Fِلَّا بِا\u034Fٔ\u034Fَهْلِهِۦۚ فَهَلْ يَنظُرُونَ إ\u034Fِلَّا سُنَّتَ", 16745},
+           std::pair{u"مُحِيطࣱ ۝٩٢ وَيَٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إ\u034Fِنِّي عَٰمِلࣱۖ", width}}) {
+    const LineToJustify lineWithKerning{text, target, LineJustification::Distribute, LineType::Line};
+    const auto result = layout.justifyPage(1, target, {lineWithKerning}, false, false,
         HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
         {JustType::Experimental, JustStyle::None, ShrinkType::Standard}, "qpc_v4_layout").front();
-    require(std::abs(result.currentLineWidth - width) <= 1,
+    require(std::abs(result.currentLineWidth - target) <= 1,
             "Standard fitting must include contextual kerning");
   }
 
@@ -177,11 +179,13 @@ static void checkFeatureJustification(const fs::path& project) {
   require(geometry::getDistance(parts[0], parts[1], 1000).contact.intersect, "The kāf and dhāl must remain joined");
   const auto shoulders = geometry::getDistance(inkAbove(parts[0], 100), inkAbove(parts[1], 100), 1000).contact;
   require(!shoulders.intersect && shoulders.depth_or_gap >= 70,
-          "The generated shrink features must protect the kāf and dhāl above the join");
+          "The kāf and dhāl must retain their clearance above the join");
 }
 
 int main(int argc, char** argv) {
   if (argc != 2) return 2;
+  constexpr double narrowQafDelta = -99.8474304;
+  constexpr double wideQafDelta = 86.0792626;
   const auto project = fs::absolute(argv[1]);
   const auto temporary = fs::temp_directory_path() /
       ("madina-profiles-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
@@ -233,6 +237,20 @@ feature test {
       require(minimum < 0 && liveLayout.getGlyph("heh.isol", {.lefttatweel = minimum})->width <
                                  liveLayout.getGlyph("heh.isol", {})->width,
           "The isolated heh must have a real narrower outline at its declared minimum");
+      const double neutralQafWidth = liveLayout.getGlyph("qaf.isol", {})->width;
+      const double nuqta = font.internalNumericVariable("nuqta");
+      const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
+      for (double left : {qafLimits.minLeft - 1, qafLimits.minLeft, narrowQafDelta / nuqta, -0.5,
+                          0.5, wideQafDelta / nuqta, qafLimits.maxLeft, qafLimits.maxLeft + 1}) {
+        const double expectedDelta = std::clamp(left, qafLimits.minLeft, qafLimits.maxLeft) * nuqta;
+        const double width = liveLayout.getGlyph("qaf.isol", {.lefttatweel = left})->width;
+        require(std::abs(width - neutralQafWidth - expectedDelta) < 0.001,
+            "Regular isolated qaf must vary by one nuqta per unit within its permitted range");
+      }
+      const double scaledQafWidth = liveLayout.getGlyph("qaf.isol", {.lefttatweel = 0.5, .scalex = 125})->width;
+      const double qafWidth = liveLayout.getGlyph("qaf.isol", {.lefttatweel = 0.5})->width;
+      require(std::abs(scaledQafWidth - 1.25 * qafWidth) < 0.001,
+          "The qaf width axis must compose with the font's horizontal scale");
       require(liveLayout.lookupsIndexByName.contains("cv01") &&
                   liveLayout.lookupsIndexByName.contains("cv18"),
           "Justification must generate the production character variants");
@@ -245,17 +263,37 @@ feature test {
                     !exportLayout.lookupsIndexByName.contains("cv01") &&
                     !exportLayout.lookupsIndexByName.contains("cv18"),
             "Portable must skip the production character variant generator");
-        for (const auto* tag : {"sk01", "sk02", "sk03"})
-          require(liveLayout.allFeatures.contains(tag) && !exportLayout.allFeatures.contains(tag),
-              "Generated shrink features belong to Justification");
-        require(!liveLayout.allFeatures.contains("sk04"), "The generated shrink policy uses three levels");
-        for (const auto* name : {"MadinaShrinkBodies", "MadinaShrinkWordSpace", "MadinaShrinkLetterSpace", "othercalt.l2"})
-          require(liveLayout.lookupsIndexByName.contains(name) && !exportLayout.lookupsIndexByName.contains(name),
-              "Portable must skip the associated lookup declarations");
+        require(liveLayout.lookupsIndexByName.contains("othercalt.l2") &&
+                    !exportLayout.lookupsIndexByName.contains("othercalt.l2"),
+            "Portable must skip othercalt.l2");
+        for (const auto* name : {"MadinaShrinkBodies", "MadinaOpenDisconnected", "MadinaShrinkWordSpace", "MadinaShrinkLetterSpace"})
+          require(!liveLayout.lookupsIndexByName.contains(name) && !exportLayout.lookupsIndexByName.contains(name),
+              "The generated shrink lookups belong to the offline experiment");
       }
       require(font.stringVariable("fontProfile") == "justification" &&
                   font.boolVariable("isJustificationProfile") && !font.boolVariable("isPortableProfile"),
           "OpenType export must restore the live editor profile");
+    }
+    {
+      MPFont font;
+      const auto sources = read(project.parent_path() / "glyphs.mp");
+      const std::regex setting(R"(^[ \t]*qafIsolLeftRange\s*:=[^;]+;)", std::regex_constants::multiline);
+      require(std::regex_search(sources, setting), "Missing permitted range in the isolated qaf glyph");
+      initialize(font, project, std::regex_replace(sources, setting, "qafIsolLeftRange := (-1,1);"));
+      OtLayout layout(&font, false, true);
+      const double nuqta = font.internalNumericVariable("nuqta");
+      const auto& limits = layout.expandableGlyphs.at("qaf.isol");
+      require(limits.minLeft == -1 && limits.maxLeft == 1, "The live layout must use the range from the qaf glyph");
+      const double neutralFloor = layout.getGlyph("qaf.isol", {})->bbox.lly;
+      for (const auto [reference, limit] : {std::pair{narrowQafDelta / nuqta, -1.0},
+                                           std::pair{wideQafDelta / nuqta, 1.0}}) {
+        const auto* fitted = layout.getGlyph("qaf.isol", {.lefttatweel = reference});
+        const auto* extended = layout.getGlyph("qaf.isol", {.lefttatweel = limit});
+        const double expectedFloor = neutralFloor + (fitted->bbox.lly - neutralFloor) * limit / reference;
+        require(std::abs(extended->width - fitted->width - (limit - reference) * nuqta) < 0.001 &&
+                    std::abs(extended->bbox.lly - expectedFloor) < 0.001,
+            "The qaf width and bowl floor must continue along their fitted displacements");
+      }
     }
     {
       MPFont font;

@@ -3295,7 +3295,3 @@ table(just) {
     lookup markexpansion;
   }
 };
-
-if isJustificationProfile {
-  include(generated-shrink.fea);
-}
