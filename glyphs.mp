@@ -2175,37 +2175,36 @@ rightbearing := -250;
 
 endchar;
 defchar(behshape.isol,-1,-1,-1,-1);
-%%backgroundimage:images/beh.isol.max.jpg,-375.105,-1001.31,1,0,0,1
-%%beginparams
-z1 = (546.612,199.941);
-z2 = (21.4499,152.383);
-z2.temp = (-326,130);
+%%backgroundimage:images/beh.isol.max.jpg,-38.1818,-1017.9,1,0,0,1
 
 %%beginverbatim
-
-z2.max = z2.temp;
-lefttatweel := lefttatweel + 2;
-minLeft := 0;
-maxLeft := (x2 - x2.max) / nuqta ;
-%lefttatweel := maxLeft;
-
+% Regular bowl fitted from the 1441 catalog by fit_catalog_form.py.
+% The left edge is fixed at x=0. Left extension moves the other edge by nuqta units.
+% Knots: left edge, tip, tip return, inner wall and floor, inner turn,
+% notch, crown, right edge, outer wall and floor, left outer wall.
+minA0 := -243.41401065 / nuqta;
+maxA0 := 87.81319163 / nuqta;
+pair behIsolLeftRange;
+behIsolLeftRange := (minA0,maxA0);
+save params;
+params0 := max(xpart behIsolLeftRange,min(ypart behIsolLeftRange,lefttatweel));
 %%endverbatim
 
 %%beginpaths
 
 fill
-bldmvi ( z2, z2.max - z2 ) .. tension 1.47376 and 2.82751 ..
- {right}bldmvi ( (68.4582,274.714), (-325.521,16.8789) ) .. tension 0.75 and 2.19563 ..
- {down}bldmvi ( (73.8278,265.587), (-325.521,16.8789) ) .. tension 2.87221 and 0.75 ..
- {down}bldmvi ( (57.974,192.725), (-338.542,-6.75154) ) .. tension 0.885068 and 1.09839 ..
- {right}bldmvi ( (252.972,68.5001), (-230.035,-40.9915) ) .. tension bldmvi ( 0.75, 0.1 ) and bldmvi ( 9.20292, -0.8 ) ..
- {up}bldmvi ( (518.529,156.488), (0,0) ) .. tension 1.1671 and 7.70909 ..
- {up}bldmvi ( (455.688,249.544), (-35.8796,38.7731) ) .. tension 1.41144 and 7.86152 ..
- {right}bldmvi ( (468.677,326.377), (-30.0926,49.7685) ) .. tension 5.16974 and 1.00283 ..
- {down}bldmvi ( z1, (10.4167,-1.15741) ) .. tension 2.54178 and 0.919523 ..
-bldmvi ( (510.548,77.6257), (12.1528,-0.578704) ) .. tension 2.67069 and 0.75 ..
- {left}bldmvi ( (229.365,-11.9244), (-270.062,-50.6366) ) .. tension 0.790239 and 1.91402 ..
-bldmvi ( (75.9319,30.617), (-308.642,-53.0478) ) .. tension 1.01286 and 0.832396 ..
+liii0 ( (0,130.769), (0,7.96836), (0,-9.86509) ) {up} .. tension itens0 ( 2.22264, 1.91773, 2.46164 ) and itens0 ( 2.71755, 2.5851, 2.80609 ) ..
+ {right}liii0 ( (55.8777,294.193), (12.3485,18.3526), (-10.3224,-19.3889) ) .. tension itens0 ( 0.87067, 0.90224, 0.87652 ) and itens0 ( 4.28899, 2.98399, 2.50581 ) ..
+ {dir iang0 ( -109.95, -3.4348, 2.8199 )}liii0 ( (56.5582,268.664), (9.41651,16.0577), (-8.88004,-15.1183) ) .. tension itens0 ( 1.03604, 0.9839, 1.06757 ) and itens0 ( 0.91852, 0.86792, 1.00242 ) ..
+ {dir iang0 ( -46.7658, 7.4982, -11.6172 )}liii0 ( (72.5733,108.229), (18.7948,-2.91305), (-21.5111,1.82653) ) .. tension itens0 ( 1.05897, 1.13201, 0.93286 ) and itens0 ( 1.1388, 1.02017, 1.43721 ) ..
+ {right}liii0 ( (291.004,43.6574), (66.8392,-1.23812), (-71.6395,-2.34616) ) .. tension itens0 ( 2.73706, 2.06475, 0.892393 ) and itens0 ( 3.19428, 3.89418, 3.34847 ) ..
+ {up}liii0 ( (740.26,161.885), (92.1941,-7.23499), (-248.584,-20.042) ) .. tension itens0 ( 1.65138, 1.49095, 1.30173 ) and itens0 ( 6.22247, 6.19442, 3.87876 ) ..
+ {up}liii0 ( (650.696,277.453), (88.0963,5.69009), (-234.589,-30.0454) ) .. tension itens0 ( 4.67674, 6.64809, 8.21429 ) and itens0 ( 4.25265, 4.35299, 4.45298 ) ..
+ {right}liii0 ( (666.739,364.854), (93.7133,8.24317), (-226.714,-31.1573) ) .. tension itens0 ( 1.79897, 1.66701, 2.19975 ) and itens0 ( 1.20338, 1.26006, 1.43254 ) ..
+ {down}liii0 ( (778.949,189.269), (maxA0 * nuqta,-4.32111), (minA0 * nuqta,1.85814) ) .. tension itens0 ( 0.75, 0.75802, 0.935 ) and itens0 ( 0.78053, 0.82969, 0.8593 ) ..
+ {dir iang0 ( -156.994, 0.4109, 7.0842 )}liii0 ( (656.504,28.3825), (87.3037,-2.57848), (-199.738,-15.8308) ) .. tension itens0 ( 1.04324, 1.10398, 0.89216 ) and itens0 ( 1.06313, 0.95552, 0.892087 ) ..
+ {left}liii0 ( (278.132,-47.8342), (59.2353,0), (-70.7522,0) ) .. tension itens0 ( 1.06484, 0.96017, 1.29712 ) and itens0 ( 1.03635, 1.07093, 0.97234 ) ..
+ {dir iang0 ( 149.455, 4.5144, -8.5298 )}liii0 ( (76.8764,-4.48326), (21.8387,-1.13736), (-25.6713,2.85706) ) .. tension itens0 ( 0.92086, 0.94696, 0.9693 ) and itens0 ( 0.93258, 0.90711, 1.00114 ) ..
  {up} cycle
 ;
 

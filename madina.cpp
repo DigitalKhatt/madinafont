@@ -328,7 +328,9 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   layout->expandableGlyphs["alef.fina"] = {20.0, -2, 20, -0.5};
 
   // Behshape
-  layout->expandableGlyphs["behshape.isol"] = {2, -2, 0, 0};
+  ValueLimits behIsolLimits{2, -2, 0, 0};
+  font->pairVariable("behIsolLeftRange", behIsolLimits.minLeft, behIsolLimits.maxLeft);
+  layout->expandableGlyphs["behshape.isol"] = behIsolLimits;
   layout->expandableGlyphs["behshape.isol.expa"] = {20, 0, 0, 0};
   layout->expandableGlyphs["behshape.init"] = {20, -0.5, 0, 0};
   layout->expandableGlyphs["behshape.init.beforenoon"] = {20, -1, 0, 0};
