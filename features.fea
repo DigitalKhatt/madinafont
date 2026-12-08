@@ -3225,34 +3225,32 @@ lookup expa.kashida {
   #	endpass;
   #endtable;
 
-  table(sub)
-    pass(1)
-      # four characters or more : medial kashida special cases
-      [/init/] /[.]medi/ * behshape.medi lookup expa.kashida.left.1	behshape.medi lookup expa.kashida.right.1	/\.medi/ * /[.]fina/ ^;
-      [/init/] /[.]medi/ * ain.medi lookup expa.kashida.left.1	[meem.medi] lookup expa.kashida.right.1	/\.medi/ * /[.]fina/ ^;
-      [/init/] /[.]medi/ * [meem.medi behshape.medi] lookup expa.kashida.left.1	ain.medi lookup expa.kashida.right.1	/\.medi/ * /[.]fina/ ^;
-      #start kashida inside heh 
-      [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1	heh.medi lookup expa.kashida.hehexpa [@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
-      [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1	heh.medi lookup expa.kashida.hehexpa [@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
-      @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa	[@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
-      @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa	[@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
-      #end kashida inside heh
-      #medial expansion
-      # three characters or more (final kashida)
-      [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;		
-      [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa6  lookup expa.kashida.right.1^;
-      # four characters or more (medial kashida)
-      [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight3 lookup expa.kashida.right.0.5	/\.medi/ * /[.]fina/ ^;
-      [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight6 lookup expa.kashida.right.1	/\.medi/ * /[.]fina/ ^;			
-      #intial expansion if previous not matched
-      #three characters or more (initial kashida)
-      @initexpa lookup expa.kashida.left.1	@mediexparight3 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
-      @initexpa lookup expa.kashida.left.1	@mediexparight6 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
-      #two characters or more
-      [@initexpa] lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;			
-      [@initexpa] lookup expa.kashida.left.1  @finaexpa6  lookup expa.kashida.right.1 ^;
-    endpass;
-  endtable;
+  complex {
+    # four characters or more : medial kashida special cases
+    [/init/] /[.]medi/ * behshape.medi lookup expa.kashida.left.1 behshape.medi lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    [/init/] /[.]medi/ * ain.medi lookup expa.kashida.left.1 [meem.medi] lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    [/init/] /[.]medi/ * [meem.medi behshape.medi] lookup expa.kashida.left.1 ain.medi lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    #start kashida inside heh
+    [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
+    [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
+    @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
+    @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
+    #end kashida inside heh
+    #medial expansion
+    # three characters or more (final kashida)
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa6  lookup expa.kashida.right.1^;
+    # four characters or more (medial kashida)
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight3 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight6 lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    #intial expansion if previous not matched
+    #three characters or more (initial kashida)
+    @initexpa lookup expa.kashida.left.1 @mediexparight3 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    @initexpa lookup expa.kashida.left.1 @mediexparight6 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    #two characters or more
+    [@initexpa] lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;
+    [@initexpa] lookup expa.kashida.left.1  @finaexpa6  lookup expa.kashida.right.1 ^;
+  };
   
 
 } expa.kashida;
