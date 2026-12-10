@@ -3220,7 +3220,7 @@ lookup expa.kashida {
 
 
 
-  complex {
+  sub complex {
     # four characters or more : medial kashida special cases
     [/init/] /[.]medi/ * behshape.medi lookup expa.kashida.left.1 behshape.medi lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
     [/init/] /[.]medi/ * ain.medi lookup expa.kashida.left.1 [meem.medi] lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
