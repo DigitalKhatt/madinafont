@@ -823,18 +823,6 @@
             }
         }
     },
-    "alefkern.l1": {
-        "subtable1": {
-            "parameters": {
-                "alef.isol": [
-                    -80,
-                    -20,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
     "caltmkmk.hamzaabove.joined.1": {
         "subtable1": {
             "parameters": {
