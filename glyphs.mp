@@ -5679,15 +5679,17 @@ defchar(reh.isol,1585,-1,-1,-1);
 %%beginparams
 z1 = (-113.897,-177.493);
 z2 = (273,215.333);
+z3 = (277.056,304.069);
+z4 = (30.2039,-205.314);
 
 %%beginpaths
 
 fill
 z2 .. tension 1 and 4.21397 ..
- {right}(277.056,304.069) .. tension 7.24631 and 0.798314 ..
+ {right}z3 .. tension 7.24631 and 0.798314 ..
  {down}(377.873,109.116) .. tension 0.856569 and 1.32031 ..
 (261.523,-142.398) .. tension 0.902932 and 1.01288 ..
- {left}(30.2039,-205.314) .. tension 2.43961 and 3.50223 ..
+ {left}z4 .. tension 2.43961 and 3.50223 ..
  {up}z1 .. tension 1 and 1 ..
  {right}(-101.474,-163.252) .. tension 12.4552 and 0.75 ..
  {right}(-0.931316,-164.078) .. tension 0.75 and 2.36581 ..
@@ -5700,9 +5702,16 @@ z2 .. tension 1 and 4.21397 ..
 
 %%backgroundimage:images/waw.isol.jpg,-1809.47,-886.903,1,0,0,1
 %%backgroundimage:images/reh.isol.jpg,-1206.19,-992.468,1,0,0,1
+rehwawanchors(z3, z4, (-44, 193), (215, -78), (-41, 128)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z2, rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-311.214,-975.07,1,0,0,1
+
+%%beginparams
+z1 = (257.475,168.275);
+z2 = (-8.89547,-277.664);
+z3 = (234.722,102.778);
 
 %%beginverbatim
 glyphParamRange[0] := (0,0);
@@ -5720,8 +5729,8 @@ fill
  {right}(-74.5106,-229.309) .. tension 1.00996 and 1 ..
 (215.961,-107.024) .. tension 1 and 3.12081 ..
  {up}brdmv ( (298.611,22.2222), (0,0), (-7.78866,-9.96948) ) .. tension 33.6013 and 0.792016 ..
- {up}(234.722,102.778) .. tension 1 and 5.22376 ..
- {right}(257.475,168.275) .. tension 1.77596 and 1 ..
+ {up}z3 .. tension 1 and 5.22376 ..
+ {right}z1 .. tension 1.77596 and 1 ..
 (269.353,150.219) .. tension 1.22707 and 1.22707 ..
 (283.041,131.019) .. tension 1.13331 and 0.869847 ..
 brdmv ( (308.619,108.579), (166.4,-68.2), (16.0096,-23.4166) ) setranchor
@@ -5729,18 +5738,22 @@ brdmv ( (308.619,108.579), (166.4,-68.2), (16.0096,-23.4166) ) setranchor
 brdmv ( (363.546,1.25381), (166,-49.2), (-65.0061,-1.88214) ) .. tension 1.3584 and 0.809842 ..
  {brdmv ( (-311.772,126.131), (0,0), (250.863,-5.4645) )}brdmv ( (325.819,10.2706), (0,0), (0.23366,-14.2532) ) {dir -93.4364} .. tension 1.72026 and 1 ..
 (276.29,-117.884) .. tension 1 and 0.778079 ..
- {left}(-8.89547,-277.664) .. tension 1.03979 and 4.98242 ..
+ {left}z2 .. tension 1.03979 and 4.98242 ..
  {up} cycle
 ;
 
 %%endpaths
 %%beginbody
 
+rehwawanchors(z1, z2, (-55, 301), (195, -55), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z3, rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina.afterbehshape,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterbehshape.jpg,-1071.93,-1017.95,1,0,0,1
 %%beginparams
 z1 = (246,126);
+z2 = (-69,-231);
+z3 = (230,118);
 
 %%beginverbatim
 
@@ -5752,12 +5765,12 @@ fill
 z1 .. tension 1.05194 and 4.90205 ..
  {dir -96.5917}(262,123) .. tension 1.2908 and 0.979248 ..
 (151,-141) .. tension 0.971995 and 0.971995 ..
- {left}(-69,-231) .. tension 1 and 5.76066 ..
+ {left}z2 .. tension 1 and 5.76066 ..
  {up}(-339,-158) .. tension 1 and 1 ..
  {right}(-326,-149) .. tension 7.69896 and 0.75 ..
  {right}(-174,-171) .. tension 1.86672 and 0.85716 ..
 (67,-117) .. tension 0.750451 and 4.53521 ..
- {dir 91.0183}(230,118) .. tension 1.89688 and 0.880897 ..
+ {dir 91.0183}z3 .. tension 1.89688 and 0.880897 ..
  {right} cycle
 ;
 
@@ -5765,11 +5778,15 @@ z1 .. tension 1.05194 and 4.90205 ..
 %%beginbody
 
 setCursiveAnchor(behshapereh,z1, EntryAnchorRTL);
+rehwawanchors(z1, z2, (-149, 262), (128, -85), (-131, 142)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z3 + (-48,0), rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina.afterseen,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterseen.jpg,-597.212,-835.377,1,0,0,1
 %%beginparams
 z1 = (256.262,21.2006);
+z2 = (-33.4047,-312.271);
+z3 = (239.653,5.98215);
 
 %%beginverbatim
 
@@ -5781,12 +5798,12 @@ fill
 z1 .. tension 0.75 and 1.38403 ..
  {dir -99.7185}(269.673,14.4089) .. tension 2.53485 and 0.980006 ..
 (153.156,-242.131) .. tension 1 and 1 ..
- {left}(-33.4047,-312.271) .. tension 1 and 6.17979 ..
+ {left}z2 .. tension 1 and 6.17979 ..
  {up}(-276.183,-258.324) .. tension 1 and 1 ..
  {right}(-261.689,-247.477) .. tension 7.69896 and 0.75 ..
  {right}(-144.505,-260.019) .. tension 0.792798 and 1.29478 ..
 (138.589,-158.945) .. tension 1 and 0.98525 ..
- {dir 68.1389}(239.653,5.98215) .. tension 1.65586 and 0.972019 ..
+ {dir 68.1389}z3 .. tension 1.65586 and 0.972019 ..
  {right} cycle
 ;
 
@@ -5795,9 +5812,16 @@ z1 .. tension 0.75 and 1.38403 ..
 
 setCursiveAnchor(seenreh,z1, EntryAnchorRTL);
 
+rehwawanchors(z1, z2, (-60, 323), (170, -51), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z3 + (-49.8,0), rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(waw.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-254.435,-993.09,1,0,0,1
+
+%%beginparams
+z1 = (265.395,250.01);
+z2 = (65.8757,-258.102);
+z3 = (181.037,107.253);
 
 %%beginverbatim
 
@@ -5817,23 +5841,27 @@ fill
 (267.384,90.2883) link
 (310.499,0.470318) .. tension 1 and 1.30089 ..
 (238.658,6.8664) .. tension 1.03662 and 0.75 ..
- {up}(181.037,107.253) .. tension 1.11869 and 1.91111 ..
- {right}(265.395,250.01) .. tension 1.36756 and 1.39362 ..
+ {up}z3 .. tension 1.11869 and 1.91111 ..
+ {right}z1 .. tension 1.36756 and 1.39362 ..
  {down}(380.112,40.3164) .. tension 1.44975 and 0.993996 ..
 (219.158,-223.573) ..
- {left}(65.8757,-258.102) .. tension 0.998102 and 3.86979 ..
+ {left}z2 .. tension 0.998102 and 3.86979 ..
  {up} cycle
 ;
 
 %%endpaths
 %%beginbody
 
+rehwawanchors(z1, z2, (-61, 189), (161, -50), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z3, wawspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 beginchar(waw.isol,1608,-1,-1,-1);
 %%backgroundimage:images/waw.isol.jpg,-1810.05,-886.903,1,0,0,1
 %%beginparams
 z1 = (-115,-175.326);
 z2 = (184,179);
+z3 = (262,332);
+z4 = (64.5076,-204.693);
 
 %%beginpaths
 
@@ -5846,10 +5874,10 @@ z1 .. tension 0.859802 and 1.50471 ..
  {left}(343,142) .. tension 16.6426 and 0.75 ..
  {left}(263,72) .. tension 0.95386 and 1.08085 ..
  {up}z2 .. tension 0.864958 and 1.73773 ..
- {right}(262,332) .. tension 1.91552 and 0.873596 ..
+ {right}z3 .. tension 1.91552 and 0.873596 ..
  {down}(376,129) .. tension 1.36264 and 0.920965 ..
 (280.986,-123.689) .. tension 1 and 0.849412 ..
- {left}(64.5076,-204.693) .. tension 1 and 3.88786 ..
+ {left}z4 .. tension 1 and 3.88786 ..
  {up} cycle
 ;
 fill
@@ -5864,6 +5892,8 @@ fill
 %%beginbody
 
 
+rehwawanchors(z3, z4, (-29, 212), (194, -44), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
+rehwawadvance(z2, wawspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 endchar;
 defchar(heh.isol,1607,-1,-1,-1);
 %%backgroundimage:images/heh.isol.jpg,-61.442,-1072.84,1,0,0,1
