@@ -5703,7 +5703,7 @@ z2 .. tension 1 and 4.21397 ..
 %%backgroundimage:images/waw.isol.jpg,-1809.47,-886.903,1,0,0,1
 %%backgroundimage:images/reh.isol.jpg,-1206.19,-992.468,1,0,0,1
 rehwawanchors(z3, z4, (-44, 193), (215, -78), (-41, 128)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z2, rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z2, rehspace, 163); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-311.214,-975.07,1,0,0,1
@@ -5746,7 +5746,7 @@ brdmv ( (363.546,1.25381), (166,-49.2), (-65.0061,-1.88214) ) .. tension 1.3584 
 %%beginbody
 
 rehwawanchors(z1, z2, (-55, 301), (195, -55), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z3, rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z3, rehspace, 243); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina.afterbehshape,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterbehshape.jpg,-1071.93,-1017.95,1,0,0,1
@@ -5779,7 +5779,7 @@ z1 .. tension 1.05194 and 4.90205 ..
 
 setCursiveAnchor(behshapereh,z1, EntryAnchorRTL);
 rehwawanchors(z1, z2, (-149, 262), (128, -85), (-131, 142)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z3 + (-48,0), rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z3 + (-48,0), rehspace, 297); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(reh.fina.afterseen,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterseen.jpg,-597.212,-835.377,1,0,0,1
@@ -5813,7 +5813,7 @@ z1 .. tension 0.75 and 1.38403 ..
 setCursiveAnchor(seenreh,z1, EntryAnchorRTL);
 
 rehwawanchors(z1, z2, (-60, 323), (170, -51), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z3 + (-49.8,0), rehspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z3 + (-49.8,0), rehspace, 242); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 defchar(waw.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-254.435,-993.09,1,0,0,1
@@ -5853,7 +5853,7 @@ fill
 %%beginbody
 
 rehwawanchors(z1, z2, (-61, 189), (161, -50), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z3, wawspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z3, wawspace, 182); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 enddefchar;
 beginchar(waw.isol,1608,-1,-1,-1);
 %%backgroundimage:images/waw.isol.jpg,-1810.05,-886.903,1,0,0,1
@@ -5893,7 +5893,7 @@ fill
 
 
 rehwawanchors(z3, z4, (-29, 212), (194, -44), (-61, 146)); % Mark anchors from landmarks: tools/artifact2font/rehwaw/anchors.py
-rehwawadvance(z2, wawspace); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
+rehwawadvance(z2, wawspace, 125); % Default kern from the head point: tools/artifact2font/rehwaw/clearance.py
 endchar;
 defchar(heh.isol,1607,-1,-1,-1);
 %%backgroundimage:images/heh.isol.jpg,-61.442,-1072.84,1,0,0,1

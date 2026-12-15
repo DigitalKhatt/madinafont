@@ -2100,6 +2100,7 @@ feature curs {
   lookup rehwawvertical;
   lookup isolkern;  
   lookup cursivejoinrtl;
+  lookup rehwawdefaultkern;
 lookup rehwawclear;
 } curs;
 
