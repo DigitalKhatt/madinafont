@@ -832,31 +832,14 @@ lookup isolkern {
     pos meem.isol < -100 0 -100 0>;
     pos meem.fina.afterheh < -150 0 -150 0>;
     pos meem.fina.afterkaf < -100 0 -100 0>;
-    pos alef.isol.ii <75 0 75 0>;
     pos rubelhizb <100 0 100 0>;
-    pos /^alef.isol/ <100 0 100 0>;
-    pos /^alef.fina/ <100 0 100 0>;
+    # Within a word, alefspacing adjusts the next advance relative to this default.
+    pos [/^alef.isol/ /^alef.fina/] <100 0 100 0>;
     pos /^endofaya/ <100 0 100 0>;
   } isolkern.o1;
 
-  lookup isolkern.o2 {			
-    pos /^alef.isol/ <100 0 100 0>;
-    pos /^alef.fina/ <100 0 100 0>;
-    pos /^lam.init.lamalef/ <0 0 50 0>;    
-  } isolkern.o2;
-  
-  pos [alef.fina.laf]' [hah.init]'<0 0 -100 0>;
   pos [dal.fina]' [kaf.init.beforemeem]'<0 0 -50 0>; #added by zeeshan
 
-  pos [alef.fina.lamalef]' [hah.init hah.init.ii]'<0 0 -100 0>;
-
-  #pos [alef.fina.lamalef]'<-100 0 0 0>;
-
-  pos alef.isol' lam.init.lam_hah';
-
-  pos [alef.isol /^alef.fina/]'lookup isolkern.o2 [/^lam.init/ /^alef.isol/]'lookup isolkern.o2;
-
-  
   pos /^reh|^waw/';
 
   pos /^endofaya/'lookup isolkern.o1 rubelhizb;
@@ -916,18 +899,6 @@ lookup variouskern {
   pos [alef.fina.lamalef alef.fina alef.isol]' [hamzaabove]' [fatha damma sukun]' [kaf.init.ascent]'<0 0 150 0>;
 
   pos [alef.isol alef.fina]' [wasla]' [kaf.init]'<0 0 100 0>;
-  pos [alef.fina.lamalef]' space' [kaf.init.beforelam]' <0 0 -150 0>; #added by zeeshan
-  pos [alef.fina]' [maddahabove]' [hamza.isol]' <0 0 -100 0> [fatha fathatanidgham kasra damma]'; #by zeeshan
-  pos [alef.fina.lamalef]' space' [kaf.init]' <0 0 -150 0>; #by zeeshan
-  pos [alef.isol]' [hamzaabove]' [damma fatha]' [hah.init.ii]' <0 0 -100 0>; #by zeeshan 
-  pos [alef.isol]' [wasla]' [hah.init]'  <0 0 -100 0>; #by zeeshan
-  pos [alef.isol]' [wasla]' [lam.init.allah]'  <0 0 -50 0>; #by zeeshan
-  pos [alef.isol]' [hamzaabove]' [fatha damma]' [hah.init]' <0 0 -100 0>; #by zeeshan
-  pos [alef.fina.lamalef]' [hamzabelow]' [kasra]' [sad.init]' <0 0 -150 0>; #by zeeshan
-  pos [alef.isol]' [wasla]' [lam.init.beforehahyeh]' <0 0 -100 0>; #by zeeshan
-  pos [alef.fina.lamalef]' [hamzaabove]' [fatha]' [hah.init.beforeyeh]' <0 0 -200 0>; #by zeeshan
-  pos [alef.fina.lamalef]' [hamzaabove]' [fatha damma]' [ain.init ain.init.finjani seen.init.beforereh meem.init]' <0 0 -150 0>; #by zeeshan
-  pos [alef.fina]' [wasla]' [lam.init.lam_hah]' <0 0 -70 0>; #by zeeshan
    
   pos @waqfmarks space [kaf.init kaf.init.beforelam]'<0 0 100 0>;
   pos [alef.isol]' [hamzaabove]' [sukun]' space' [kaf.init]'<0 0 100 0>; 
@@ -956,6 +927,8 @@ lookup variouskern {
   pos [lam.fina]' [damma]' [waqf.jeem]' space' [kaf.init]'<0 0 200 0>;
 
 } variouskern;
+
+include(alef-spacing.fea);
 
 lookup meemkern {
 
@@ -2108,7 +2081,8 @@ lookup rehwawclear;
 
 
 feature kern {	    
-  lookup variouskern;  
+  lookup variouskern;
+  lookup alefspacing;
   lookup meemkern;
   lookup adjustmkmkkern;
   lookup adjusttopmarkskern;

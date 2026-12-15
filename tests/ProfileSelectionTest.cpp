@@ -140,7 +140,11 @@ static void checkFeatureJustification(const fs::path& project) {
   // Its interaction with the preceding meem changes the cost of cv03 from 945 to 1045.
   const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
   const auto medialKaf = beforeFeh.find(u'ك');
-  for (const auto& [target, expectedKaf] : {std::pair{16530, "kaf.medi.beforemeem"}, std::pair{16590, "kaf.medi.ii"}}) {
+  // Keep the stretch budget fixed when kerning elsewhere in the line changes.
+  // The original targets 16530 and 16590 used a HarfBuzz advance of 11560 FU.
+  const int naturalWidth = advance(beforeFeh, nullptr, 0);
+  for (const auto& [extra, expectedKaf] : {std::pair{4970, "kaf.medi.beforemeem"}, std::pair{5030, "kaf.medi.ii"}}) {
+    const int target = naturalWidth + extra;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
         {JustType::Experimental, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front();
