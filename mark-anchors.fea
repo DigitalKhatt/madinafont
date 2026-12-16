@@ -65,3 +65,12 @@ lookup defaultdotmarks {
   pos base [/^behshape/]
     <anchor function lowdot.twodotsdown> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
 } defaultdotmarks;
+
+lookup stackeddots {
+  feature mark;
+  lookup stackeddots.t0 {
+    pos base [hah.medi.lam_hah /^hah[.]medi[.]lam_hah[.]added_/] <anchor function lowdot.onedotdown>
+      markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown;
+  } stackeddots.t0;
+  pos [kasra /^kasra[.]added_/] [hah.medi.lam_hah /^hah[.]medi[.]lam_hah[.]added_/] [onedotdown]'lookup stackeddots.t0;
+} stackeddots;

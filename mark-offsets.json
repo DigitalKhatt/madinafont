@@ -855,8 +855,8 @@
       -40
     ],
     "dal.fina.afterlam": [
-      7,
-      -82
+      3,
+      -35
     ],
     "dal.isol": [
       21,
@@ -947,8 +947,8 @@
       -95
     ],
     "heh.fina.allah": [
-      -30,
-      -95
+      -20,
+      -58
     ],
     "heh.init": [
       -44,
@@ -1047,8 +1047,8 @@
       -167
     ],
     "lam.init.lam_hah": [
-      -153,
-      183
+      37,
+      163
     ],
     "lam.init.lamalef": [
       110,
@@ -1192,7 +1192,7 @@
     ],
     "seen.medi": [
       42,
-      -40
+      -16
     ],
     "seen.medi.beforereh": [
       121,
@@ -2661,6 +2661,12 @@
     "kasra": [
       -19,
       10
+    ]
+  },
+  "stackeddots.t0/onedotdown/onedotdown": {
+    "hah.medi.lam_hah": [
+      -67,
+      9
     ]
   }
 }

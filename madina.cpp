@@ -398,7 +398,8 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
   // stable when rows are added or reordered. Evaluate against the actual
   // glyph instance, including its own MetaPost anchors and join movement.
   if (const auto dot = functionName.find('.'); dot != std::string::npos &&
-      (subtable->getLookup()->name == "defaultdotmarks" || subtable->getLookup()->name == "defaultmarkposition")) {
+      (subtable->getLookup()->name == "defaultdotmarks" || subtable->getLookup()->name == "defaultmarkposition" ||
+       subtable->getLookup()->name.starts_with("stackeddots."))) {
     auto& table = dynamic_cast<MarkBaseSubtable&>(*subtable);
     const auto kind = functionName.substr(0, dot);
     table.name = functionName.substr(dot + 1);

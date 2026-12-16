@@ -1205,6 +1205,7 @@ feature curs {
   lookup cursivejoinrtl;
   lookup rehwawdefaultkern;
   lookup rehwawclear;
+  lookup rehwawclearabove;
 } curs;
 
 
@@ -1228,6 +1229,7 @@ feature mark {
   lookup defaultmarkposition;
   lookup contextbelow;
   lookup defaultdotmarks;
+  lookup stackeddots;
   lookup rehwawmarks;
   lookup waqfbase;
   lookup joinedsmallletters;

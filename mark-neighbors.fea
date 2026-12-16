@@ -7,18 +7,17 @@ lookup neighbormarks.t4 { pos three_dots <-76 95 0 0>; pos [fatha /^fatha[.]adde
 lookup neighbormarks.t5 { pos fathatanidgham <-11 55 0 0>; pos [fatha /^fatha[.]added_/] <6 69 0 0>; pos three_dots <16 79 0 0>; pos [kasra /^kasra[.]added_/] <48 15 0 0>; } neighbormarks.t5;
 lookup neighbormarks.t6 { pos [kasra /^kasra[.]added_/] <-70 -73 0 0>; pos three_dots <-46 79 0 0>; pos fathatanidgham <17 122 0 0>; pos [fatha /^fatha[.]added_/] <28 71 0 0>; } neighbormarks.t6;
 lookup neighbormarks.t7 { pos [kasra /^kasra[.]added_/] <-35 118 0 0>; pos fathatanidgham <-34 116 0 0>; pos three_dots <-25 94 0 0>; pos [fatha /^fatha[.]added_/] <-3 106 0 0>; } neighbormarks.t7;
-lookup neighbormarks.t8 { pos fathatanidgham <-20 68 0 0>; pos three_dots <-20 80 0 0>; pos [fatha /^fatha[.]added_/] <5 23 0 0>; pos [kasra /^kasra[.]added_/] <324 -228 0 0>; } neighbormarks.t8;
-lookup neighbormarks.t9 { pos [kasra /^kasra[.]added_/] <-115 123 0 0>; pos fathatanidgham <-68 60 0 0>; pos [fatha /^fatha[.]added_/] <-20 -65 0 0>; pos three_dots <10 110 0 0>; } neighbormarks.t9;
-lookup neighbormarks.t10 { pos [kasra /^kasra[.]added_/] <-131 0 0 0>; pos [fatha /^fatha[.]added_/] <-57 42 0 0>; pos fathatanidgham <-20 52 0 0>; pos three_dots <8 102 0 0>; } neighbormarks.t10;
-lookup neighbormarks.t11 { pos [kasra /^kasra[.]added_/] <-77 0 0 0>; pos three_dots <-55 91 0 0>; pos fathatanidgham <-25 57 0 0>; pos [fatha /^fatha[.]added_/] <123 5 0 0>; } neighbormarks.t11;
-lookup neighbormarks.t12 { pos [kasra /^kasra[.]added_/] <-137 -61 0 0>; pos fathatanidgham <-34 104 0 0>; pos three_dots <-21 105 0 0>; pos [fatha /^fatha[.]added_/] <16 100 0 0>; } neighbormarks.t12;
-lookup neighbormarks.t13 { pos [kasra /^kasra[.]added_/] <-116 102 0 0>; pos three_dots <-12 113 0 0>; pos fathatanidgham <-4 123 0 0>; pos [fatha /^fatha[.]added_/] <121 23 0 0>; } neighbormarks.t13;
-lookup neighbormarks.t14 { pos [kasra /^kasra[.]added_/] <-49 113 0 0>; pos three_dots <-38 91 0 0>; pos fathatanidgham <-6 74 0 0>; pos [fatha /^fatha[.]added_/] <12 -90 0 0>; } neighbormarks.t14;
-lookup neighbormarks.t15 { pos three_dots <-38 117 0 0>; pos [fatha /^fatha[.]added_/] <-2 92 0 0>; pos fathatanidgham <11 122 0 0>; pos [kasra /^kasra[.]added_/] <104 66 0 0>; } neighbormarks.t15;
-lookup neighbormarks.t16 { pos fathatanidgham <-44 99 0 0>; pos [kasra /^kasra[.]added_/] <113 49 0 0>; } neighbormarks.t16;
-lookup neighbormarks.t17 { pos [kasra /^kasra[.]added_/] <-113 -40 0 0>; pos fathatanidgham <-41 116 0 0>; } neighbormarks.t17;
-lookup neighbormarks.t18 { pos [kasra /^kasra[.]added_/] <72 39 0 0>; } neighbormarks.t18;
-lookup neighbormarks.t19 { pos [kasra /^kasra[.]added_/] <98 3 0 0>; } neighbormarks.t19;
+lookup neighbormarks.t8 { pos [kasra /^kasra[.]added_/] <-115 123 0 0>; pos fathatanidgham <-20 68 0 0>; pos three_dots <-20 80 0 0>; pos [fatha /^fatha[.]added_/] <5 23 0 0>; } neighbormarks.t8;
+lookup neighbormarks.t9 { pos [kasra /^kasra[.]added_/] <-131 0 0 0>; pos fathatanidgham <-68 60 0 0>; pos [fatha /^fatha[.]added_/] <-20 -65 0 0>; pos three_dots <10 110 0 0>; } neighbormarks.t9;
+lookup neighbormarks.t10 { pos [kasra /^kasra[.]added_/] <-77 0 0 0>; pos [fatha /^fatha[.]added_/] <-57 42 0 0>; pos fathatanidgham <-20 52 0 0>; pos three_dots <8 102 0 0>; } neighbormarks.t10;
+lookup neighbormarks.t11 { pos [kasra /^kasra[.]added_/] <-137 -61 0 0>; pos three_dots <-55 91 0 0>; pos fathatanidgham <-25 57 0 0>; pos [fatha /^fatha[.]added_/] <123 5 0 0>; } neighbormarks.t11;
+lookup neighbormarks.t12 { pos [kasra /^kasra[.]added_/] <-116 102 0 0>; pos fathatanidgham <-34 104 0 0>; pos three_dots <-21 105 0 0>; pos [fatha /^fatha[.]added_/] <16 100 0 0>; } neighbormarks.t12;
+lookup neighbormarks.t13 { pos [kasra /^kasra[.]added_/] <-49 113 0 0>; pos three_dots <-12 113 0 0>; pos fathatanidgham <-4 123 0 0>; pos [fatha /^fatha[.]added_/] <121 23 0 0>; } neighbormarks.t13;
+lookup neighbormarks.t14 { pos three_dots <-38 91 0 0>; pos fathatanidgham <-6 74 0 0>; pos [fatha /^fatha[.]added_/] <12 -90 0 0>; pos [kasra /^kasra[.]added_/] <104 66 0 0>; } neighbormarks.t14;
+lookup neighbormarks.t15 { pos three_dots <-38 117 0 0>; pos [fatha /^fatha[.]added_/] <-2 92 0 0>; pos fathatanidgham <11 122 0 0>; pos [kasra /^kasra[.]added_/] <113 49 0 0>; } neighbormarks.t15;
+lookup neighbormarks.t16 { pos [kasra /^kasra[.]added_/] <-113 -40 0 0>; pos fathatanidgham <-44 99 0 0>; } neighbormarks.t16;
+lookup neighbormarks.t17 { pos fathatanidgham <-41 116 0 0>; pos [kasra /^kasra[.]added_/] <72 39 0 0>; } neighbormarks.t17;
+lookup neighbormarks.t18 { pos [kasra /^kasra[.]added_/] <98 3 0 0>; } neighbormarks.t18;
 
 lookup neighbordots.by.onedotdown {
   pos behshape.medi.beforeseen onedotdown'lookup neighbormarks.t2 shadda;
@@ -129,30 +128,28 @@ lookup neighbormarks.by.fathatanidgham {
 } neighbormarks.by.fathatanidgham;
 
 lookup neighbormarks.by.kasra {
-  pos lam.init.lam_hah shadda kasra'lookup neighbormarks.t8 hah.medi.lam_hah onedotdown;
-  pos lam.medi shadda kasra'lookup neighbormarks.t9 [behshape.fina behshape.fina.expa] onedotdown;
-  pos lam.medi shadda kasra'lookup neighbormarks.t10 behshape.medi onedotdown;
-  pos lam.medi shadda kasra'lookup neighbormarks.t11 behshape.medi twodotsdown;
+  pos lam.medi shadda kasra'lookup neighbormarks.t8 [behshape.fina behshape.fina.expa] onedotdown;
+  pos lam.medi shadda kasra'lookup neighbormarks.t9 behshape.medi onedotdown;
+  pos lam.medi shadda kasra'lookup neighbormarks.t10 behshape.medi twodotsdown;
   pos behshape.medi.beforeyeh [onedotup three_dots] shadda kasra'lookup neighbormarks.t4 yehshape.fina.afterbeh;
   pos behshape.medi onedotdown kasra hah.medi.ii kasra'lookup neighbormarks.t1;
-  pos lam.medi.beforeheh.afterkaf shadda kasra heh.fina.afterlam kasra'lookup neighbormarks.t14;
+  pos lam.medi.beforeheh.afterkaf shadda kasra heh.fina.afterlam kasra'lookup neighbormarks.t13;
   pos hah.medi kasra'lookup neighbormarks.t6 [behshape.medi behshape.medi.expa] onedotdown;
-  pos lam.init.lam_hah kasra'lookup neighbormarks.t8 hah.medi.lam_hah onedotdown;
-  pos lam.medi kasra'lookup neighbormarks.t9 [behshape.fina behshape.fina.expa] onedotdown;
-  pos lam.medi kasra'lookup neighbormarks.t10 [behshape.medi behshape.medi.expa] onedotdown;
-  pos lam.medi kasra'lookup neighbormarks.t11 behshape.medi twodotsdown;
-  pos lam.medi kasra'lookup neighbormarks.t12 behshape.medi.beforeseen twodotsdown;
-  pos lam.medi kasra'lookup neighbormarks.t13 behshape.medi.expa twodotsdown;
+  pos lam.medi kasra'lookup neighbormarks.t8 [behshape.fina behshape.fina.expa] onedotdown;
+  pos lam.medi kasra'lookup neighbormarks.t9 [behshape.medi behshape.medi.expa] onedotdown;
+  pos lam.medi kasra'lookup neighbormarks.t10 behshape.medi twodotsdown;
+  pos lam.medi kasra'lookup neighbormarks.t11 behshape.medi.beforeseen twodotsdown;
+  pos lam.medi kasra'lookup neighbormarks.t12 behshape.medi.expa twodotsdown;
   pos behshape.medi.beforeyeh [onedotup twodotsup] kasra'lookup neighbormarks.t4 [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa];
-  pos reh.fina onedotup kasra'lookup neighbormarks.t17 ain.isol;
+  pos reh.fina onedotup kasra'lookup neighbormarks.t16 ain.isol;
   pos behshape.medi.afterlam onedotup shadda kasra'lookup neighbormarks.t2;
   pos behshape.medi.beforeyeh twodotsdown shadda kasra'lookup neighbormarks.t5;
   pos lam.init.beforedal kasra heh.fina.afterlam kasra'lookup neighbormarks.t7;
-  pos reh.fina.afterbehshape onedotup shadda kasra'lookup neighbormarks.t18;
-  pos tah.medi onedotup shadda kasra'lookup neighbormarks.t19;
+  pos reh.fina.afterbehshape onedotup shadda kasra'lookup neighbormarks.t17;
+  pos tah.medi onedotup shadda kasra'lookup neighbormarks.t18;
   pos behshape.medi.beforereh three_dots kasra'lookup neighbormarks.t3;
-  pos meem.fina.afterkaf kasra'lookup neighbormarks.t15;
-  pos meem.init.beforeyeh kasra'lookup neighbormarks.t16;
+  pos meem.fina.afterkaf kasra'lookup neighbormarks.t14;
+  pos meem.init.beforeyeh kasra'lookup neighbormarks.t15;
   pos meem.medi.beforeyeh kasra'lookup neighbormarks.t0;
 } neighbormarks.by.kasra;
 
@@ -191,8 +188,8 @@ lookup neighbormarks {
   pos [ain.medi behshape.medi behshape.medi.afterlam behshape.medi.expa dal.fina dal.isol fehshape.medi meem.medi.beforeyeh reh.fina sad.medi waw.isol] [onedotup shadda three_dots twodotsdown twodotsup] fathatanidgham'lookup neighbormarks.by.fathatanidgham;
   pos [hah.init.ii hah.medi.afterbeh seen.medi] fathatanidgham'lookup neighbormarks.by.fathatanidgham;
   pos [behshape.medi.afterlam behshape.medi.beforeyeh lam.init.beforedal onedotdown reh.fina.afterbehshape shadda tah.medi] [kasra onedotup three_dots twodotsdown] [hah.medi.ii heh.fina.afterlam shadda] kasra'lookup neighbormarks.by.kasra;
-  pos [behshape.medi.beforereh behshape.medi.beforeyeh lam.init.lam_hah lam.medi reh.fina] [onedotup shadda three_dots twodotsup] kasra'lookup neighbormarks.by.kasra;
-  pos [hah.medi lam.init.lam_hah lam.medi meem.fina.afterkaf meem.init.beforeyeh meem.medi.beforeyeh] kasra'lookup neighbormarks.by.kasra;
+  pos [behshape.medi.beforereh behshape.medi.beforeyeh lam.medi reh.fina] [onedotup shadda three_dots twodotsup] kasra'lookup neighbormarks.by.kasra;
+  pos [hah.medi lam.medi meem.fina.afterkaf meem.init.beforeyeh meem.medi.beforeyeh] kasra'lookup neighbormarks.by.kasra;
   pos [hamzabelow shadda twodotsup] kasratanidgham'lookup neighbormarks.by.kasratanidgham;
   pos fatha meemiqlab'lookup neighbormarks.by.meemiqlab;
   pos behshape.init twodotsdown smallhighroundedzero'lookup neighbormarks.t0;
