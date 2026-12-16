@@ -817,51 +817,8 @@ lookup convertsmallaleftochar {
   sub smallalef by smallalef.isol;
 } convertsmallaleftochar;
 
-# Default spacing. Move the source and its advance together to keep its
-# ink fixed. The generated spacing lookup corrects the following advance.
-lookup isolkern {
-  feature curs;
-  lookupflag IgnoreMarks;
-
-  lookup isolkern.o1 {
-    pos [/[.]isol/ /[.]fina/ smallwaw smallyeh] <80 0 80 0>;
-    pos meem.fina <-50 0 -50 0>;
-    pos [meem.isol meem.fina.afterkaf] <-100 0 -100 0>;
-    pos meem.fina.afterheh <-150 0 -150 0>;
-    pos [/^alef.isol/ /^alef.fina/ rubelhizb /^endofaya/] <100 0 100 0>;
-  } isolkern.o1;
-
-  # The line-end-safe reh and waw advances have their own generated default.
-  pos /^reh|^waw/';
-  pos /^endofaya/'lookup isolkern.o1 rubelhizb;
-  pos [/[.]isol/ /[.]fina/ smallwaw smallyeh rubelhizb]'lookup isolkern.o1 [/[.]init/ /[.]isol/ smallwaw smallyeh placeofsajdah];
-
-  lookup isolkern.meem {
-    pos [meem.fina meem.isol] <-100 0 -100 0>;
-  } isolkern.meem;
-  pos [meem.fina meem.isol]'lookup isolkern.meem space;
-} isolkern;
-
-# Preserve mark attachment and local placement. Gap corrections are generated.
-lookup variouskern {
-  feature kern;
-
-  lookup variouskern.l1 {
-    pos /^hamza.isol/ <0 -50 0 0>;
-    pos shadda <-80 -50 0 0>;
-    pos smallwaw <0 0 50 0>;
-  } variouskern.l1;
-
-  lookup variouskern.l2 {
-    pos base /^hamza.isol/ <anchor 0 0> markClass dammatan <anchor function defaultopmarkanchor> @dammatan ;
-  } variouskern.l2;
-
-  pos /^alef.isol/ maddahabove /^hamza.isol/'lookup variouskern.l1 dammatan'lookup variouskern.l2;
-  pos kasra lam.medi.allah shadda'lookup variouskern.l1;
-  pos smallwaw'lookup variouskern.l1 maddahabove;
-  pos [waw.fina]' [alef.isol]'<70 0 -20 0> [smallhighroundedzero]';
-} variouskern;
-
+# Generated terminal joins, vertical positioning and spacing defaults.
+include(positioning.fea);
 include(spacing.fea);
 
 lookup kafsubst {
@@ -1242,210 +1199,11 @@ feature rclt {
   lookup tatweels;
 } rclt;
 
-# Preserve the former baseline root when these terminal joins become RTL.
-# Anchor-based values also follow the stretched glyph instances.
-lookup terminaljoinbaseline {
-  feature curs;
-  lookupflag IgnoreMarks;
-
-  # aleffinalaf
-  pos [
-    lam.medi.laf lam.medi.laf.afterkaf
-  ] <0 0 0 0> [alef.fina.laf] <function terminalbaseline_aleffinalaf>;
-
-  # behmedinoon
-  pos [
-    behshape.medi.beforenoon
-  ] <0 0 0 0> [noon.fina.afterbeh noon.fina.expa.afterbeh] <function terminalbaseline_behmedinoon>;
-
-  # behmediyehfina
-  pos [
-    behshape.medi.beforeyeh seen.init.beforeyeh seen.medi.beforeyeh sad.init.beforeyeh
-    sad.medi.beforeyeh
-  ] <0 0 0 0> [yehshape.fina.afterbeh yehshape.fina.afterbeh.expa] <function terminalbaseline_behmediyehfina>;
-
-  # behshapereh
-  pos [
-    behshape.medi.beforereh
-  ] <0 0 0 0> [reh.fina.afterbehshape] <function terminalbaseline_behshapereh>;
-
-  # hehmeem
-  pos [
-    heh.init.beforemeem
-  ] <0 0 0 0> [meem.fina.afterheh meem.fina.afterkaf] <function terminalbaseline_hehmeem>;
-
-  # kafmeem
-  pos [
-    kaf.init.beforemeem kaf.medi.beforemeem
-  ] <0 0 0 0> [meem.fina.afterheh meem.fina.afterkaf] <function terminalbaseline_kafmeem>;
-
-  # lamalef
-  pos [
-    lam.init.lamalef
-  ] <0 0 0 0> [alef.fina.lamalef] <function terminalbaseline_lamalef>;
-
-  # seenreh
-  pos [
-    seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh
-  ] <0 0 0 0> [reh.fina.afterseen] <function terminalbaseline_seenreh>;
-
-  # yehcursive1
-  pos [
-    behshape.init.beforeyeh lam.init.beforeyeh lam.medi.beforeyeh meem.init.beforeyeh
-    meem.medi.beforeyeh fehshape.init.beforeyeh fehshape.medi.beforeyeh hah.init.beforeyeh
-    hah.medi.afterbeh.beforeyeh hah.medi.afterlam.beforeyeh hah.medi.beforeyeh heh.init.beforeyeh
-    heh.medi.beforeyeh ain.init.beforeyeh ain.medi.beforeyeh tah.init.beforeyeh tah.medi.beforeyeh
-    kaf.init.beforeyeh kaf.medi.beforeyeh
-  ] <0 0 0 0> [yehshape.fina.ii yehshape.fina.ii.expa] <function terminalbaseline_yehcursive1>;
-} terminaljoinbaseline;
-
-
-
-# Kerning after reh, zain and waw, derived from the 1441 artwork by tools/artifact2font/rehwaw/kerning.py.
 include(rehwaw-clearance.fea);
-
-
-# Keep marks and disjoint bases clear before RTL cursive and mark attachment.
-lookup rehwawvertical {
-  feature curs;
-  lookupflag IgnoreMarks;
-
-  lookup rehwawvertical.offsets {
-    pos [noon.fina.afterbeh] <0 -184 0 0>;
-    pos [noon.fina.expa.afterbeh] <0 -137 0 0>;
-    pos [yehshape.fina.ii] <0 124 0 0>;
-    pos [reh.fina] <0 118 0 0>;
-    pos [alef.isol.ii] <0 296 0 0>;
-    pos [qaf.isol] <0 -125 0 0>;
-    pos [heh.isol] <0 -100 0 0>;
-    pos [meem.isol] <0 -83 0 0>;
-    pos [alefmaksura.isol yehshape.isol] <0 94 0 0>;
-    pos [waw.isol alef.isol noon.isol noon.isol.expa hah.isol meem.fina.afterheh] <0 62 0 0>;
-    pos [lam.fina lam.isol alef.fina alef.fina.laf heh.fina dal.fina] <0 39 0 0>;
-    pos [kaf.fina] <0 38 0 0>;
-    pos [behshape.fina] <0 27 0 0>;
-    pos [sad.fina meem.fina.afterkaf] <0 36 0 0>;
-    pos [tah.fina] <0 10 0 0>;
-    pos [noon.fina noon.fina.expa] <0 47 0 0>;
-    pos [noon.fina.basmala] <0 -86 0 0>;
-  } rehwawvertical.offsets;
-
-  # These glyphs need different offsets in the contexts listed below.
-  lookup rehwawvertical.contextoffsets {
-    pos [heh.isol] <0 -97 0 0>;
-    pos [yehshape.fina.ii yehshape.fina.ii.expa] <0 55 0 0>;
-    pos [noon.fina.expa.afterbeh] <0 -50 0 0>;
-    pos [noon.fina.afterbeh] <0 36 0 0>;
-    pos [lam.isol] <0 62 0 0>;
-    pos [alef.fina] <0 37 0 0>;
-  } rehwawvertical.contextoffsets;
-
-  # The same yeh terminal needs a distinct shift after each reh/waw form.
-  lookup rehwawvertical.yehafterwawisol {
-    pos [yehshape.fina.ii] <0 80 0 0>;
-  } rehwawvertical.yehafterwawisol;
-  lookup rehwawvertical.yehafterwawfina {
-    pos [yehshape.fina.ii] <0 34 0 0>;
-  } rehwawvertical.yehafterwawfina;
-  lookup rehwawvertical.yehafterrehfina {
-    pos [yehshape.fina.ii] <0 33 0 0>;
-  } rehwawvertical.yehafterrehfina;
-  lookup rehwawvertical.afterbehshapereh {
-    pos [yehshape.fina.ii yehshape.fina.ii.expa] <0 52 0 0>;
-    pos [noon.fina.afterbeh noon.fina.expa.afterbeh noon.isol noon.isol.expa heh.isol] <0 39 0 0>;
-  } rehwawvertical.afterbehshapereh;
-
-  lookup rehwawvertical.noonafterisolatedwaw {
-    pos [noon.fina.afterbeh] <0 -138 0 0>;
-  } rehwawvertical.noonafterisolatedwaw;
-
-  lookup rehwawvertical.noonafterfinalwaw {
-    pos [noon.fina.afterbeh] <0 -73 0 0>;
-  } rehwawvertical.noonafterfinalwaw;
-  lookup rehwawvertical.yehafterwawfeh {
-    pos [yehshape.fina.ii yehshape.fina.ii.expa] <0 46 0 0>;
-  } rehwawvertical.yehafterwawfeh;
-
-  lookup rehwawvertical.noonafterfinalreh {
-    pos [noon.fina.afterbeh] <0 -87 0 0>;
-    pos [noon.fina.expa.afterbeh] <0 -64 0 0>;
-  } rehwawvertical.noonafterfinalreh;
-
-  # RTL cursive carries each terminal shift through its joined section.
-  # The basmala's dedicated noon restores the rahman section's baseline.
-  pos [noon.fina.basmala]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterseen] [behshape.init.beforenoon]
-      [noon.fina.afterbeh noon.fina.expa.afterbeh]'lookup rehwawvertical.offsets;
-  pos [reh.isol] [behshape.init.beforeyeh]
-      [yehshape.fina.ii]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [behshape.init.beforereh]
-      [reh.fina]'lookup rehwawvertical.offsets;
-  pos [waw.isol] [lam.init.beforeyeh]
-      [yehshape.fina.ii yehshape.fina.ii.expa]'lookup rehwawvertical.contextoffsets;
-  pos [waw.isol] [fehshape.init.beforeyeh]
-      [yehshape.fina.ii yehshape.fina.ii.expa]'lookup rehwawvertical.yehafterwawfeh;
-  pos [waw.isol] [behshape.init.beforenoon]
-      [noon.fina.afterbeh]'lookup rehwawvertical.noonafterisolatedwaw;
-  pos [waw.fina] [behshape.init.beforenoon]
-      [noon.fina.afterbeh]'lookup rehwawvertical.noonafterfinalwaw;
-  pos [waw.fina waw.isol] [behshape.init.beforenoon]
-      [noon.fina.expa.afterbeh]'lookup rehwawvertical.contextoffsets;
-  # The direct kaf and tah joins already raise the initial by 1 and 37 FU.
-  pos [reh.fina.afterbehshape] [behshape.init]
-      [lam.fina heh.fina alef.fina kaf.fina behshape.fina dal.fina sad.fina tah.fina]'lookup rehwawvertical.offsets;
-  pos [waw.isol] [behshape.init.beforeyeh]
-      [yehshape.fina.ii]'lookup rehwawvertical.yehafterwawisol;
-  pos [waw.fina] [behshape.init.beforeyeh]
-      [yehshape.fina.ii]'lookup rehwawvertical.yehafterwawfina;
-  pos [reh.fina] [behshape.init.beforeyeh]
-      [yehshape.fina.ii]'lookup rehwawvertical.yehafterrehfina;
-  pos [reh.fina.afterbehshape] [behshape.init.beforeyeh]
-      [yehshape.fina.ii yehshape.fina.ii.expa]'lookup rehwawvertical.afterbehshapereh;
-  pos [reh.fina] [behshape.init.beforenoon]
-      [noon.fina.afterbeh noon.fina.expa.afterbeh]'lookup rehwawvertical.noonafterfinalreh;
-  pos [reh.fina.afterbehshape] [behshape.init] [behshape.medi.beforenoon]
-      [noon.fina.afterbeh noon.fina.expa.afterbeh]'lookup rehwawvertical.afterbehshapereh;
-  # Keep the beh dot clear in ٱلْمُتَرَبِّصِينَ as spacing changes.
-  pos [reh.fina.afterbehshape] [behshape.init] [sad.medi] [behshape.medi.beforenoon]
-      [noon.fina.afterbeh]'lookup rehwawvertical.contextoffsets;
-  # Keep the yeh dots clear of the reh in سَيُرِيكُمْ and لِيُرِيَكُم.
-  pos [reh.fina.afterbehshape] [behshape.init] [kaf.medi.beforemeem]
-      [meem.fina.afterkaf]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [behshape.init.beforebeh] [behshape.medi.afterlam]
-      [alef.fina heh.fina]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [seen.init] [lam.medi]
-      [noon.fina noon.fina.expa]'lookup rehwawvertical.offsets;
-
-  pos [reh.fina.afterbehshape] [behshape.init] [lam.medi.laf]
-      [alef.fina.laf]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [seen.init]
-      [lam.fina]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [waw.isol]'lookup rehwawvertical.offsets
-      [heh.init.beforemeem]' [meem.fina.afterheh]'lookup rehwawvertical.offsets;
-  # The initial already rises 25 units; 37 more reaches the waw baseline.
-  pos [reh.fina.afterbehshape] [waw.isol]'lookup rehwawvertical.offsets
-      [behshape.init]' [heh.medi]' [alef.fina]'lookup rehwawvertical.contextoffsets;
-  pos [reh.fina.afterbehshape] [waw.isol]'lookup rehwawvertical.offsets
-      [lam.isol]'lookup rehwawvertical.contextoffsets;
-
-  # Isolated heh and noon share the +39 reh-after-beh baseline.
-  pos [reh.fina.afterbehshape] [heh.isol]'lookup rehwawvertical.afterbehshapereh;
-  pos [reh.fina.afterbehshape]' [noon.isol noon.isol.expa]'lookup rehwawvertical.afterbehshapereh;
-
-  # The rlig substitution selects alef.isol.ii after waw with hamzabelow.
-  pos [waw.isol] [alef.isol.ii]'lookup rehwawvertical.offsets;
-  pos [reh.fina] [qaf.isol]'lookup rehwawvertical.offsets;
-  pos [reh.fina] [heh.isol]'lookup rehwawvertical.contextoffsets;
-  pos [waw.fina] [heh.isol meem.isol]'lookup rehwawvertical.offsets;
-  pos [reh.fina.afterbehshape] [alefmaksura.isol yehshape.isol lam.isol]'lookup rehwawvertical.offsets;
-  # These disjoint bases both need the same baseline shift.
-  pos [reh.fina.afterbehshape] [waw.isol]'lookup rehwawvertical.offsets
-      [alef.isol noon.isol noon.isol.expa hah.isol]'lookup rehwawvertical.offsets;
-} rehwawvertical;
 
 feature curs {
   lookup terminaljoinbaseline;
-  lookup rehwawvertical;
+  lookup verticalposition;
   lookup isolkern;
   lookup cursivejoinrtl;
   lookup rehwawdefaultkern;
@@ -1456,7 +1214,7 @@ feature curs {
 
 
 feature kern {
-  lookup variouskern;
+  lookup localposition;
   lookup spacing;
 } kern;
 

@@ -344,17 +344,5 @@
                 ]
             }
         }
-    },
-    "variouskern.l2": {
-        "subtable1": {
-            "dammatan": {
-                "baseparameters": {
-                    "hamza.isol": [
-                        176,
-                        342
-                    ]
-                }
-            }
-        }
     }
 }
