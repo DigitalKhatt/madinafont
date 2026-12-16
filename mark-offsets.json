@@ -2580,9 +2580,17 @@
     ]
   },
   "defaultmkmk/defaultmkmkbottom/lowmarks": {
+    "hamzaabove.joined": [
+      30,
+      -210
+    ],
     "hamzabelow": [
       9,
       77
+    ],
+    "smallhighyeh": [
+      168,
+      -193
     ]
   },
   "defaultmkmk/defaultmkmkmeemiqlab/meemiqlab": {
@@ -2599,10 +2607,24 @@
       -48
     ]
   },
+  "defaultmkmk/defaultmkmktop.damma/topmarks": {
+    "hamzaabove.joined": [
+      -93,
+      70
+    ]
+  },
   "defaultmkmk/defaultmkmktop/topmarks": {
     "hamzaabove": [
       -28,
       23
+    ],
+    "hamzaabove.joined": [
+      -79,
+      166
+    ],
+    "hamzaabove.lamalef": [
+      -134,
+      40
     ],
     "shadda": [
       -33,
@@ -2615,6 +2637,24 @@
     "smallalef.replacement": [
       -37,
       10
+    ],
+    "smallhighseen": [
+      -10,
+      49
+    ],
+    "smallhighwaw": [
+      26,
+      23
+    ],
+    "smallhighyeh": [
+      -34,
+      81
+    ]
+  },
+  "defaultmkmk/smallhighseenwaqf.qaf/waqf.qaf": {
+    "smallhighseen": [
+      166,
+      23
     ]
   },
   "defaultmkmksmalllowmeem/subtable1/smalllowmeem": {

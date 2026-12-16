@@ -1244,11 +1244,13 @@ feature mark {
 } mark;
 
 include(mkmk-anchors.fea);
+include(mark-neighbors.fea);
 
 feature mkmk {
   lookup defaultmarkdotmarkstop;
   lookup defaultmarkdotmarksbottom;
   lookup contextparents;
+  lookup neighborparents;
   lookup defaultmkmk;
   lookup contextjoin;
   lookup rehwawshiftmarks;
@@ -1256,6 +1258,7 @@ feature mkmk {
   lookup defaultmkmksmalllowmeem;
   lookup waqfclearance;
   lookup contextmarks;
+  lookup neighbormarks;
 } mkmk;
 
 feature tjwd {

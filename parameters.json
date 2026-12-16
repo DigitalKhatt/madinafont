@@ -1,51 +1,11 @@
 {
     "defaultmkmk": {
-        "defaultmkmkbottom": {
-            "lowmarks": {
-                "baseparameters": {
-                    "hamzaabove.joined": [
-                        14,
-                        -158
-                    ],
-                    "smallhighyeh": [
-                        57,
-                        -259
-                    ]
-                }
-            }
-        },
         "defaultmkmktop": {
             "topmarks": {
                 "baseparameters": {
-                    "hamzaabove.joined": [
-                        -82,
-                        58
-                    ],
-                    "hamzaabove.lamalef": [
-                        -60,
-                        -13
-                    ],
                     "hamzaabove.small": [
                         -50,
                         11
-                    ],
-                    "smallhighwaw": [
-                        34,
-                        104
-                    ],
-                    "smallhighyeh": [
-                        -24,
-                        24
-                    ]
-                }
-            }
-        },
-        "smallhighseenwaqf.qaf": {
-            "waqf.qaf": {
-                "baseparameters": {
-                    "smallhighseen": [
-                        -115,
-                        -67
                     ]
                 }
             }

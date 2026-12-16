@@ -16,6 +16,8 @@ lookup defaultmarkdotmarksbottom {
 
 lookup defaultmkmk {
   feature mkmk;
+  pos mark [hamzaabove.joined]
+    <anchor function stack.above.defaultmkmktop.damma> markClass [damma] <anchor function defaultopmarkanchor> @topmarks;
   pos mark [hamzaabove hamzaabove.joined hamzaabove.lamalef hamzaabove.small shadda smallalef smallalef.joined smallalef.replacement smallhighseen smallhighwaw smallhighyeh]
     <anchor function stack.above.defaultmkmktop> markClass [fatha fathatan fathatanidgham damma dammatan dammatanidgham shadda headkhah sukun maddahabove smallalef smallalef.joined smallalef.replacement wasla meemiqlab smallhighyeh smallhighwaw smallhighroundedzero rectangularzero roundedfilledhigh hamzaabove hamzaabove.joined smallhighseen smallhighnoon /^fatha[.]added_/] <anchor function defaultopmarkanchor> @topmarks;
   pos mark [hamzaabove.joined hamzabelow smallhighyeh]
