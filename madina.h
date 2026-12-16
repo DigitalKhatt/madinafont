@@ -29,8 +29,6 @@ class Madina : public Automedina {
   Lookup* cursivejoinrtl();
   Lookup* pointmarks();
   Lookup* defaultwaqfmarkabovemarkprecise();
-  Lookup* defaultmarkdotmarks();
-  Lookup* defaultmkmk();
   Lookup* ayanumbers();
   Lookup* ayanumberskern();
   Lookup* tajweedcolorcpp();

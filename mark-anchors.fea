@@ -4,10 +4,20 @@ lookup defaultmarkposition {
   feature mark;
   pos base [meem.fina.afterkaf]
     <anchor function top.meemfinaafterkaf> markClass [sukun] <anchor function defaultopmarkanchor> @sukun;
+  pos base [tah.init /^tah[.]init[.]added_/]
+    <anchor function top.tah.fathadamma.fatha> markClass [fatha /^fatha[.]added_/] <anchor function defaultopmarkanchor> @fathadamma;
   pos base [/^tah/]
     <anchor function top.tah> markClass [fatha damma shadda sukun /^fatha[.]added_/] <anchor function defaultopmarkanchor> @fathadamma
     <anchor function top.tah> markClass [fathatan dammatan] <anchor function defaultopmarkanchor> @fathatandammatan
     <anchor function top.tah> markClass [fathatanidgham dammatanidgham] <anchor function defaultopmarkanchor> @idgham;
+  pos base [behshape.init.beforehah behshape.init.beforeseen dal.fina.afterlam hah.medi.lam_hah heh.fina.allah heh.init heh.medi kaf.fina.afterlam kaf.init kaf.init.ascent kaf.init.beforelam kaf.medi kaf.medi.beforelam lam.init.beforedal meem.medi sad.init sad.medi seen.init /^(hah[.]medi[.]lam_hah|heh[.]init|heh[.]medi|kaf[.]init|kaf[.]init[.]ascent|kaf[.]medi|kaf[.]medi[.]beforelam|meem[.]medi|sad[.]init|sad[.]medi|seen[.]init)[.]added_/]
+    <anchor function top.topmarks.damma> markClass [damma] <anchor function defaultopmarkanchor> @topmarks;
+  pos base [lam.fina lam.isol /^lam[.]fina[.]added_/]
+    <anchor function top.topmarks.damma.dammatanidgham> markClass [damma dammatanidgham] <anchor function defaultopmarkanchor> @topmarks;
+  pos base [behshape.init meem.init /^(behshape[.]init|meem[.]init)[.]added_/]
+    <anchor function top.topmarks.damma.sukun> markClass [damma sukun] <anchor function defaultopmarkanchor> @topmarks;
+  pos base [ain.fina ain.init.finjani behshape.init.beforebeh behshape.medi.afterlam behshape.medi.beforereh hah.init.ii lam.medi.beforeheh meem.isol /^(ain[.]fina|behshape[.]medi[.]afterlam|behshape[.]medi[.]beforereh|lam[.]medi[.]beforeheh)[.]added_/]
+    <anchor function top.topmarks.fatha> markClass [fatha /^fatha[.]added_/] <anchor function defaultopmarkanchor> @topmarks;
   pos base [@bases /[.](init|medi|isol|fina)[.].*added_|^space[.]added_/]
     <anchor function top.topmarks> markClass [fatha fathatan fathatanidgham damma dammatan dammatanidgham headkhah sukun meemiqlab smallhighroundedzero rectangularzero /^fatha[.]added_/] <anchor function defaultopmarkanchor> @topmarks;
   pos base [@bases /[.](init|medi|isol|fina)[.].*added_|^space[.]added_/]

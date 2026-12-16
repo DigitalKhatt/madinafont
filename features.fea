@@ -1920,14 +1920,11 @@ lookup hahisollowmarks {
   pos hah.isol onedotdown' <19 137 0 0> kasra' <57 224 0 0> smalllowmeem;
 } hahisollowmarks;
 
-lookup defaultmkmksmalllowmeem {
-  feature mkmk;
-  pos mark kasra <anchor function defaultmarkbelowmark>
-    markClass smalllowmeem <anchor function defaullowmarkanchor> @smalllowmeem;
-} defaultmkmksmalllowmeem;
+include(mkmk-anchors.fea);
 
 feature mkmk {
-  lookup defaultmarkdotmarks;
+  lookup defaultmarkdotmarkstop;
+  lookup defaultmarkdotmarksbottom;
   lookup positionmarkparents;
   lookup defaultmkmk;
   lookup positionwaqfparents;

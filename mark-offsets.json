@@ -147,8 +147,8 @@
       -8
     ],
     "behshape.init.beforebeh": [
-      -64,
-      32
+      -66,
+      41
     ],
     "behshape.init.beforehah": [
       -54,
@@ -385,8 +385,8 @@
       13
     ],
     "behshape.init.beforeyeh": [
-      -6,
-      -17
+      -8,
+      -21
     ],
     "behshape.isol": [
       -6,
@@ -402,7 +402,7 @@
     ],
     "behshape.medi.afterlam": [
       -88,
-      14
+      13
     ],
     "behshape.medi.beforenoon": [
       -19,
@@ -479,8 +479,8 @@
       -21
     ],
     "behshape.init.beforeyeh": [
-      5,
-      -11
+      3,
+      -12
     ],
     "behshape.medi": [
       -24,
@@ -597,12 +597,46 @@
       -1
     ],
     "heh.fina.afterlam": [
-      -90,
-      -41
+      -86,
+      -34
     ],
     "heh.isol": [
       -2,
       0
+    ]
+  },
+  "defaultmarkdotmarksbottom/defaultmarkdotmarksbottom/lowmarks": {
+    "onedotdown": [
+      25,
+      31
+    ]
+  },
+  "defaultmarkdotmarkstop/defaultmarkdotmarkstop/shadda": {
+    "onedotup": [
+      -41,
+      0
+    ],
+    "three_dots": [
+      -22,
+      0
+    ],
+    "twodotsup": [
+      -22,
+      -55
+    ]
+  },
+  "defaultmarkdotmarkstop/defaultmarkdotmarkstop/topmarks": {
+    "onedotup": [
+      -33,
+      0
+    ],
+    "three_dots": [
+      -50,
+      -40
+    ],
+    "twodotsup": [
+      -35,
+      -15
     ]
   },
   "defaultmarkposition/hamzaabove.lamalef/hamzaabove": {
@@ -1487,8 +1521,8 @@
       -49
     ],
     "lam.init.beforedal": [
-      -76,
-      -34
+      -72,
+      -42
     ],
     "lam.init.beforehahyeh": [
       -254,
@@ -1819,14 +1853,20 @@
       105
     ]
   },
+  "defaultmarkposition/tah.fathadamma.fatha/fathadamma": {
+    "tah.init": [
+      129,
+      -337
+    ]
+  },
   "defaultmarkposition/tah/fathadamma": {
     "tah.fina": [
       435,
       -409
     ],
     "tah.init": [
-      123,
-      -370
+      109,
+      -407
     ],
     "tah.init.beforeyeh": [
       258,
@@ -1877,10 +1917,138 @@
       -203
     ]
   },
+  "defaultmarkposition/topmarks.damma.dammatanidgham/topmarks": {
+    "lam.fina": [
+      88,
+      -91
+    ],
+    "lam.isol": [
+      84,
+      -99
+    ]
+  },
+  "defaultmarkposition/topmarks.damma.sukun/topmarks": {
+    "behshape.init": [
+      -28,
+      -15
+    ],
+    "meem.init": [
+      41,
+      -21
+    ]
+  },
+  "defaultmarkposition/topmarks.damma/topmarks": {
+    "behshape.init.beforehah": [
+      -13,
+      -23
+    ],
+    "behshape.init.beforeseen": [
+      -93,
+      1
+    ],
+    "dal.fina.afterlam": [
+      -26,
+      -35
+    ],
+    "hah.medi.lam_hah": [
+      -270,
+      -70
+    ],
+    "heh.fina.allah": [
+      -8,
+      -35
+    ],
+    "heh.init": [
+      -78,
+      14
+    ],
+    "heh.medi": [
+      30,
+      -45
+    ],
+    "kaf.fina.afterlam": [
+      5,
+      -202
+    ],
+    "kaf.init": [
+      -42,
+      -393
+    ],
+    "kaf.init.ascent": [
+      -141,
+      -363
+    ],
+    "kaf.init.beforelam": [
+      -83,
+      -271
+    ],
+    "kaf.medi": [
+      -141,
+      -369
+    ],
+    "kaf.medi.beforelam": [
+      -107,
+      -320
+    ],
+    "lam.init.beforedal": [
+      -133,
+      -85
+    ],
+    "meem.medi": [
+      -32,
+      -73
+    ],
+    "sad.init": [
+      30,
+      -47
+    ],
+    "sad.medi": [
+      164,
+      -28
+    ],
+    "seen.init": [
+      6,
+      -62
+    ]
+  },
+  "defaultmarkposition/topmarks.fatha/topmarks": {
+    "ain.fina": [
+      -20,
+      47
+    ],
+    "ain.init.finjani": [
+      -66,
+      93
+    ],
+    "behshape.init.beforebeh": [
+      -90,
+      127
+    ],
+    "behshape.medi.afterlam": [
+      -110,
+      5
+    ],
+    "behshape.medi.beforereh": [
+      -24,
+      151
+    ],
+    "hah.init.ii": [
+      -73,
+      57
+    ],
+    "lam.medi.beforeheh": [
+      -29,
+      -10
+    ],
+    "meem.isol": [
+      136,
+      72
+    ]
+  },
   "defaultmarkposition/topmarks/topmarks": {
     "ain.fina": [
-      5,
-      -49
+      4,
+      -54
     ],
     "ain.init": [
       -34,
@@ -1891,8 +2059,8 @@
       46
     ],
     "ain.init.finjani": [
-      -66,
-      86
+      -60,
+      36
     ],
     "ain.isol": [
       -44,
@@ -1931,16 +2099,16 @@
       -121
     ],
     "behshape.init": [
-      -19,
-      20
+      -6,
+      47
     ],
     "behshape.init.beforebeh": [
-      -67,
-      29
+      -71,
+      -7
     ],
     "behshape.init.beforehah": [
-      0,
-      -5
+      19,
+      70
     ],
     "behshape.init.beforehahyeh": [
       -54,
@@ -1952,7 +2120,7 @@
     ],
     "behshape.init.beforeseen": [
       -81,
-      82
+      107
     ],
     "behshape.init.beforeyeh": [
       -59,
@@ -1971,16 +2139,16 @@
       -67
     ],
     "behshape.medi.afterlam": [
-      -84,
-      -58
+      -99,
+      -94
     ],
     "behshape.medi.beforenoon": [
       -79,
       63
     ],
     "behshape.medi.beforereh": [
-      -6,
-      75
+      -11,
+      63
     ],
     "behshape.medi.beforeseen": [
       -54,
@@ -1995,8 +2163,8 @@
       1
     ],
     "dal.fina.afterlam": [
-      -19,
-      -23
+      -13,
+      21
     ],
     "dal.isol": [
       -22,
@@ -2020,7 +2188,7 @@
     ],
     "hah.init.ii": [
       -61,
-      0
+      -19
     ],
     "hah.isol": [
       21,
@@ -2055,8 +2223,8 @@
       -27
     ],
     "hah.medi.lam_hah": [
-      -240,
-      -4
+      -239,
+      3
     ],
     "hamza.isol": [
       -31,
@@ -2072,11 +2240,11 @@
     ],
     "heh.fina.allah": [
       -8,
-      -23
+      27
     ],
     "heh.init": [
-      -65,
-      39
+      -59,
+      63
     ],
     "heh.init.beforemeem": [
       -63,
@@ -2087,8 +2255,8 @@
       -7
     ],
     "heh.medi": [
-      36,
-      -39
+      74,
+      66
     ],
     "heh.medi.beforeyeh": [
       -156,
@@ -2107,16 +2275,16 @@
       -222
     ],
     "kaf.init": [
-      -20,
-      -366
+      -42,
+      -276
     ],
     "kaf.init.ascent": [
-      -110,
-      -332
+      -51,
+      -271
     ],
     "kaf.init.beforelam": [
-      -89,
-      -239
+      -82,
+      -224
     ],
     "kaf.init.beforemeem": [
       -62,
@@ -2135,12 +2303,12 @@
       -319
     ],
     "kaf.medi": [
-      -110,
-      -320
+      -79,
+      -288
     ],
     "kaf.medi.beforelam": [
-      -113,
-      -276
+      -82,
+      -251
     ],
     "kaf.medi.beforemeem": [
       -94,
@@ -2155,8 +2323,8 @@
       -92
     ],
     "lam.fina": [
-      107,
-      -48
+      119,
+      -24
     ],
     "lam.fina.afterkaf": [
       106,
@@ -2171,8 +2339,8 @@
       -48
     ],
     "lam.init.beforedal": [
-      -82,
-      -27
+      -81,
+      -24
     ],
     "lam.init.beforehahyeh": [
       -229,
@@ -2195,8 +2363,8 @@
       -42
     ],
     "lam.isol": [
-      92,
-      -69
+      99,
+      -47
     ],
     "lam.medi": [
       -37,
@@ -2207,8 +2375,8 @@
       -48
     ],
     "lam.medi.beforeheh": [
-      -50,
-      -24
+      -62,
+      -36
     ],
     "lam.medi.beforeheh.afterkaf": [
       -133,
@@ -2239,20 +2407,20 @@
       -327
     ],
     "meem.init": [
-      41,
-      16
+      38,
+      67
     ],
     "meem.init.beforehah": [
       -44,
       48
     ],
     "meem.isol": [
-      147,
-      -4
+      148,
+      -10
     ],
     "meem.medi": [
-      -26,
-      -43
+      -19,
+      2
     ],
     "meem.medi.afterhah": [
       -71,
@@ -2267,8 +2435,8 @@
       -69
     ],
     "sad.init": [
-      93,
-      -4
+      105,
+      8
     ],
     "sad.init.beforereh": [
       130,
@@ -2279,7 +2447,7 @@
       12
     ],
     "sad.medi": [
-      208,
+      220,
       -4
     ],
     "sad.medi.beforereh": [
@@ -2291,8 +2459,8 @@
       -102
     ],
     "seen.init": [
-      44,
-      -37
+      62,
+      -19
     ],
     "seen.init.beforereh": [
       141,
@@ -2367,6 +2535,50 @@
     "alef.isol": [
       -16,
       -94
+    ]
+  },
+  "defaultmkmk/defaultmkmkbottom/lowmarks": {
+    "hamzabelow": [
+      9,
+      77
+    ]
+  },
+  "defaultmkmk/defaultmkmkmeemiqlab/meemiqlab": {
+    "damma": [
+      -140,
+      -503
+    ],
+    "fatha": [
+      -115,
+      -344
+    ],
+    "onedotup": [
+      -95,
+      -48
+    ]
+  },
+  "defaultmkmk/defaultmkmktop/topmarks": {
+    "hamzaabove": [
+      -28,
+      23
+    ],
+    "shadda": [
+      -33,
+      4
+    ],
+    "smallalef.joined": [
+      -10,
+      32
+    ],
+    "smallalef.replacement": [
+      -37,
+      10
+    ]
+  },
+  "defaultmkmksmalllowmeem/subtable1/smalllowmeem": {
+    "kasra": [
+      -19,
+      10
     ]
   }
 }

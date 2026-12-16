@@ -345,7 +345,7 @@ void Madina::prepareAnchorResolution() {
   std::map<std::string, Offsets> offsets;
   if (glz::read_json(offsets, data)) throw std::runtime_error("Invalid " + path.string());
   for (auto* lookup : m_layout->lookups) {
-    if (lookup->name != "defaultmarkposition" && lookup->name != "defaultdotmarks") continue;
+    if (lookup->type != Lookup::mark2base && lookup->type != Lookup::mark2mark) continue;
     for (auto* sub : lookup->subtables) {
       auto& row = dynamic_cast<MarkBaseSubtable&>(*sub);
       for (auto& [group, mark] : row.classes) {
@@ -365,6 +365,26 @@ void Madina::prepareAnchorResolution() {
 }
 
 CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* subtable) {
+  // A vowel can be both the child of a dot and the parent of a small meem.
+  // Measure the parent on the same width instance as the child attachment.
+  if (functionName.starts_with("stack.")) {
+    auto& row = dynamic_cast<MarkBaseSubtable&>(*subtable);
+    const auto end = functionName.find('.', 6);
+    if (end == std::string::npos) throw std::runtime_error("Missing stack row name");
+    row.name = functionName.substr(end + 1);
+    const auto kind = functionName.substr(6, end - 6);
+    if (kind == "low") return Defaulbaseanchorforlow(*this, row);
+    if (kind != "above" && kind != "below" && kind != "topdot" && kind != "lowdot")
+      throw std::runtime_error("Unknown stack anchor " + functionName);
+    return [this, kind](std::string name, std::string, Point adjust, GlyphParameters params) {
+      const auto* glyph = glyphs.at(name).getAlternate(params);
+      int y = static_cast<int>(glyph->height);
+      if (kind == "topdot") y += 80;
+      if (kind == "lowdot") y = static_cast<int>(glyph->depth) - 50;
+      if (kind == "below") y = static_cast<int>(-glyph->depth - 20);
+      return Point(static_cast<int>(glyph->width * .5), y) + adjust;
+    };
+  }
   // Generated base functions keep the designer's named parameter groups
   // stable when rows are added or reordered. Evaluate against the actual
   // glyph instance, including its own MetaPost anchors and join movement.
@@ -440,10 +460,6 @@ Lookup* Madina::getLookup(std::string lookupName) {
     return pointmarks();
   } else if (lookupName == "defaultwaqfmarkabovemarkprecise") {
     return defaultwaqfmarkabovemarkprecise();
-  } else if (lookupName == "defaultmarkdotmarks") {
-    return defaultmarkdotmarks();
-  } else if (lookupName == "defaultmkmk") {
-    return defaultmkmk();
   } else if (lookupName == "ayanumbers") {
     return ayanumbers();
   } else if (lookupName == "ayanumberskern") {
@@ -483,146 +499,6 @@ Lookup* Madina::cursivejoinrtl() {
       newsubtable->anchors[code].exit = point;
     }
   }
-
-  return lookup;
-}
-Lookup* Madina::defaultmkmk() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultmkmk";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
-
-  MarkBaseSubtable* subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmktop";
-  subtable->base = {"hamzaabove", "hamzaabove.small", "hamzaabove.joined", "hamzaabove.lamalef", "shadda", "smallalef", "smallalef.joined", "smallalef.replacement", "smallhighseen", "smallhighwaw", "smallhighyeh"};
-
-  subtable->classes["topmarks"].mark = {"topmarks"};
-  subtable->classes["topmarks"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmkbottom";
-  subtable->base = {"hamzabelow", "hamzaabove.joined", "smallhighyeh"};
-
-  subtable->classes["lowmarks"].mark = {"lowmarks"};
-  subtable->classes["lowmarks"].basefunction = Defaulbaseanchorforlow(*this, *subtable);
-  subtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmkmeemiqlab";
-  subtable->base = {"fatha", "damma", "onedotup"};
-
-  subtable->classes["meemiqlab"].mark = {"meemiqlab"};
-  subtable->classes["meemiqlab"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["meemiqlab"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "smallhighseenwaqf.qaf";
-  subtable->base = {"smallhighseen"};
-
-  subtable->classes["waqf.qaf"].mark = {"waqf.qaf"};
-  subtable->classes["waqf.qaf"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["waqf.qaf"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  /*
-  m_layout->addLookup(lookup);
-
-  // hamzaabove.joined
-
-  lookup = new Lookup(m_layout);
-  lookup->name = "smallalefjoined";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->markGlyphSetIndex = m_layout->addMarkSet({ (std::uint16_t)glyphs["smallalef.joined"].charcode , (std::uint16_t)glyphs["hamzaabove.joined"].charcode });
-  lookup->flags = lookup->flags | Lookup::Flags::UseMarkFilteringSet;
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "smallalefjoined";
-  subtable->base = { "hamzaabove.joined" };
-
-  subtable->classes["smallalef.joined"].mark = { "smallalef.joined" };
-  //subtable->classes["smallalef.joined"].baseanchors = { { "smallalef.joined", 1 } }
-  subtable->classes["smallalef.joined"].markanchors = { { "smallalef.joined", Point(200,0) } };*/
-
-  return lookup;
-}
-Lookup* Madina::defaultmarkdotmarks() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultmarkdotmarkstop";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
-
-  MarkBaseSubtable* topsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(topsubtable);
-
-  topsubtable->name = "defaultmarkdotmarkstop";
-  topsubtable->base = {"topdotmarks"};
-
-  auto basetopfunction = [this, topsubtable](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int width = curr.width * 0.5;
-    int height = (int)curr.height + 80;
-
-    width = width + adjust.x();
-    height = height + adjust.y();
-
-    return Point(width, height);
-  };
-
-  auto topmarksSet = classes["topmarks"];
-  topmarksSet.erase("shadda");
-
-  topsubtable->classes["topmarks"].mark = topmarksSet;
-  topsubtable->classes["topmarks"].basefunction = basetopfunction;
-  topsubtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *topsubtable);
-
-  topsubtable->classes["shadda"].mark = {"shadda"};
-  topsubtable->classes["shadda"].basefunction = basetopfunction;
-  topsubtable->classes["shadda"].markfunction = Defaultopmarkanchor(*this, *topsubtable);
-
-  m_layout->addLookup(lookup);
-
-  lookup = new Lookup(m_layout);
-  lookup->name = "defaultmarkdotmarksbottom";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
-  lookup->setGlyphSet({"downdotmarks", "lowmarks"});
-
-  MarkBaseSubtable* bottomsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(bottomsubtable);
-
-  bottomsubtable->name = "defaultmarkdotmarksbottom";
-  bottomsubtable->base = {"downdotmarks"};
-
-  auto basedownfunction = [this, bottomsubtable](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int depth = -(int)curr.depth + 50;
-    int width = curr.width * 0.5;
-
-    width = width + adjust.x();
-    depth = depth - adjust.y();
-
-    return Point(width, -depth);
-  };
-
-  bottomsubtable->classes["lowmarks"].mark = {"lowmarks"};
-  bottomsubtable->classes["lowmarks"].basefunction = basedownfunction;
-  bottomsubtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *bottomsubtable);
 
   return lookup;
 }
