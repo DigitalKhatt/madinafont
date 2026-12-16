@@ -717,7 +717,7 @@
             }
         }
     },
-    "caltmkmk_auto1": {
+    "waqf.lamMeem": {
         "subtable1": {
             "parameters": {
                 "waqf.jeem": [
@@ -735,7 +735,7 @@
             }
         }
     },
-    "caltmkmk_auto2": {
+    "waqf.kafLamAlef": {
         "subtable1": {
             "parameters": {
                 "waqf.sad": [
@@ -747,7 +747,7 @@
             }
         }
     },
-    "caltmkmk_auto4": {
+    "waqf.lamKasra": {
         "subtable1": {
             "parameters": {
                 "waqf.sad": [
@@ -759,7 +759,7 @@
             }
         }
     },
-    "caltmkmk_auto5": {
+    "waqf.fehYeh": {
         "subtable1": {
             "parameters": {
                 "waqf.sad": [
