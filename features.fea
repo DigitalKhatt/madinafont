@@ -1842,12 +1842,14 @@ lookup positionmarkdots {
 } positionmarkdots;
 
 
+include(mark-anchors.fea);
+
 include(rehwawmarks.fea);
 
 include(waqf-clearance.fea);
 
 feature mark {    
-  lookup defaultmarkpositioncpp;
+  lookup defaultmarkposition;
   lookup defaultdotmarks;
   lookup rehwawmarks;
   lookup waqfbase;

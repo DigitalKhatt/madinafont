@@ -20,7 +20,6 @@ class Madina : public Automedina {
  private:
   Profile profile_ = Profile::Justification;
   bool isForCoreText = false;
-  Lookup* defaultmarkposition();
   Lookup* forsmalllalef();
   Lookup* forsmallhighwaw();
   Lookup* forhamza();
@@ -29,7 +28,6 @@ class Madina : public Automedina {
   Lookup* cursivejoinrtl();
   Lookup* pointmarks();
   Lookup* defaultwaqfmarkabovemarkprecise();
-  Lookup* defaultdotmarks();
   Lookup* defaultmarkdotmarks();
   Lookup* defaultmkmk();
   Lookup* ayanumbers();

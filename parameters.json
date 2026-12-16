@@ -837,10 +837,6 @@
                         136,
                         -24
                     ],
-                    "behshape.init.pluslt_60": [
-                        46,
-                        -22
-                    ],
                     "behshape.isol": [
                         131,
                         0
@@ -939,10 +935,6 @@
                         -37,
                         25
                     ],
-                    "behshape.medi.ii": [
-                        -135,
-                        52
-                    ],
                     "dal.fina": [
                         13,
                         -11
@@ -954,6 +946,10 @@
                     "dal.isol": [
                         -11,
                         56
+                    ],
+                    "feh.isol": [
+                        25,
+                        35
                     ],
                     "fehshape.init": [
                         -4,
@@ -968,12 +964,8 @@
                         8
                     ],
                     "fehshape.init.beforeyeh": [
-                        -69,
-                        14
-                    ],
-                    "fehshape.init.pluslt_60": [
-                        -55,
-                        -15
+                        -84,
+                        4
                     ],
                     "fehshape.medi": [
                         11,
@@ -1012,8 +1004,8 @@
                         16
                     ],
                     "noon.fina": [
-                        -50,
-                        -50
+                        -20,
+                        -65
                     ],
                     "noon.fina.afterbeh": [
                         -20,
@@ -1042,6 +1034,10 @@
                     "sad.fina.expa": [
                         240,
                         21
+                    ],
+                    "sad.init.beforereh": [
+                        0,
+                        -45
                     ],
                     "sad.isol": [
                         192,
@@ -1132,10 +1128,6 @@
                     "behshape.medi.beforeyeh": [
                         -83,
                         27
-                    ],
-                    "behshape.medi.pluslt_60": [
-                        -27,
-                        38
                     ],
                     "seen.fina": [
                         163,
@@ -1284,6 +1276,10 @@
                     "heh.fina.afterlam": [
                         -94,
                         -89
+                    ],
+                    "qaf.fina": [
+                        -25,
+                        10
                     ]
                 }
             }
@@ -1342,8 +1338,8 @@
             "hamzaabove": {
                 "baseparameters": {
                     "alef.fina": [
-                        -89,
-                        -89
+                        -54,
+                        -64
                     ],
                     "alef.fina.laf": [
                         -115,
@@ -1446,8 +1442,8 @@
                         30
                     ],
                     "alef.isol.ii": [
-                        66,
-                        44
+                        81,
+                        34
                     ]
                 }
             }
@@ -1697,10 +1693,6 @@
                         97,
                         62
                     ],
-                    "lam.init.pluslt_200": [
-                        69,
-                        0
-                    ],
                     "lam.isol": [
                         -67,
                         -11
@@ -1925,6 +1917,10 @@
                         44,
                         -88
                     ],
+                    "dal.fina.afterlam": [
+                        30,
+                        15
+                    ],
                     "feh.isol": [
                         193,
                         -41
@@ -1947,7 +1943,7 @@
                     ],
                     "heh.medi": [
                         110,
-                        -13
+                        32
                     ],
                     "kaf.fina": [
                         0,
@@ -1972,10 +1968,6 @@
                     "kaf.init.beforeyeh": [
                         40,
                         -109
-                    ],
-                    "kaf.init.ii.pluslt_100": [
-                        -240,
-                        -20
                     ],
                     "kaf.medi": [
                         -92,
@@ -2002,8 +1994,8 @@
                         -13
                     ],
                     "lam.init.beforebeh": [
-                        -119,
-                        -65
+                        -99,
+                        -50
                     ],
                     "lam.init.beforedal": [
                         -69,
@@ -2014,8 +2006,8 @@
                         -96
                     ],
                     "lam.init.beforeyeh": [
-                        -49,
-                        -81
+                        -39,
+                        -61
                     ],
                     "lam.init.lam_hah": [
                         -196,
@@ -2105,10 +2097,6 @@
                         138,
                         23
                     ],
-                    "seen.medi.pluslt_100": [
-                        79,
-                        11
-                    ],
                     "tah.medi": [
                         95,
                         -367
@@ -2180,12 +2168,7 @@
         },
         "smallhighnoon": {
             "smallhighnoon": {
-                "baseparameters": {
-                    "behshape.init.pluslt_300": [
-                        48,
-                        -81
-                    ]
-                }
+                "baseparameters": {}
             }
         },
         "smallhighseen": {
@@ -2228,10 +2211,6 @@
                     "behshape.medi": [
                         -50,
                         0
-                    ],
-                    "behshape.medi.pluslt_200": [
-                        -11,
-                        -69
                     ],
                     "lam.init": [
                         -28,
@@ -2513,10 +2492,6 @@
                         -76,
                         -15
                     ],
-                    "behshape.medi.pluslt_60": [
-                        -39,
-                        0
-                    ],
                     "dal.fina": [
                         17,
                         -19
@@ -2569,10 +2544,6 @@
                         -25,
                         -27
                     ],
-                    "hah.medi.afterbeh.pluslt_150": [
-                        -56,
-                        0
-                    ],
                     "hah.medi.afterfeh": [
                         -145,
                         -59
@@ -2613,10 +2584,6 @@
                         11,
                         -8
                     ],
-                    "heh.init.pluslt_260": [
-                        19,
-                        9
-                    ],
                     "heh.isol": [
                         37,
                         -50
@@ -2624,10 +2591,6 @@
                     "heh.medi": [
                         105,
                         -108
-                    ],
-                    "heh.medi.pluslt_100": [
-                        87,
-                        -61
                     ],
                     "kaf.fina": [
                         -55,
@@ -2656,10 +2619,6 @@
                     "kaf.init.beforelam": [
                         -53,
                         -216
-                    ],
-                    "kaf.init.beforelamalef": [
-                        -69,
-                        -81
                     ],
                     "kaf.init.beforemeem": [
                         25,
@@ -2737,18 +2696,6 @@
                         102,
                         13
                     ],
-                    "lam.init.pluslt_200": [
-                        -8,
-                        -34
-                    ],
-                    "lam.init.pluslt_50": [
-                        -41,
-                        -111
-                    ],
-                    "lam.init.pluslt_60": [
-                        -48,
-                        -92
-                    ],
                     "lam.isol": [
                         106,
                         -43
@@ -2772,10 +2719,6 @@
                     "lam.medi.laf.afterkaf": [
                         -81,
                         -23
-                    ],
-                    "lam.medi.pluslt_60": [
-                        5,
-                        13
                     ],
                     "meem.fina": [
                         96,

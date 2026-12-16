@@ -2703,6 +2703,7 @@ pair leftanchor;
 tr_ := identity shifted (0,-ypart rightanchor);
 
 setCursiveAnchor(behmedinoon,z.mark2, ExitAnchorRTL);
+defAnchor(markorigin,(117.763,201.076),MarkAnchor);
 
 enddefchar;
 defchar(behshape.medi.beforeyeh,-1,-1,-1,-1);
@@ -4711,7 +4712,8 @@ bldmvi ( (713.722,289.889), (865.15,-2.80376) ) .. tension 28.056 and 1 ..
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
+defAnchor(toporigin,bldmvi(z.mark1,nuqta * (7,0)),MarkAnchor);
+defAnchor(defaultdotmarks_onedotup,bldmvi(z.mark1,nuqta * (7,0)),MarkAnchor);
 
 enddefchar;
 defchar(feh.isol.expa,-1,-1,-1,-1);
@@ -4980,7 +4982,7 @@ enddefchar;
 defchar(feh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/feh.fina.jpg,-43.8889,-955.442,1,0,0,1
 %%beginparams
-z.mark1 = bldmvi ( (728,451), (-389,6) );
+z.mark1 = (672,451);
 z1 = (791,364);
 z2 = (773.489,274.837);
 
@@ -5028,6 +5030,7 @@ brdmv ( (721.985,43.2363), (0,0), (0,-37) ) .. tension 1 and 0.900327 ..
 %%endpaths
 %%beginbody
 
+defAnchor(toporigin,z1,MarkAnchor);
 defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
 enddefchar;
 defchar(feh.fina.expa,-1,-1,-1,-1);
@@ -7022,6 +7025,7 @@ fill
 tah.init.beforeyeh_(lefttatweel,righttatweel);
 
 tr_ := identity shifted (0,-ypart rightanchor);
+defAnchor(markorigin,(0,0),MarkAnchor);
 
 enddefchar;
 defchar(tah.fina,-1,-1,-1,-1);
