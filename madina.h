@@ -21,7 +21,6 @@ class Madina : public Automedina {
   Profile profile_ = Profile::Justification;
   bool isForCoreText = false;
   Lookup* defaultmarkposition();
-  Lookup* defaultwaqfmarktobase();
   Lookup* forsmalllalef();
   Lookup* forsmallhighwaw();
   Lookup* forhamza();

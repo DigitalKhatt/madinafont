@@ -1302,31 +1302,6 @@ lookup caltmkmk {
 
   pos dal.isol fatha'lookup caltmkmk.l2 kaf.init.beforelam;
 
-  lookup caltmkmk.waqfmarks.1 {					
-    pos mark  @topmarks <anchor function defaultmarkbelowwaqfmark> 
-      markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @waqfmarks;
-  } caltmkmk.waqfmarks.1;
-
-  lookup caltmkmk.waqfmarks.2 {					
-    pos mark  @topmarks <anchor function defaultmarkbelowwaqfmark> 
-      markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @waqfmarks;
-  } caltmkmk.waqfmarks.2;
-
-  lookup caltmkmk.waqfmarks.3 {					
-    pos base  [/^lam.medi/] <anchor 0 0>
-      markClass @waqfmarks <anchor 0 0> @waqfmarks;
-  } caltmkmk.waqfmarks.3; 
-
-
-  pos [heh.fina heh.fina.afterlam heh.isol]' twodotsup' (@marks?)' @topmarks' @waqfmarks'lookup caltmkmk.waqfmarks.1;
-  pos [/^lam[.]isol/ /^lam[.]fina/ /qaf.isol/ /qaf.fina/ /^alef.isol/ /^ain.isol/ /^alef.fina/]'  (@marks?)' (@marks?)' @topmarks'  @waqfmarks'lookup caltmkmk.waqfmarks.2;	
-  pos /^lam.medi/' @marks' /^meem.fina.ii/' @marks' @waqfmarks'<0 0 0 0>;
-  pos /^lam.medi.laf.afterkaf/' /^shadda/' /^fatha/' /^alef.fina.laf/' (/^maddahabove/?)' /^waqf.sad/'<0 0 0 0>;
-  pos /^feh.isol/' /^shadda/' /^fatha/' /^waqf.sad/'<0 0 0 0>;
-  pos /^lam.isol/' /^shadda/' /^kasra/' /^waqf.sad/'<0 0 0 0>;
-  pos /^fehshape.medi.beforeyeh/' /^onedotup/' /^shadda/' /^fathatanidgham/' /^yehshape.fina.ii/' /^waqf.sad/'<0 0 0 0>;
-  
-  
   lookup caltmkmk.hamzaabove.joined.1 {	  
     pos [smallalef.joined] <0 0 0 0>;		
     pos [maddahabove] <0 0 0 0>;		
@@ -1365,15 +1340,9 @@ lookup adjustmkmk {
 
    lookup adjustmkmk.space.1 {
     pos kasratan <100 -180 0 0>;
-    pos waqf.jeem <50 150 0 0>;
-    pos waqf.sad <0 100 0 0>;        
   } adjustmkmk.space.1;
 
   pos heh.isol' twodotsup' kasratan'lookup adjustmkmk.space.1 waqf.sad' space' alef.isol' hamzabelow'; # page 419 line 12 بِعَوْرَةٍۖ إِن  
-  pos heh.fina.afterlam' twodotsup' dammatan' waqf.jeem'lookup adjustmkmk.space.1 space' alef.isol' hamzaabove' damma'; # page 212 line 2 ذِلَّةٌۚ أُو۟لَٰٓئِكَ
-  pos hah.isol' dammatan' waqf.sad'lookup adjustmkmk.space.1 space' alef.isol' wasla'; # page 354 line 10 مِصْبَاحٌۖ ٱلْمِصْبَاحُ
-
-  #pos /^alef.fina/'lookup adjustmkmk.space.1 maddahabove' space' /^alef.isol/' /^hamzaabove/;
 
   # hah mkmk
 
@@ -1438,13 +1407,6 @@ lookup adjustmkmk {
 
   pos [lam.init.beforedal]' [shadda]' [fatha]'lookup adjustmkmk.lamheh.fatha [heh.fina.afterlam]' [twodotsup]' [dammatan]';
 
-  # Parent adjustments run earlier; retain the child correction here.
-  lookup adjustmkmk.lamheh.dammatan.waqf {
-    pos [waqf.sad] <0 0 0 0>;
-  } adjustmkmk.lamheh.dammatan.waqf;
-
-  pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]' [dammatanidgham]' [waqf.sad]'lookup adjustmkmk.lamheh.dammatan.waqf;
-
   lookup adjustmkmk.aleflam.fatha {
     pos [fatha] <0 0 0 0>;
   } adjustmkmk.aleflam.fatha;
@@ -1478,12 +1440,6 @@ lookup adjustmkmk {
 
   pos [lam.init.beforedal]' [fatha]'lookup adjustmkmk.lamdal.fatha [dal.fina.afterlam]' [onedotup]' [damma]'lookup adjustmkmk.lamdal.damma;
 
-  lookup adjustmkmk.lamheh.kasra.waqf {
-    pos [waqf.sad] <0 150 0 0>;
-  } adjustmkmk.lamheh.kasra.waqf;
-
-  pos [lam.medi.beforeheh]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]' [kasra]' [waqf.sad]'lookup adjustmkmk.lamheh.kasra.waqf;
-
   # Parent adjustments run earlier; retain the child correction here.
   lookup adjustmkmk.behmedi.maddah {
     pos [maddahabove] <-50 0 0 0>;
@@ -1491,75 +1447,8 @@ lookup adjustmkmk {
 
   pos [behshape.medi.afterlam]' [twodotsup]' [shadda]' [fatha]' [smallalef.joined]' [maddahabove]'lookup adjustmkmk.behmedi.maddah;
 
-  lookup adjustmkmk.alefhamza.waqf {
-    pos @waqfmarks <0 300 0 0>;
-  } adjustmkmk.alefhamza.waqf;
-
-  pos [alef.fina alef.isol alef.fina.lamalef alef.fina.afterkaf]' [maddahabove]' [hamza.isol]' @marks' @waqfmarks'lookup adjustmkmk.alefhamza.waqf; 
-
-  lookup adjustmkmk.kaffina.waqf {
-    pos @waqfmarks <0 200 0 0>;
-  } adjustmkmk.kaffina.waqf;
-
-  pos [kaf.fina]' [dammatanidgham]' @waqfmarks'lookup adjustmkmk.kaffina.waqf;
-
-  lookup adjustmkmk.lamheh.fathatan.waqf {
-    pos @waqfmarks <-100 220 0 0>;
-  } adjustmkmk.lamheh.fathatan.waqf;
-
-  pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]' [fathatanidgham]' @waqfmarks'lookup adjustmkmk.lamheh.fathatan.waqf;   
-
-  lookup adjustmkmk.waqfmarks.1 {
-    pos @waqfmarks <0 200 0 0>;
-  } adjustmkmk.waqfmarks.1;
-
-  lookup adjustmkmk.waqfmarks.2 {
-    pos @waqfmarks <0 350 0 0>;
-  } adjustmkmk.waqfmarks.2;
-
-  lookup adjustmkmk.waqfmarks.3 {
-    pos @waqfmarks <0 500 0 0>;
-  } adjustmkmk.waqfmarks.3;
-
-  lookup adjustmkmk.waqfmarks.4 {
-    pos waqf.sad <0 250 0 0>;
-  } adjustmkmk.waqfmarks.4;
-
-  lookup adjustmkmk.waqfmarks.5 {
-    pos [waqf.qaf] <0 -50 0 0>; 
-    pos [waqf.jeem] <0 0 0 0>;
-    pos [waqf.sad] <0 0 0 0>;
-  } adjustmkmk.waqfmarks.5;
-
-  pos [twodotsup onedotup ]' [fatha]' [yehshape.fina.ii]' [smallalef.replacement]' ([maddahabove]?)'   @waqfmarks'lookup adjustmkmk.waqfmarks.1; 
-  pos [/^lam.init.beforeyeh/]' (@marks?)' (@marks?)' [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.1; 
-  pos [/^lam.medi.beforeyeh/]' [fatha]' [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.2; 
-  pos [/^lam.medi.beforeyeh/]' [shadda]' [fatha fathatanidgham]'  [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.3;
-  pos [lam.medi.beforeyeh]' [kasra]' [yehshape.fina.ii]' [waqf.sad]'lookup adjustmkmk.waqfmarks.4;
-  pos [yehshape.fina.ii]' [shadda]' [dammatanidgham]' @waqfmarks'lookup adjustmkmk.waqfmarks.1; 
-
-  pos [alef.fina]' [maddahabove]' [waqf.qaf]'lookup adjustmkmk.waqfmarks.5; 
-  pos [lam.fina]' [damma]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.5;  
-  pos /^fehshape.medi/' /^onedotup/' /^shadda/' /^fathatanidgham/' /^alef.fina/' /^waqf.sad/'lookup adjustmkmk.waqfmarks.5;
-
-  lookup adjustmkmk.waqfmarks.6 {					
-    pos mark  [smallhighroundedzero] <anchor function defaultmarkbelowwaqfmark> 
-      markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @adjustmkmk.waqfmarks.6;
-  } adjustmkmk.waqfmarks.6;
-
-  pos [lam.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.6;
-  pos [sad.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem waqf.sad]'lookup adjustmkmk.waqfmarks.6;
-
-  lookup adjustmkmk.waqfmarks.7 {					
-     pos base  [alef.fina] <anchor function defaulbaseanchorfortop> 
-      markClass [waqf.sad] <anchor function defaultopmarkanchor> @waqf.sad;
-  } adjustmkmk.waqfmarks.7;
-
-  pos [hamzaabove.joined] [fathatanidgham] [alef.fina] [waqf.sad]'lookup adjustmkmk.waqfmarks.7; 
-  
 } adjustmkmk;
 
-# TODO cleanup adjustinterlineoverlap all the waqf marks adjustment
 lookup adjustinterlineoverlap {
   feature mkmk;
 
@@ -1567,12 +1456,9 @@ lookup adjustinterlineoverlap {
     pos [twodotsup] <0 -50 0 0 >;
     pos [shadda] <0 -20 0 0 >;
     pos [dammatanidgham] <0 -45 0 0 >;    
-    pos [waqf.sad] <0 -40 0 0 >;
     pos alef.isol <0 -10 0 0 >;
   } adjustinterlineoverlap.1; 
   
-  pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]' [dammatanidgham]' [waqf.sad]'lookup adjustinterlineoverlap.1 space [waw.isol];
-
   lookup adjustinterlineoverlap.2 {
      pos base  [kaf.init.beforemeem] <anchor function defaulbaseanchorfortop> 
       markClass [damma] <anchor function defaultopmarkanchor> @adjustinterlineoverlap.2.topmarks;
@@ -1589,10 +1475,7 @@ lookup adjustinterlineoverlap {
   lookup adjustinterlineoverlap.4 {
     pos [shadda] <0 0 0 0 >;
     pos [dammatanidgham] <0 -40 0 0 >;
-    pos [waqf.qaf] <0 -40 0 0 >;
   } adjustinterlineoverlap.4; 
-
-  pos [lam.fina]' [shadda]' [dammatanidgham]' [waqf.qaf]'lookup adjustinterlineoverlap.4;
 
   lookup adjustinterlineoverlap.5 {
     pos [damma] <0 0 0 0 >;
@@ -1961,11 +1844,13 @@ lookup positionmarkdots {
 
 include(rehwawmarks.fea);
 
+include(waqf-clearance.fea);
+
 feature mark {    
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;
   lookup rehwawmarks;
-  lookup defaultwaqfmarktobase;
+  lookup waqfbase;
   lookup joinedsmallletters;
   lookup adjusttopmarks;
   lookup adjustlowmarks;
@@ -2050,6 +1935,7 @@ feature mkmk {
   lookup defaultmkmksmalllowmeem;
   lookup adjustmkmk;  
   lookup adjustinterlineoverlap;
+  lookup waqfclearance;
 } mkmk;
 
 feature tjwd {

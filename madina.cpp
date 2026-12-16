@@ -362,8 +362,6 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
 Lookup* Madina::getLookup(std::string lookupName) {
   if (lookupName == "defaultmarkpositioncpp") {
     return defaultmarkposition();
-  } else if (lookupName == "defaultwaqfmarktobase") {
-    return defaultwaqfmarktobase();
   } else if (lookupName == "forsmalllalef") {
     return forsmalllalef();
   } else if (lookupName == "forhamza") {
@@ -644,48 +642,6 @@ Lookup* Madina::defaultmarkposition() {
   newsubtable->classes["smalllowseen"].mark = {"smalllowseen"};
   newsubtable->classes["smalllowseen"].basefunction = Defaulbaseanchorforlow(*this, *newsubtable);
   newsubtable->classes["smalllowseen"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  return lookup;
-}
-Lookup* Madina::defaultwaqfmarktobase() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultwaqfmarktobase";
-  lookup->feature = "mark";
-  lookup->type = Lookup::mark2base;
-
-  auto basefunction = [this](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int height = std::max((int)curr.height + spacebasetotopmark, minwaqfhigh);
-    int width = 0;  // curr.bbox.llx;
-
-    width = width + adjust.x();
-    height = height + adjust.y();
-
-    return Point(width, height);
-  };
-
-  auto markfunction = [this](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int height = 0;
-    int width = 0;
-
-    width = width + adjust.x();
-    height = height + adjust.y();
-
-    return Point(width, height);
-  };
-
-  MarkBaseSubtable* newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "defaultwaqfmarktobase";
-  newsubtable->base = {"isol|fina|smallwaw|smallyeh"};
-
-  newsubtable->classes["waqfmarks"].mark = {"waqfmarks"};
-  newsubtable->classes["waqfmarks"].basefunction = basefunction;
-  newsubtable->classes["waqfmarks"].markfunction = markfunction;
 
   return lookup;
 }
