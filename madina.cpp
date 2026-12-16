@@ -426,470 +426,191 @@ Lookup* Madina::cursivejoinrtl() {
 
   return lookup;
 }
-Lookup* Madina::defaultmarkposition() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultmarkposition";
-  lookup->feature = "mark";
-  lookup->type = Lookup::mark2base;
-  lookup->flags = 0;
+namespace {
+// A row is one subtable. Its name, order and class names are also the keys
+// used by the editor for saved offsets. Geometry is chosen independently.
+enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, Waqf, AboveMark, AboveDot, BelowDot };
+}  // namespace
 
-  auto topmarksSet = classes["topmarks"];
+struct Madina::Attachments {
+  // Feature reload destroys the old rows while keeping the font alive.
+  // Remove each binding before another row can reuse the same address.
+  struct BoundRow final : MarkBaseSubtable {
+    Madina& font;
 
-  topmarksSet.erase("smallalef");
-  topmarksSet.erase("smallalef.joined");
-  topmarksSet.erase("smallalef.replacement");
-  topmarksSet.erase("smallhighyeh");
-  topmarksSet.erase("smallhighwaw");
-  topmarksSet.erase("smallhighnoon");
-  topmarksSet.erase("roundedfilledhigh");
-  topmarksSet.erase("hamzaabove");
-  topmarksSet.erase("hamzaabove.small");
-  topmarksSet.erase("hamzaabove.joined");
-  topmarksSet.erase("wasla");
-  topmarksSet.erase("maddahabove");
-  topmarksSet.erase("smallhighseen");
-  topmarksSet.erase("shadda");
-
-  auto lowmarksSet = classes["lowmarks"];
-  lowmarksSet.erase("hamzabelow");
-  lowmarksSet.erase("smalllowseen");
-
-  // meem.fina.afterkaf
-
-  MarkBaseSubtable* newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "meemfinaafterkaf";
-  newsubtable->base = {"meem.fina.afterkaf"};
-  newsubtable->classes["sukun"].mark = {"sukun"};
-  newsubtable->classes["sukun"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["sukun"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // tah
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "tah";
-  newsubtable->base = {"^tah"};
-
-  newsubtable->classes["fathadamma"].mark = {"fatha", "damma", "shadda", "sukun"};
-  newsubtable->classes["fathadamma"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["fathadamma"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  newsubtable->classes["fathatandammatan"].mark = {"fathatan", "dammatan"};
-  newsubtable->classes["fathatandammatan"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["fathatandammatan"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  newsubtable->classes["idgham"].mark = {"fathatanidgham", "dammatanidgham"};
-  newsubtable->classes["idgham"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["idgham"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // topmarks
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "topmarks";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["topmarks"].mark = topmarksSet;
-  newsubtable->classes["topmarks"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // lowmarks
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "lowmarks";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["lowmarks"].mark = lowmarksSet;
-  newsubtable->classes["lowmarks"].basefunction = Defaulbaseanchorforlow(*this, *newsubtable);
-  newsubtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  // smallletters
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "smallletters";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["smallletters"].mark = {"smallalef.joined", "smallhighwaw"};
-  newsubtable->classes["smallletters"].basefunction = Defaulbaseanchorforsmallalef(*this, *newsubtable);
-  newsubtable->classes["smallletters"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // joinedmarks
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "joinedmarks";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["hamzaabove"].mark = {"hamzaabove.joined"};
-  newsubtable->classes["hamzaabove"].basefunction = Defaulbaseanchorforsmallalef(*this, *newsubtable);
-  newsubtable->classes["hamzaabove"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // default
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "smallhighyeh";
-  newsubtable->base = {"bases"};  // TODO minimize
-
-  newsubtable->classes["smallhighyeh"].mark = {"smallhighyeh"};
-  newsubtable->classes["smallhighyeh"].basefunction = Defaulbaseanchorforsmallalef(*this, *newsubtable);
-  newsubtable->classes["smallhighyeh"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // shadda
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "shadda";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["shadda"].mark = {"shadda"};
-  newsubtable->classes["shadda"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["shadda"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // maddahabove
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "maddahabove";
-  newsubtable->base = {"bases"};
-  newsubtable->classes["maddahabove"].mark = {"maddahabove"};
-  newsubtable->classes["maddahabove"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["maddahabove"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // hamzaabove
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "hamzaabove";
-  newsubtable->base = {"alef|waw|yehshape|behshape"};
-  newsubtable->classes["hamzaabove"].mark = {"hamzaabove", "hamzaabove.small"};
-  newsubtable->classes["hamzaabove"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["hamzaabove"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // smallalef.replacement
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "smallalefreplacement";
-  newsubtable->base = {"alef|waw|yehshape|behshape"};
-  newsubtable->classes["smallalefreplacement"].mark = {"smallalef.replacement"};
-  newsubtable->classes["smallalefreplacement"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["smallalefreplacement"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // roundedfilledhigh
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "roundedfilledhigh";
-  newsubtable->base = {"alef[.]isol.*|meem[.]init.*"};
-  newsubtable->classes["roundedfilledhigh"].mark = {"roundedfilledhigh"};
-  newsubtable->classes["roundedfilledhigh"].basefunction = Defaulbaseanchorforsmallalef(*this, *newsubtable);
-  newsubtable->classes["roundedfilledhigh"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // smallhighnoon
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "smallhighnoon";
-  newsubtable->base = {"behshape[.]init.*"};
-  newsubtable->classes["smallhighnoon"].mark = {"smallhighnoon"};
-  newsubtable->classes["smallhighnoon"].basefunction = Defaulbaseanchorforsmallalef(*this, *newsubtable);
-  newsubtable->classes["smallhighnoon"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // smallhighseen
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "smallhighseen";
-  newsubtable->base = {"sad[.]medi|^alef.fina|^heh.fina|^lam.fina|^noon.fina"};
-  newsubtable->classes["smallhighseen"].mark = {"smallhighseen"};
-  newsubtable->classes["smallhighseen"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["smallhighseen"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // hamzaabove.lamalef
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "hamzaabove.lamalef";
-  newsubtable->base = {"lam.init.lamalef", "^lam.medi.laf"};
-  newsubtable->classes["hamzaabove"].mark = {"hamzaabove.lamalef"};
-  newsubtable->classes["hamzaabove"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["hamzaabove"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // hamzabelow
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "hamzabelow";
-  newsubtable->base = {"^alef[.]"};
-  newsubtable->classes["hamzabelow"].mark = {"hamzabelow"};
-  newsubtable->classes["hamzabelow"].basefunction = Defaulbaseanchorforlow(*this, *newsubtable);
-  newsubtable->classes["hamzabelow"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  // wasla
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "wasla";
-  newsubtable->base = {"^alef[.]"};
-  newsubtable->classes["wasla"].mark = {"wasla"};
-  newsubtable->classes["wasla"].basefunction = Defaulbaseanchorfortop(*this, *newsubtable);
-  newsubtable->classes["wasla"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  // smalllowseen
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "smalllowseen";
-  newsubtable->base = {"^sad[.]medi"};
-  newsubtable->classes["smalllowseen"].mark = {"smalllowseen"};
-  newsubtable->classes["smalllowseen"].basefunction = Defaulbaseanchorforlow(*this, *newsubtable);
-  newsubtable->classes["smalllowseen"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  return lookup;
-}
-Lookup* Madina::defaultwaqfmarktobase() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultwaqfmarktobase";
-  lookup->feature = "mark";
-  lookup->type = Lookup::mark2base;
-
-  auto basefunction = [this](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int height = std::max((int)curr.height + spacebasetotopmark, minwaqfhigh);
-    int width = 0;  // curr.bbox.llx;
-
-    width = width + adjust.x();
-    height = height + adjust.y();
-
-    return Point(width, height);
+    BoundRow(Madina& font, Lookup* lookup, std::string point)
+        : MarkBaseSubtable(lookup), font(font) {
+      font.intrinsicPoints_.emplace(this, GlyphVis::AnchorKey{std::move(point), GlyphVis::AnchorType::MarkAnchor});
+    }
+    ~BoundRow() override { font.intrinsicPoints_.erase(this); }
   };
 
-  auto markfunction = [this](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
+  Madina& font;
+  Lookup* lookup;
 
-    int height = 0;
-    int width = 0;
+  Attachments(Madina& font, OtLayout* layout, const char* name, Lookup::PosType type)
+      : font(font), lookup(new Lookup(layout)) {
+    lookup->name = name;
+    lookup->feature = type == Lookup::mark2base ? "mark" : "mkmk";
+    lookup->type = type;
+    lookup->flags = 0;
+  }
 
-    width = width + adjust.x();
-    height = height + adjust.y();
+  using Marks = std::unordered_set<std::string>;
+  using Bases = std::vector<std::string>;
 
-    return Point(width, height);
-  };
+  MarkBaseSubtable& row(const std::string& name, Bases bases, std::string point = {}) {
+    MarkBaseSubtable* table = point.empty() ? new MarkBaseSubtable(lookup)
+                                           : new BoundRow(font, lookup, std::move(point));
+    lookup->subtables.push_back(table);
+    table->name = name;
+    table->base = std::move(bases);
+    return *table;
+  }
 
-  MarkBaseSubtable* newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  newsubtable->name = "defaultwaqfmarktobase";
-  newsubtable->base = {"isol|fina|smallwaw|smallyeh"};
-
-  newsubtable->classes["waqfmarks"].mark = {"waqfmarks"};
-  newsubtable->classes["waqfmarks"].basefunction = basefunction;
-  newsubtable->classes["waqfmarks"].markfunction = markfunction;
-
-  return lookup;
-}
-Lookup* Madina::defaultdotmarks() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultdotmarks";
-  lookup->feature = "mark";
-  lookup->type = Lookup::mark2base;
-  lookup->flags = 0;
-
-  MarkBaseSubtable* newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-
-  /*classes["topdotmarks"] = {
-                "onedotup",
-                "twodotsup",
-                "three_dots"
+  // MarkBaseSubtable resolves intrinsic anchors on the current width instance
+  // before calling these fallbacks. It also owns the saved parameter offsets.
+  Marks& attach(MarkBaseSubtable& table, Placement placement, const std::string& name, Marks marks) {
+    auto& group = table.classes[name];
+    group.mark = std::move(marks);
+    using enum Placement;
+    switch (placement) {
+      case Above: group.basefunction = Defaulbaseanchorfortop(font, table); break;
+      case Below: group.basefunction = Defaulbaseanchorforlow(font, table); break;
+      case SmallLetter: group.basefunction = Defaulbaseanchorforsmallalef(font, table); break;
+      case UpperDot: group.basefunction = Defaulbaseanchorfortopdots(font, table); break;
+      case LowerDot: group.basefunction = Defaulbaseanchorforlowdots(font, table); break;
+      case AboveMark: group.basefunction = Defaultmarkabovemark(font, table); break;
+      case AboveDot:
+      case BelowDot:
+        group.basefunction = [&font = font, placement](std::string glyph, std::string, Point adjust, GlyphParameters params) {
+          const auto* dot = font.glyphs.at(glyph).getAlternate(params);
+          const int y = placement == AboveDot ? int(dot->height) + 80 : int(dot->depth) - 50;
+          return Point(int(dot->width * 0.5), y) + adjust;
         };
+        break;
+      case Waqf:
+        // Waqf uses the design height, independent of a stretched ascender.
+        group.basefunction = [&font = font](std::string glyph, std::string, Point adjust, GlyphParameters) {
+          const auto& base = font.glyphs.at(glyph);
+          return Point(0, std::max(int(base.height) + font.spacebasetotopmark, font.minwaqfhigh)) + adjust;
+        };
+        group.markfunction = [](std::string, std::string, Point adjust, GlyphParameters) { return adjust; };
+        return group.mark;
+    }
+    if (placement == Below || placement == LowerDot || placement == BelowDot)
+      group.markfunction = Defaullowmarkanchor(font, table);
+    else
+      group.markfunction = Defaultopmarkanchor(font, table);
+    return group.mark;
+  }
 
-        classes["downdotmarks"] = {
-                "onedotdown",
-                "twodotsdown"
-        };*/
+  Marks& add(Placement placement, const std::string& name, Bases bases, Marks marks = {},
+             const std::string& className = {}) {
+    const auto& group = className.empty() ? name : className;
+    if (marks.empty()) marks.insert(group);
+    const char* point = placement == Placement::UpperDot ? "dotabove" :
+                        placement == Placement::LowerDot ? "dotbelow" : "";
+    return attach(row(name, std::move(bases), point), placement, group, std::move(marks));
+  }
+};
 
-  newsubtable->name = "onedotup";
-  newsubtable->base = {"^behshape|^hah|^fehshape|^dal|^reh|^sad|^tah|^ain|^noon|^feh[.]"};
-  newsubtable->classes["onedotup"].mark = {"onedotup"};
-  newsubtable->classes["onedotup"].basefunction = Defaulbaseanchorfortopdots(*this, *newsubtable);
-  newsubtable->classes["onedotup"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "twodotsup";
-  newsubtable->base = {"^behshape|^fehshape|^heh|^qaf"};
-  newsubtable->classes["twodotsup"].mark = {"twodotsup"};
-  newsubtable->classes["twodotsup"].basefunction = Defaulbaseanchorfortopdots(*this, *newsubtable);
-  newsubtable->classes["twodotsup"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "three_dots";
-  newsubtable->base = {"^behshape|^seen"};
-  newsubtable->classes["three_dots"].mark = {"three_dots"};
-  newsubtable->classes["three_dots"].basefunction = Defaulbaseanchorfortopdots(*this, *newsubtable);
-  newsubtable->classes["three_dots"].markfunction = Defaultopmarkanchor(*this, *newsubtable);
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "onedotdown";
-  newsubtable->base = {"^behshape|^hah"};
-  newsubtable->classes["onedotdown"].mark = {"onedotdown"};
-  newsubtable->classes["onedotdown"].basefunction = Defaulbaseanchorforlowdots(*this, *newsubtable);
-  newsubtable->classes["onedotdown"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  newsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(newsubtable);
-  newsubtable->name = "twodotsdown";
-  newsubtable->base = {"^behshape"};
-  newsubtable->classes["twodotsdown"].mark = {"twodotsdown"};
-  newsubtable->classes["twodotsdown"].basefunction = Defaulbaseanchorforlowdots(*this, *newsubtable);
-  newsubtable->classes["twodotsdown"].markfunction = Defaullowmarkanchor(*this, *newsubtable);
-
-  return lookup;
+std::optional<Point> Madina::getAnchor(const GlyphVis& glyph, const MarkBaseSubtable& table,
+                                       std::string_view, const GlyphParameters&) const {
+  if (glyph.anchors.empty()) return std::nullopt;
+  const auto binding = intrinsicPoints_.find(&table);
+  if (binding == intrinsicPoints_.end()) return std::nullopt;
+  // Only the key is stable. The current glyph supplies its width-dependent point.
+  const auto point = glyph.anchors.find(binding->second);
+  if (point == glyph.anchors.end()) return std::nullopt;
+  return point->second.anchor;
 }
+
+Lookup* Madina::defaultmarkposition() {
+  using enum Placement;
+  Attachments marks(*this, m_layout, "defaultmarkposition", Lookup::mark2base);
+
+  // These two rows take precedence only on their specified bases.
+  marks.add(Above, "meemfinaafterkaf", {"meem.fina.afterkaf"}, {}, "sukun");
+  auto& tah = marks.row("tah", {"^tah"});
+  marks.attach(tah, Above, "fathadamma", {"fatha", "damma", "shadda", "sukun"});
+  marks.attach(tah, Above, "fathatandammatan", {"fathatan", "dammatan"});
+  marks.attach(tah, Above, "idgham", {"fathatanidgham", "dammatanidgham"});
+
+  auto& upper = marks.attach(marks.row("topmarks", {"bases"}, "vowelabove"), Above, "topmarks", classes.at("topmarks"));
+  auto& lower = marks.attach(marks.row("lowmarks", {"bases"}, "vowelbelow"), Below, "lowmarks", classes.at("lowmarks"));
+  upper.erase("smallalef");  // Unjoined small alef is outside the ordinary vowel class.
+
+  // A specialized mark must not be claimed first by a general row.
+  auto special = [&](Placement placement, const std::string& name, Attachments::Bases bases,
+                     Attachments::Marks members = {}, const std::string& className = {}) {
+    const auto& group = marks.add(placement, name, std::move(bases), std::move(members), className);
+    for (const auto& member : group) {
+      upper.erase(member);
+      lower.erase(member);
+    }
+  };
+  special(SmallLetter, "smallletters", {"bases"}, {"smallalef.joined", "smallhighwaw"});
+  special(SmallLetter, "joinedmarks", {"bases"}, {"hamzaabove.joined"}, "hamzaabove");
+  special(SmallLetter, "smallhighyeh", {"bases"});
+  special(Above, "shadda", {"bases"});
+  special(Above, "maddahabove", {"bases"});
+  special(Above, "hamzaabove", {"alef|waw|yehshape|behshape"}, {"hamzaabove", "hamzaabove.small"});
+  special(Above, "smallalefreplacement", {"alef|waw|yehshape|behshape"}, {"smallalef.replacement"});
+  special(SmallLetter, "roundedfilledhigh", {"alef[.]isol.*|meem[.]init.*"});
+  special(SmallLetter, "smallhighnoon", {"behshape[.]init.*"});
+  special(Above, "smallhighseen", {"sad[.]medi|^alef.fina|^heh.fina|^lam.fina|^noon.fina"});
+  special(Above, "hamzaabove.lamalef", {"lam.init.lamalef", "^lam.medi.laf"}, {"hamzaabove.lamalef"}, "hamzaabove");
+  special(Below, "hamzabelow", {"^alef[.]"});
+  special(Above, "wasla", {"^alef[.]"});
+  special(Below, "smalllowseen", {"^sad[.]medi"});
+  return marks.lookup;
+}
+
+Lookup* Madina::defaultwaqfmarktobase() {
+  Attachments marks(*this, m_layout, "defaultwaqfmarktobase", Lookup::mark2base);
+  marks.add(Placement::Waqf, marks.lookup->name, {"isol|fina|smallwaw|smallyeh"}, {}, "waqfmarks");
+  return marks.lookup;
+}
+
+Lookup* Madina::defaultdotmarks() {
+  using enum Placement;
+  Attachments dots(*this, m_layout, "defaultdotmarks", Lookup::mark2base);
+  dots.add(UpperDot, "onedotup", {"^behshape|^hah|^fehshape|^dal|^reh|^sad|^tah|^ain|^noon|^feh[.]"});
+  dots.add(UpperDot, "twodotsup", {"^behshape|^fehshape|^heh|^qaf"});
+  dots.add(UpperDot, "three_dots", {"^behshape|^seen"});
+  dots.add(LowerDot, "onedotdown", {"^behshape|^hah"});
+  dots.add(LowerDot, "twodotsdown", {"^behshape"});
+  return dots.lookup;
+}
+
 Lookup* Madina::defaultmkmk() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultmkmk";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
-
-  MarkBaseSubtable* subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmktop";
-  subtable->base = {"hamzaabove", "hamzaabove.small", "hamzaabove.joined", "hamzaabove.lamalef", "shadda", "smallalef", "smallalef.joined", "smallalef.replacement", "smallhighseen", "smallhighwaw", "smallhighyeh"};
-
-  subtable->classes["topmarks"].mark = {"topmarks"};
-  subtable->classes["topmarks"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmkbottom";
-  subtable->base = {"hamzabelow", "hamzaabove.joined", "smallhighyeh"};
-
-  subtable->classes["lowmarks"].mark = {"lowmarks"};
-  subtable->classes["lowmarks"].basefunction = Defaulbaseanchorforlow(*this, *subtable);
-  subtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "defaultmkmkmeemiqlab";
-  subtable->base = {"fatha", "damma", "onedotup"};
-
-  subtable->classes["meemiqlab"].mark = {"meemiqlab"};
-  subtable->classes["meemiqlab"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["meemiqlab"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "smallhighseenwaqf.qaf";
-  subtable->base = {"smallhighseen"};
-
-  subtable->classes["waqf.qaf"].mark = {"waqf.qaf"};
-  subtable->classes["waqf.qaf"].basefunction = Defaultmarkabovemark(*this, *subtable);
-  subtable->classes["waqf.qaf"].markfunction = Defaultopmarkanchor(*this, *subtable);
-
-  /*
-  m_layout->addLookup(lookup);
-
-  // hamzaabove.joined
-
-  lookup = new Lookup(m_layout);
-  lookup->name = "smallalefjoined";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->markGlyphSetIndex = m_layout->addMarkSet({ (std::uint16_t)glyphs["smallalef.joined"].charcode , (std::uint16_t)glyphs["hamzaabove.joined"].charcode });
-  lookup->flags = lookup->flags | Lookup::Flags::UseMarkFilteringSet;
-
-  subtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(subtable);
-
-  subtable->name = "smallalefjoined";
-  subtable->base = { "hamzaabove.joined" };
-
-  subtable->classes["smallalef.joined"].mark = { "smallalef.joined" };
-  //subtable->classes["smallalef.joined"].baseanchors = { { "smallalef.joined", 1 } }
-  subtable->classes["smallalef.joined"].markanchors = { { "smallalef.joined", Point(200,0) } };*/
-
-  return lookup;
+  using enum Placement;
+  Attachments marks(*this, m_layout, "defaultmkmk", Lookup::mark2mark);
+  marks.add(AboveMark, "defaultmkmktop",
+            {"hamzaabove", "hamzaabove.small", "hamzaabove.joined", "hamzaabove.lamalef", "shadda",
+             "smallalef", "smallalef.joined", "smallalef.replacement", "smallhighseen", "smallhighwaw", "smallhighyeh"},
+            {}, "topmarks");
+  marks.add(Below, "defaultmkmkbottom", {"hamzabelow", "hamzaabove.joined", "smallhighyeh"}, {}, "lowmarks");
+  marks.add(AboveMark, "defaultmkmkmeemiqlab", {"fatha", "damma", "onedotup"}, {}, "meemiqlab");
+  marks.add(AboveMark, "smallhighseenwaqf.qaf", {"smallhighseen"}, {}, "waqf.qaf");
+  return marks.lookup;
 }
+
 Lookup* Madina::defaultmarkdotmarks() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultmarkdotmarkstop";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
+  Attachments upper(*this, m_layout, "defaultmarkdotmarkstop", Lookup::mark2mark);
+  auto& table = upper.row(upper.lookup->name, {"topdotmarks"});
+  auto& marks = upper.attach(table, Placement::AboveDot, "topmarks", classes.at("topmarks"));
+  marks.erase("shadda");
+  upper.attach(table, Placement::AboveDot, "shadda", {"shadda"});
+  m_layout->addLookup(upper.lookup);
 
-  MarkBaseSubtable* topsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(topsubtable);
-
-  topsubtable->name = "defaultmarkdotmarkstop";
-  topsubtable->base = {"topdotmarks"};
-
-  auto basetopfunction = [this, topsubtable](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int width = curr.width * 0.5;
-    int height = (int)curr.height + 80;
-
-    width = width + adjust.x();
-    height = height + adjust.y();
-
-    return Point(width, height);
-  };
-
-  auto topmarksSet = classes["topmarks"];
-  topmarksSet.erase("shadda");
-
-  topsubtable->classes["topmarks"].mark = topmarksSet;
-  topsubtable->classes["topmarks"].basefunction = basetopfunction;
-  topsubtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *topsubtable);
-
-  topsubtable->classes["shadda"].mark = {"shadda"};
-  topsubtable->classes["shadda"].basefunction = basetopfunction;
-  topsubtable->classes["shadda"].markfunction = Defaultopmarkanchor(*this, *topsubtable);
-
-  m_layout->addLookup(lookup);
-
-  lookup = new Lookup(m_layout);
-  lookup->name = "defaultmarkdotmarksbottom";
-  lookup->feature = "mkmk";
-  lookup->type = Lookup::mark2mark;
-  lookup->flags = 0;
-  lookup->setGlyphSet({"downdotmarks", "lowmarks"});
-
-  MarkBaseSubtable* bottomsubtable = new MarkBaseSubtable(lookup);
-  lookup->subtables.push_back(bottomsubtable);
-
-  bottomsubtable->name = "defaultmarkdotmarksbottom";
-  bottomsubtable->base = {"downdotmarks"};
-
-  auto basedownfunction = [this, bottomsubtable](std::string glyphName, std::string className, Point adjust, GlyphParameters) -> Point {
-    GlyphVis& curr = glyphs[glyphName];
-
-    int depth = -(int)curr.depth + 50;
-    int width = curr.width * 0.5;
-
-    width = width + adjust.x();
-    depth = depth - adjust.y();
-
-    return Point(width, -depth);
-  };
-
-  bottomsubtable->classes["lowmarks"].mark = {"lowmarks"};
-  bottomsubtable->classes["lowmarks"].basefunction = basedownfunction;
-  bottomsubtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *bottomsubtable);
-
-  return lookup;
+  Attachments lower(*this, m_layout, "defaultmarkdotmarksbottom", Lookup::mark2mark);
+  lower.lookup->setGlyphSet({"downdotmarks", "lowmarks"});
+  lower.add(Placement::BelowDot, lower.lookup->name, {"downdotmarks"}, {}, "lowmarks");
+  return lower.lookup;
 }
+
 Lookup* Madina::defaultwaqfmarkabovemarkprecise() {
   Lookup* lookup = new Lookup(m_layout);
   lookup->name = "defaultwaqfmarkabovemarkprecise";

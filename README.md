@@ -23,7 +23,38 @@ uses both to identify saved adjustments.
 | Shrink, stretch and justification alternates | [justification.fea](justification.fea) |
 | Kashida selection and expansion | [kashida.fea](kashida.fea) |
 
-The native default anchor functions remain in [madina.cpp](madina.cpp).
 The experimental [generated-shrink.fea](generated-shrink.fea) stays outside
 the active feature set. Keep the included files beside the entry point when
 copying the font.
+
+## Default attachments
+
+Keep the point that belongs to a drawing in [glyphs.mp](glyphs.mp).
+Use `setMarkAnchor(dotabove,z.mark1);` for a point on a head that moves
+with the glyph transform. If the head moves **inside** the drawing, use
+the same interpolation as its outline. See `feh.isol` for linear movement
+and `qaf.isol` for a fitted point. The engine reads the point from the
+current width instance, so do not add the glyph translation again.
+
+| Intrinsic point | Default recipients |
+| --- | --- |
+| `dotabove` | One, two or three upper dots |
+| `dotbelow` | One or two lower dots |
+| `vowelabove` | The ordinary `topmarks` row |
+| `vowelbelow` | The ordinary `lowmarks` row |
+
+Define which bases and marks attach in [madina.cpp](madina.cpp). The
+`Attachments` helper pairs the base and mark calculations for each placement.
+In `defaultmarkposition`, use `special` for a mark with its own row. Its members
+leave the general rows automatically. Put limited base overrides before the
+general rows so other bases keep their fallback.
+
+An explicit lookup or class anchor still takes precedence. Only the default
+rows above use these four intrinsic points. Each such row binds the point
+name when the lookup is built. Madina releases the binding when the row
+is removed. The inspector labels a resolved intrinsic point as
+`Glyph anchor group`. A missing point uses the existing geometry calculation.
+Editor adjustments in [parameters.json](parameters.json)
+offset the result once. A contextual row that also uses `topmarks` keeps its
+own calculation. Use [marks.fea](marks.fea) and [mark-stacking.fea](mark-stacking.fea)
+for exceptions that depend on surrounding glyphs.

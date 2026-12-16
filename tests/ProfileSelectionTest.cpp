@@ -14,6 +14,7 @@
 #include "digitalkhatt/geometry/geometry.h"
 #include "digitalkhatt/project/FontProfile.h"
 #include "GlyphVis.h"
+#include "LookupPatterns.h"
 #include "MPFont.h"
 #include "madina.h"
 
@@ -182,6 +183,76 @@ static void checkFeatureJustification(const fs::path& project) {
           "The kāf and dhāl must retain their clearance above the join");
 }
 
+static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
+  auto row = [&](const char* lookupName, const char* rowName) -> MarkBaseSubtable& {
+    const auto* lookup = layout.lookups.at(layout.lookupsIndexByName.at(lookupName));
+    require(lookup->type == Lookup::mark2base, "Expected a mark-to-base lookup");
+    for (auto* subtable : lookup->subtables)
+      if (subtable->name == rowName) return static_cast<MarkBaseSubtable&>(*subtable);
+    throw std::runtime_error(std::string("Missing attachment row ") + rowName);
+  };
+  auto& dots = row("defaultdotmarks", "onedotup");
+  auto& upper = row("defaultmarkposition", "topmarks");
+  auto& lower = row("defaultmarkposition", "lowmarks");
+  const auto& vowels = upper.classes.at("topmarks").mark;
+  require(vowels.contains("fatha") && vowels.contains("sukun") && !vowels.contains("shadda") &&
+              !vowels.contains("smallalef") && !lower.classes.at("lowmarks").mark.contains("hamzabelow"),
+      "Base-specific rows allow general fallback, specialized marks bypass it");
+
+  auto checkPoint = [&](MarkBaseSubtable& table, const char* group, const char* name,
+                        const char* point, GlyphParameters params) {
+    const auto* glyph = layout.getGlyph(name, params);
+    const auto intrinsic = glyph->anchors.at({point, GlyphVis::AnchorType::MarkAnchor}).anchor;
+    auto& offsets = table.classes.at(group).baseparameters;
+    const auto saved = offsets;
+    offsets[name] = Point(17, -23);
+    require(table.getBaseAnchor(name, group, params) == intrinsic + Point(17, -23),
+        "A saved adjustment must be applied once to the current glyph's own point");
+    offsets = saved;
+  };
+  const auto neutral = dots.getBaseAnchor("feh.isol", "onedotup", {});
+  const digitalkhatt::layout::AnchorTarget target{"defaultdotmarks", "onedotup", "feh.isol"};
+  const auto description = digitalkhatt::layout::describeAnchor(layout, target, {});
+  require(description.source == "Glyph anchor group" && description.resolved == neutral,
+      "The inspector must recognize the glyph anchor and report the actual position");
+  const Point movement{13, -9};
+  require(digitalkhatt::layout::adjustmentForMove(layout, target, {.lefttatweel = 2}, movement) ==
+              description.adjustment + movement && dots.getBaseAnchor("feh.isol", "onedotup", {}) == neutral,
+      "A drag on a stretched base must yield the requested offset without changing the saved position");
+  {
+    auto* feh = layout.getGlyph("feh.isol", {});
+    const auto saved = feh->anchors;
+    const auto type = GlyphVis::AnchorType::MarkAnchor;
+    feh->anchors.at({"dotabove", type}).anchor = Point{};
+    require(dots.getBaseAnchor("feh.isol", "onedotup", {}) == description.adjustment,
+        "The binding must read an edited point at the origin");
+    feh->anchors[{"defaultdotmarks_onedotup", type}] = {Point{35, 60}, int(type)};
+    require(dots.getBaseAnchor("feh.isol", "onedotup", {}) == description.adjustment + Point{35, 60},
+        "A lookup-specific override must take precedence over an intrinsic point");
+    feh->anchors = saved;
+  }
+  const auto& limits = layout.expandableGlyphs.at("feh.isol");
+  for (double left : {limits.minLeft, limits.minLeft / 2, 0.0, limits.maxLeft / 2, limits.maxLeft}) {
+    GlyphParameters params{.lefttatweel = left};
+    checkPoint(dots, "onedotup", "feh.isol", "dotabove", params);
+    const auto dot = dots.getBaseAnchor("feh.isol", "onedotup", params);
+    require(std::abs(dot.x() - neutral.x() - nuqta * left) <= 1 && dot.y() == neutral.y(),
+        "The isolated feh dot must travel with the head throughout the width range");
+  }
+  checkPoint(row("defaultdotmarks", "twodotsup"), "twodotsup", "qaf.isol", "dotabove", {.lefttatweel = -0.75});
+  checkPoint(lower, "lowmarks", "meem.fina.basmala", "vowelbelow", {.righttatweel = 1});
+  checkPoint(upper, "topmarks", "seen.fina.expa", "vowelabove", {.lefttatweel = 1});
+
+  // Contextual rows can use the same class name without opting into the point.
+  const auto* contextual = layout.lookups.at(layout.lookupsIndexByName.at("adjusttopmarks.meemiqlab.1"));
+  require(contextual->type == Lookup::mark2base, "Expected a contextual mark-to-base lookup");
+  auto& table = static_cast<MarkBaseSubtable&>(*contextual->subtables.at(0));
+  const auto* seen = layout.getGlyph("seen.fina.expa", {});
+  require(!layout.getAnchor(*seen, table, "topmarks", {}) &&
+              !seen->conatinsAnchor("topmarks", GlyphVis::AnchorType::MarkAnchor),
+      "The default vowel point must not replace the contextual meemiqlab anchor");
+}
+
 int main(int argc, char** argv) {
   if (argc != 2) return 2;
   constexpr double narrowQafDelta = -99.8474304;
@@ -239,6 +310,9 @@ feature test {
           "The isolated heh must have a real narrower outline at its declared minimum");
       const double neutralQafWidth = liveLayout.getGlyph("qaf.isol", {})->width;
       const double nuqta = font.internalNumericVariable("nuqta");
+      checkDefaultAttachments(liveLayout, nuqta);
+      liveLayout.loadLookupFile("features.fea");
+      checkDefaultAttachments(liveLayout, nuqta);
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
       for (double left : {qafLimits.minLeft - 1, qafLimits.minLeft, narrowQafDelta / nuqta, -0.5,
                           0.5, wideQafDelta / nuqta, qafLimits.maxLeft, qafLimits.maxLeft + 1}) {

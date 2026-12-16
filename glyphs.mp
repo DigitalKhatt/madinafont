@@ -4252,7 +4252,7 @@ fill
 %%beginbody
 
 
-setMarkAnchor(defaultmarkposition_lowmarks,z.mark1);
+setMarkAnchor(vowelbelow,z.mark1);
 
 enddefchar;
 defchar(noon.isol,-1,-1,-1,-1);
@@ -4502,7 +4502,7 @@ liii0 ( (493.397,357.531), (-26.795,-5.272), (-3.766,-0.733) ) .. tension 1.3378
 
 savepicture:=1;
 % Keep the dot anchor at its neutral offset from the counter centre.
-defAnchor(defaultdotmarks_twodotsup,liii0(z.mark1,(-25.725,-14.018),(-3.771,-1.155)),MarkAnchor);
+setMarkAnchor(dotabove,liii0(z.mark1,(-25.725,-14.018),(-3.771,-1.155)));
 enddefchar;
 defchar(qaf.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.expa.max.jpg,-803.527,-801.486,1,0,0,1
@@ -4556,7 +4556,7 @@ fill
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_twodotsup,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 
 
 enddefchar;
@@ -4605,7 +4605,7 @@ z2 {left} .. tension 1.42542 and 1 ..
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_twodotsup   ,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 enddefchar;
 defchar(qaf.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.expa.max.jpg,-1297.64,-545.6,1,0,0,1
@@ -4664,7 +4664,7 @@ z2 {left} .. tension 1 and 1 ..
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_twodotsup,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 enddefchar;
 defchar(feh.isol,-1,-1,-1,-1);
 %%backgroundimage:images/feh.isol.jpg,6.323,-893.369,1,0,0,1
@@ -4711,7 +4711,8 @@ bldmvi ( (713.722,289.889), (865.15,-2.80376) ) .. tension 28.056 and 1 ..
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
+% Follow the same moving head as the top of the bowl.
+setMarkAnchor(dotabove,bldmvi(z.mark1,nuqta * (7,0)));
 
 enddefchar;
 defchar(feh.isol.expa,-1,-1,-1,-1);
@@ -4765,7 +4766,7 @@ fill
 %%backgroundimage:images/feh.expa.min.jpg,-325.64,-1129.65,1,0,0,1
 %%backgroundimage:images/feh.expa.max.jpg,-909.704,-1027.94,1,0,0,1
 
-defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 enddefchar;
 defchar(fehshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/feh.init.jpg,-770.591,-812.61,1,0,0,1
@@ -5028,7 +5029,7 @@ brdmv ( (721.985,43.2363), (0,0), (0,-37) ) .. tension 1 and 0.900327 ..
 %%endpaths
 %%beginbody
 
-defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 enddefchar;
 defchar(feh.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/feh.expa.min.jpg,-207.583,-1090.05,1,0,0,1
@@ -5097,7 +5098,7 @@ brdmvi ( (698.756,49.591), (6.57593,-4.09447) ) .. tension 1 and 1 ..
 
 %%endpaths
 %%beginbody
-defAnchor(defaultdotmarks_onedotup,z.mark1,MarkAnchor);
+setMarkAnchor(dotabove,z.mark1);
 enddefchar;
 defchar(hah.isol,1581,-1,-1,-1);
 %%backgroundimage:images/smalllowmeem.ii.jpg,42.3056,-691,1,0,0,1
@@ -6104,7 +6105,7 @@ fill
 
 rightanchor := (x3,0);
 
-setMarkAnchor(defaultmarkposition_lowmarks,z.mark1);
+setMarkAnchor(vowelbelow,z.mark1);
 
 
 enddefchar;
@@ -6272,7 +6273,7 @@ fill
 %%endpaths
 %%beginbody
 
-setMarkAnchor(defaultmarkposition_lowmarks,z.mark1);
+setMarkAnchor(vowelbelow,z.mark1);
 
 enddefchar;
 defchar(sad.init,-1,-1,-1,-1);
@@ -6324,7 +6325,7 @@ fill
 
 
 
-setMarkAnchor(defaultmarkposition_lowmarks,z.mark1);
+setMarkAnchor(vowelbelow,z.mark1);
 enddefchar;
 defchar(sad.init.beforereh,-1,-1,-1,-1);
 %%backgroundimage:images/sadreh.jpg,-1258.37,-842.165,1,0,0,1
@@ -8617,7 +8618,7 @@ tr_ := tr_ shifted (0,-140);
 z1 = points12 shifted (points2 -  points11 );
 
 
-setMarkAnchor(defaultmarkposition_lowmarks,z.mark1);
+setMarkAnchor(vowelbelow,z.mark1);
 
 enddefchar;
 defchar(sad.fina.expa,-1,-1,-1,-1);
@@ -8754,7 +8755,7 @@ rightanchor := rightanchor + points2;
 tr_ := identity shifted  (0,-ypart rightanchor );
 
 
-defAnchor(defaultmarkposition_topmarks   ,z.mark1,MarkAnchor);
+setMarkAnchor(vowelabove,z.mark1);
 
 enddefchar;
 defchar(behshape.init.bseen.basmala,-1,-1,-1,-1);

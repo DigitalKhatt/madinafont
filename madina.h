@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <unordered_map>
 #include "GlyphVis.h"
 #include "Lookup.h"
 #include "Subtable.h"
@@ -14,10 +15,14 @@ class Madina : public Automedina {
   Lookup* getLookup(std::string lookupName) override;
   PairAdjustFunc getPairAdjustFunction(std::string functionName, Subtable* subtable) override;
   CalcAnchor getanchorCalcFunctions(std::string functionName, Subtable* subtable) override;
+  std::optional<Point> getAnchor(const GlyphVis&, const MarkBaseSubtable&, std::string_view,
+                                 const GlyphParameters&) const override;
   void generateSubstEquivGlyphs() override;
   ~Madina() {}
 
  private:
+  struct Attachments;
+  std::unordered_map<const MarkBaseSubtable*, GlyphVis::AnchorKey> intrinsicPoints_;
   Profile profile_ = Profile::Justification;
   bool isForCoreText = false;
   Lookup* defaultmarkposition();
