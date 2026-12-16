@@ -349,14 +349,24 @@ void Madina::prepareAnchorResolution() {
     for (auto* sub : lookup->subtables) {
       auto& row = dynamic_cast<MarkBaseSubtable&>(*sub);
       for (auto& [group, mark] : row.classes) {
-        auto entry = offsets.find(lookup->name + "/" + row.name + "/" + group);
-        if (entry == offsets.end()) continue;
+        const auto key = lookup->name + "/" + row.name + "/" + group;
+        auto entry = offsets.find(key);
+        auto neutral = offsets.find(key + "/neutral");
+        if (entry == offsets.end() && neutral == offsets.end()) continue;
         // The generic base function can follow the join or an outline
         // landmark. Add the same translation once at every width.
-        mark.basefunction = [base = std::move(mark.basefunction), values = std::move(entry->second)]
+        mark.basefunction = [base = std::move(mark.basefunction),
+                             values = entry == offsets.end() ? Offsets{} : std::move(entry->second),
+                             corrections = neutral == offsets.end() ? Offsets{} : std::move(neutral->second)]
             (std::string name, std::string cls, Point adjust, GlyphParameters params) {
           if (auto it = values.find(name); it != values.end())
             adjust += Point(it->second[0], it->second[1]);
+          // Some legacy base functions use a different fraction of the
+          // advance at neutral than on every width instance.
+          if (!corrections.empty() && params.isDefault()) {
+            if (auto it = corrections.find(name); it != corrections.end())
+              adjust += Point(it->second[0], it->second[1]);
+          }
           return base(std::move(name), std::move(cls), adjust, params);
         };
       }

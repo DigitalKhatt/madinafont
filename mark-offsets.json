@@ -5,7 +5,7 @@
       -16
     ],
     "behshape.fina.expa": [
-      -129,
+      53,
       -22
     ],
     "behshape.init": [
@@ -365,7 +365,7 @@
       -112
     ],
     "behshape.fina.expa": [
-      -184,
+      25,
       -112
     ],
     "behshape.init": [
@@ -513,7 +513,7 @@
       -119
     ],
     "behshape.fina.expa": [
-      -172,
+      34,
       -118
     ],
     "behshape.init": [
@@ -707,6 +707,12 @@
       -151
     ]
   },
+  "defaultmarkposition/hamzaabove/hamzaabove/neutral": {
+    "behshape.fina.expa": [
+      108,
+      0
+    ]
+  },
   "defaultmarkposition/hamzabelow/hamzabelow": {
     "alef.fina": [
       20,
@@ -793,7 +799,7 @@
       -33
     ],
     "behshape.fina.expa": [
-      -125,
+      66,
       -34
     ],
     "behshape.init": [
@@ -1125,7 +1131,7 @@
       16
     ],
     "noon.fina.expa.afterbeh": [
-      -114,
+      75,
       -9
     ],
     "noon.isol": [
@@ -1315,6 +1321,16 @@
       -183
     ]
   },
+  "defaultmarkposition/maddahabove/maddahabove/neutral": {
+    "behshape.fina.expa": [
+      108,
+      0
+    ],
+    "noon.isol.expa": [
+      82,
+      0
+    ]
+  },
   "defaultmarkposition/meemfinaafterkaf/sukun": {
     "meem.fina.afterkaf": [
       86,
@@ -1349,7 +1365,7 @@
       -30
     ],
     "behshape.fina.expa": [
-      -134,
+      22,
       -37
     ],
     "behshape.init": [
@@ -1669,6 +1685,16 @@
       -61
     ]
   },
+  "defaultmarkposition/shadda/shadda/neutral": {
+    "behshape.fina.expa": [
+      108,
+      0
+    ],
+    "noon.isol.expa": [
+      82,
+      0
+    ]
+  },
   "defaultmarkposition/smallalefreplacement/smallalefreplacement": {
     "alefmaksura.isol": [
       -63,
@@ -1703,8 +1729,14 @@
       -213
     ],
     "yehshape.fina.ii.expa": [
-      -36,
+      118,
       -227
+    ]
+  },
+  "defaultmarkposition/smallalefreplacement/smallalefreplacement/neutral": {
+    "behshape.fina.expa": [
+      108,
+      0
     ]
   },
   "defaultmarkposition/smallhighnoon/smallhighnoon": {
@@ -2095,8 +2127,8 @@
       -99
     ],
     "behshape.fina.expa": [
-      -155,
-      -121
+      10,
+      -98
     ],
     "behshape.init": [
       -6,
@@ -2271,7 +2303,7 @@
       -183
     ],
     "kaf.fina.expa": [
-      22,
+      75,
       -222
     ],
     "kaf.init": [
@@ -2503,7 +2535,7 @@
       -42
     ],
     "yehshape.fina.afterbeh.expa": [
-      -28,
+      120,
       -81
     ],
     "yehshape.fina.ii": [
@@ -2517,6 +2549,16 @@
     "yehshape.isol": [
       24,
       -60
+    ]
+  },
+  "defaultmarkposition/topmarks/topmarks/neutral": {
+    "behshape.fina.expa": [
+      108,
+      0
+    ],
+    "noon.isol.expa": [
+      82,
+      0
     ]
   },
   "defaultmarkposition/wasla/wasla": {
