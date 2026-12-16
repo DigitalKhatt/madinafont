@@ -1038,7 +1038,6 @@ lookup othercalt {
 
   lookup othercalt.l1 {
     sub behshape.init by behshape.init.beforereh;
-    sub hamzaabove by hamzaabove.small;			
   } othercalt.l1;
 
   if isJustificationProfile {
@@ -1057,8 +1056,6 @@ lookup othercalt {
   } othercalt.l4;
 
   sub behshape.init'lookup othercalt.l1 twodotsdown /^reh.fina/;
-
-  #sub [alef.isol alef.fina]'lookup othercalt.l2 hamzaabove'lookup othercalt.l1 fatha /^kaf.init/;
 
   sub behshape.init'lookup othercalt.l3 onedotdown kasra alef.fina hamzabelow;
 

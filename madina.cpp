@@ -148,7 +148,6 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
       "wasla",
       "hamzaabove",
       "hamzaabove.lamalef",
-      "hamzaabove.small",
       "hamzaabove.joined",
       "hamzabelow",
       "smallhighroundedzero",

@@ -1484,10 +1484,6 @@ rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 savepicture:=1;
 endchar;
-beginchar(hamzaabove.small,-1,-1,-1,-1);
-%%beginbody
-drawcomp(hamzaabove.lamalef,identity);
-endchar;
 beginchar(hamzabelow,1621,-1,-1,-1);
 %%beginbody
 drawcomp(hamzaabove,identity);

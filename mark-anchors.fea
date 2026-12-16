@@ -33,7 +33,7 @@ lookup defaultmarkposition {
   pos base [@bases /[.](init|medi|isol|fina)[.].*added_|^space[.]added_/]
     <anchor function top.maddahabove> markClass [maddahabove] <anchor function defaultopmarkanchor> @maddahabove;
   pos base [/alef|waw|yehshape|behshape/]
-    <anchor function top.hamzaabove> markClass [hamzaabove hamzaabove.small] <anchor function defaultopmarkanchor> @hamzaabove;
+    <anchor function top.hamzaabove> markClass [hamzaabove] <anchor function defaultopmarkanchor> @hamzaabove;
   pos base [/alef|waw|yehshape|behshape/]
     <anchor function top.smallalefreplacement> markClass [smallalef.replacement] <anchor function defaultopmarkanchor> @smallalefreplacement;
   pos base [/alef[.]isol.*|meem[.]init.*/]
