@@ -1217,6 +1217,7 @@ feature kern {
 
 include(mark-anchors.fea);
 include(contextual-marks.fea);
+include(mark-neighbors.fea);
 
 include(rehwawmarks.fea);
 
@@ -1238,10 +1239,10 @@ feature mark {
   lookup rehwawlowmarks;
   lookup rehwawtopmarks;
   lookup contextdots;
+  lookup neighbordots;
 } mark;
 
 include(mkmk-anchors.fea);
-include(mark-neighbors.fea);
 
 feature mkmk {
   lookup defaultmarkdotmarkstop;
