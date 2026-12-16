@@ -3936,8 +3936,7 @@ lookup spacing.s65 {
   pos yehshape.isol space lam.init.beforedal'lookup spacing.t16;
 } spacing.s65;
 
-lookup spacing {
-  feature kern;
+lookup spacing.within {
   pos alef.fina [ain.init ain.init.finjani ain.isol behshape.init behshape.init.beforebeh behshape.init.beforehah behshape.init.beforeyeh behshape.isol dal.isol feh.isol fehshape.init hah.init hah.init.ii hah.isol heh.init heh.init.beforemeem heh.isol kaf.init.beforemeem lam.init.lamalef meem.init meem.isol noon.isol qaf.isol reh.isol sad.init sad.init.beforereh sad.isol seen.init tah.init tah.init.beforeyeh tah.isol waw.isol]'lookup spacing.s0;
   pos alef.fina.afterkaf [behshape.isol dal.isol hah.init.ii heh.init meem.isol noon.isol seen.init]'lookup spacing.t13;
   pos alef.fina.afterkaf hah.isol'lookup spacing.t0;
@@ -3966,6 +3965,9 @@ lookup spacing {
   pos alef.isol smallhighroundedzero behshape.init.beforebeh'lookup spacing.t14;
   pos sukun [ain.init ain.init.beforeyeh ain.isol behshape.init behshape.init.beforebeh behshape.init.beforenoon behshape.init.beforeseen behshape.init.beforeyeh behshape.isol dal.isol fehshape.init fehshape.init.beforeyeh hah.init hah.init.beforeyeh hah.init.ii hah.isol hamza.isol heh.init kaf.init kaf.init.ascent kaf.init.beforemeem lam.init lam.init.beforedal lam.isol meem.init meem.init.beforeyeh meem.isol noon.isol qaf.isol reh.isol sad.init.beforeyeh sad.isol seen.init seen.init.beforereh seen.isol waw.isol yehshape.isol]'lookup spacing.s17;
   pos wasla [ain.init ain.init.finjani behshape.init behshape.init.beforebeh behshape.init.beforehah behshape.init.beforenoon behshape.init.beforeseen behshape.isol dal.isol feh.isol fehshape.init hah.init hah.init.beforemeem hah.init.ii heh.init kaf.init lam.init.allah lam.init.lam_hah lam.init.lamalef meem.init reh.isol sad.init sad.init.beforereh seen.init seen.init.beforereh tah.init waw.isol]'lookup spacing.s18;
+} spacing.within;
+
+lookup spacing.across {
   pos ain.fina space alef.isol'lookup spacing.t19;
   pos alef.fina space [kaf.init.beforelam lam.init lam.init.beforebeh lam.init.lamalef]'lookup spacing.s20;
   pos alef.fina.afterkaf space kaf.init'lookup spacing.t4;
@@ -4032,4 +4034,10 @@ lookup spacing {
   pos yehshape.fina.afterbeh space [ain.init ain.init.finjani alef.isol fehshape.init.beforeyeh kaf.init kaf.init.beforelam]'lookup spacing.s63;
   pos yehshape.fina.ii space [alef.isol behshape.init behshape.init.beforebeh behshape.init.beforeseen dal.isol fehshape.init fehshape.init.beforeyeh heh.init kaf.init.beforelam lam.init.beforebeh meem.init reh.isol seen.init waw.isol]'lookup spacing.s64;
   pos yehshape.isol space [behshape.init behshape.init.beforebeh behshape.init.beforehah fehshape.init kaf.init kaf.init.beforelam lam.init lam.init.beforedal lam.init.lamalef meem.init waw.isol]'lookup spacing.s65;
+} spacing.across;
+
+lookup spacing {
+  feature kern;
+  pos [alef.fina alef.fina.afterkaf alef.fina.laf alef.fina.lamalef alef.isol dal.fina dal.fina.afterlam dal.isol damma fatha fathatan fathatanidgham kasra maddahabove roundedfilledhigh smallalef.isol smallhighroundedzero sukun wasla] [ain.init ain.init.beforeyeh ain.init.finjani ain.isol alef.isol alefmaksura.isol behshape.init behshape.init.beforebeh behshape.init.beforehah behshape.init.beforenoon behshape.init.beforereh behshape.init.beforeseen behshape.init.beforeyeh behshape.isol dal.isol feh.isol fehshape.init fehshape.init.beforeyeh hah.init hah.init.beforemeem hah.init.beforeyeh hah.init.ii hah.isol hamza.isol heh.init heh.init.beforemeem heh.isol kaf.init kaf.init.ascent kaf.init.beforelam kaf.init.beforemeem kaf.init.beforeyeh kaf.isol lam.init lam.init.allah lam.init.beforebeh lam.init.beforedal lam.init.beforelam lam.init.beforeyeh lam.init.lam_hah lam.init.lamalef lam.isol meem.init meem.init.beforeyeh meem.isol noon.isol qaf.isol reh.isol sad.init sad.init.beforereh sad.init.beforeyeh sad.isol seen.init seen.init.beforereh seen.isol tah.init tah.init.beforeyeh tah.isol waw.isol yehshape.isol]'lookup spacing.within;
+  pos space [/^endofaya/ ain.init ain.init.finjani alef.isol behshape.init behshape.init.beforebeh behshape.init.beforehah behshape.init.beforehahyeh behshape.init.beforeseen behshape.init.beforeyeh dal.isol fehshape.init fehshape.init.allah fehshape.init.beforeyeh hah.init hah.init.beforemeem hah.init.ii hamza.isol heh.init heh.init.beforemeem heh.init.beforeyeh kaf.init kaf.init.beforelam kaf.init.beforemeem kaf.init.beforeyeh lam.init lam.init.allah lam.init.beforebeh lam.init.beforedal lam.init.beforehahyeh lam.init.beforelam lam.init.beforeyeh lam.init.lam_hah lam.init.lamalef meem.init meem.init.beforehah noon.isol qaf.isol reh.isol sad.init sad.init.beforereh sad.isol seen.init seen.init.beforereh seen.init.beforeyeh tah.init waw.isol]'lookup spacing.across;
 } spacing;

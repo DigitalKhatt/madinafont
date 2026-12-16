@@ -49,58 +49,88 @@ lookup contextbases {
   pos alef.isol'lookup contextmarks.t0 hamzaabove damma [behshape.init.beforeseen hah.init meem.init reh.isol];
 } contextbases;
 
-lookup contextdots {
-  feature mark;
-  pos hah.init fatha qaf.fina twodotsup'lookup contextmarks.t0 shadda dammatanidgham waqf.sad space waw.isol;
+lookup contextdots.by.onedotdown {
   pos waw.fina fatha smallalef.isol behshape.init onedotdown'lookup contextmarks.t1 kasra;
   pos fatha reh.fina fatha alef.isol behshape.init onedotdown'lookup contextmarks.t1;
   pos shadda fatha waw.isol sukun hah.isol onedotdown'lookup contextmarks.t0;
   pos alef.isol behshape.init onedotdown'lookup contextmarks.t1 kasra [behshape.medi.beforeseen kaf.fina];
   pos hah.fina onedotdown'lookup contextmarks.t2 shadda [kasra kasratan];
   pos hah.isol onedotdown'lookup contextmarks.t3 kasra smalllowmeem;
-  pos heh.fina.afterlam twodotsup'lookup contextmarks.t1 dammatanidgham waqf.sad;
   pos [alef.isol fatha kasra smallalef.isol waw.isol] hah.isol onedotdown'lookup contextmarks.t0 kasra;
   pos hah.fina onedotdown'lookup contextmarks.t2 [kasra kasratan kasratanidgham];
   pos hah.isol onedotdown'lookup contextmarks.t0 [kasratan kasratanidgham];
   pos alef.fina.afterkaf hah.isol onedotdown'lookup contextmarks.t0;
+} contextdots.by.onedotdown;
+
+lookup contextdots.by.twodotsup {
+  pos hah.init fatha qaf.fina twodotsup'lookup contextmarks.t0 shadda dammatanidgham waqf.sad space waw.isol;
+  pos heh.fina.afterlam twodotsup'lookup contextmarks.t1 dammatanidgham waqf.sad;
+} contextdots.by.twodotsup;
+
+lookup contextdots {
+  feature mark;
+  pos [behshape.init hah.fina hah.isol] onedotdown'lookup contextdots.by.onedotdown;
+  pos [heh.fina.afterlam qaf.fina] twodotsup'lookup contextdots.by.twodotsup;
 } contextdots;
 
-lookup contextparents {
-  feature mkmk;
+lookup contextparents.by.damma {
+  pos hah.isol damma'lookup contextmarks.t6 meemiqlab;
+  pos tah.fina damma'lookup contextmarks.t13 meemiqlab;
+  pos reh.fina damma'lookup contextmarks.t7 meemiqlab;
+  pos reh.fina.afterbehshape damma'lookup contextmarks.t8 meemiqlab;
+  pos tah.fina onedotup damma'lookup contextmarks.t0;
+} contextparents.by.damma;
+
+lookup contextparents.by.fatha {
+  pos hah.medi.ii fatha'lookup contextmarks.t10 meemiqlab;
+  pos heh.medi fatha'lookup contextmarks.t11 meemiqlab;
+  pos lam.init.lamalef fatha'lookup contextmarks.t13 meemiqlab;
+  pos reh.fina fatha'lookup contextmarks.t7 meemiqlab;
+  pos reh.fina.afterbehshape fatha'lookup contextmarks.t8 meemiqlab;
+  pos reh.fina.afterseen fatha'lookup contextmarks.t14 meemiqlab;
+  pos reh.isol fatha'lookup contextmarks.t15 meemiqlab;
+  pos waw.isol fatha'lookup contextmarks.t18 meemiqlab;
+} contextparents.by.fatha;
+
+lookup contextparents.by.hamzabelow {
+  pos behshape.init hamzabelow'lookup contextmarks.t0;
+  pos behshape.init.beforenoon hamzabelow'lookup contextmarks.t1;
+} contextparents.by.hamzabelow;
+
+lookup contextparents.by.shadda {
   pos twodotsup shadda'lookup contextmarks.t8 dammatanidgham waqf.sad space waw.isol fatha lam.init.lamalef;
   pos twodotsup fatha lam.medi shadda'lookup contextmarks.t9 damma behshape.fina onedotdown fatha;
   pos shadda fatha kaf.init.ascent shadda'lookup contextmarks.t7 fatha reh.fina fatha;
   pos behshape.medi.afterlam twodotsup shadda'lookup contextmarks.t3 fatha smallalef.joined maddahabove;
   pos alef.isol hamzaabove fatha lam.init shadda'lookup contextmarks.t5;
-  pos kaf.init.beforeyeh shadda fatha yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6;
-  pos alef.isol hamzaabove'lookup contextmarks.t0 damma [behshape.init.beforeseen hah.init meem.init reh.isol];
   pos lam.init shadda'lookup contextmarks.t5 fatha qaf.fina;
-  pos yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6 space lam.init.beforebeh;
   pos hamzaabove fatha lam.init.lamalef shadda'lookup contextmarks.t5;
   pos kaf.init.beforeyeh damma yehshape.fina.ii shadda'lookup contextmarks.t6;
-  pos [kaf.init.beforeyeh kaf.medi.beforeyeh] fatha yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6;
   pos kaf.medi.beforeyeh [fatha kasra] yehshape.fina.ii shadda'lookup contextmarks.t6;
-  pos hah.isol damma'lookup contextmarks.t6 meemiqlab;
-  pos hah.medi.ii fatha'lookup contextmarks.t10 meemiqlab;
-  pos heh.medi fatha'lookup contextmarks.t11 meemiqlab;
-  pos lam.init.lamalef fatha'lookup contextmarks.t13 meemiqlab;
-  pos tah.fina damma'lookup contextmarks.t13 meemiqlab;
-  pos maddahabove hamzaabove.joined'lookup contextmarks.t0 kasra;
-  pos reh.fina [damma fatha]'lookup contextmarks.t7 meemiqlab;
-  pos reh.fina.afterbehshape [damma fatha]'lookup contextmarks.t8 meemiqlab;
-  pos reh.fina.afterseen fatha'lookup contextmarks.t14 meemiqlab;
-  pos reh.isol fatha'lookup contextmarks.t15 meemiqlab;
-  pos waw.isol fatha'lookup contextmarks.t18 meemiqlab;
-  pos tah.fina onedotup [damma shadda]'lookup contextmarks.t0;
+  pos tah.fina onedotup shadda'lookup contextmarks.t0;
   pos tah.init onedotup shadda'lookup contextmarks.t1;
   pos tah.medi onedotup shadda'lookup contextmarks.t2;
   pos tah.medi.beforeyeh onedotup shadda'lookup contextmarks.t4;
-  pos behshape.init hamzabelow'lookup contextmarks.t0;
-  pos behshape.init.beforenoon hamzabelow'lookup contextmarks.t1;
+} contextparents.by.shadda;
+
+lookup contextparents.by.smallalef.replacement {
+  pos kaf.init.beforeyeh shadda fatha yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6;
+  pos yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6 space lam.init.beforebeh;
+  pos [kaf.init.beforeyeh kaf.medi.beforeyeh] fatha yehshape.fina.ii smallalef.replacement'lookup contextmarks.t6;
+} contextparents.by.smallalef.replacement;
+
+lookup contextparents {
+  feature mkmk;
+  pos [hah.isol onedotup reh.fina reh.fina.afterbehshape tah.fina] damma'lookup contextparents.by.damma;
+  pos [hah.medi.ii heh.medi lam.init.lamalef reh.fina reh.fina.afterbehshape reh.fina.afterseen reh.isol waw.isol] fatha'lookup contextparents.by.fatha;
+  pos alef.isol hamzaabove'lookup contextmarks.t0 damma [behshape.init.beforeseen hah.init meem.init reh.isol];
+  pos maddahabove hamzaabove.joined'lookup contextmarks.t0 kasra;
+  pos [behshape.init behshape.init.beforenoon] hamzabelow'lookup contextparents.by.hamzabelow;
+  pos [kaf.init.ascent lam.init lam.init.lamalef lam.medi onedotup twodotsup yehshape.fina.ii] shadda'lookup contextparents.by.shadda;
+  pos yehshape.fina.ii smallalef.replacement'lookup contextparents.by.smallalef.replacement;
 } contextparents;
 
-lookup contextchildren {
-  feature mkmk;
+lookup contextchildren.by.kasra {
   pos twodotsup kasra'lookup contextmarks.t8 smalllowmeem waqf.jeem space behshape.init;
   pos reh.fina fatha heh.isol twodotsup kasra'lookup contextmarks.t8 smalllowmeem;
   pos fatha alef.isol hamzaabove fatha reh.isol kasra'lookup contextmarks.t3;
@@ -134,51 +164,115 @@ lookup contextchildren {
   pos hah.fina onedotdown kasra'lookup contextmarks.t0;
   pos smallalef.isol waw.isol kasra'lookup contextmarks.t11;
   pos smallhighyeh shadda kasra'lookup contextmarks.t12;
+} contextchildren.by.kasra;
+
+lookup contextchildren {
+  feature mkmk;
+  pos [hah.fina lam.init.beforedal onedotdown onedotup reh.fina reh.fina.afterbehshape reh.isol shadda twodotsup waw.isol] kasra'lookup contextchildren.by.kasra;
 } contextchildren;
 
-lookup contextmarks {
-  feature mkmk;
+lookup contextmarks.by.damma {
   pos shadda damma'lookup contextmarks.t12 behshape.fina onedotdown fatha space waw.isol;
-  pos shadda dammatanidgham'lookup contextmarks.t4 waqf.sad space waw.isol fatha lam.init.lamalef;
-  pos twodotsup kasratan'lookup contextmarks.t2 waqf.sad space alef.isol hamzabelow;
-  pos twodotsup kasra smalllowmeem'lookup contextmarks.t1 waqf.jeem space behshape.init;
-  pos behshape.init onedotup shadda fatha alef.fina maddahabove'lookup contextmarks.t0;
-  pos behshape.medi.afterlam twodotsup shadda fatha smallalef.joined maddahabove'lookup contextmarks.t1;
-  pos reh.fina fatha heh.isol twodotsup kasra smalllowmeem'lookup contextmarks.t1;
   pos hamzaabove damma'lookup contextmarks.t9 waw.isol smallhighroundedzero reh.isol;
+  pos alef.isol hamzaabove damma'lookup contextmarks.t5 [hah.init meem.init reh.isol];
+  pos hamzaabove damma lam.init damma'lookup contextmarks.t10;
+  pos hamzaabove damma'lookup contextmarks.t5 behshape.init.beforeseen;
+  pos tah.init onedotup damma'lookup contextmarks.t1;
+  pos tah.isol onedotup damma'lookup contextmarks.t3;
+  pos tah.medi onedotup damma'lookup contextmarks.t2;
+  pos tah.medi.beforeyeh onedotup damma'lookup contextmarks.t4;
+  pos kaf.init.beforemeem damma'lookup contextmarks.t11;
+} contextmarks.by.damma;
+
+lookup contextmarks.by.dammatan {
+  pos tah.fina onedotup dammatan'lookup contextmarks.t0;
+  pos tah.isol onedotup dammatan'lookup contextmarks.t3;
+} contextmarks.by.dammatan;
+
+lookup contextmarks.by.dammatanidgham {
+  pos shadda dammatanidgham'lookup contextmarks.t4 waqf.sad space waw.isol fatha lam.init.lamalef;
+  pos heh.fina.afterlam twodotsup dammatanidgham'lookup contextmarks.t2 waqf.sad;
+  pos fatha lam.fina shadda dammatanidgham'lookup contextmarks.t1;
+  pos kaf.medi.beforeyeh fatha yehshape.fina.ii dammatanidgham'lookup contextmarks.t6;
+  pos tah.fina onedotup dammatanidgham'lookup contextmarks.t0;
+  pos tah.isol onedotup dammatanidgham'lookup contextmarks.t3;
+} contextmarks.by.dammatanidgham;
+
+lookup contextmarks.by.fatha {
   pos lam.init.beforedal fatha'lookup contextmarks.t12 dal.fina.afterlam onedotup damma;
   pos shadda fatha'lookup contextmarks.t16 heh.fina.afterlam twodotsup dammatan;
   pos alef.isol hamzaabove fatha'lookup contextmarks.t9 [lam.init lam.init.beforedal] fatha;
   pos alef.isol hamzaabove fatha'lookup contextmarks.t9 lam.init [shadda sukun];
   pos fatha alef.isol hamzaabove fatha'lookup contextmarks.t9 lam.init;
-  pos alef.isol hamzaabove [damma fatha] lam.init sukun'lookup contextmarks.t5;
   pos alef.isol hamzaabove fatha [lam.init lam.init.beforedal] fatha'lookup contextmarks.t5;
   pos hamzaabove fatha'lookup contextmarks.t9 lam.init.beforebeh fatha;
-  pos alef.isol hamzaabove damma'lookup contextmarks.t5 [hah.init meem.init reh.isol];
-  pos fehshape.init onedotup [fatha sukun]'lookup contextmarks.t6 kaf.medi.beforelam;
-  pos heh.fina.afterlam twodotsup dammatanidgham'lookup contextmarks.t2 waqf.sad;
-  pos fatha lam.fina shadda dammatanidgham'lookup contextmarks.t1;
-  pos hamzaabove damma lam.init damma'lookup contextmarks.t10;
+  pos fehshape.init onedotup fatha'lookup contextmarks.t6 kaf.medi.beforelam;
   pos hamzaabove fatha [lam.init.beforebeh lam.init.lamalef] fatha'lookup contextmarks.t5;
-  pos kaf.init.beforeyeh kasra yehshape.fina.ii maddahabove'lookup contextmarks.t2;
-  pos kaf.medi fatha hamzaabove.joined fathatanidgham'lookup contextmarks.t0;
-  pos kaf.medi.beforeyeh fatha yehshape.fina.ii dammatanidgham'lookup contextmarks.t6;
-  pos kaf.medi.beforeyeh kasra yehshape.fina.ii maddahabove'lookup contextmarks.t6;
-  pos hamzaabove damma'lookup contextmarks.t5 behshape.init.beforeseen;
   pos lam.init fatha'lookup contextmarks.t5 dal.fina;
-  pos lam.init sukun'lookup contextmarks.t5 qaf.fina;
   pos hamzaabove fatha'lookup contextmarks.t9 [lam.init.lam_hah lam.init.lamalef];
-  pos lam.init [fatha sukun]'lookup contextmarks.t6 kaf.medi.beforelam;
-  pos fatha lam.init.lam_hah sukun'lookup contextmarks.t5;
-  pos hah.fina kasra smalllowmeem'lookup contextmarks.t0;
+  pos lam.init fatha'lookup contextmarks.t6 kaf.medi.beforelam;
+  pos tah.fina onedotup fatha'lookup contextmarks.t0;
+  pos tah.init onedotup fatha'lookup contextmarks.t1;
+  pos tah.init.beforeyeh onedotup fatha'lookup contextmarks.t17;
+  pos tah.isol onedotup fatha'lookup contextmarks.t3;
+  pos tah.medi onedotup fatha'lookup contextmarks.t2;
+  pos tah.medi.beforeyeh onedotup fatha'lookup contextmarks.t4;
+} contextmarks.by.fatha;
+
+lookup contextmarks.by.fathatan {
+  pos tah.init onedotup fathatan'lookup contextmarks.t1;
+  pos tah.medi onedotup fathatan'lookup contextmarks.t2;
+} contextmarks.by.fathatan;
+
+lookup contextmarks.by.fathatanidgham {
+  pos kaf.medi fatha hamzaabove.joined fathatanidgham'lookup contextmarks.t0;
+  pos tah.init onedotup fathatanidgham'lookup contextmarks.t1;
+  pos tah.medi onedotup fathatanidgham'lookup contextmarks.t2;
+} contextmarks.by.fathatanidgham;
+
+lookup contextmarks.by.kasratan {
+  pos twodotsup kasratan'lookup contextmarks.t2 waqf.sad space alef.isol hamzabelow;
   pos hah.fina onedotdown kasratan'lookup contextmarks.t0;
   pos onedotdown shadda kasratan'lookup contextmarks.t0;
-  pos tah.fina onedotup [dammatan dammatanidgham fatha sukun]'lookup contextmarks.t0;
-  pos hah.isol onedotdown [kasratan kasratanidgham]'lookup contextmarks.t1;
-  pos tah.init onedotup [damma fatha fathatan fathatanidgham sukun]'lookup contextmarks.t1;
-  pos tah.init.beforeyeh onedotup fatha'lookup contextmarks.t17;
-  pos tah.isol onedotup [damma dammatan dammatanidgham fatha]'lookup contextmarks.t3;
-  pos tah.medi onedotup [damma fatha fathatan fathatanidgham sukun]'lookup contextmarks.t2;
-  pos tah.medi.beforeyeh onedotup [damma fatha sukun]'lookup contextmarks.t4;
-  pos kaf.init.beforemeem damma'lookup contextmarks.t11;
+  pos hah.isol onedotdown kasratan'lookup contextmarks.t1;
+} contextmarks.by.kasratan;
+
+lookup contextmarks.by.maddahabove {
+  pos behshape.init onedotup shadda fatha alef.fina maddahabove'lookup contextmarks.t0;
+  pos behshape.medi.afterlam twodotsup shadda fatha smallalef.joined maddahabove'lookup contextmarks.t1;
+  pos kaf.init.beforeyeh kasra yehshape.fina.ii maddahabove'lookup contextmarks.t2;
+  pos kaf.medi.beforeyeh kasra yehshape.fina.ii maddahabove'lookup contextmarks.t6;
+} contextmarks.by.maddahabove;
+
+lookup contextmarks.by.smalllowmeem {
+  pos twodotsup kasra smalllowmeem'lookup contextmarks.t1 waqf.jeem space behshape.init;
+  pos reh.fina fatha heh.isol twodotsup kasra smalllowmeem'lookup contextmarks.t1;
+  pos hah.fina kasra smalllowmeem'lookup contextmarks.t0;
+} contextmarks.by.smalllowmeem;
+
+lookup contextmarks.by.sukun {
+  pos alef.isol hamzaabove [damma fatha] lam.init sukun'lookup contextmarks.t5;
+  pos fehshape.init onedotup sukun'lookup contextmarks.t6 kaf.medi.beforelam;
+  pos lam.init sukun'lookup contextmarks.t5 qaf.fina;
+  pos lam.init sukun'lookup contextmarks.t6 kaf.medi.beforelam;
+  pos fatha lam.init.lam_hah sukun'lookup contextmarks.t5;
+  pos tah.fina onedotup sukun'lookup contextmarks.t0;
+  pos tah.init onedotup sukun'lookup contextmarks.t1;
+  pos tah.medi onedotup sukun'lookup contextmarks.t2;
+  pos tah.medi.beforeyeh onedotup sukun'lookup contextmarks.t4;
+} contextmarks.by.sukun;
+
+lookup contextmarks {
+  feature mkmk;
+  pos [hamzaabove kaf.init.beforemeem lam.init onedotup shadda] damma'lookup contextmarks.by.damma;
+  pos onedotup dammatan'lookup contextmarks.by.dammatan;
+  pos [onedotup shadda twodotsup yehshape.fina.ii] dammatanidgham'lookup contextmarks.by.dammatanidgham;
+  pos [hamzaabove lam.init lam.init.beforebeh lam.init.beforedal lam.init.lamalef onedotup shadda] fatha'lookup contextmarks.by.fatha;
+  pos onedotup fathatan'lookup contextmarks.by.fathatan;
+  pos [hamzaabove.joined onedotup] fathatanidgham'lookup contextmarks.by.fathatanidgham;
+  pos [onedotdown shadda twodotsup] kasratan'lookup contextmarks.by.kasratan;
+  pos hah.isol onedotdown kasratanidgham'lookup contextmarks.t1;
+  pos [alef.fina smallalef.joined yehshape.fina.ii] maddahabove'lookup contextmarks.by.maddahabove;
+  pos kasra smalllowmeem'lookup contextmarks.by.smalllowmeem;
+  pos [lam.init lam.init.lam_hah onedotup] sukun'lookup contextmarks.by.sukun;
 } contextmarks;
