@@ -1,0 +1,501 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup shr1.ligatures {
+
+  feature shr1;
+
+  lookupflag IgnoreMarks;
+
+  lookup shr1.ligatures.l1 {
+    sub fehshape.init by fehshape.init.beforehah;
+    sub hah.medi by hah.medi.afterfeh;
+  } shr1.ligatures.l1;
+
+  sub  fehshape.init'lookup shr1.ligatures.l1  hah.medi'lookup shr1.ligatures.l1 ;
+
+} shr1.ligatures;
+
+feature shr1 {
+  lookup shrr.alefcursive {
+
+    feature shrr;
+
+    lookupflag RightToLeft IgnoreMarks;
+
+    pos cursive [alef.fina alef.isol] <anchor 0 0> <anchor 0 0> ;
+    pos cursive [meem.init qaf.isol dal.isol behshape.init.beforehah /lam.init/ /behshape.isol/] <anchor 0 0 > <anchor NULL>;
+
+  } shrr.alefcursive;
+
+  #lookup shr1.kern {
+
+  #  feature shr1;
+
+  #  lookupflag IgnoreMarks;
+
+  #  pos [alef.fina alef.isol]  @bases'<0 0 -50 0>;
+
+  #  pos /dal.fina/ kaf.init'<0 0 -150 0>;
+
+  #} shr1.kern;
+
+  lookup shr1.dalcursive {
+
+    feature shr1;
+
+    lookupflag RightToLeft IgnoreMarks;
+
+    pos cursive /dal.fina/ <anchor NULL> <anchor 0 0> ;
+    pos cursive [/behshape.init.beforenoon/] <anchor 0 0 > <anchor NULL>;
+
+  } shr1.dalcursive;
+
+  lookup shr1.cursive {
+
+    feature shr1;
+
+    #lookupflag IgnoreMarks;
+
+    lookup shr1.cursive.l1 {
+
+      lookupflag RightToLeft IgnoreMarks;
+
+      pos cursive reh.fina <anchor NULL> <anchor 0 0> ;
+      pos cursive waw.isol <anchor 0 0 > <anchor NULL>;
+
+    } shr1.cursive.l1;
+
+    lookup shr1.cursive.l2 {
+
+      lookupflag RightToLeft IgnoreMarks;
+
+      pos cursive waw.isol <anchor NULL> <anchor 0 0> ;
+      pos cursive heh.init <anchor 0 0 > <anchor NULL>;
+
+    } shr1.cursive.l2;
+
+    pos reh.fina'lookup shr1.cursive.l1 damma' waw.isol'lookup shr1.cursive.l1;
+    pos waw.isol'lookup shr1.cursive.l2 fatha' heh.init'lookup shr1.cursive.l2 damma';
+
+  } shr1.cursive;
+
+  lookup shr1.kaf {
+
+    feature shr1;
+
+    lookupflag IgnoreMarks;
+
+    lookup kern.shrink.kaf { pos /kaf.init/ <0 0 -150 0>; } kern.shrink.kaf;
+
+    pos [/noon.fina/ feh.fina] space /kaf.init/'lookup kern.shrink.kaf;
+
+  } shr1.kaf;
+
+} shr1;
+
+feature shr2 {
+  lookup expa.shrink;
+
+  # lookup expa.shrink2;
+
+  lookup expa.shrinkspace.1 {
+    sub callback space by space expfactors 0 -0.75 0 0;
+  } expa.shrinkspace.1;
+
+  lookup expa.shrinkspace {
+
+    feature shr2;
+
+    sub alef.isol' [smallhighroundedzero maddahabove]' space' alef.isol' [wasla hamzaabove]';
+
+    sub space'lookup expa.shrinkspace.1;
+
+  } expa.shrinkspace;
+} shr2;
+
+feature jalt {
+  lookup jalt.alternate {
+
+    feature jalt;
+
+    lookupflag IgnoreMarks;
+
+    sub  behshape.isol by behshape.isol.expa;
+    sub  behshape.fina by behshape.fina.expa;
+    sub  kaf.fina by kaf.fina.expa;
+    sub  kaf.fina.afterlam by kaf.fina.afterlam.expa;
+    sub  noon.isol by noon.isol.expa;
+    sub  noon.fina by noon.fina.expa;
+    sub  noon.fina.afterbeh by noon.fina.expa.afterbeh;
+    sub  alefmaksura.isol by alefmaksura.isol.expa;
+    sub  yehshape.isol by yehshape.isol.expa;
+    sub  yehshape.fina.afterbeh by yehshape.fina.afterbeh.expa;
+    sub  yehshape.fina.ii by yehshape.fina.ii.expa;
+    sub  yehshape.fina by yehshape.fina.expa;
+    sub  sad.isol by sad.isol.expa;
+    sub  sad.fina by sad.fina.expa;
+    sub  seen.isol by seen.isol.expa;
+    sub  seen.fina by seen.fina.expa;
+    sub  feh.isol by feh.isol.expa;
+    sub  feh.fina by feh.fina.expa;
+    sub  qaf.isol by qaf.isol.expa;
+    sub  qaf.fina by qaf.fina.expa;
+    sub  kaf.init by kaf.init.ii;
+    sub  kaf.medi by kaf.medi.ii;
+
+  } jalt.alternate;
+} jalt;
+
+lookup justification {
+
+  feature rclt;
+
+  lookup expa.stretchspace {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    sub callback space by space expfactors 0 0.5 0 0;
+
+  } expa.stretchspace;
+
+  lookup expa.basmala {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.basmala.1 {
+      sub callback seen.medi.basmala  expfactors 0 20 0 0;
+      sub callback behshape.medi.basmala expfactors 0 13 0 0;
+      sub callback meem.fina.basmala expfactors 0 0 0 9;
+    } expa.basmala.1;
+
+    lookup expa.basmala.2 {
+      sub callback meem.fina.basmala expfactors 0 0 0 12;
+    } expa.basmala.2;
+
+    sub behshape.medi.basmala'lookup expa.basmala.1 meem.fina.basmala'lookup expa.basmala.2;
+
+    sub seen.medi.basmala'lookup expa.basmala.1 meem.fina.basmala'lookup expa.basmala.1;
+
+  } expa.basmala ;
+
+  lookup expa.kafalternate.prio1 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.kafalternate.prio1.1 {
+      sub callback kaf.init.beforelam by kaf.init.ii startlig expfactors 0 0 0 0;
+      sub callback kaf.medi.beforelam by kaf.medi.ii startlig expfactors 0 0 0 0;
+      sub callback lam.fina.afterkaf by lam.fina endlig expfactors 0 0 0 0;
+      sub callback lam.medi.afterkaf by lam.medi endlig expfactors 0 0 0 0;
+      sub callback alef.fina.afterkaf by alef.fina endlig expfactors 0 0 0 0;
+      sub callback kaf.init by kaf.init.ii expfactors 0 0 0 0;
+      sub callback kaf.medi by kaf.medi.ii expfactors 0 0 0 0;
+    } expa.kafalternate.prio1.1;
+
+    sub [kaf.init.beforelam kaf.medi.beforelam]'lookup expa.kafalternate.prio1.1 [lam.fina.afterkaf alef.fina.afterkaf lam.medi.afterkaf]'lookup expa.kafalternate.prio1.1;
+    sub [kaf.init  kaf.medi ]'lookup expa.kafalternate.prio1.1;
+
+  } expa.kafalternate.prio1;
+
+  lookup expa.kafalternate.prio2 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.kafalternate.prio2.1 {
+      sub callback kaf.medi.beforemeem by kaf.medi.ii startlig expfactors 0 0 0 0;
+      sub callback meem.fina.afterkaf by meem.fina endlig expfactors 0 0 0 0;
+    } expa.kafalternate.prio2.1;
+
+    sub [kaf.medi.beforemeem]'lookup expa.kafalternate.prio2.1 [meem.fina.afterkaf]'lookup expa.kafalternate.prio2.1;
+
+  } expa.kafalternate.prio2;
+
+  lookup expa.kaf.fina.alternate {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    sub callback kaf.fina by kaf.fina.expa expfactors 0 1 0 0;
+    sub callback kaf.fina.afterlam by kaf.fina.afterlam.expa expfactors 0 1 0 0;
+
+  } expa.kaf.fina.alternate;
+
+  lookup expa.ligadecomp.prio1 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.ligadecomp.prio1.1 {
+      sub callback heh.init.beforemeem by heh.init startlig expfactors 1 0 0 0;
+      sub callback meem.fina.afterheh by meem.fina endlig expfactors 0 0 0.5 0;
+    } expa.ligadecomp.prio1.1;
+
+    sub heh.init.beforemeem'lookup expa.ligadecomp.prio1.1 meem.fina.afterheh'lookup expa.ligadecomp.prio1.1;
+
+  } expa.ligadecomp.prio1;
+
+  lookup expa.ligadecomp.prio2 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.ligadecomp.prio2.1 {
+      sub callback behshape.init.beforehah by behshape.init startlig expfactors 0 0 0 0;
+      sub callback hah.medi.afterbeh by hah.medi endlig expfactors 0 0 0 0;
+      sub callback lam.init.lam_hah by lam.init startlig expfactors -0.5 0 0 0;
+      sub callback hah.medi.lam_hah by hah.medi endlig expfactors 0 0 -0.5 0;
+      sub callback heh.init.beforemeem by heh.init startlig expfactors 0 0 0 0;
+      sub callback meem.fina.afterheh by meem.fina endlig expfactors 0 0 0 0;
+      sub callback hah.init.ii by hah.init startlig expfactors 1 1 0 0;
+      sub callback hah.medi.ii by hah.medi startlig expfactors 1 1 0 0;
+      sub callback alef.fina endlig expfactors 0 0 0.5 0.5;
+      sub callback dal.fina endlig expfactors 0 0 0.5 0.5;
+      sub callback lam.medi endlig expfactors 0 0 0.5 0.5;
+      sub callback lam.fina endlig expfactors 0 0 0.5 0.5;
+      sub callback heh.fina endlig expfactors 0 0 0.5 0.5;
+      sub callback behshape.medi.beforenoon endlig expfactors 0 0 0.5 0.5;
+      sub callback behshape.medi.beforereh endlig expfactors 0 0 0.5 0.5;
+      sub callback seen.init.beforereh by seen.init startlig expfactors 1 0 0 0;
+      sub callback reh.fina.afterseen by reh.fina endlig expfactors 0 0 1 0;
+      sub callback hah.init.beforemeem by hah.init startlig expfactors 0.5 0 0 0;
+      sub callback meem.medi.afterhah by meem.medi endlig expfactors 0 0 0.5 0;
+    } expa.ligadecomp.prio2.1;
+
+    sub behshape.init.beforehah'lookup expa.ligadecomp.prio2.1 hah.medi.afterbeh'lookup expa.ligadecomp.prio2.1;
+    sub lam.init.lam_hah'lookup expa.ligadecomp.prio2.1 hah.medi.lam_hah'lookup expa.ligadecomp.prio2.1;
+    sub heh.init.beforemeem'lookup expa.ligadecomp.prio2.1 meem.fina.afterheh'lookup expa.ligadecomp.prio2.1;
+    sub [hah.init.ii hah.medi.ii]'lookup expa.ligadecomp.prio2.1 [dal.fina alef.fina lam.medi lam.fina heh.fina behshape.medi.beforenoon behshape.medi.beforereh]'lookup expa.ligadecomp.prio2.1;
+    sub seen.init.beforereh'lookup expa.ligadecomp.prio2.1 reh.fina.afterseen'lookup expa.ligadecomp.prio2.1;
+    sub hah.init.beforemeem'lookup expa.ligadecomp.prio2.1 meem.medi.afterhah'lookup expa.ligadecomp.prio2.1;
+
+  } expa.ligadecomp.prio2 ;
+
+  lookup expa.ligadecomp.prio3 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.ligadecomp.prio3.1 {
+      sub callback ain.init.finjani by ain.init startlig expfactors 0.5 0 0 0;
+      sub callback @finaexpa3 endlig expfactors 0 0 0 0;
+      sub callback @mediexparight3 endlig expfactors 0 0 0 0;
+    } expa.ligadecomp.prio3.1;
+
+    sub ain.init.finjani'lookup expa.ligadecomp.prio3.1  [@finaexpa3 @mediexparight3]'lookup expa.ligadecomp.prio3.1;
+
+  } expa.ligadecomp.prio3;
+
+  lookup expa.fina_ascenders.prio2 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.fina_ascenders.prio2.1 {
+      sub callback behshape.medi.expa startlig expfactors 0 5 0 0 1;
+      sub callback alef.fina by alef.fina endlig expfactors 0 0 0 2.5 1;
+      sub callback heh.fina endlig expfactors 0 0 0 2.5 1;
+    } expa.fina_ascenders.prio2.1;
+
+    sub [behshape.medi.expa]'lookup expa.fina_ascenders.prio2.1 [alef.fina heh.fina]'lookup expa.fina_ascenders.prio2.1;
+
+  } expa.fina_ascenders.prio2;
+
+  lookup expa.alternates.prio1 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.alternates.prio1.1 {
+      sub callback kaf.fina by kaf.fina.expa expfactors 0 1 0 0;
+      sub callback kaf.fina.expa expfactors 0 1 0 0;
+      sub callback kaf.fina.afterlam by kaf.fina.afterlam.expa expfactors 0 1 0 0;
+      sub callback kaf.fina.afterlam.expa expfactors 0 1 0 0;
+      sub callback noon.isol by noon.isol.expa expfactors 0 1 0 0;
+      sub callback noon.fina by noon.fina.expa expfactors 0 1 0 0;
+      sub callback noon.fina.expa expfactors 0 1 0 0;
+      sub callback noon.fina.afterbeh by noon.fina.expa.afterbeh expfactors 0 1 0 0;
+      sub callback noon.fina.expa.afterbeh expfactors 0 1 0 0;
+      sub callback noon.isol.expa expfactors 0 1 0 0;
+      sub callback feh.fina by feh.fina.expa expfactors 0 1 0 0;
+      sub callback feh.fina.expa expfactors 0 1 0 0;
+      sub callback feh.isol by feh.isol.expa expfactors 0 1 0 0;
+      sub callback feh.isol.expa expfactors 0 1 0 0;
+    } expa.alternates.prio1.1;
+
+    sub [kaf.medi.ii meem.init] noon.fina';
+
+    sub [ kaf.fina  kaf.fina.expa kaf.fina.afterlam kaf.fina.afterlam.expa noon.isol noon.isol.expa noon.fina
+        noon.fina.expa noon.fina.afterbeh noon.fina.expa.afterbeh feh.fina feh.fina.expa feh.isol feh.isol.expa]'lookup expa.alternates.prio1.1;
+
+  } expa.alternates.prio1 ;
+
+  lookup expa.alternates.prio2 {
+
+    feature sch1;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.alternates.prio2.1 {
+      sub callback behshape.isol by behshape.isol.expa expfactors 0 1 0 0;
+      sub callback behshape.fina by behshape.fina.expa expfactors 0 1 0 0;
+      sub callback kaf.fina by kaf.fina.expa expfactors 0 1 0 0;
+      sub callback kaf.fina.afterlam by kaf.fina.afterlam.expa expfactors 0 1 0 0;
+      sub callback noon.isol by noon.isol.expa expfactors 0 1 0 0;
+      sub callback noon.fina by noon.fina.expa expfactors 0 1 0 0;
+      sub callback noon.fina.afterbeh by noon.fina.expa.afterbeh expfactors 0 1 0 0;
+      sub callback alefmaksura.isol by alefmaksura.isol.expa expfactors 0 1 0 0;
+      sub callback yehshape.isol by yehshape.isol.expa expfactors 0 1 0 0;
+      sub callback yehshape.fina.afterbeh by yehshape.fina.afterbeh.expa expfactors 0 1 0 0;
+      sub callback yehshape.fina.ii by yehshape.fina.ii.expa expfactors 0 1 0 0;
+      sub callback yehshape.fina by yehshape.fina.expa expfactors 0 1 0 0;
+      sub callback sad.isol by sad.isol.expa expfactors 0 1 0 0;
+      sub callback sad.fina by sad.fina.expa expfactors 0 1 0 0;
+      sub callback seen.isol by seen.isol.expa expfactors 0 1 0 0;
+      sub callback seen.fina by seen.fina.expa expfactors 0 1 0 0;
+      sub callback feh.isol by feh.isol.expa expfactors 0 1 0 0;
+      sub callback feh.fina by feh.fina.expa expfactors 0 1 0 0;
+      sub callback qaf.isol by qaf.isol.expa expfactors 0 1 0 0;
+      sub callback qaf.fina by qaf.fina.expa expfactors 0 1 0 0;
+    } expa.alternates.prio2.1;
+
+    sub [kaf.medi.ii] noon.fina';
+
+    sub [ behshape.isol behshape.fina kaf.fina kaf.fina.afterlam noon.isol noon.fina noon.fina.afterbeh alefmaksura.isol yehshape.isol
+      yehshape.fina.afterbeh yehshape.fina.ii yehshape.fina sad.isol sad.fina seen.isol seen.fina feh.isol feh.fina qaf.isol qaf.fina
+      noon.fina.expa.afterbeh]'lookup expa.alternates.prio2.1;
+
+  } expa.alternates.prio2;
+
+  lookup expa.shrink {
+
+    @hasshrink = [
+      behshape.init hah.init seen.init sad.init tah.init ain.init fehshape.init kaf.init lam.init meem.init
+      heh.init heh.medi behshape.medi behshape.medi.beforeseen hah.medi hah.medi.afterbeh hah.medi.lam_hah
+      hah.medi.aftermeem seen.medi sad.medi tah.medi ain.medi fehshape.medi kaf.medi lam.medi lam.medi.afterkaf
+      meem.medi meem.medi.afterhah kaf.init.ii alef.fina behshape.medi.beforenoon hah.medi.lam_hah
+      meem.fina meem.fina.ii
+    ];
+
+    feature shr2;
+
+    #lookupflag IgnoreMarks;
+
+    lookup expa.shrink.l1 {
+      sub callback behshape.init expfactors 0 -0.5 0 0;
+      sub callback behshape.medi expfactors 0 -0.5 0 0;
+      sub callback hah.init expfactors 0 -0.5 0 0;
+      sub callback hah.medi expfactors 0 -0.5 0 -0.5;
+      sub callback ain.init expfactors 0 -0.5 0 0;
+      sub callback ain.medi expfactors 0 -0.5 0 0;
+      sub callback fehshape.init expfactors 0 -0.5 0 0;
+      sub callback fehshape.medi expfactors 0 -0.5 0 0;
+      sub callback seen.init expfactors 0 -0.5 0 0;
+      sub callback seen.medi expfactors 0 -0.5 0 0;
+      sub callback sad.init expfactors 0 -0.5 0 0;
+      sub callback sad.medi expfactors 0 -0.5 0 0;
+      sub callback tah.init expfactors 0 -0.5 0 0;
+      sub callback tah.medi expfactors 0 -0.5 0 0;
+      sub callback kaf.init expfactors 0 -1.2 0 0;
+      sub callback kaf.medi expfactors 0 -0.5 0 0;
+      sub callback lam.init expfactors 0 -0.5 0 0;
+      sub callback lam.medi expfactors 0 -0.5 0 0;
+      sub callback meem.init expfactors 0 -0.5 0 0;
+      sub callback meem.medi expfactors 0 -0.5 0 0;
+      sub callback heh.init expfactors 0 -0.5 0 0;
+      sub callback heh.medi expfactors 0 -0.3 0 0;
+      sub callback meem.fina expfactors 0 0 0 -0.3;
+      sub callback meem.fina.ii expfactors 0 0 0 -0.5;
+      sub callback behshape.medi.beforenoon expfactors 0 0 0 -0.4;
+      sub callback hah.medi.lam_hah expfactors 0 -0.5 0 0;
+    } expa.shrink.l1;
+
+    lookup expa.shrink.l2 {
+      sub callback behshape.medi expfactors 0 -0.5 0 -0.5;
+      sub callback lam.fina expfactors 0 0 0 -0.5;
+    } expa.shrink.l2;
+
+    lookup expa.shrink.l3 {
+      sub callback kaf.init.ii expfactors 0 -0.5 0 0;
+    } expa.shrink.l3;
+
+    sub kaf.init.ii'lookup expa.shrink.l3 damma waw.fina;
+
+    sub behshape.medi'lookup expa.shrink.l2 twodotsdown' lam.fina'lookup expa.shrink.l2;
+
+    sub @hasshrink'lookup expa.shrink.l1;
+
+  } expa.shrink;
+
+  lookup expa.shrink.basmala {
+
+    feature shr2;
+
+    lookupflag IgnoreMarks;
+
+    lookup expa.shrink.basmala.1 {
+      sub callback seen.medi.basmala  expfactors 20 0 0 0 1;
+      sub callback behshape.medi.basmala expfactors 20 0 0 0 1;
+      sub callback meem.fina.basmala expfactors 0 0 20 -0.3 1;
+    } expa.shrink.basmala.1;
+
+    lookup expa.shrink.basmala.2 {
+      sub callback meem.fina.basmala expfactors 0 0 20 -0.3 1;
+    } expa.shrink.basmala.2;
+
+    sub behshape.medi.basmala'lookup expa.shrink.basmala.1 meem.fina.basmala'lookup expa.shrink.basmala.2;
+
+    sub seen.medi.basmala'lookup expa.shrink.basmala.1 meem.fina.basmala'lookup expa.shrink.basmala.1;
+
+  } expa.shrink.basmala;
+
+  lookup expa.shrink2 {
+
+    feature shr2;
+
+    lookup expa.shrink2.l1 {
+
+      lookupflag IgnoreMarks;
+
+      sub callback behshape.init.pluslt_100  by behshape.init expfactors 0 -0.8 0 0;
+      sub callback lam.init.pluslt_100  by lam.init expfactors 0 -0.5 0 0;
+      sub callback ain.medi.pluslt_100  by ain.medi expfactors 0 -0.5 0 0;
+
+    } expa.shrink2.l1;
+
+    lookupflag UseMarkFilteringSet [damma];
+
+    sub [behshape.init.pluslt_100 lam.init.pluslt_100 ain.medi.pluslt_100]'lookup expa.shrink2.l1 damma /^waw.fina/;
+
+  } expa.shrink2;
+
+} justification;
+
+lookup markexpansion{
+
+  lookupflag UseMarkFilteringSet [fatha onedotup];
+
+  lookup markexpansion.l1 {
+    sub callback fatha;
+  } markexpansion.l1;
+
+  sub [/(noon|yehshape|alefmaksura|kaf|behshape).*(fina|isol).*[.]expa/] (onedotup | NULL) fatha'lookup markexpansion.l1;
+
+  sub [behshape.medi.expa] onedotup fatha'lookup markexpansion.l1;
+
+} markexpansion;

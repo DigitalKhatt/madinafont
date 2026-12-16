@@ -1,0 +1,235 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup tatweels {
+
+  feature rclt;
+
+  lookupflag UseMarkFilteringSet [@dotmarks];
+
+  lookup tatweels.left.1 {
+    sub behshape.medi by behshape.medi.expa add 1 0;
+    sub noon.isol.expa add 1 0;
+  } tatweels.left.1;
+
+  lookup tatweels.right.1 {
+    sub behshape.medi add 0 1;
+  } tatweels.right.1;
+
+  lookup tatweels.left.2 {
+    sub behshape.medi by behshape.medi.expa add 2 0;
+    sub noon.isol.expa add 2 0;
+  } tatweels.left.2;
+
+  lookup tatweels.right.2 {
+    sub behshape.medi add 0 2;
+  } tatweels.right.2;
+
+  lookup tatweels.left.3 {
+    sub behshape.medi by behshape.medi.expa add 3 0;
+    sub noon.isol.expa add 3 0;
+  } tatweels.left.3;
+
+  lookup tatweels.right.3 {
+    sub behshape.medi add 0 3;
+  } tatweels.right.3;
+
+  lookup tatweels.left.4 {
+    sub behshape.medi by behshape.medi.expa add 4 0;
+    sub noon.isol.expa add 4 0;
+  } tatweels.left.4;
+
+  lookup tatweels.right.4 {
+    sub behshape.medi add 0 4;
+  } tatweels.right.4;
+
+  lookup tatweels.left.5 {
+    sub behshape.medi by behshape.medi.expa add 5 0;
+    sub noon.isol.expa add 5 0;
+  } tatweels.left.5;
+
+  lookup tatweels.right.5 {
+    sub behshape.medi add 0 5;
+  } tatweels.right.5;
+
+  lookup tatweels.left.6 {
+    sub behshape.medi by behshape.medi.expa add 6 0;
+    sub noon.isol.expa add 6 0;
+  } tatweels.left.6;
+
+  lookup tatweels.right.6 {
+    sub behshape.medi add 0 6;
+  } tatweels.right.6;
+
+  lookup tatweels.liga {
+    lookupflag IgnoreMarks;
+    sub tatweel behshape.medi by  behshape.medi;
+    sub tatweel tatweel behshape.medi by  behshape.medi;
+    sub tatweel tatweel tatweel behshape.medi by  behshape.medi;
+    sub tatweel tatweel tatweel tatweel behshape.medi by  behshape.medi;
+    sub tatweel tatweel tatweel tatweel tatweel behshape.medi by  behshape.medi;
+    sub tatweel tatweel tatweel tatweel tatweel tatweel behshape.medi by  behshape.medi;
+    sub behshape.init tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel tatweel tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel tatweel tatweel tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel tatweel tatweel tatweel tatweel.fina by noon.isol.expa;
+    sub behshape.init tatweel tatweel tatweel tatweel tatweel tatweel tatweel.fina by noon.isol.expa;
+  } tatweels.liga;
+
+  sub behshape.medi'lookup tatweels.left.1	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.1 behshape.medi';
+  sub behshape.medi'lookup tatweels.left.2	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.2 tatweel' behshape.medi';
+  sub behshape.medi'lookup tatweels.left.3	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.3 tatweel' tatweel' behshape.medi';
+  sub behshape.medi'lookup tatweels.left.4	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.4 tatweel' tatweel' tatweel' behshape.medi';
+  sub behshape.medi'lookup tatweels.left.5	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.5 tatweel' tatweel' tatweel' tatweel' behshape.medi';
+  sub behshape.medi'lookup tatweels.left.6	@dotmarks' tatweel'lookup tatweels.liga lookup tatweels.right.6 tatweel' tatweel' tatweel' tatweel' tatweel' behshape.medi';
+
+  sub behshape.init'lookup tatweels.liga @dotmarks' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.1 @dotmarks' tatweel' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.2 @dotmarks' tatweel' tatweel' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.3 @dotmarks' tatweel' tatweel' tatweel' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.4 @dotmarks' tatweel' tatweel' tatweel' tatweel' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.5 @dotmarks' tatweel' tatweel' tatweel' tatweel' tatweel' tatweel.fina';
+  sub behshape.init'lookup tatweels.liga lookup tatweels.left.6 @dotmarks' tatweel' tatweel' tatweel' tatweel' tatweel' tatweel' tatweel.fina';
+
+} tatweels;
+
+lookup kashida.standard.fina {
+
+  feature calt;
+
+  lookup kashida.standard.fina.l1 {
+
+      sub behshape.medi onedotup  tatweel.fina by noon.fina.expa;
+
+  } kashida.standard.fina.l1;
+
+  #sub  behshape.isol tatweel by behshape.isol.expa;
+  #sub  behshape.fina tatweel by behshape.fina.expa;
+  #sub  kaf.fina tatweel by kaf.fina.expa;
+  #sub  kaf.fina.afterlam tatweel by kaf.fina.afterlam.expa;
+  #sub  noon.isol tatweel by noon.isol.expa;
+  #sub  noon.fina tatweel by noon.fina.expa;
+  #sub  noon.fina.afterbeh tatweel by noon.fina.expa.afterbeh;
+  #sub  alefmaksura.isol tatweel by alefmaksura.isol.expa;
+  #sub  yehshape.isol tatweel by yehshape.isol.expa;
+  #sub  yehshape.fina.afterbeh tatweel by yehshape.fina.afterbeh.expa;
+  #sub  yehshape.fina.ii tatweel by yehshape.fina.ii.expa;
+  #sub  yehshape.fina tatweel by yehshape.fina.expa;
+  #sub  sad.isol tatweel by sad.isol.expa;
+  #sub  sad.isol.ii tatweel by sad.isol.expa;
+  #sub  sad.fina tatweel by sad.fina.expa;
+  #sub  seen.isol tatweel by seen.isol.expa;
+  #sub  seen.fina tatweel by seen.fina.expa;
+  #sub  feh.isol tatweel by feh.isol.expa;
+  #sub  feh.fina tatweel by feh.fina.expa;
+  #sub  qaf.isol tatweel by qaf.isol.expa;
+  #sub  qaf.fina tatweel by qaf.fina.expa;
+  #sub  kaf.init tatweel by kaf.init.ii;
+  #sub  kaf.medi tatweel by kaf.medi.ii;
+
+  sub behshape.medi'lookup kashida.standard.fina.l1 onedotup' tatweel.fina';
+
+} kashida.standard.fina;
+
+lookup leftexpand {
+
+  lookup forsmallhighwawfea {
+
+    feature rclt;
+    lookupflag UseMarkFilteringSet [smallhighwaw];
+
+    sub @haslefttatweel'lookup forwawfea.l1 smallhighwaw';
+
+  } forsmallhighwawfea;
+
+  lookup forhamzafea {
+
+    feature rclt;
+
+    lookupflag UseMarkFilteringSet [hamzaabove.joined smallhighyeh smallhighnoon roundedfilledhigh meemiqlab];
+
+     lookup forhamzafea.l1 {
+      sub @haslefttatweel add 2.5 0;
+    } forhamzafea.l1;
+
+    sub behshape.medi'lookup forhamzafea.l1 hamzaabove.joined meemiqlab;
+
+    sub @haslefttatweel'lookup forwawfea.l2 [hamzaabove.joined smallhighyeh smallhighnoon];
+
+    sub @haslefttatweel'lookup forwawfea.l2 roundedfilledhigh;
+
+  } forhamzafea;
+
+  lookup forwawheh {
+
+    feature rclt;
+    lookupflag IgnoreMarks;
+
+    lookup forwawfea.l1 {
+      sub @haslefttatweel add 0.5 0;
+    } forwawfea.l1;
+
+    lookup forwawfea.l2 {
+      sub @haslefttatweel add 2 0;
+    } forwawfea.l2;
+
+    lookup forwawfea.l3 {
+      sub @haslefttatweel add 3 0;
+    } forwawfea.l3;
+
+    lookup forwawfea.l4 {
+      sub @haslefttatweel add 3 0;
+    } forwawfea.l4;
+
+    sub @haslefttatweel'lookup forwawfea.l1 [waw.fina qaf.fina qaf.fina.expa];
+
+    sub @haslefttatweel'lookup forwawfea.l2 [/^heh.medi/ ];
+
+    sub @haslefttatweel'lookup forwawfea.l3 [sad.medi sad.medi.beforereh sad.medi.beforeyeh sad.fina sad.fina.expa tah.fina];
+
+    sub @haslefttatweel'lookup forwawfea.l4 [/^tah.medi/];
+
+  } forwawheh;
+
+  lookup forsmalllaleffea {
+
+    feature rclt;
+
+    lookupflag UseMarkFilteringSet [smallalef maddahabove smallalef.joined];
+
+    lookup forsmalllaleffea.smallalef {
+      sub smallalef by smallalef.joined;
+    } forsmalllaleffea.smallalef;
+
+    #sub @haslefttatweel'lookup forwawfea.add1 tatweel'lookup forsmalllaleffea_lig lookup forsmalllaleffea.smallalef smallalef';
+
+    lookup forwawfea.add2 {
+      sub @haslefttatweel add 2 0;
+    } forwawfea.add2;
+
+    sub @haslefttatweel'lookup forwawfea.add2 [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef maddahabove;
+    lookup forwawfea.add1 {
+      sub @haslefttatweel add 1 0;
+    } forwawfea.add1;
+
+    sub @haslefttatweel'lookup forwawfea.add1 [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef;
+    sub @haslefttatweel'lookup forwawfea.add1 maddahabove' [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef;
+
+  } forsmalllaleffea;
+
+} leftexpand;
+
+lookup marks.addwidth {
+
+  feature rclt;
+
+  lookup marks.addwidth.1 {
+    sub fatha add 1 0;
+  } marks.addwidth.1;
+
+  sub lam.medi.allah' shadda' fatha'lookup marks.addwidth.1;
+
+} marks.addwidth;

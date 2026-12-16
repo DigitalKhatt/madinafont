@@ -1,0 +1,178 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup tajweedcolor {
+
+  feature tjwd;
+
+  lookup green {
+    pos [@bases @marks] color <0 166 80 0>; #  <0 200 77 0>;
+  } green;
+
+  lookup lgray {
+    pos [ @marks  @bases ] color <156 154 155 0>;
+  } lgray;
+
+  lookup lkalkala {
+    pos [ @marks  /^tah|^behshape|^dal|^hah|^kaf|^fehshape|^qaf/ ] color <0 173 239 0 >;	#<35 136 204 0 >
+  } lkalkala;
+
+  lookup black {
+    pos [@bases @marks] color <0 0 0 0>;
+  } black;
+
+  # tanween
+    pos /^noon/'lookup lgray meemiqlab'lookup green;
+  pos /^behshape/'lookup lgray onedotup'lookup lgray [meemiqlab smalllowmeem]'lookup green;
+  pos /^meem|^noon/'lookup green shadda'lookup green @marks'lookup green;
+  pos /^behshape/'lookup green onedotup'lookup green shadda'lookup green @marks'lookup green;
+  pos [meemiqlab smalllowmeem]'lookup green space /^behshape/;
+
+  pos /^meem/'lookup green space /^behshape/ onedotdown;
+
+  pos (/^behshape/ onedotup)'lookup green @bases;
+
+  pos [ fathatanidgham kasratanidgham dammatanidgham /^noon/]'lookup lgray
+        ([/^alef.fina/ /^alef.isol/ /^yehshape/] | NULL)'
+    space'
+    (/^behshape.init/ twodotsdown | [ /^meem.init/ /^waw.isol/ ])' lookup green
+    [@marks]'lookup green
+    (@marks | NULL)'lookup green
+  ;
+
+  pos [ fathatanidgham kasratanidgham dammatanidgham  /^noon/]'lookup lgray
+        ([/^alef.fina/ /^alef.isol/ /^yehshape/] | NULL)
+    space [/^lam/ /^reh/] shadda
+  ;
+
+  pos  /^noon/'lookup black space /^behshape/ onedotup;
+  pos [ fathatanidgham kasratanidgham dammatanidgham /^noon/]'lookup green ([/^alef/ /^yehshape/] | NULL)' space @bases;
+
+  # lgray
+
+  lookup hamzawasl {
+
+    feature tjwd;
+
+    lookupflag UseMarkFilteringSet [wasla];
+
+    pos  [/^waw/ /init/] (/^alef/ wasla)'lookup lgray;
+
+  } hamzawasl;
+
+  pos wasla [/^lam(?![.]init.allah)/ ]'lookup lgray @bases;
+
+  pos ([/^alef/ /^waw/] smallhighroundedzero)'lookup lgray ;
+  pos [/^waw/ /^behshape/ ]'lookup lgray smallalef.replacement ;
+
+  pos /^noon.fina/'lookup lgray
+    space
+    (/^behshape.init/ onedotup | /^behshape.init/ twodotsdown | [ /^meem.init/ /^waw.isol/ /^reh.isol/ /^lam.init/])
+  ;
+
+  pos [fatha kasra damma] (@bases (/dot/ | NULL))'lookup lgray (space | NULL) @bases (/dot/ | NULL) shadda;
+
+  # Madd
+  lookup maddJawaz {
+
+    feature tjwd;
+
+    lookup red4 {
+      pos [@bases @marks] color <140 0 0 0>;
+    } red4;
+
+    pos ([/^alef/ /^waw/ /^smallalef/ smallwaw smallyeh] maddahabove)'lookup red4 @bases  (/dot/ | NULL) shadda;
+
+    lookup red1 {
+      pos [@bases @marks] color <195 138 8 0>;
+    } red1;
+
+    pos [smallwaw smallyeh smallalef.joined smallalef.isol smallalef.replacement]'lookup red1 @bases;
+
+    pos ([/^alef/ /^waw/ /^smallalef/ smallwaw smallyeh] maddahabove)' space /^endofaya/;
+
+    pos ([/^lam/ /^meem/ ] maddahabove)'lookup red4;
+
+    lookup red3 {
+      pos [@bases @marks] color <236 0 140 0>;
+    } red3;
+
+    pos ([/^alef/ /^waw/ /^alefmaksura/ /^yehshape/ /^smallalef/ smallwaw smallyeh ] maddahabove)'lookup red3;
+
+    pos (/^behshape/  twodotsdown maddahabove)'lookup red3;
+
+    lookup red2 {
+      pos [@bases @marks] color <244 114 22 0>;
+    } red2;
+
+    pos  /^waw/'lookup red2 (sukun | NULL)'lookup red2 @bases @marks ( @marks | NULL ) space /^endofaya/;
+    pos  (/^behshape/ twodotsdown)'lookup red2 (sukun | NULL)'lookup red2 @bases @marks ( @marks | NULL ) space /^endofaya/;
+    pos  [/^alef/ smallalef.joined]'lookup red2 (sukun | NULL)'lookup red2 @bases @marks ( @marks | NULL ) space /^endofaya/;
+
+    pos  (/^behshape/ twodotsdown)'lookup red2 /^meem/ kasra linefeed;
+
+    # Madd harakatain
+
+    # MaddJawaz
+
+    # Madd Wajib
+
+    # Madd Louzoum
+  } maddJawaz;
+
+  @kalkalamarks = [sukun fatha damma kasra fathatan kasratan dammatan fathatanidgham dammatanidgham kasratanidgham];
+
+  # Tafkhim
+  lookup Tafkhim {
+
+    feature tjwd;
+
+    lookup tafkim {
+      pos [@bases @marks] color <0 102 148 0>;
+    } tafkim;
+
+    pos ([ /^tah/ /^qaf/ /^sad/ ] |  /^fehshape/ twodotsup | /^hah/ onedotup |/^ain/ onedotup| /^sad/ onedotup | /^tah/ onedotup   )'lookup tafkim
+    (shadda | NULL)'lookup tafkim
+    (@kalkalamarks)'lookup tafkim
+    ;
+
+    #tafkhim Reh (8 possibilities http://www.quran-tajweed.net/tagweed/index.php/%D8%A7%D9%84%D8%B5%D9%81%D8%A7%D8%AA/%D8%AD%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D9%81%D8%AE%D9%8A%D9%85-%D9%88%D8%AA%D8%B1%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D8%A7%D8%A1)
+    # http://www.dar-alquran.com/Detail.aspx?ArticleID=365
+
+    # Dont Tafkhim
+    pos kasra /^reh/'lookup black @marks ( @marks | NULL ) ( @marks | NULL ) space /^endofaya/;
+    pos /^behshape/ twodotsdown (sukun | NULL) /^reh/'lookup black  @marks ( @marks | NULL ) ( @marks | NULL ) space /^endofaya/;
+
+    pos /^reh/'lookup tafkim
+      (shadda | NULL)'lookup tafkim
+      [fatha damma]'lookup tafkim
+    ;
+
+    pos wasla (/^reh/ sukun)'lookup tafkim;
+
+    pos [fatha damma] @bases (/dot/ | NULL) sukun  (/^reh/ sukun)'lookup tafkim;
+    pos [fatha damma] @bases (/dot/ | NULL) sukun  /^reh/'lookup tafkim  @marks ( @marks | NULL ) ( @marks | NULL ) space /^endofaya/;
+
+    pos [fatha damma] ([/^alef/ /^waw/] | NULL) (/^reh/ sukun)'lookup tafkim;
+    pos [fatha damma] ([/^alef/ /^waw/] | NULL) /^reh/'lookup tafkim  @marks ( @marks | NULL ) ( @marks | NULL ) space /^endofaya/;
+
+    pos kasra (/^reh/ sukun)'lookup tafkim [/^sad/ /^tah/] | [/^ain/ /^hah/] onedotup | /^fehshape/ twodotsup;
+
+  } Tafkhim;
+
+  # lkalkala
+  pos ([ /^tah/ /^qaf/ /^dal/ ] |  /^fehshape/ twodotsup | /^hah/ onedotdown | /^behshape/ onedotdown )'lookup lkalkala
+    sukun'lookup lkalkala
+  ;
+
+  lookup lkalkala1 {
+    feature tjwd;
+
+    lookupflag UseMarkFilteringSet [onedotdown twodotsup];
+
+    pos ([ /^tah/ /^qaf/ /^dal/ ] |  /^fehshape/ twodotsup | /^hah/ onedotdown | /^behshape/ onedotdown )'lookup lkalkala space /^endofaya/;
+
+  } lkalkala1;
+
+} tajweedcolor;

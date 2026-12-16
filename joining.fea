@@ -1,0 +1,172 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup setdecomp {
+  feature ccmp;
+
+  sub alef.maddahabove.isol				by alef.isol maddahabove;
+  sub alef.hamzaabove.isol				by alef.isol hamzaabove;
+  sub waw.hamzaabove.isol					by waw.isol hamzaabove;
+  sub alef.hamzabelow.isol				by alef.isol hamzabelow;
+  sub alefmaksura.hamzaabove.isol by alefmaksura.isol hamzaabove;
+  sub behshape.onedotdown.isol		by behshape.isol onedotdown;
+  sub heh.twodotsup.isol					by heh.isol twodotsup;
+  sub behshape.twodotsup.isol			by behshape.isol twodotsup;
+  sub behshape.three_dots.isol		by behshape.isol three_dots;
+  sub hah.onedotdown.isol					by hah.isol onedotdown;
+  sub hah.onedotup.isol						by hah.isol onedotup;
+  sub dal.onedotup.isol						by dal.isol onedotup;
+  sub reh.onedotup.isol						by reh.isol onedotup;
+  sub seen.three_dots.isol				by seen.isol three_dots;
+  sub sad.onedotup.isol						by sad.isol onedotup;
+  sub tah.onedotup.isol						by tah.isol onedotup;
+  sub ain.onedotup.isol						by ain.isol onedotup;
+  sub alef.wasla.isol							by alef.isol wasla;
+  sub noon.onedotup.isol          by noon.isol onedotup;
+  sub feh.onedotup.isol           by feh.isol onedotup;
+  sub qaf.twodotsup.isol          by qaf.isol twodotsup;
+
+} setdecomp;
+
+lookup miscellaneoussubst {
+
+  feature ccmp;
+
+  @joinedmarks = [smallalef smallalef.joined hamzaabove.joined smallhighyeh  smallhighnoon maddahabove];
+
+  lookup miscellaneoussubst.l1 {
+    sub cgj hamzaabove cgj by hamzaabove;
+    sub cgj maddahabove cgj by maddahabove;
+    sub cgj hamzaabove by hamzaabove;
+    sub cgj smallhighseen by smallhighseen;
+    sub cgj maddahabove by maddahabove;
+    sub hamzaabove cgj by hamzaabove;
+    sub hamzaabove.joined cgj by hamzaabove.joined;
+    sub maddahabove cgj by maddahabove;
+    sub hamzabelow cgj by hamzabelow;
+    sub tatweel smallalef by smallalef.joined;
+    sub tatweel hamzaabove cgj by hamzaabove.joined;
+    sub tatweel hamzaabove by hamzaabove.joined;
+    sub tatweel smallhighyeh by smallhighyeh;
+    sub tatweel smallhighnoon by smallhighnoon;
+  } miscellaneoussubst.l1;
+
+   lookup miscellaneoussubst.l2 {
+     sub yehshape.isol by alefmaksura.isol;
+   } miscellaneoussubst.l2;
+
+  lookup smallhighwaw_lig {
+    sub cgj smallhighwaw by smallhighwaw;
+  } smallhighwaw_lig;
+
+  sub cgj'lookup miscellaneoussubst.l1 [hamzaabove maddahabove]' cgj';
+
+  sub [smallalef] cgj'lookup miscellaneoussubst.l1 hamzaabove';
+
+  sub [hamzaabove maddahabove hamzabelow hamzaabove.joined]'lookup miscellaneoussubst.l1 cgj';
+
+  sub tatweel'lookup miscellaneoussubst.l1 [hamzaabove]' cgj';
+
+  sub tatweel'lookup miscellaneoussubst.l1 [smallalef hamzaabove smallhighyeh smallhighnoon]';
+
+  # needed to prevent reordering (since 0x034F deleted otherwise space inserted) when applying justification (page 282 line 14)
+  # Can be implemented in normalize (keeped here to adhere to the standard in case we want to generate an OpenType font)
+
+  sub  cgj'lookup miscellaneoussubst.l1 [smallhighseen maddahabove]';
+  sub cgj'lookup smallhighwaw_lig smallhighwaw';
+
+  sub yehshape.isol'lookup miscellaneoussubst.l2  cgj hamzaabove;
+  sub yehshape.isol'lookup miscellaneoussubst.l2  hamzaabove;
+
+} miscellaneoussubst;
+
+lookup init {
+  feature init;
+
+  sub behshape.isol by behshape.init;
+  sub hah.isol by hah.init;
+  sub seen.isol by seen.init;
+  sub sad.isol by sad.init;
+  sub tah.isol by tah.init;
+  sub ain.isol by ain.init;
+  sub feh.isol by fehshape.init;
+  sub qaf.isol by fehshape.init;
+  sub kaf.isol by kaf.init;
+  sub lam.isol by lam.init;
+  sub meem.isol by meem.init;
+  sub noon.isol by behshape.init;
+  sub heh.isol by heh.init;
+  sub yehshape.isol by behshape.init twodotsdown;
+  sub alefmaksura.isol by behshape.init;
+
+} init;
+
+lookup medi {
+  feature medi;
+
+  sub behshape.isol by behshape.medi;
+  sub hah.isol by hah.medi;
+  sub seen.isol by seen.medi;
+  sub sad.isol by sad.medi;
+  sub tah.isol by tah.medi;
+  sub ain.isol by ain.medi;
+  sub feh.isol by fehshape.medi;
+  sub qaf.isol by fehshape.medi;
+  sub kaf.isol by kaf.medi;
+  sub lam.isol by lam.medi;
+  sub meem.isol by meem.medi;
+  sub noon.isol by behshape.medi;
+  sub heh.isol by heh.medi;
+  sub yehshape.isol by behshape.medi twodotsdown;
+  sub alefmaksura.isol by behshape.medi;
+
+} medi;
+
+lookup fina {
+  feature fina;
+
+  sub alef.isol by alef.fina;
+  sub behshape.isol by behshape.fina;
+  sub hah.isol by hah.fina;
+  sub dal.isol by dal.fina;
+  sub reh.isol by reh.fina;
+  sub seen.isol by seen.fina;
+  sub sad.isol by sad.fina;
+  sub tah.isol by tah.fina;
+  sub ain.isol by ain.fina;
+  sub feh.isol by feh.fina;
+  sub qaf.isol by qaf.fina;
+  sub kaf.isol by kaf.fina;
+  sub lam.isol by lam.fina;
+  sub meem.isol by meem.fina;
+  sub noon.isol by noon.fina;
+  sub heh.isol by heh.fina;
+  sub waw.isol by waw.fina;
+  sub yehshape.isol by yehshape.fina;
+  sub alefmaksura.isol by yehshape.fina;
+  sub tatweel by tatweel.fina;
+
+} fina;
+
+# Give a base followed by CGJ its own source span before Arabic joining in DirectWrite.
+lookup cgj.span.split {
+  feature ccmp;
+  sub alef.isol by alef.isol cgj.span.padding;
+  sub waw.isol by waw.isol cgj.span.padding;
+  sub alefmaksura.isol by alefmaksura.isol cgj.span.padding;
+} cgj.span.split;
+
+# Absorb the padding into the selected joining form before required ligatures.
+lookup cgj.span.merge {
+  feature rlig;
+  lookupflag UseMarkFilteringSet [cgj.span.padding];
+  sub alef.isol cgj.span.padding by alef.isol;
+  sub alef.fina cgj.span.padding by alef.fina;
+  sub waw.isol cgj.span.padding by waw.isol;
+  sub waw.fina cgj.span.padding by waw.fina;
+  sub alefmaksura.isol cgj.span.padding by alefmaksura.isol;
+  sub behshape.init cgj.span.padding by behshape.init;
+  sub behshape.medi cgj.span.padding by behshape.medi;
+  sub yehshape.fina cgj.span.padding by yehshape.fina;
+} cgj.span.merge;

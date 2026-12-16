@@ -1,0 +1,236 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup smalllalefreplacement {
+  feature rlig;
+
+  lookup smalllalefreplacement.l1 {
+      sub smallalef by smallalef.replacement;
+  } smalllalefreplacement.l1;
+
+  sub /waw|yeh|alefmaksura|behshape/ smallalef'lookup smalllalefreplacement.l1 ;
+
+} smalllalefreplacement;
+
+lookup behshape {
+
+  feature rlig;
+
+  lookupflag UseMarkFilteringSet [@joinedmarks];
+
+  lookup behshape.l1 {
+      sub behshape.init by behshape.init.beforeseen;
+      sub behshape.medi by behshape.medi.beforeseen;
+  } behshape.l1;
+
+  lookup behshape.l2 {
+    sub behshape.init by behshape.init.beforeseen;
+    sub behshape.medi by behshape.medi.beforeseen;
+  } behshape.l2;
+
+  lookup behshape.l3 {
+    sub lam.init by lam.init.beforebeh;
+    sub behshape.init by behshape.init.beforebeh;
+    sub behshape.medi by behshape.medi.afterlam;
+  } behshape.l3;
+
+  sub [behshape.init behshape.medi]'lookup behshape.l1   [ /^seen.medi/ /^seen.fina/];
+
+  sub  [behshape.init behshape.medi seen.init seen.medi sad.init sad.medi behshape.medi.afterlam]'
+    [behshape.medi]' [ /behshape.medi(?![.]beforeseen|[.]beforenoon|[.]beforereh)/ behshape.fina]  [ /^seen.medi/ /^seen.fina/];
+
+  sub  [behshape.init behshape.medi seen.init seen.medi sad.init sad.medi behshape.medi.afterlam]'
+    [behshape.medi]'lookup behshape.l2 [ /behshape.medi(?![.]beforeseen|[.]beforenoon|[.]beforereh)/ behshape.fina];
+
+  sub  [lam.init behshape.init]' [behshape.medi] [ /^seen.medi/ /^seen.fina/];
+
+  sub  [lam.init behshape.init]'lookup behshape.l3 [behshape.medi]'lookup behshape.l3
+      [behshape.medi]'lookup behshape.l2 [ /behshape.medi(?![.]beforeseen|[.]beforenoon|[.]beforereh)/ behshape.fina];
+
+  sub  [lam.init behshape.init]'lookup behshape.l3 [behshape.medi]'lookup behshape.l3;
+
+} behshape;
+
+lookup multiplebehshape {
+
+  feature rclt;
+
+  lookupflag IgnoreMarks;
+
+  lookup multiplebehshape.l1 {
+      sub behshape.init by behshape.init.beforeseen;
+      sub behshape.medi by behshape.medi.beforeseen;
+  } multiplebehshape.l1;
+
+  sub  [/^behshape.init/ /^behshape.medi/ /^seen.medi/ /^seen.init/ /^sad.medi/ /^sad.init/]'
+    /^behshape.medi/'lookup multiplebehshape.l1 [ /behshape.medi(?![.]beforeseen|[.]beforenoon|[.]beforereh)/ /^behshape.fina/];
+
+} multiplebehshape;
+
+lookup ainfinjani {
+
+  feature rclt;
+
+  lookupflag UseMarkFilteringSet [@joinedmarks];
+
+  lookup ainfinjani.l1 {
+    sub ain.init by ain.init.finjani;
+  } ainfinjani.l1;
+
+  sub ain.init'lookup ainfinjani.l1  [ /^lam.medi/ /^dal.fina/ /behshape.medi.beforeseen.*/ /^alef/ ];
+
+} ainfinjani;
+
+lookup kaflamalef {
+
+  feature rclt;
+
+  lookupflag UseMarkFilteringSet [@joinedmarks];
+
+  lookup kaflamalef.l1 {
+    sub kaf.init by kaf.init.beforelam;
+    sub kaf.medi by kaf.medi.beforelam;
+    sub alef.fina by alef.fina.afterkaf;
+    sub lam.fina by lam.fina.afterkaf;
+    sub lam.medi.laf by lam.medi.laf.afterkaf;
+    sub lam.medi by lam.medi.afterkaf;
+    sub lam.medi.beforeheh by lam.medi.beforeheh.afterkaf;
+  } kaflamalef.l1;
+
+  sub  [kaf.init kaf.medi]'lookup  kaflamalef.l1 [lam.medi.laf lam.fina alef.fina lam.medi lam.medi.beforeheh lam.medi.beforeyeh]'lookup kaflamalef.l1;
+
+} kaflamalef;
+
+lookup meemfina {
+
+  feature rlig;
+
+  lookupflag UseMarkFilteringSet [@downdotmarks hamzabelow];
+
+  lookup meemfina.l1 {
+      sub meem.fina by meem.fina.ii;
+      sub meem.isol by meem.isol.ii;
+  } meemfina.l1;
+
+  sub [meem.fina meem.isol]'lookup meemfina.l1 space' /^behshape.init/' @downdotmarks';
+  sub [meem.fina meem.isol]'lookup meemfina.l1 space' /^alef.isol/' hamzabelow';
+  sub waw.fina' meem.isol'lookup meemfina.l1;
+
+} meemfina;
+
+lookup alefadjustmentgsub {
+
+    feature rlig;
+
+    lookupflag UseMarkFilteringSet [hamzabelow];
+
+    lookup alefadjustmentgsub.l1 {
+        sub alef.isol  by alef.isol.ii;
+    } alefadjustmentgsub.l1;
+
+    sub [waw.isol] alef.isol'lookup alefadjustmentgsub.l1 hamzabelow;
+
+} alefadjustmentgsub;
+
+lookup convertsmallaleftochar {
+  feature rclt;
+  sub smallalef by smallalef.isol;
+} convertsmallaleftochar;
+
+lookup kafsubst {
+
+  feature rclt;
+
+  lookupflag UseMarkFilteringSet [hamzaabove smallhighroundedzero];
+
+  lookup kafsubst.l1 {
+    sub kaf.init by kaf.init.ii;
+    sub kaf.medi by kaf.medi.ii;
+  } kafsubst.l1;
+
+  sub [/^alef[.]isol/ /^alef[.]fina/] [hamzaabove smallhighroundedzero] (space | NULL)  kaf.init'lookup kafsubst.l1 ;
+
+} kafsubst;
+
+lookup othercalt {
+
+  feature rclt;
+
+  lookup othercalt.l1 {
+    sub behshape.init by behshape.init.beforereh;
+    sub hamzaabove by hamzaabove.small;
+  } othercalt.l1;
+
+  if isJustificationProfile {
+    lookup othercalt.l2 {
+      sub alef.isol add -1.4 0;
+      #sub alef.fina add -1.4 0;
+    } othercalt.l2;
+  }
+
+  lookup othercalt.l3 {
+    sub behshape.init add 1 0;
+  } othercalt.l3;
+
+  lookup othercalt.l4 {
+    sub hamzaabove by hamzabelow;
+  } othercalt.l4;
+
+  sub behshape.init'lookup othercalt.l1 twodotsdown /^reh.fina/;
+
+  #sub [alef.isol alef.fina]'lookup othercalt.l2 hamzaabove'lookup othercalt.l1 fatha /^kaf.init/;
+
+  sub behshape.init'lookup othercalt.l3 onedotdown kasra alef.fina hamzabelow;
+
+   lookup othercalt.kaf.l1 {
+    sub kaf.init by kaf.init.ascent;
+  } othercalt.kaf.l1;
+
+  sub [alef.fina.lamalef alef.fina alef.isol]' [hamzaabove]' [fatha damma sukun]' [kaf.init]'lookup othercalt.kaf.l1;
+
+  sub [dal.isol /^dal.fina/ ]' [onedotup]' [hamzaabove fatha damma shadda sukun]' ([damma fatha]?)' kaf.init'lookup othercalt.kaf.l1;
+
+  lookup gsubmark.l1 {
+    sub fatha add -0.5 0;
+  } gsubmark.l1;
+
+  lookup gsubmark.l2 {
+    sub lam.init.beforedal by lam.init;
+    sub dal.fina.afterlam by dal.fina;
+  } gsubmark.l2;
+
+  sub hah.medi.afterlam.beforeyeh'  fatha'lookup gsubmark.l1;
+
+  sub lam.init.beforedal'lookup gsubmark.l2 fatha' dal.fina.afterlam'lookup gsubmark.l2 shadda' damma';
+
+  sub [/^behshape.medi/ /^behshape.init/  /yehshape|alefmaksura/ /waw/] hamzaabove'lookup othercalt.l4 [kasra kasratan kasratanidgham];
+
+  lookup gsubmark.l3 {
+    sub alef.isol add -1.2 0;
+    sub alef.fina add -1.2 0;
+  } gsubmark.l3;
+
+  sub [alef.isol alef.fina]'lookup gsubmark.l3 [hamzaabove]' [fatha]' [kaf.init.beforemeem]';
+
+} othercalt;
+
+lookup kafswash {
+
+  feature ss01;
+
+  sub kaf.init by kaf.init.ii;
+  sub kaf.init.beforemeem by  kaf.init.ii;
+  sub kaf.init.beforelam by kaf.init.ii;
+  sub kaf.init.ascent by kaf.init.ii;
+  sub kaf.init.beforeyeh by kaf.init.ii;
+  sub kaf.medi by kaf.medi.ii;
+  sub kaf.medi.beforelam by kaf.medi.ii;
+  sub kaf.medi.beforemeem by kaf.medi.ii;
+  sub kaf.medi.beforeyeh by kaf.medi.ii;
+  sub lam.medi.afterkaf by lam.medi;
+  sub lam.fina.afterkaf by lam.fina;
+  sub alef.fina.afterkaf by alef.fina;
+  sub meem.fina.afterkaf by meem.fina;
+  sub yehshape.fina.ii by yehshape.fina;
+} kafswash;

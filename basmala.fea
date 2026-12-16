@@ -1,0 +1,108 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup basmala {
+
+   lookup basmala.l1 {
+
+      feature basm;
+
+      lookupflag IgnoreMarks;
+
+      sub behshape.init.beforeseen by behshape.init.bseen.basmala;
+      sub seen.medi by seen.medi.basmala add 16 0;
+      sub meem.fina by meem.fina.basmala add 0 6;
+      sub behshape.medi by behshape.medi.basmala add 9 0;
+      sub hah.init by hah.init.basmala;
+      sub meem.medi.afterhah  add -0.7 0;
+      sub noon.fina by noon.fina.basmala add 10 -0.5;
+      sub lam.init  add -0.5 0;
+      sub reh.fina  add 0 -0.5;
+  } basmala.l1;
+
+  feature basm;
+
+  lookupflag IgnoreMarks;
+
+  lookup basmala.l2 {
+      sub meem.fina by meem.fina.basmala add 0 8;
+  } basmala.l2;
+
+  sub behshape.medi'lookup basmala.l1  meem.fina'lookup basmala.l2;
+
+  sub meem.fina'lookup basmala.l1;
+
+} basmala;
+
+lookup basmala.kern {
+
+    feature basm;
+
+    lookupflag IgnoreMarks;
+
+    lookup kern.basmala.meem { pos [meem.fina.basmala] <-200 0 0 0>; } kern.basmala.meem;
+    lookup kern.basmala.alef { pos [alef.isol] <-50 0 -50 0>; } kern.basmala.alef;
+    lookup kern.basmala.noon { pos [noon.fina.basmala] <-1700 0 0 0>; } kern.basmala.noon;
+
+    pos [meem.fina.basmala]'lookup kern.basmala.meem space' [alef.isol]'lookup kern.basmala.alef;
+
+    pos [noon.fina.basmala]'lookup kern.basmala.noon space' [alef.isol]';
+
+    # Set the terminal baseline before RTL cursive positions the joined rahim.
+    lookup basmala.kern.rahim {
+      pos [meem.fina.basmala] <0 -174 0 0>;
+    } basmala.kern.rahim;
+
+    pos [behshape.medi.basmala] [meem.fina.basmala]'lookup basmala.kern.rahim;
+
+} basmala.kern ;
+
+lookup basmalafatiha {
+
+   lookup basmalafatiha.l1 {
+
+      feature bism;
+
+      lookupflag IgnoreMarks;
+
+      sub behshape.init.beforeseen by behshape.init.bseen.basmala;
+      sub seen.medi by seen.medi.basmala add 0 0;
+      sub meem.fina by meem.fina.basmala add 0 0;
+      sub behshape.medi by behshape.medi.basmala add 0 0;
+      sub hah.init by hah.init.basmala;
+      sub meem.medi.afterhah  add -0.7 0;
+      sub noon.fina by noon.fina.basmala add 9 -0.5;
+      sub lam.init  add -0.5 0;
+      sub reh.fina  add 0 -0.5;
+  } basmalafatiha.l1;
+
+  feature bism;
+
+  lookupflag IgnoreMarks;
+
+  lookup basmalafatiha.l2 {
+      sub meem.fina by meem.fina.basmala add 0 0;
+  } basmalafatiha.l2;
+
+  sub behshape.medi'lookup basmalafatiha.l1  meem.fina'lookup basmalafatiha.l2;
+
+  sub meem.fina'lookup basmalafatiha.l1;
+
+} basmalafatiha;
+
+lookup basmalafatiha.kern {
+
+    feature bism;
+
+    lookupflag IgnoreMarks;
+
+    lookup kern.fatiha.meem { pos [meem.fina.basmala] <-0 0 0 0>; } kern.fatiha.meem;
+    lookup kern.fatiha.alef { pos [alef.isol] <-50 0 -50 0>; } kern.fatiha.alef;
+    lookup kern.fatiha.noon { pos [noon.fina.basmala] <-1700 0 0 0>; } kern.fatiha.noon;
+
+    pos [meem.fina.basmala]'lookup kern.fatiha.meem space' [alef.isol]'lookup kern.fatiha.alef;
+
+    pos [noon.fina.basmala]'lookup kern.fatiha.noon space' [alef.isol]';
+
+} basmalafatiha.kern ;

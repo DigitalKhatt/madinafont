@@ -1,0 +1,189 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup requiredligature {
+
+  feature rlig;
+
+  # Keep replacement marks visible to DirectWrite's contextual target tracking.
+  lookupflag UseMarkFilteringSet [@joinedmarks hamzaabove.lamalef smallalef.replacement];
+
+  lookup requiredligature.l1 {
+    sub lam.init by lam.init.allah;
+    sub lam.medi by lam.medi.allah;
+    sub heh.fina by heh.fina.allah;
+    sub smallalef by smallalef.replacement;
+  } requiredligature.l1;
+
+  lookup requiredligature.allah.feh {
+    sub fehshape.init by fehshape.init.allah;
+    sub lam.medi by lam.medi.allah.afterfeh;
+  } requiredligature.allah.feh;
+
+  lookup requiredligature.l2 {
+    sub lam.init by lam.init.lamalef;
+    sub alef.fina by alef.fina.lamalef;
+    sub hamzaabove.joined by hamzaabove.lamalef;
+  } requiredligature.l2;
+
+  lookup substyehshapefinaii {
+    sub fehshape.init by fehshape.init.beforeyeh;
+    sub behshape.init by behshape.init.beforeyeh;
+    sub lam.init by lam.init.beforeyeh;
+    sub lam.medi by lam.medi.beforeyeh;
+    sub meem.init by meem.init.beforeyeh;
+    sub meem.medi by meem.medi.beforeyeh;
+    sub hah.init by hah.init.beforeyeh;
+    sub hah.medi by hah.medi.beforeyeh;
+    sub yehshape.fina by yehshape.fina.ii;
+    sub fehshape.medi by fehshape.medi.beforeyeh;
+    sub heh.init by heh.init.beforeyeh;
+    sub heh.medi by heh.medi.beforeyeh;
+    sub ain.init by ain.init.beforeyeh;
+    sub ain.medi by ain.medi.beforeyeh;
+    sub tah.init by tah.init.beforeyeh;
+    sub tah.medi by tah.medi.beforeyeh;
+    sub kaf.medi by kaf.medi.beforeyeh;
+    sub kaf.init by kaf.init.beforeyeh;
+  } substyehshapefinaii;
+
+  lookup substyehshapefinaii.2 {
+    sub behshape.init by behshape.init.beforehahyeh;
+    sub hah.medi by hah.medi.afterbeh.beforeyeh;
+    sub yehshape.fina by yehshape.fina.ii;
+  } substyehshapefinaii.2;
+
+  lookup substyehshapefinaii.3 {
+    sub lam.init by lam.init.beforehahyeh;
+    sub hah.medi by hah.medi.afterlam.beforeyeh;
+    sub yehshape.fina by yehshape.fina.ii;
+  } substyehshapefinaii.3;
+
+  lookup requiredligature.l4 {
+    sub ain.init by ain.init.finjani;
+    sub lam.medi by lam.medi.beforeyeh;
+    sub yehshape.fina by yehshape.fina.ii;
+  } requiredligature.l4;
+
+  lookup requiredligature.l5 {
+    sub behshape.init by behshape.init.beforehah;
+    sub hah.medi by hah.medi.afterbeh;
+  } requiredligature.l5;
+
+  lookup requiredligature.lmeemhah {
+    sub meem.init by meem.init.beforehah;
+    sub hah.medi by hah.medi.aftermeem;
+  } requiredligature.lmeemhah;
+
+  lookup requiredligature.l6 {
+    sub lam.medi by lam.medi.laf;
+    sub alef.fina by alef.fina.laf;
+    sub hamzaabove.joined by hamzaabove.lamalef;
+  } requiredligature.l6;
+
+  lookup requiredligature.l7 {
+    sub lam.init by lam.init.lam_hah;
+    sub hah.medi by hah.medi.lam_hah;
+  } requiredligature.l7;
+
+  lookup requiredligature.l9 {
+    sub behshape.init by behshape.init.beforenoon;
+    sub behshape.medi by behshape.medi.beforenoon;
+    sub noon.fina by noon.fina.afterbeh;
+  } requiredligature.l9;
+
+  lookup requiredligature.l10 {
+    sub lam.init by lam.init.beforedal;
+    sub dal.fina by dal.fina.afterlam;
+    sub lam.medi by lam.medi.beforeheh;
+    sub heh.fina by heh.fina.afterlam;
+    sub kaf.fina by kaf.fina.afterlam;
+  } requiredligature.l10;
+
+  lookup requiredligature.l11 {
+    sub heh.init by heh.init.beforemeem;
+    sub meem.fina by meem.fina.afterheh;
+  } requiredligature.l11;
+
+  lookup requiredligature.l13 {
+    sub behshape.medi by behshape.medi.beforereh;
+    sub reh.fina by reh.fina.afterbehshape;
+  } requiredligature.l13;
+
+  lookup substyehshapefinaafterbeh {
+    sub yehshape.fina by yehshape.fina.afterbeh;
+    sub behshape.medi by behshape.medi.beforeyeh;
+    sub seen.init by seen.init.beforeyeh;
+    sub seen.medi by seen.medi.beforeyeh;
+    sub sad.init by sad.init.beforeyeh;
+    sub sad.medi by sad.medi.beforeyeh;
+  } substyehshapefinaafterbeh;
+
+  lookup requiredligature.l14 {
+    sub kaf.init  by kaf.init.beforemeem;
+    sub kaf.medi  by kaf.medi.beforemeem;
+    sub meem.fina by meem.fina.afterkaf;
+  } requiredligature.l14;
+
+  sub (fehshape.init lam.medi)'lookup requiredligature.allah.feh (lam.medi (smallalef?) heh.fina)'lookup requiredligature.l1;
+  sub (lam.init lam.medi (smallalef?) heh.fina)'lookup requiredligature.l1;
+  sub (lam.init alef.fina)'lookup requiredligature.l2;
+  sub (lam.init hamzaabove.joined alef.fina)'lookup requiredligature.l2;
+  sub (behshape.init hah.medi yehshape.fina)'lookup substyehshapefinaii.2;
+  sub (lam.init hah.medi yehshape.fina)'lookup substyehshapefinaii.3;
+  sub  [fehshape.init fehshape.medi behshape.init lam.init
+    lam.medi meem.init meem.medi hah.init hah.medi heh.init
+    heh.medi ain.init ain.medi tah.init tah.medi kaf.init kaf.medi]'lookup substyehshapefinaii yehshape.fina'lookup substyehshapefinaii;
+  sub (ain.init lam.medi yehshape.fina)'lookup requiredligature.l4;
+  sub (behshape.init hah.medi)'lookup requiredligature.l5;
+  sub (meem.init hah.medi)'lookup requiredligature.lmeemhah;
+  sub (lam.medi hamzaabove.joined alef.fina)'lookup requiredligature.l6;
+  sub (lam.medi alef.fina)'lookup requiredligature.l6;
+  sub (lam.init hah.medi)'lookup requiredligature.l7;
+  sub ([behshape.init behshape.medi] noon.fina)'lookup requiredligature.l9;
+  sub ([lam.init lam.medi] [dal.fina heh.fina kaf.fina ])'lookup requiredligature.l10;
+  sub (heh.init meem.fina)'lookup requiredligature.l11;
+  sub (behshape.medi reh.fina)'lookup requiredligature.l13;
+  sub ([behshape.medi seen.init seen.medi sad.init sad.medi] yehshape.fina)'lookup substyehshapefinaafterbeh;
+  sub [kaf.init kaf.medi]'lookup requiredligature.l14 meem.fina'lookup requiredligature.l14 ;
+
+} requiredligature;
+
+lookup otherliga {
+
+  feature rlig;
+
+  lookupflag UseMarkFilteringSet [@joinedmarks];
+
+  lookup otherliga.l1 {
+    sub reh.fina by reh.fina.afterseen;
+    sub hah.init by hah.init.beforemeem;
+    sub meem.medi by meem.medi.afterhah;
+    sub seen.init by seen.init.beforereh;
+    sub seen.medi by seen.medi.beforereh;
+    sub sad.init by sad.init.beforereh;
+    sub sad.medi by sad.medi.beforereh;
+    sub lam.init by lam.init.beforelam;
+  } otherliga.l1;
+
+  sub (hah.init meem.medi)'lookup otherliga.l1;
+  sub ([seen.init sad.init seen.medi sad.medi] reh.fina)'lookup otherliga.l1;
+
+  sub [lam.init]'lookup otherliga.l1  lam.medi.laf';
+
+} otherliga;
+
+lookup hahlig {
+
+  feature rclt;
+  lookupflag UseMarkFilteringSet [@joinedmarks];
+
+  lookup hahlig.l1 {
+    sub  hah.init by hah.init.ii;
+    sub  hah.medi by hah.medi.ii;
+  } hahlig.l1;
+
+  sub [hah.init hah.medi]'lookup hahlig.l1 [/^lam.medi/ /^lam.fina/ /^dal.fina/ /^alef.fina/ /^heh.fina/ /^behshape.medi.beforenoon/ /^behshape.medi.beforereh/];
+
+} hahlig;

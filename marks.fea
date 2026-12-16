@@ -1,0 +1,190 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup joinedsmallletters {
+  feature mark;
+  lookupflag UseMarkFilteringSet [hamzaabove.joined smallalef.joined maddahabove smallhighwaw];
+
+  lookup joinedsmallletters.l1 {
+    pos base  /^seen.medi/  <anchor function joinedsmalllettersbaseanchor>  markClass smallhighwaw <anchor function defaultopmarkanchor> @smallhighwaw ;
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [hamzaabove.joined smallalef.joined] <anchor function defaultopmarkanchor> @jsl;
+  } joinedsmallletters.l1;
+
+  lookup joinedsmallletters.l2 {
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforeheh;
+  } joinedsmallletters.l2;
+
+  lookup joinedsmallletters.l3 {
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforewaw;
+  } joinedsmallletters.l3;
+
+  lookup joinedsmallletters.l4 {
+    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforesad;
+  } joinedsmallletters.l4;
+
+  lookup joinedsmallletters.l5 {
+    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforetah;
+  } joinedsmallletters.l5;
+
+  pos hamzaabove.joined'lookup joinedsmallletters.l1 smallalef.joined;
+
+  pos [smallalef.joined smallhighwaw]'lookup joinedsmallletters.l1 maddahabove hamzaabove.joined;
+
+  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l2 /^heh.medi/;
+  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l3 /^waw.fina/;
+  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
+  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l4 [/^sad.medi/ /^sad.fina/];
+  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l5 [tah.medi /^tah.medi[.]added/ tah.medi.beforeyeh /^tah.fina/];
+
+} joinedsmallletters;
+
+lookup adjusttopmarks {
+
+  feature mark;
+
+  lookupflag UseMarkFilteringSet [@topmarks twodotsup];
+
+  lookup adjusttopmarks.l1 {
+    pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [maddahabove] <anchor function defaultopmarkanchor> @maddahabove;
+  } adjusttopmarks.l1;
+
+  lookup adjusttopmarks.l2 {
+    pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [maddahabove] <anchor function defaultopmarkanchor> @maddahabove;
+  } adjusttopmarks.l2;
+
+  lookup adjusttopmarks.l3 {
+    pos /^fatha$/ <0 0 0 0>;
+  } adjusttopmarks.l3;
+
+  lookup adjusttopmarks.l6 {
+    pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass @topmarks <anchor function defaultopmarkanchor> @topmarks;
+  } adjusttopmarks.l6;
+
+  lookup adjusttopmarks.l7 {
+    pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [smallalef.replacement] <anchor function defaultopmarkanchor> @smallalef;
+  } adjusttopmarks.l7;
+
+  pos [kaf.init.beforeyeh]' yehshape.fina.ii' [maddahabove]'lookup adjusttopmarks.l1;
+  pos [kaf.medi.beforeyeh]' yehshape.fina.ii' [maddahabove]'lookup adjusttopmarks.l2;
+
+  pos /hamza.isol/ fatha'lookup adjusttopmarks.l3 meemiqlab' /alef.isol/;
+
+  pos [kaf.init.beforeyeh kaf.medi.beforeyeh]' (shadda?)' ([fatha damma]?)' yehshape.fina.ii' smallalef.replacement'lookup adjusttopmarks.l7 maddahabove;
+
+  pos [kaf.init.beforeyeh kaf.medi.beforeyeh]' (shadda?)' ([fatha damma]?)' yehshape.fina.ii' @topmarks'lookup adjusttopmarks.l6;
+
+  ## meemiqlab
+
+  lookup adjusttopmarks.meemiqlab.1 {
+    pos base @bases <anchor function defaulbaseanchorfortop> markClass @topmarks <anchor function defaultopmarkanchor> @topmarks;
+  } adjusttopmarks.meemiqlab.1;
+
+  pos [fatha damma]' lookup adjusttopmarks.meemiqlab.1 meemiqlab';
+
+} adjusttopmarks;
+
+lookup adjustlowmarks {
+
+  feature mark;
+
+  lookupflag UseMarkFilteringSet [kasra kasratan kasratanidgham smalllowmeem hamzabelow];
+
+  lookup adjustlowmarks.l1 {
+    pos base /^reh|^waw/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } adjustlowmarks.l1;
+
+  lookup adjustlowmarks.l2 {
+    pos base /^reh|^waw/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } adjustlowmarks.l2;
+
+  lookup adjustlowmarks.l3 {
+    pos base /^reh|^waw/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } adjustlowmarks.l3;
+
+  pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l1 [ain.isol]';
+
+  pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l2 [hah.isol]';
+
+  pos /^reh|^waw/ /alef/ /^reh|^waw/' [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l3;
+
+} adjustlowmarks;
+
+# Place independent low marks before dependent mark-to-mark attachments.
+lookup lowmarkafterwawandreh.mark {
+  feature mark;
+  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
+
+  lookup lowmarkafterwawandreh.lowmarks.l2 {
+    pos base /[.]init|[.]isol/
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } lowmarkafterwawandreh.lowmarks.l2;
+
+  pos /waw[.]isol|reh[.]isol/
+    ([kasra]?)
+    /[.](init|isol)/'
+    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l2;
+
+  lookup lowmarkafterwawandreh.lowmarks.l4 {
+    pos base /[.]init|[.]isol/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } lowmarkafterwawandreh.lowmarks.l4;
+
+  pos /^waw.fina$|^waw.fina[.]added"|^reh.fina$|^reh.fina[.]added/
+    ([kasra]?)
+    /[.](init|isol)/'
+    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l4;
+
+  lookup lowmarkafterwawandreh.lowmarks.l5 {
+    pos base /[.]init|[.]isol/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } lowmarkafterwawandreh.lowmarks.l5;
+
+  pos reh.fina.afterbehshape
+    ([kasra]?)
+    /[.](init|isol)/'
+    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l5;
+
+  lookup lowmarkafterwawandreh.lowmarks.l6 {
+    pos base /[.]init|[.]isol/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } lowmarkafterwawandreh.lowmarks.l6;
+
+  pos reh.fina.afterseen
+    ([kasra]?)
+    /[.](init|isol)/'
+    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l6;
+} lowmarkafterwawandreh.mark;
+
+# Complete dot corrections before mark-to-dot attachment.
+lookup positionmarkdots {
+  feature mark;
+  lookup adjustmkmk.rehwawalefbeh.dot {
+    pos [onedotdown] <0 0 0 0>;
+  } adjustmkmk.rehwawalefbeh.dot;
+
+  pos [/^reh.fina/ /^waw.fina/]' [fatha]' [alef.isol smallalef.isol]' [behshape.init]' [onedotdown]'lookup adjustmkmk.rehwawalefbeh.dot [kasra]';
+  lookup adjustmkmk.lamheh.dots {
+    pos [twodotsup] <0 0 0 0>;
+  } adjustmkmk.lamheh.dots;
+
+  pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]'lookup adjustmkmk.lamheh.dots [dammatanidgham]' [waqf.sad]';
+  pos [hah.init] [fatha] [qaf.fina] [twodotsup]'lookup adjustinterlineoverlap.1 [shadda]' [dammatanidgham]' [waqf.sad]' space [waw.isol];
+} positionmarkdots;

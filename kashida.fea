@@ -1,0 +1,152 @@
+## Copyright (c) 2020-2024 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+lookup expa.kashida {
+
+  @finaexpa3 = [
+    alef.fina dal.fina heh.fina lam.fina kaf.fina kaf.fina.expa
+  ];
+
+  @finaexpa6 = [
+    meem.fina meem.fina.ii  reh.fina
+  ];
+
+  @initexpa = [
+    behshape.init hah.init seen.init sad.init tah.init ain.init fehshape.init kaf.init kaf.init.ii lam.init meem.init heh.init kaf.init.ii
+  ];
+
+  @mediexpaleft = [
+    behshape.medi behshape.medi.expa hah.medi hah.medi.afterbeh hah.medi.lam_hah hah.medi.aftermeem hah.medi.afterfeh
+    seen.medi sad.medi tah.medi ain.medi fehshape.medi kaf.medi lam.medi lam.medi.afterkaf
+    meem.medi meem.medi.afterhah kaf.medi.ii
+  ];
+
+  @mediexpaleft1 = [
+    heh.medi behshape.medi behshape.medi.beforeseen hah.medi hah.medi.afterbeh hah.medi.lam_hah
+    hah.medi.aftermeem hah.medi.afterfeh seen.medi sad.medi tah.medi ain.medi fehshape.medi kaf.medi lam.medi lam.medi.afterkaf
+    meem.medi meem.medi.afterhah
+  ];
+
+  @mediexparight3= [
+    /^lam\.medi/ behshape.medi.beforeseen behshape.medi.beforenoon behshape.medi.beforereh
+  ];
+
+  @mediexparight6= [
+    behshape.medi  hah.medi tah.medi ain.medi fehshape.medi kaf.medi meem.medi fehshape.medi heh.medi
+  ];
+
+  @initexpa = [
+    behshape.init hah.init seen.init sad.init tah.init ain.init fehshape.init kaf.init
+    #kaf.init.ii
+    lam.init
+    meem.init
+    heh.init
+  ];
+
+  @endmedi = [/^(?!.*sad).*medi/];
+
+  feature sch1;
+
+  lookupflag IgnoreMarks;
+
+  lookup expa.kashida.left.0.5 {
+    sub callback @initexpa expfactors 0 0.5 0 0;
+    sub callback /[.]medi/ expfactors 0 0.5 0 0;
+    sub callback behshape.medi by behshape.medi.expa expfactors 0 0.5 0 0;
+  } expa.kashida.left.0.5;
+
+  lookup expa.kashida.left.1 {
+    sub callback @initexpa expfactors 0 1 0 0;
+    sub callback /[.]medi/ expfactors 0 1 0 0;
+    sub callback behshape.medi by behshape.medi.expa expfactors 0 1 0 0;
+  } expa.kashida.left.1;
+
+  lookup expa.kashida.left.2 {
+    sub callback @initexpa expfactors 0 2 0 0;
+    sub callback /[.]medi/ expfactors 0 2 0 0;
+    sub callback behshape.medi by behshape.medi.expa expfactors 0 2 0 0;
+  } expa.kashida.left.2;
+
+  lookup expa.kashida.left.3 {
+    sub callback @initexpa expfactors 0 3 0 0;
+    sub callback /[.]medi/ expfactors 0 3 0 0;
+    sub callback behshape.medi by behshape.medi.expa expfactors 0 3 0 0;
+  } expa.kashida.left.3;
+
+  lookup expa.kashida.left.4 {
+    sub callback @initexpa expfactors 0 4 0 0;
+    sub callback /[.]medi/ expfactors 0 4 0 0;
+    sub callback behshape.medi by behshape.medi.expa expfactors 0 4 0 0;
+  } expa.kashida.left.4;
+
+  lookup expa.kashida.right.1 {
+    sub callback /[.]medi/ expfactors 0 0 0 1;
+    sub callback @finaexpa3 expfactors 0 0 0 1;
+    sub callback @finaexpa6 expfactors 0 0 0 1;
+  } expa.kashida.right.1;
+
+  lookup expa.kashida.right.0.5 {
+    sub callback /[.]medi/ expfactors 0 0 0 0.5;
+    sub callback @finaexpa3 expfactors 0 0 0 0.5;
+    sub callback @finaexpa6 expfactors 0 0 0 0.5;
+  } expa.kashida.right.0.5;
+
+  lookup expa.kashida.right.2 {
+    sub callback /[.]medi/ expfactors 0 0 0 2;
+    sub callback @finaexpa3 expfactors 0 0 0 2;
+    sub callback @finaexpa6 expfactors 0 0 0 2;
+  } expa.kashida.right.2;
+
+  lookup expa.kashida.right.3 {
+    sub callback /[.]medi/ expfactors 0 0 0 3;
+    sub callback @finaexpa3 expfactors 0 0 0 3;
+    sub callback @finaexpa6 expfactors 0 0 0 3;
+  } expa.kashida.right.3;
+
+  lookup expa.kashida.right.4 {
+    sub callback /[.]medi/ expfactors 0 0 0 4;
+    sub callback @finaexpa3 expfactors 0 0 0 4;
+    sub callback @finaexpa6 expfactors 0 0 0 4;
+  } expa.kashida.right.4;
+
+  lookup expa.kashida.hehexpa {
+    sub callback heh.medi expfactors -1 0 0 0;
+  } expa.kashida.hehexpa;
+
+  lookup t1 {
+    sub callback heh.medi expfactors -1 0 0 0;
+  } t1;
+
+  lookup t2 {
+    sub callback heh.medi expfactors -1 0 0 0;
+  } t2;
+
+  sub complex {
+    # four characters or more : medial kashida special cases
+    [/init/] /[.]medi/ * behshape.medi lookup expa.kashida.left.1 behshape.medi lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    [/init/] /[.]medi/ * ain.medi lookup expa.kashida.left.1 [meem.medi] lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    [/init/] /[.]medi/ * [meem.medi behshape.medi] lookup expa.kashida.left.1 ain.medi lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    #start kashida inside heh
+    [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
+    [/init/] /[.]medi/ * @mediexpaleft lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
+    @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@mediexparight6 @mediexparight3] lookup expa.kashida.right.1 /\.medi/ *  [/fina/] ^;
+    @initexpa lookup expa.kashida.left.1 heh.medi lookup expa.kashida.hehexpa [@finaexpa3 @finaexpa6] lookup expa.kashida.right.1 ^;
+    #end kashida inside heh
+    #medial expansion
+    # three characters or more (final kashida)
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @finaexpa6  lookup expa.kashida.right.1^;
+    # four characters or more (medial kashida)
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight3 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    [/init/] /\.medi/ * @mediexpaleft lookup expa.kashida.left.1 @mediexparight6 lookup expa.kashida.right.1 /\.medi/ * /[.]fina/ ^;
+    #intial expansion if previous not matched
+    #three characters or more (initial kashida)
+    @initexpa lookup expa.kashida.left.1 @mediexparight3 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    @initexpa lookup expa.kashida.left.1 @mediexparight6 lookup expa.kashida.right.0.5 /\.medi/ * /[.]fina/ ^;
+    #two characters or more
+    [@initexpa] lookup expa.kashida.left.1 @finaexpa3 lookup expa.kashida.right.0.5 ^;
+    [@initexpa] lookup expa.kashida.left.1  @finaexpa6  lookup expa.kashida.right.1 ^;
+  };
+
+} expa.kashida;
