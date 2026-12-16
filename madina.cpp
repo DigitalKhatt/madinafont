@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <format>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 
@@ -330,6 +331,37 @@ PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*
     const auto entry = second->getAnchor(anchor, GlyphVis::AnchorType::EntryAnchorRTL);
     return {0, static_cast<short>(exit.y() - entry.y()), 0, 0};
   };
+}
+
+void Madina::prepareAnchorResolution() {
+  Automedina::prepareAnchorResolution();
+  // Keep generated offsets out of the editor's editable parameter maps.
+  // Use row names instead of subtable indices so reordering is harmless.
+  const auto path = font->projectDirectory() / "mark-offsets.json";
+  if (!std::filesystem::exists(path)) return;
+  std::ifstream input(path);
+  std::string data{std::istreambuf_iterator<char>{input}, {}};
+  using Offsets = std::unordered_map<std::string, std::array<int, 2>>;
+  std::map<std::string, Offsets> offsets;
+  if (glz::read_json(offsets, data)) throw std::runtime_error("Invalid " + path.string());
+  for (auto* lookup : m_layout->lookups) {
+    if (lookup->name != "defaultmarkposition" && lookup->name != "defaultdotmarks") continue;
+    for (auto* sub : lookup->subtables) {
+      auto& row = dynamic_cast<MarkBaseSubtable&>(*sub);
+      for (auto& [group, mark] : row.classes) {
+        auto entry = offsets.find(lookup->name + "/" + row.name + "/" + group);
+        if (entry == offsets.end()) continue;
+        // The generic base function can follow the join or an outline
+        // landmark. Add the same translation once at every width.
+        mark.basefunction = [base = std::move(mark.basefunction), values = std::move(entry->second)]
+            (std::string name, std::string cls, Point adjust, GlyphParameters params) {
+          if (auto it = values.find(name); it != values.end())
+            adjust += Point(it->second[0], it->second[1]);
+          return base(std::move(name), std::move(cls), adjust, params);
+        };
+      }
+    }
+  }
 }
 
 CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* subtable) {

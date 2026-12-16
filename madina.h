@@ -14,6 +14,7 @@ class Madina : public Automedina {
   Lookup* getLookup(std::string lookupName) override;
   PairAdjustFunc getPairAdjustFunction(std::string functionName, Subtable* subtable) override;
   CalcAnchor getanchorCalcFunctions(std::string functionName, Subtable* subtable) override;
+  void prepareAnchorResolution() override;
   void generateSubstEquivGlyphs() override;
   ~Madina() {}
 

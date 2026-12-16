@@ -1,0 +1,2372 @@
+{
+  "defaultdotmarks/onedotdown/onedotdown": {
+    "behshape.fina": [
+      53,
+      -16
+    ],
+    "behshape.fina.expa": [
+      -129,
+      -22
+    ],
+    "behshape.init": [
+      48,
+      -12
+    ],
+    "behshape.init.beforebeh": [
+      -29,
+      3
+    ],
+    "behshape.init.beforehah": [
+      99,
+      67
+    ],
+    "behshape.init.beforenoon": [
+      71,
+      -83
+    ],
+    "behshape.init.beforeseen": [
+      1,
+      0
+    ],
+    "behshape.init.beforeyeh": [
+      68,
+      -125
+    ],
+    "behshape.isol": [
+      66,
+      -7
+    ],
+    "behshape.isol.expa": [
+      62,
+      -16
+    ],
+    "behshape.medi": [
+      -30,
+      -90
+    ],
+    "behshape.medi.afterlam": [
+      -45,
+      -96
+    ],
+    "behshape.medi.beforenoon": [
+      -13,
+      -80
+    ],
+    "behshape.medi.beforereh": [
+      -9,
+      -96
+    ],
+    "behshape.medi.beforeseen": [
+      14,
+      -108
+    ],
+    "behshape.medi.beforeyeh": [
+      55,
+      -83
+    ],
+    "hah.fina": [
+      17,
+      535
+    ],
+    "hah.init": [
+      -24,
+      37
+    ],
+    "hah.init.beforemeem": [
+      -36,
+      56
+    ],
+    "hah.init.beforeyeh": [
+      102,
+      188
+    ],
+    "hah.init.ii": [
+      -35,
+      3
+    ],
+    "hah.isol": [
+      81,
+      677
+    ],
+    "hah.medi": [
+      -29,
+      34
+    ],
+    "hah.medi.afterbeh": [
+      -58,
+      3
+    ],
+    "hah.medi.afterlam.beforeyeh": [
+      169,
+      -15
+    ],
+    "hah.medi.aftermeem": [
+      -39,
+      0
+    ],
+    "hah.medi.beforeyeh": [
+      71,
+      -31
+    ],
+    "hah.medi.ii": [
+      -26,
+      16
+    ],
+    "hah.medi.lam_hah": [
+      -27,
+      9
+    ]
+  },
+  "defaultdotmarks/onedotup/onedotup": {
+    "ain.fina": [
+      -50,
+      30
+    ],
+    "ain.init": [
+      -131,
+      15
+    ],
+    "ain.init.finjani": [
+      -109,
+      19
+    ],
+    "ain.isol": [
+      -94,
+      24
+    ],
+    "ain.medi": [
+      -61,
+      29
+    ],
+    "ain.medi.beforeyeh": [
+      -25,
+      17
+    ],
+    "behshape.init": [
+      -19,
+      -8
+    ],
+    "behshape.init.beforebeh": [
+      -64,
+      32
+    ],
+    "behshape.init.beforehah": [
+      -54,
+      11
+    ],
+    "behshape.init.beforehahyeh": [
+      -123,
+      -26
+    ],
+    "behshape.init.beforenoon": [
+      -16,
+      13
+    ],
+    "behshape.init.beforeseen": [
+      -123,
+      5
+    ],
+    "behshape.init.beforeyeh": [
+      -115,
+      -1
+    ],
+    "behshape.medi": [
+      -93,
+      68
+    ],
+    "behshape.medi.afterlam": [
+      -98,
+      35
+    ],
+    "behshape.medi.beforenoon": [
+      -64,
+      9
+    ],
+    "behshape.medi.beforereh": [
+      -45,
+      61
+    ],
+    "behshape.medi.beforeseen": [
+      -110,
+      18
+    ],
+    "behshape.medi.beforeyeh": [
+      33,
+      24
+    ],
+    "behshape.medi.expa": [
+      -17,
+      9
+    ],
+    "dal.fina": [
+      -3,
+      -12
+    ],
+    "dal.fina.afterlam": [
+      -9,
+      11
+    ],
+    "dal.isol": [
+      -57,
+      42
+    ],
+    "fehshape.init": [
+      -51,
+      -9
+    ],
+    "fehshape.init.allah": [
+      -98,
+      2
+    ],
+    "fehshape.init.beforeyeh": [
+      -86,
+      5
+    ],
+    "fehshape.medi": [
+      -61,
+      -1
+    ],
+    "fehshape.medi.beforeyeh": [
+      -74,
+      -13
+    ],
+    "hah.fina": [
+      -86,
+      40
+    ],
+    "hah.init": [
+      -182,
+      43
+    ],
+    "hah.init.beforemeem": [
+      -246,
+      30
+    ],
+    "hah.init.beforeyeh": [
+      -146,
+      49
+    ],
+    "hah.init.ii": [
+      -159,
+      49
+    ],
+    "hah.isol": [
+      -86,
+      55
+    ],
+    "hah.medi": [
+      -178,
+      36
+    ],
+    "hah.medi.afterbeh": [
+      -243,
+      92
+    ],
+    "hah.medi.aftermeem": [
+      -181,
+      73
+    ],
+    "hah.medi.ii": [
+      -125,
+      36
+    ],
+    "hah.medi.lam_hah": [
+      -254,
+      29
+    ],
+    "noon.fina": [
+      -22,
+      -63
+    ],
+    "noon.fina.afterbeh": [
+      -32,
+      -87
+    ],
+    "noon.fina.expa": [
+      78,
+      -242
+    ],
+    "noon.fina.expa.afterbeh": [
+      55,
+      -255
+    ],
+    "noon.isol": [
+      -37,
+      -88
+    ],
+    "noon.isol.expa": [
+      68,
+      -274
+    ],
+    "sad.fina": [
+      300,
+      -57
+    ],
+    "sad.init": [
+      -52,
+      -44
+    ],
+    "sad.init.beforereh": [
+      -1,
+      -44
+    ],
+    "sad.init.beforeyeh": [
+      -64,
+      -56
+    ],
+    "sad.isol": [
+      98,
+      -50
+    ],
+    "sad.isol.expa": [
+      -353,
+      -32
+    ],
+    "sad.medi": [
+      138,
+      -44
+    ],
+    "sad.medi.beforereh": [
+      183,
+      -56
+    ],
+    "sad.medi.beforeyeh": [
+      113,
+      -56
+    ],
+    "tah.fina": [
+      390,
+      -452
+    ],
+    "tah.init": [
+      47,
+      -458
+    ],
+    "tah.init.beforeyeh": [
+      15,
+      -49
+    ],
+    "tah.isol": [
+      173,
+      -452
+    ],
+    "tah.medi": [
+      177,
+      -465
+    ],
+    "tah.medi.beforeyeh": [
+      191,
+      -434
+    ]
+  },
+  "defaultdotmarks/three_dots/three_dots": {
+    "behshape.fina": [
+      34,
+      -112
+    ],
+    "behshape.fina.expa": [
+      -184,
+      -112
+    ],
+    "behshape.init": [
+      10,
+      -81
+    ],
+    "behshape.init.beforebeh": [
+      -64,
+      0
+    ],
+    "behshape.init.beforehah": [
+      -33,
+      -1
+    ],
+    "behshape.init.beforeseen": [
+      -11,
+      13
+    ],
+    "behshape.init.beforeyeh": [
+      -6,
+      -17
+    ],
+    "behshape.isol": [
+      -6,
+      -164
+    ],
+    "behshape.isol.expa": [
+      -7,
+      -122
+    ],
+    "behshape.medi": [
+      -12,
+      43
+    ],
+    "behshape.medi.afterlam": [
+      -88,
+      14
+    ],
+    "behshape.medi.beforenoon": [
+      -19,
+      58
+    ],
+    "behshape.medi.beforereh": [
+      -26,
+      57
+    ],
+    "behshape.medi.beforeseen": [
+      -73,
+      -1
+    ],
+    "behshape.medi.expa": [
+      -6,
+      2
+    ],
+    "seen.fina": [
+      249,
+      37
+    ],
+    "seen.init": [
+      -16,
+      -5
+    ],
+    "seen.init.beforereh": [
+      62,
+      -13
+    ],
+    "seen.init.beforeyeh": [
+      117,
+      -44
+    ],
+    "seen.isol": [
+      191,
+      -32
+    ],
+    "seen.medi": [
+      32,
+      55
+    ],
+    "seen.medi.beforereh": [
+      91,
+      85
+    ],
+    "seen.medi.beforeyeh": [
+      201,
+      54
+    ]
+  },
+  "defaultdotmarks/twodotsdown/twodotsdown": {
+    "behshape.init": [
+      44,
+      6
+    ],
+    "behshape.init.beforehah": [
+      51,
+      57
+    ],
+    "behshape.init.beforehahyeh": [
+      84,
+      -50
+    ],
+    "behshape.init.beforenoon": [
+      88,
+      -171
+    ],
+    "behshape.init.beforereh": [
+      33,
+      -2
+    ],
+    "behshape.init.beforeseen": [
+      1,
+      -21
+    ],
+    "behshape.init.beforeyeh": [
+      5,
+      -11
+    ],
+    "behshape.medi": [
+      -24,
+      -84
+    ],
+    "behshape.medi.afterlam": [
+      -23,
+      0
+    ],
+    "behshape.medi.beforenoon": [
+      -16,
+      -108
+    ],
+    "behshape.medi.beforereh": [
+      -3,
+      -120
+    ],
+    "behshape.medi.beforeseen": [
+      8,
+      -120
+    ],
+    "behshape.medi.beforeyeh": [
+      91,
+      -106
+    ]
+  },
+  "defaultdotmarks/twodotsup/twodotsup": {
+    "behshape.fina": [
+      28,
+      -119
+    ],
+    "behshape.fina.expa": [
+      -172,
+      -118
+    ],
+    "behshape.init": [
+      -17,
+      -32
+    ],
+    "behshape.init.beforebeh": [
+      -77,
+      7
+    ],
+    "behshape.init.beforehah": [
+      -48,
+      5
+    ],
+    "behshape.init.beforenoon": [
+      -38,
+      -6
+    ],
+    "behshape.init.beforeseen": [
+      -92,
+      -8
+    ],
+    "behshape.init.beforeyeh": [
+      -90,
+      -7
+    ],
+    "behshape.isol": [
+      -8,
+      -126
+    ],
+    "behshape.isol.expa": [
+      -6,
+      -125
+    ],
+    "behshape.medi": [
+      -87,
+      67
+    ],
+    "behshape.medi.afterlam": [
+      -93,
+      49
+    ],
+    "behshape.medi.beforenoon": [
+      -80,
+      -35
+    ],
+    "behshape.medi.beforereh": [
+      -43,
+      21
+    ],
+    "behshape.medi.beforeseen": [
+      -91,
+      5
+    ],
+    "behshape.medi.beforeyeh": [
+      46,
+      -66
+    ],
+    "behshape.medi.expa": [
+      -4,
+      0
+    ],
+    "fehshape.init": [
+      -58,
+      5
+    ],
+    "fehshape.init.beforeyeh": [
+      -55,
+      23
+    ],
+    "fehshape.medi": [
+      -55,
+      -7
+    ],
+    "fehshape.medi.beforeyeh": [
+      -42,
+      5
+    ],
+    "heh.fina": [
+      -16,
+      -1
+    ],
+    "heh.fina.afterlam": [
+      -90,
+      -41
+    ],
+    "heh.isol": [
+      -2,
+      0
+    ]
+  },
+  "defaultmarkposition/hamzaabove.lamalef/hamzaabove": {
+    "lam.init.lamalef": [
+      10,
+      -404
+    ],
+    "lam.medi.laf": [
+      -218,
+      -292
+    ]
+  },
+  "defaultmarkposition/hamzaabove/hamzaabove": {
+    "alef.fina": [
+      -56,
+      -65
+    ],
+    "alef.fina.afterkaf": [
+      -46,
+      -59
+    ],
+    "alef.fina.laf": [
+      -156,
+      -46
+    ],
+    "alef.fina.lamalef": [
+      -59,
+      -62
+    ],
+    "alef.isol": [
+      -32,
+      -83
+    ],
+    "alefmaksura.isol": [
+      -38,
+      -213
+    ],
+    "behshape.init": [
+      -56,
+      -197
+    ],
+    "behshape.init.beforebeh": [
+      -59,
+      -128
+    ],
+    "behshape.init.beforenoon": [
+      13,
+      -13
+    ],
+    "behshape.medi": [
+      -86,
+      -244
+    ],
+    "behshape.medi.beforenoon": [
+      -165,
+      -10
+    ],
+    "behshape.medi.beforeseen": [
+      -42,
+      -76
+    ],
+    "smallalef.isol": [
+      -33,
+      -96
+    ],
+    "yehshape.fina.afterbeh": [
+      35,
+      -151
+    ]
+  },
+  "defaultmarkposition/hamzabelow/hamzabelow": {
+    "alef.fina": [
+      20,
+      0
+    ],
+    "alef.fina.laf": [
+      204,
+      97
+    ],
+    "alef.fina.lamalef": [
+      169,
+      -84
+    ],
+    "alef.isol": [
+      68,
+      24
+    ],
+    "alef.isol.ii": [
+      80,
+      34
+    ]
+  },
+  "defaultmarkposition/joinedmarks/hamzaabove": {
+    "behshape.init": [
+      -4,
+      -34
+    ],
+    "behshape.medi": [
+      0,
+      -15
+    ],
+    "fehshape.init": [
+      7,
+      -60
+    ],
+    "kaf.medi": [
+      3,
+      -35
+    ],
+    "seen.medi": [
+      6,
+      -24
+    ],
+    "tah.init": [
+      11,
+      -31
+    ],
+    "tah.medi": [
+      11,
+      -31
+    ]
+  },
+  "defaultmarkposition/lowmarks/lowmarks": {
+    "ain.fina": [
+      86,
+      534
+    ],
+    "ain.init": [
+      44,
+      -2
+    ],
+    "ain.init.beforeyeh": [
+      39,
+      -54
+    ],
+    "ain.init.finjani": [
+      19,
+      -3
+    ],
+    "ain.isol": [
+      38,
+      702
+    ],
+    "ain.medi": [
+      14,
+      -41
+    ],
+    "ain.medi.beforeyeh": [
+      102,
+      -169
+    ],
+    "behshape.fina": [
+      41,
+      -33
+    ],
+    "behshape.fina.expa": [
+      -125,
+      -34
+    ],
+    "behshape.init": [
+      32,
+      -2
+    ],
+    "behshape.init.beforebeh": [
+      -6,
+      -7
+    ],
+    "behshape.init.beforehah": [
+      88,
+      79
+    ],
+    "behshape.init.beforenoon": [
+      68,
+      -96
+    ],
+    "behshape.init.beforeseen": [
+      -37,
+      -20
+    ],
+    "behshape.init.beforeyeh": [
+      -33,
+      -113
+    ],
+    "behshape.isol": [
+      25,
+      -34
+    ],
+    "behshape.isol.expa": [
+      22,
+      -16
+    ],
+    "behshape.medi": [
+      -35,
+      -90
+    ],
+    "behshape.medi.afterlam": [
+      -103,
+      -78
+    ],
+    "behshape.medi.beforeseen": [
+      15,
+      -115
+    ],
+    "behshape.medi.beforeyeh": [
+      -95,
+      40
+    ],
+    "dal.fina": [
+      22,
+      -40
+    ],
+    "dal.fina.afterlam": [
+      7,
+      -82
+    ],
+    "dal.isol": [
+      21,
+      6
+    ],
+    "feh.fina": [
+      221,
+      -9
+    ],
+    "feh.isol": [
+      23,
+      -45
+    ],
+    "fehshape.init": [
+      22,
+      6
+    ],
+    "fehshape.init.beforeyeh": [
+      38,
+      -126
+    ],
+    "fehshape.medi": [
+      39,
+      -40
+    ],
+    "fehshape.medi.beforeyeh": [
+      68,
+      -125
+    ],
+    "hah.fina": [
+      36,
+      489
+    ],
+    "hah.init": [
+      -14,
+      34
+    ],
+    "hah.init.basmala": [
+      61,
+      135
+    ],
+    "hah.init.beforemeem": [
+      5,
+      78
+    ],
+    "hah.init.beforeyeh": [
+      161,
+      62
+    ],
+    "hah.init.ii": [
+      -47,
+      22
+    ],
+    "hah.isol": [
+      94,
+      672
+    ],
+    "hah.medi": [
+      -35,
+      9
+    ],
+    "hah.medi.afterbeh": [
+      -128,
+      -22
+    ],
+    "hah.medi.aftermeem": [
+      -54,
+      34
+    ],
+    "hah.medi.ii": [
+      -81,
+      -15
+    ],
+    "hah.medi.lam_hah": [
+      -82,
+      -3
+    ],
+    "hamza.isol": [
+      -12,
+      55
+    ],
+    "heh.fina": [
+      -21,
+      -65
+    ],
+    "heh.fina.afterlam": [
+      -52,
+      -95
+    ],
+    "heh.fina.allah": [
+      -30,
+      -95
+    ],
+    "heh.init": [
+      -44,
+      -3
+    ],
+    "heh.init.beforemeem": [
+      109,
+      92
+    ],
+    "heh.init.beforeyeh": [
+      147,
+      5
+    ],
+    "heh.isol": [
+      23,
+      6
+    ],
+    "heh.medi.beforeyeh": [
+      3,
+      -77
+    ],
+    "kaf.fina": [
+      66,
+      -30
+    ],
+    "kaf.fina.afterlam": [
+      13,
+      -21
+    ],
+    "kaf.fina.afterlam.expa": [
+      56,
+      -14
+    ],
+    "kaf.init": [
+      64,
+      35
+    ],
+    "kaf.init.ascent": [
+      6,
+      -102
+    ],
+    "kaf.init.beforelam": [
+      -49,
+      -1
+    ],
+    "kaf.init.beforeyeh": [
+      -61,
+      -237
+    ],
+    "kaf.isol": [
+      7,
+      -3
+    ],
+    "kaf.medi": [
+      73,
+      -53
+    ],
+    "kaf.medi.beforeyeh": [
+      24,
+      -147
+    ],
+    "kaf.medi.ii": [
+      -196,
+      -3
+    ],
+    "lam.fina": [
+      115,
+      4
+    ],
+    "lam.fina.afterkaf": [
+      97,
+      38
+    ],
+    "lam.init": [
+      44,
+      -17
+    ],
+    "lam.init.allah": [
+      -13,
+      8
+    ],
+    "lam.init.beforebeh": [
+      3,
+      -7
+    ],
+    "lam.init.beforedal": [
+      8,
+      18
+    ],
+    "lam.init.beforelam": [
+      43,
+      -5
+    ],
+    "lam.init.beforeyeh": [
+      46,
+      -167
+    ],
+    "lam.init.lam_hah": [
+      -153,
+      183
+    ],
+    "lam.init.lamalef": [
+      110,
+      28
+    ],
+    "lam.isol": [
+      -42,
+      -17
+    ],
+    "lam.medi": [
+      64,
+      -164
+    ],
+    "lam.medi.afterkaf": [
+      33,
+      -54
+    ],
+    "lam.medi.allah.afterfeh": [
+      42,
+      -90
+    ],
+    "lam.medi.beforeheh": [
+      39,
+      -182
+    ],
+    "lam.medi.beforeheh.afterkaf": [
+      45,
+      -45
+    ],
+    "lam.medi.beforeyeh": [
+      100,
+      -219
+    ],
+    "lam.medi.laf": [
+      76,
+      28
+    ],
+    "meem.fina": [
+      146,
+      79
+    ],
+    "meem.init": [
+      66,
+      66
+    ],
+    "meem.init.beforeyeh": [
+      2,
+      -5
+    ],
+    "meem.isol": [
+      157,
+      77
+    ],
+    "meem.medi": [
+      48,
+      -47
+    ],
+    "meem.medi.afterhah": [
+      48,
+      -53
+    ],
+    "meem.medi.beforeyeh": [
+      34,
+      -17
+    ],
+    "noon.fina": [
+      102,
+      -9
+    ],
+    "noon.fina.afterbeh": [
+      38,
+      -28
+    ],
+    "noon.fina.basmala": [
+      326,
+      42
+    ],
+    "noon.fina.expa": [
+      -6,
+      16
+    ],
+    "noon.fina.expa.afterbeh": [
+      -114,
+      -9
+    ],
+    "noon.isol": [
+      16,
+      -4
+    ],
+    "noon.isol.expa": [
+      62,
+      -14
+    ],
+    "qaf.fina": [
+      153,
+      13
+    ],
+    "qaf.isol": [
+      6,
+      4
+    ],
+    "sad.init.beforereh": [
+      155,
+      66
+    ],
+    "sad.init.beforeyeh": [
+      151,
+      -93
+    ],
+    "sad.medi.beforereh": [
+      298,
+      53
+    ],
+    "sad.medi.beforeyeh": [
+      231,
+      -83
+    ],
+    "seen.fina": [
+      229,
+      237
+    ],
+    "seen.fina.expa": [
+      550,
+      227
+    ],
+    "seen.init": [
+      15,
+      0
+    ],
+    "seen.init.beforereh": [
+      92,
+      -27
+    ],
+    "seen.init.beforeyeh": [
+      248,
+      4
+    ],
+    "seen.isol": [
+      299,
+      261
+    ],
+    "seen.medi": [
+      42,
+      -40
+    ],
+    "seen.medi.beforereh": [
+      121,
+      -43
+    ],
+    "seen.medi.beforeyeh": [
+      270,
+      -33
+    ],
+    "tah.fina": [
+      310,
+      -18
+    ],
+    "tah.init": [
+      -11,
+      -3
+    ],
+    "tah.isol": [
+      0,
+      3
+    ],
+    "tah.medi": [
+      141,
+      -15
+    ],
+    "tah.medi.beforeyeh": [
+      165,
+      -58
+    ],
+    "yehshape.fina.afterbeh": [
+      24,
+      -33
+    ],
+    "yehshape.fina.ii": [
+      109,
+      -63
+    ],
+    "yehshape.isol": [
+      37,
+      -21
+    ]
+  },
+  "defaultmarkposition/maddahabove/maddahabove": {
+    "ain.init": [
+      -35,
+      46
+    ],
+    "alef.fina": [
+      -25,
+      -73
+    ],
+    "alef.fina.afterkaf": [
+      -34,
+      -53
+    ],
+    "alef.fina.laf": [
+      -125,
+      -16
+    ],
+    "alef.fina.lamalef": [
+      -47,
+      -28
+    ],
+    "alef.isol": [
+      -14,
+      -66
+    ],
+    "lam.init": [
+      4,
+      -46
+    ],
+    "meem.fina": [
+      156,
+      -99
+    ],
+    "sad.fina": [
+      348,
+      -6
+    ],
+    "sad.isol": [
+      269,
+      31
+    ],
+    "seen.fina": [
+      293,
+      -71
+    ],
+    "seen.medi": [
+      40,
+      23
+    ],
+    "smallalef.isol": [
+      31,
+      -24
+    ],
+    "smallwaw": [
+      126,
+      -243
+    ],
+    "smallyeh": [
+      54,
+      -197
+    ],
+    "yehshape.fina.afterbeh": [
+      -55,
+      -71
+    ],
+    "yehshape.fina.afterbeh.expa": [
+      -97,
+      -58
+    ],
+    "yehshape.fina.ii": [
+      -20,
+      -129
+    ],
+    "yehshape.fina.ii.expa": [
+      -126,
+      -137
+    ],
+    "yehshape.isol": [
+      -72,
+      -133
+    ],
+    "yehshape.isol.expa": [
+      6,
+      -183
+    ]
+  },
+  "defaultmarkposition/meemfinaafterkaf/sukun": {
+    "meem.fina.afterkaf": [
+      86,
+      -303
+    ]
+  },
+  "defaultmarkposition/roundedfilledhigh/roundedfilledhigh": {
+    "alef.isol": [
+      17,
+      624
+    ]
+  },
+  "defaultmarkposition/shadda/shadda": {
+    "ain.init": [
+      -161,
+      -25
+    ],
+    "ain.init.finjani": [
+      -66,
+      0
+    ],
+    "ain.isol": [
+      -17,
+      -12
+    ],
+    "ain.medi": [
+      -67,
+      105
+    ],
+    "behshape.fina": [
+      107,
+      -30
+    ],
+    "behshape.fina.expa": [
+      -134,
+      -37
+    ],
+    "behshape.init": [
+      10,
+      50
+    ],
+    "behshape.init.beforebeh": [
+      -66,
+      83
+    ],
+    "behshape.init.beforenoon": [
+      -23,
+      19
+    ],
+    "behshape.init.beforeyeh": [
+      -51,
+      1
+    ],
+    "behshape.isol": [
+      66,
+      1
+    ],
+    "behshape.isol.expa": [
+      91,
+      -37
+    ],
+    "behshape.medi": [
+      -61,
+      149
+    ],
+    "behshape.medi.afterlam": [
+      -83,
+      126
+    ],
+    "behshape.medi.beforenoon": [
+      -73,
+      56
+    ],
+    "behshape.medi.beforereh": [
+      -12,
+      62
+    ],
+    "behshape.medi.beforeseen": [
+      -35,
+      75
+    ],
+    "behshape.medi.beforeyeh": [
+      32,
+      33
+    ],
+    "dal.fina": [
+      62,
+      12
+    ],
+    "dal.fina.afterlam": [
+      30,
+      13
+    ],
+    "dal.isol": [
+      -10,
+      62
+    ],
+    "hah.fina": [
+      -35,
+      87
+    ],
+    "hah.init": [
+      -35,
+      90
+    ],
+    "hah.init.ii": [
+      -73,
+      124
+    ],
+    "hah.isol": [
+      3,
+      53
+    ],
+    "hah.medi": [
+      -78,
+      90
+    ],
+    "hah.medi.afterbeh": [
+      -174,
+      149
+    ],
+    "hah.medi.afterlam.beforeyeh": [
+      20,
+      19
+    ],
+    "hah.medi.beforeyeh": [
+      -42,
+      75
+    ],
+    "hah.medi.ii": [
+      -45,
+      115
+    ],
+    "hah.medi.lam_hah": [
+      -141,
+      74
+    ],
+    "heh.fina": [
+      88,
+      13
+    ],
+    "heh.init": [
+      -59,
+      13
+    ],
+    "heh.medi": [
+      111,
+      31
+    ],
+    "kaf.fina": [
+      46,
+      -157
+    ],
+    "kaf.fina.expa": [
+      144,
+      -234
+    ],
+    "kaf.init": [
+      -67,
+      -315
+    ],
+    "kaf.init.ascent": [
+      -79,
+      -290
+    ],
+    "kaf.init.beforelam": [
+      -95,
+      -302
+    ],
+    "kaf.init.beforeyeh": [
+      -57,
+      -297
+    ],
+    "kaf.medi": [
+      -94,
+      -293
+    ],
+    "kaf.medi.beforemeem": [
+      -79,
+      -298
+    ],
+    "kaf.medi.ii": [
+      -288,
+      -81
+    ],
+    "lam.fina": [
+      131,
+      -89
+    ],
+    "lam.fina.afterkaf": [
+      109,
+      -43
+    ],
+    "lam.init": [
+      2,
+      -49
+    ],
+    "lam.init.allah": [
+      -35,
+      -12
+    ],
+    "lam.init.beforebeh": [
+      -98,
+      -49
+    ],
+    "lam.init.beforedal": [
+      -76,
+      -34
+    ],
+    "lam.init.beforehahyeh": [
+      -254,
+      -74
+    ],
+    "lam.init.beforelam": [
+      0,
+      -43
+    ],
+    "lam.init.beforeyeh": [
+      -40,
+      -62
+    ],
+    "lam.init.lam_hah": [
+      -303,
+      -50
+    ],
+    "lam.init.lamalef": [
+      110,
+      -55
+    ],
+    "lam.isol": [
+      117,
+      -43
+    ],
+    "lam.medi": [
+      -37,
+      -50
+    ],
+    "lam.medi.afterkaf": [
+      -79,
+      -61
+    ],
+    "lam.medi.allah": [
+      -27,
+      12
+    ],
+    "lam.medi.beforeheh": [
+      -63,
+      -50
+    ],
+    "lam.medi.beforeheh.afterkaf": [
+      -71,
+      -28
+    ],
+    "lam.medi.beforeyeh": [
+      -47,
+      -61
+    ],
+    "lam.medi.laf": [
+      -42,
+      -62
+    ],
+    "lam.medi.laf.afterkaf": [
+      -88,
+      -62
+    ],
+    "meem.fina": [
+      138,
+      112
+    ],
+    "meem.fina.afterheh": [
+      160,
+      150
+    ],
+    "meem.init": [
+      48,
+      42
+    ],
+    "meem.init.beforehah": [
+      18,
+      0
+    ],
+    "meem.isol": [
+      129,
+      50
+    ],
+    "meem.medi": [
+      -14,
+      100
+    ],
+    "meem.medi.afterhah": [
+      -23,
+      126
+    ],
+    "meem.medi.beforeyeh": [
+      23,
+      37
+    ],
+    "sad.fina": [
+      392,
+      62
+    ],
+    "sad.init": [
+      65,
+      -2
+    ],
+    "sad.init.beforeyeh": [
+      45,
+      -24
+    ],
+    "sad.medi": [
+      214,
+      50
+    ],
+    "sad.medi.beforereh": [
+      276,
+      35
+    ],
+    "seen.fina": [
+      346,
+      93
+    ],
+    "seen.init": [
+      19,
+      47
+    ],
+    "seen.isol": [
+      268,
+      3
+    ],
+    "seen.medi": [
+      72,
+      93
+    ],
+    "seen.medi.beforereh": [
+      120,
+      100
+    ],
+    "yehshape.fina.afterbeh": [
+      44,
+      99
+    ],
+    "yehshape.fina.ii": [
+      73,
+      50
+    ],
+    "yehshape.fina.ii.expa": [
+      226,
+      -25
+    ],
+    "yehshape.isol": [
+      5,
+      -61
+    ]
+  },
+  "defaultmarkposition/smallalefreplacement/smallalefreplacement": {
+    "alefmaksura.isol": [
+      -63,
+      -248
+    ],
+    "alefmaksura.isol.expa": [
+      -3,
+      -341
+    ],
+    "behshape.init": [
+      -107,
+      -198
+    ],
+    "behshape.medi": [
+      -148,
+      -254
+    ],
+    "behshape.medi.afterlam": [
+      -174,
+      -282
+    ],
+    "yehshape.fina.afterbeh": [
+      6,
+      -229
+    ],
+    "yehshape.fina.afterbeh.expa": [
+      144,
+      -250
+    ],
+    "yehshape.fina.ii": [
+      73,
+      -213
+    ],
+    "yehshape.fina.ii.expa": [
+      -36,
+      -227
+    ]
+  },
+  "defaultmarkposition/smallhighnoon/smallhighnoon": {
+    "behshape.init": [
+      -5,
+      -3
+    ]
+  },
+  "defaultmarkposition/smallhighseen/smallhighseen": {
+    "alef.fina": [
+      -42,
+      -31
+    ],
+    "heh.fina": [
+      14,
+      186
+    ],
+    "lam.fina": [
+      -30,
+      105
+    ],
+    "noon.fina": [
+      75,
+      193
+    ],
+    "sad.medi": [
+      26,
+      -5
+    ]
+  },
+  "defaultmarkposition/smallhighyeh/smallhighyeh": {
+    "behshape.init": [
+      -2,
+      -6
+    ],
+    "behshape.medi": [
+      -11,
+      -14
+    ]
+  },
+  "defaultmarkposition/smallletters/smallletters": {
+    "ain.init": [
+      -108,
+      -51
+    ],
+    "behshape.init": [
+      -2,
+      -1
+    ],
+    "behshape.medi": [
+      -32,
+      33
+    ],
+    "behshape.medi.afterlam": [
+      -37,
+      17
+    ],
+    "fehshape.init": [
+      -147,
+      13
+    ],
+    "hah.init": [
+      -150,
+      58
+    ],
+    "hah.medi": [
+      -109,
+      25
+    ],
+    "hah.medi.afterbeh": [
+      -110,
+      22
+    ],
+    "hah.medi.aftermeem": [
+      -192,
+      -33
+    ],
+    "hah.medi.lam_hah": [
+      -138,
+      3
+    ],
+    "heh.init": [
+      -111,
+      -54
+    ],
+    "heh.medi": [
+      -97,
+      -42
+    ],
+    "kaf.init": [
+      -65,
+      -114
+    ],
+    "kaf.medi": [
+      -65,
+      -162
+    ],
+    "kaf.medi.ii": [
+      -106,
+      68
+    ],
+    "lam.init": [
+      -61,
+      128
+    ],
+    "lam.medi.afterkaf": [
+      -160,
+      168
+    ],
+    "meem.medi": [
+      5,
+      0
+    ],
+    "meem.medi.afterhah": [
+      -22,
+      -13
+    ],
+    "sad.init": [
+      -138,
+      3
+    ],
+    "sad.medi": [
+      -128,
+      -8
+    ],
+    "seen.init": [
+      -136,
+      -5
+    ],
+    "seen.medi": [
+      -68,
+      -64
+    ],
+    "tah.init": [
+      -127,
+      -10
+    ],
+    "tah.medi": [
+      -117,
+      -38
+    ]
+  },
+  "defaultmarkposition/smalllowseen/smalllowseen": {
+    "sad.medi": [
+      212,
+      105
+    ]
+  },
+  "defaultmarkposition/tah/fathadamma": {
+    "tah.fina": [
+      435,
+      -409
+    ],
+    "tah.init": [
+      123,
+      -370
+    ],
+    "tah.init.beforeyeh": [
+      258,
+      -177
+    ],
+    "tah.isol": [
+      295,
+      -350
+    ],
+    "tah.medi": [
+      225,
+      -352
+    ],
+    "tah.medi.beforeyeh": [
+      275,
+      -252
+    ]
+  },
+  "defaultmarkposition/tah/fathatandammatan": {
+    "tah.init": [
+      135,
+      -307
+    ],
+    "tah.isol": [
+      310,
+      -402
+    ],
+    "tah.medi": [
+      219,
+      -344
+    ]
+  },
+  "defaultmarkposition/tah/idgham": {
+    "tah.fina": [
+      545,
+      -393
+    ],
+    "tah.init": [
+      110,
+      -94
+    ],
+    "tah.isol": [
+      379,
+      -369
+    ],
+    "tah.medi": [
+      250,
+      -203
+    ]
+  },
+  "defaultmarkposition/topmarks/topmarks": {
+    "ain.fina": [
+      5,
+      -49
+    ],
+    "ain.init": [
+      -34,
+      51
+    ],
+    "ain.init.beforeyeh": [
+      39,
+      46
+    ],
+    "ain.init.finjani": [
+      -66,
+      86
+    ],
+    "ain.isol": [
+      -44,
+      -5
+    ],
+    "ain.medi": [
+      -33,
+      3
+    ],
+    "ain.medi.beforeyeh": [
+      55,
+      -52
+    ],
+    "alef.fina": [
+      -79,
+      -39
+    ],
+    "alef.fina.laf": [
+      -144,
+      -31
+    ],
+    "alef.fina.lamalef": [
+      -74,
+      -48
+    ],
+    "alef.isol": [
+      -23,
+      -70
+    ],
+    "behshape.fina": [
+      113,
+      -99
+    ],
+    "behshape.fina.expa": [
+      -155,
+      -121
+    ],
+    "behshape.init": [
+      -19,
+      20
+    ],
+    "behshape.init.beforebeh": [
+      -67,
+      29
+    ],
+    "behshape.init.beforehah": [
+      0,
+      -5
+    ],
+    "behshape.init.beforehahyeh": [
+      -54,
+      -29
+    ],
+    "behshape.init.beforenoon": [
+      -1,
+      -68
+    ],
+    "behshape.init.beforeseen": [
+      -81,
+      82
+    ],
+    "behshape.init.beforeyeh": [
+      -59,
+      70
+    ],
+    "behshape.isol": [
+      71,
+      -52
+    ],
+    "behshape.isol.expa": [
+      97,
+      -6
+    ],
+    "behshape.medi": [
+      -67,
+      -67
+    ],
+    "behshape.medi.afterlam": [
+      -84,
+      -58
+    ],
+    "behshape.medi.beforenoon": [
+      -79,
+      63
+    ],
+    "behshape.medi.beforereh": [
+      -6,
+      75
+    ],
+    "behshape.medi.beforeseen": [
+      -54,
+      27
+    ],
+    "behshape.medi.beforeyeh": [
+      -15,
+      109
+    ],
+    "dal.fina": [
+      37,
+      1
+    ],
+    "dal.fina.afterlam": [
+      -19,
+      -23
+    ],
+    "dal.isol": [
+      -22,
+      50
+    ],
+    "hah.fina": [
+      2,
+      -34
+    ],
+    "hah.init": [
+      -56,
+      9
+    ],
+    "hah.init.beforemeem": [
+      -144,
+      36
+    ],
+    "hah.init.beforeyeh": [
+      -23,
+      48
+    ],
+    "hah.init.ii": [
+      -61,
+      0
+    ],
+    "hah.isol": [
+      21,
+      36
+    ],
+    "hah.medi": [
+      -34,
+      18
+    ],
+    "hah.medi.afterbeh": [
+      -161,
+      10
+    ],
+    "hah.medi.afterbeh.beforeyeh": [
+      -10,
+      49
+    ],
+    "hah.medi.afterlam.beforeyeh": [
+      -51,
+      -14
+    ],
+    "hah.medi.aftermeem": [
+      -121,
+      -2
+    ],
+    "hah.medi.beforeyeh": [
+      -17,
+      -9
+    ],
+    "hah.medi.ii": [
+      -72,
+      -27
+    ],
+    "hah.medi.lam_hah": [
+      -240,
+      -4
+    ],
+    "hamza.isol": [
+      -31,
+      -82
+    ],
+    "heh.fina": [
+      -1,
+      -57
+    ],
+    "heh.fina.afterlam": [
+      -33,
+      -72
+    ],
+    "heh.fina.allah": [
+      -8,
+      -23
+    ],
+    "heh.init": [
+      -65,
+      39
+    ],
+    "heh.init.beforemeem": [
+      -63,
+      -7
+    ],
+    "heh.isol": [
+      14,
+      -7
+    ],
+    "heh.medi": [
+      36,
+      -39
+    ],
+    "heh.medi.beforeyeh": [
+      -156,
+      59
+    ],
+    "kaf.fina": [
+      22,
+      -176
+    ],
+    "kaf.fina.afterlam": [
+      32,
+      -183
+    ],
+    "kaf.fina.expa": [
+      22,
+      -222
+    ],
+    "kaf.init": [
+      -20,
+      -366
+    ],
+    "kaf.init.ascent": [
+      -110,
+      -332
+    ],
+    "kaf.init.beforelam": [
+      -89,
+      -239
+    ],
+    "kaf.init.beforemeem": [
+      -62,
+      -266
+    ],
+    "kaf.init.beforeyeh": [
+      21,
+      -214
+    ],
+    "kaf.init.ii": [
+      -396,
+      -70
+    ],
+    "kaf.isol": [
+      19,
+      -319
+    ],
+    "kaf.medi": [
+      -110,
+      -320
+    ],
+    "kaf.medi.beforelam": [
+      -113,
+      -276
+    ],
+    "kaf.medi.beforemeem": [
+      -94,
+      -327
+    ],
+    "kaf.medi.beforeyeh": [
+      -103,
+      -288
+    ],
+    "kaf.medi.ii": [
+      -350,
+      -92
+    ],
+    "lam.fina": [
+      107,
+      -48
+    ],
+    "lam.fina.afterkaf": [
+      106,
+      -36
+    ],
+    "lam.init": [
+      -6,
+      -89
+    ],
+    "lam.init.beforebeh": [
+      -104,
+      -48
+    ],
+    "lam.init.beforedal": [
+      -82,
+      -27
+    ],
+    "lam.init.beforehahyeh": [
+      -229,
+      -49
+    ],
+    "lam.init.beforelam": [
+      34,
+      -39
+    ],
+    "lam.init.beforeyeh": [
+      -65,
+      -53
+    ],
+    "lam.init.lam_hah": [
+      -193,
+      -49
+    ],
+    "lam.init.lamalef": [
+      107,
+      -42
+    ],
+    "lam.isol": [
+      92,
+      -69
+    ],
+    "lam.medi": [
+      -37,
+      -49
+    ],
+    "lam.medi.afterkaf": [
+      -72,
+      -48
+    ],
+    "lam.medi.beforeheh": [
+      -50,
+      -24
+    ],
+    "lam.medi.beforeheh.afterkaf": [
+      -133,
+      -116
+    ],
+    "lam.medi.beforeyeh": [
+      -59,
+      -40
+    ],
+    "lam.medi.laf": [
+      -48,
+      -39
+    ],
+    "lam.medi.laf.afterkaf": [
+      -66,
+      -58
+    ],
+    "meem.fina": [
+      152,
+      -56
+    ],
+    "meem.fina.afterheh": [
+      123,
+      -191
+    ],
+    "meem.fina.afterkaf": [
+      -23,
+      -327
+    ],
+    "meem.init": [
+      41,
+      16
+    ],
+    "meem.init.beforehah": [
+      -44,
+      48
+    ],
+    "meem.isol": [
+      147,
+      -4
+    ],
+    "meem.medi": [
+      -26,
+      -43
+    ],
+    "meem.medi.afterhah": [
+      -71,
+      22
+    ],
+    "meem.medi.beforeyeh": [
+      -51,
+      43
+    ],
+    "sad.fina": [
+      345,
+      -69
+    ],
+    "sad.init": [
+      93,
+      -4
+    ],
+    "sad.init.beforereh": [
+      130,
+      -8
+    ],
+    "sad.isol": [
+      256,
+      12
+    ],
+    "sad.medi": [
+      208,
+      -4
+    ],
+    "sad.medi.beforereh": [
+      257,
+      -13
+    ],
+    "seen.fina": [
+      250,
+      -102
+    ],
+    "seen.init": [
+      44,
+      -37
+    ],
+    "seen.init.beforereh": [
+      141,
+      -97
+    ],
+    "seen.init.beforeyeh": [
+      191,
+      39
+    ],
+    "seen.isol": [
+      234,
+      -84
+    ],
+    "seen.isol.expa": [
+      -205,
+      -72
+    ],
+    "seen.medi": [
+      70,
+      -55
+    ],
+    "seen.medi.beforereh": [
+      117,
+      -29
+    ],
+    "seen.medi.beforeyeh": [
+      181,
+      -45
+    ],
+    "smallyeh": [
+      66,
+      -250
+    ],
+    "yehshape.fina": [
+      -2,
+      -180
+    ],
+    "yehshape.fina.afterbeh": [
+      69,
+      -42
+    ],
+    "yehshape.fina.afterbeh.expa": [
+      -28,
+      -81
+    ],
+    "yehshape.fina.ii": [
+      30,
+      -51
+    ],
+    "yehshape.fina.ii.expa": [
+      220,
+      -59
+    ],
+    "yehshape.isol": [
+      24,
+      -60
+    ]
+  },
+  "defaultmarkposition/wasla/wasla": {
+    "alef.fina": [
+      -24,
+      -58
+    ],
+    "alef.fina.afterkaf": [
+      -21,
+      -49
+    ],
+    "alef.fina.lamalef": [
+      -74,
+      -30
+    ],
+    "alef.isol": [
+      -16,
+      -94
+    ]
+  }
+}

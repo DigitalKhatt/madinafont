@@ -4448,6 +4448,8 @@ noon.fina.expa_(lefttatweel,righttatweel);
 
 %%beginbody
 
+% The lower marks follow the same moving head as the dot above.
+defAnchor(markorigin,z.mark1,MarkAnchor);
 defAnchor(onedotup,z.mark1,MarkAnchor);
 
 enddefchar;
