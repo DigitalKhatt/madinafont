@@ -283,6 +283,24 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   checkSmallLetter("smallhighyeh", "smallhighyeh", "behshape.medi");
   checkSmallLetter("roundedfilledhigh", "roundedfilledhigh", "alef.isol");
   checkSmallLetter("smallhighnoon", "smallhighnoon", "behshape.init");
+  checkSmallLetter("smallletters", "smallletters", "seen.medi.basmala");
+  checkPoint(row("defaultmarkposition", "smallletters"), "smallletters", "ain.init",
+             "smallletter", {.lefttatweel = 2});
+  checkPoint(row("defaultmarkposition", "roundedfilledhigh"), "roundedfilledhigh", "alef.isol",
+             "smallletter.roundedfilledhigh", {.lefttatweel = -1.5});
+
+  // The class-specific point can be edited without affecting sibling rows.
+  auto& base = layout.glyphs.at("behshape.medi");
+  const auto points = base.anchors;
+  const auto markType = GlyphVis::AnchorType::MarkAnchor;
+  auto& joined = row("defaultmarkposition", "joinedmarks");
+  auto& letters = row("defaultmarkposition", "smallletters");
+  const auto original = letters.getBaseAnchor(base.name, "smallletters", {});
+  base.anchors[{"smallletter.hamzaabove", markType}] = {Point{35, 60}, int(markType)};
+  checkPoint(joined, "hamzaabove", base.name.c_str(), "smallletter.hamzaabove", {});
+  require(letters.getBaseAnchor(base.name, "smallletters", {}) == original,
+      "A point for the joined hamza must not move the other small letters");
+  base.anchors = points;
 
   auto& iqlab = row("defaultmkmk", "defaultmkmkmeemiqlab");
   const auto leftEnd = iqlab.getBaseAnchor("fatha", "meemiqlab", {});

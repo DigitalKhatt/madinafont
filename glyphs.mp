@@ -1959,7 +1959,7 @@ bldmv ( (210.821,37.8279), (-71.3735,-37.6157), (2.89352,-10.6096) ) .. tension 
 
 setCursiveAnchor(abovehah,z1, EntryAnchorRTL);
 abovehah.width := x2 - x1;
-
+smallLetterAnchor(0);
 enddefchar;
 beginchar(hamza.isol,1569,-1,-1,-1);
 %%backgroundimage:images/hamza.jpg,-1468.7,-1046.21,1,0,0,1
@@ -2043,8 +2043,10 @@ z4 .. tension 1 and bldmv ( 1, 1, 0 ) ..
 %%endpaths
 %%beginbody
 leftbearing := leftbearing + 0;
-% The top of the ascender moves independently of the baseline.
-setAnchor(smalllettertop,z22);
+% Keep the rounded sign above the moving tip, including at the neutral height.
+if vmfGlyphDepth = 1:
+  setMarkAnchor(smallletter.roundedfilledhigh,(x22,smallLetterHeight + floor y22 - floor y2));
+fi
 %setCursiveAnchor(basmala,(300,-200), EntryAnchorRTL);
 enddefchar;
 defchar(alef.isol.ii,-1,-1,-1,-1);
@@ -2307,6 +2309,8 @@ bldmv ( (198.612,114.489), (0,0), (2.79082,-6.04677) ) .. tension 0.856689 and 1
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.init.beforebeh,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init_beh.jpg,-2195.59,-1032.19,1,0,0,1
@@ -2445,7 +2449,7 @@ ljoinvector := _temp;
 
 
 setCursiveAnchor(behnoon,leftanchor + (10,0), ExitAnchorRTL);
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.init.beforehah,-1,-1,-1,-1);
 %%backgroundimage:images/beh_hah.init.jpg,-1546,-1086,1,0,0,1
@@ -2530,8 +2534,7 @@ bldmv ( (176.106,154.234), (8,16.5), (0,0) ) .. tension 1 and 1 ..
 
 %%endpaths
 %%beginbody
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.medi.afterlam,-1,-1,-1,-1);
 %%beginparams
@@ -2550,6 +2553,7 @@ rightanchor := z2;
 
 %setMarkAnchor(defaultmarkposition_hamzaabove,z.mark1);
 %setMarkAnchor(defaultmarkposition_topmarks,z.mark1);
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.medi.expa,-1,-1,-1,-1);
 %%backgroundimage:images/expasinna.iii.jpg,-2358.56,-997.95,1,0,0,1
@@ -2585,6 +2589,8 @@ brdmv ( (164.504,81.8535), (-3,-8), (0,0) ) --
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.medi.beforeseen,-1,-1,-1,-1);
 %%backgroundimage:images/behlongsenna.jpg,-1938.81,-1169.41,1,0,0,1
@@ -2613,8 +2619,7 @@ bldmv ( (153.078,113), (-19.0394,12.7894), (13.214,-4.41553) ) .. tension 1 and 
 %%endpaths
 %%beginbody
 %labels(1,2,3,4);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(behshape.medi.beforereh,-1,-1,-1,-1);
 %%backgroundimage:images/behreh.jpg,-589.562,-1335.83,1,0,0,1
@@ -2930,6 +2935,8 @@ bldmv ( (94.6485,93.6969), (-37.7765,-9.64506), (67.0801,17.3477) ) .. tension 0
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(seen.init.beforereh,-1,-1,-1,-1);
 %%backgroundimage:images/seeninitreh.jpg,-744.312,-1033.36,1,0,0,1
@@ -3039,6 +3046,7 @@ brdmv ( (551.191,44.1535), (6.00801,2.32568), (-3.6169,0.803755) ) .. tension 0.
 %%beginbody
 
 setMarkAnchor(smallhighwaw,z.mark1);
+smallLetterAnchor(0);
 enddefchar;
 defchar(seen.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/seenyeh.jpg,-448.225,-864.451,1,0,0,1
@@ -3310,9 +3318,7 @@ bldmv ( (183.249,117.158), (0,0), (2.23265,-3.62806) ) .. tension 1 and 1.76043 
 
 %%endpaths
 %%beginbody
-
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(lam.init.beforebeh,-1,-1,-1,-1);
 %%beginbody
@@ -3506,6 +3512,8 @@ bldmv ( (147.361,141.153), (7.20961,17.21), (8.56626,-21.9777) ) .. tension 1 an
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(lam.medi.afterkaf,-1,-1,-1,-1);
 %%backgroundimage:images/kafinitlammedi.jpg,-761.528,-1250.42,1,0,0,1
@@ -3531,6 +3539,8 @@ bldmv ( (120.741,106.43), (7.20961,17.21), (10.013,-7.99236) ) .. tension 1 and 
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(lam.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/lam.medi_yeh.fina.jpg,-368.79,-1049.2,1,0,0,1
@@ -3845,7 +3855,7 @@ fill
 
 %%endpaths
 %%beginbody
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(meem.init.beforehah,-1,-1,-1,-1);
 %%backgroundimage:images/meemhah.jpg,-1200.26,-1066.27,1,0,0,1
@@ -3969,6 +3979,7 @@ fill
 %%endpaths
 %%beginbody
 %show penangle;
+smallLetterAnchor(0);
 enddefchar;
 defchar(meem.medi.afterhah,-1,-1,-1,-1);
 %%backgroundimage:images/hahmeem.jpg,-2141.64,-1047.5,1,0,0,1
@@ -4012,7 +4023,7 @@ fill
 
 
 setCursiveAnchor(hahmeem,z3,EntryAnchorRTL);
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(meem.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/meemmediyeh.jpg,-390.489,-919.973,1,0,0,1
@@ -4821,7 +4832,7 @@ fill
 
 %%endpaths
 %%beginbody
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(fehshape.init.beforehah,-1,-1,-1,-1);
 %%backgroundimage:images/fehhah.jpg,-2231.58,-885.42,1,0,0,1
@@ -4939,6 +4950,8 @@ brdmv ( (137.465,65.6507), (15.4321,9.16281), (-3.21502,-8.84131) ) .. tension 1
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(fehshape.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/fehshapeyeh.jpg,-468.376,-1057.09,1,0,0,1
@@ -5218,6 +5231,8 @@ bldmv ( (183.738,37.1335), (-71.3735,-37.6157), (2.89352,-10.6096) ) .. tension 
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.init.ii,-1,-1,-1,-1);
 %%backgroundimage:images/hah.init.ii.jpg,-1910.79,-1211.81,1,0,0,1
@@ -5366,7 +5381,7 @@ brdmv ( (562.611,20), (181,-54), (-34,5) ) ..
 
 %%endpaths
 %%beginbody
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.medi.ii,-1,-1,-1,-1);
 %%backgroundimage:images/hah.medi.ii.jpg,-1024.26,-1076.67,1,0,0,1
@@ -5412,7 +5427,7 @@ brdmv ( (453.117,37.8435), (0,0), (3.34898,-7.70265) ) .. tension 1 and 1.09132 
 
 %%endpaths
 %%beginbody
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.medi.afterbeh.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/behhahyeh.jpg,-759.46,-1068.53,1,0,0,1
@@ -5495,8 +5510,7 @@ glyphParamRange[1] := (0,0);
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.medi.aftermeem,-1,-1,-1,-1);
 %%beginverbatim
@@ -5506,8 +5520,7 @@ glyphParamRange[1] := (0,0);
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.medi.afterfeh,-1,-1,-1,-1);
 %%beginverbatim
@@ -5517,8 +5530,7 @@ glyphParamRange[1] := (0,0);
 %%beginbody
 
 hah.medi.afterbeh_(lefttatweel,righttatweel);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(hah.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/hahyeh.jpg,-757.607,-881.88,1,0,0,1
@@ -5958,6 +5970,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(heh.init.beforemeem,-1,-1,-1,-1);
 %%backgroundimage:images/hehmeem.jpg,-576.741,-982.157,1,0,0,1
@@ -6121,8 +6135,7 @@ fill
 rightanchor := (x3,0);
 
 setMarkAnchor(vowelbelow,z.mark1);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(heh.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/hehyeh.jpg,-1991.38,-1034.46,1,0,0,1
@@ -6341,6 +6354,7 @@ fill
 
 
 setMarkAnchor(vowelbelow,z.mark1);
+smallLetterAnchor(0);
 enddefchar;
 defchar(sad.init.beforereh,-1,-1,-1,-1);
 %%backgroundimage:images/sadreh.jpg,-1258.37,-842.165,1,0,0,1
@@ -6480,7 +6494,7 @@ glyphParamRange[1] := (0,0);
 sad.init_(lefttatweel,0);
 
 rightanchor := z1;
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(sad.medi.beforereh,-1,-1,-1,-1);
 
@@ -6604,7 +6618,7 @@ bldmv ( (300.688,154.924), (0,0), (0,0) ) ..
 
 %%endpaths
 %%beginbody
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(ain.init.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/aininityeh.jpg,-413.142,-996.965,1,0,0,1
@@ -6721,6 +6735,8 @@ z1 .. tension 0.75 and 1.26677 ..
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(ain.medi.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/ainmediyeh.jpg,-465.175,-745.815,1,0,0,1
@@ -6906,6 +6922,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(tah.init.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/tahinit_yeh.jpg,-294.19,-1065.56,1,0,0,1
@@ -6979,8 +6997,7 @@ fill
 %%beginbody
 
 tah.init_(lefttatweel,righttatweel);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(tah.medi.beforeyeh,-1,-1,-1,-1);
 
@@ -7276,7 +7293,8 @@ bldmv ( (242,103), (0,0), (11,-6.60751) ) .. tension 1 and 1 ..
 %%endpaths
 %%beginbody
 
-rightbearing := -200; 
+rightbearing := -200;
+smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.init.ascent,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.ascent.jpg,-863.355,-1366.56,1,0,0,1
@@ -7316,7 +7334,8 @@ bldmv ( (335.922,126.67), (0,0), (5.30478,-3.85802) ) .. tension 1 and 2.31248 .
 %%endpaths
 %%beginbody
 
-rightbearing := -100; 
+rightbearing := -100;
+smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.init.ii,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.ii.jpg,-1454,-903,1,0,0,1
@@ -7352,6 +7371,8 @@ bldmv ( (640.28,130.248), (0,0), (-2.88,-4.32) ) .. tension 1 and 4.2278 ..
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.init.ii.i,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.ii.jpg,-1452,-903,1,0,0,1
@@ -7553,6 +7574,8 @@ brdmv ( (417.198,155.203), (0,0), (4.16667,3.47222) ) .. tension 1.63995 and 1.6
 ;
 
 %%endpaths
+%%beginbody
+smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.medi.beforemeem,-1,-1,-1,-1);
 %%backgroundimage:images/kafmeemfina.jpg,-518,-1149,1,0,0,1
@@ -7723,8 +7746,7 @@ brdmv ( (1311.31,15.168), (0,0), (-22,-16) ) ..
 %%beginbody
 
 kaf.init.ii_(lefttatweel,righttatweel);
-
-
+smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.fina,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.fina.jpg,-22.3396,-1390.33,1,0,0,1
@@ -8826,6 +8848,7 @@ enddefchar;
 defchar(seen.medi.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-10073.9,-1121.49,1,0,0,1
 %%beginparams
+z.join = (87.4313,105.46);
 leftVerticalRatio := 9.35;
 z.mark1 = (642.169,232.349);
 
@@ -8849,7 +8872,7 @@ fill
 bldmvi ( (170.445,132.124), (-23.1288,-5.2064) ) ..
 bldmvi ( (126.898,111.872), (-181.081,-37.8486) ) ..
 bldmvi ( (103.298,106.19), (-690.124,-86.5863) ) ..
-bldmvi ( (87.4313,105.46), nuqta * (-7,-7 / leftVerticalRatio) ) link
+bldmvi ( z.join, nuqta * (-7,-7 / leftVerticalRatio) ) link
 bldmvi ( (130.216,193.855), (-696.121,-87.6473) ) ..
 bldmvi ( (169.408,199.662), (-190.504,-40.267) ) ..
 bldmvi ( (234.338,227.975), (-12.6959,-4.27021) ) .. tension 7.93898 and bldmvi ( 1.62963, 0.75 ) ..
@@ -8882,11 +8905,12 @@ show rightanchor;
 show leftanchor;
 %showAnchors:=1;
 which_in_baseline := 3;
-
+smallLetterAnchor(round(x.join - nuqta));
 enddefchar;
 defchar(behshape.medi.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-2859.82,-940.951,1,0,0,1
 %%beginparams
+z.join = (-33.7049,-6.08523);
 leftVerticalRatio := 6;
 z.mark1 = (256.909,80.176);
 z1 = (172,131);
@@ -8905,7 +8929,7 @@ fill
 bldm ( (103.204,34.9645), (-48.8057,-29.6825) ) ..
 bldm ( (60.5803,13.8041), (-805.69,-278.19) ) ..
 bldm ( (-12.9554,-4.75253), (-1782.72,-393.12) ) ..
-bldm ( (-33.7049,-6.08523), nuqta * (-21,-21 / leftVerticalRatio) ) link
+bldm ( z.join, nuqta * (-21,-21 / leftVerticalRatio) ) link
 bldm ( (3.31284,83.6499), (-1848.96,-396) ) ..
 bldm ( (78.9243,106.392), (-856.691,-285.338) ) ..
 bldm ( (126.541,129.963), (-284.709,-137.548) ) .. tension 1 and 1 ..
@@ -8918,6 +8942,7 @@ bldm ( (126.541,129.963), (-284.709,-137.548) ) .. tension 1 and 1 ..
 %%beginbody
 setCursiveAnchor(hahbehshape,z1,EntryAnchorRTL);
 setAnchor(twodotsdown,z.mark1);
+smallLetterAnchor(round(x.join - nuqta));
 enddefchar;
 defchar(hah.init.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-3049.4,-958.334,1,0,0,1

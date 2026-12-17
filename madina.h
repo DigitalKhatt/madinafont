@@ -1,4 +1,5 @@
 #pragma once
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include "GlyphVis.h"
@@ -22,7 +23,12 @@ class Madina : public Automedina {
 
  private:
   struct Attachments;
-  std::unordered_map<const MarkBaseSubtable*, GlyphVis::AnchorKey> intrinsicPoints_;
+  struct IntrinsicPoint {
+    GlyphVis::AnchorKey key;
+    std::optional<GlyphVis::AnchorKey> specific{};
+    Point fallback{};
+  };
+  std::unordered_map<const MarkBaseSubtable*, IntrinsicPoint> intrinsicPoints_;
   Profile profile_ = Profile::Justification;
   bool isForCoreText = false;
   Lookup* defaultmarkposition();

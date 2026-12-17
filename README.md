@@ -56,10 +56,16 @@ seven FU of added width. Use plain `setAnchor` for these landmarks.
 
 ### Small letters and mark stacks
 
-Small letters start at (0, 250) FU and follow half the horizontal movement
-of the left join and its full vertical movement. On a moving ascender,
-`setAnchor(smalllettertop,z22);` in `alef.isol` makes `roundedfilledhigh` follow the
-displacement of the tip from its neutral position. Save the full adjustment
+Define the small-letter anchor in the drawing's `%%beginbody`. Use
+`smallLetterAnchor(0);` for a standard left join. It places the point
+halfway between the neutral and current join. Pass the neutral join's
+x coordinate if it starts away from zero, as in `seen.medi.basmala`.
+
+Use `setMarkAnchor(smallletter,z.mark1);` to supply a different point for
+all small letters. To override a single class, append the class name.
+For example, `smallletter.roundedfilledhigh` in `alef.isol` follows the
+moving tip. A drawing without either point uses (0, `smallLetterHeight`)
+from [madina.mp](madina.mp). Save the full adjustment
 in [parameters.json](parameters.json). A live width instance receives it
 once. A separately named variant inherits the source adjustment and may
 add its own offset. The contextual `joinedsmallletters` rows remain separate.

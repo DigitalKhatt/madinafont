@@ -49,3 +49,12 @@ def bodyLandmark =
     setAnchor(marktop,(0.4[bodyLeft,bodyRight],ypart urcorner currentpicture));
   fi
 enddef;
+
+% The join ends at the glyph origin after endchar. Measure the midpoint
+% from that end, including on composites whose neutral join is off zero.
+smallLetterHeight := 250;
+def smallLetterAnchor(expr neutralJoinX) =
+  if vmfGlyphDepth = 1:
+    setMarkAnchor(smallletter,(0.5[neutralJoinX,xpart leftanchor], smallLetterHeight));
+  fi
+enddef;

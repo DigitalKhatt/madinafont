@@ -346,7 +346,6 @@ std::optional<Point> landmark(const GlyphVis& glyph, const GlyphVis::AnchorKey& 
 const GlyphVis::AnchorKey crown{"marktop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey dots{"dottop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey bowl{"bowlcenter", GlyphVis::AnchorType::Anchor};
-const GlyphVis::AnchorKey smallLetterTop{"smalllettertop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey origin{"markorigin", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey slope{"markslope", GlyphVis::AnchorType::Anchor};
 
@@ -361,38 +360,24 @@ class BodyAnchor {
 
   Point operator()(std::string glyphName, std::string group, Point offset, GlyphParameters params) const {
     const auto* current = font.glyphs.at(glyphName).getAlternate(params);
+    const auto* body = current;
     const auto* source = current;
+    const auto head = landmark(*current, crown);
+    const auto center = landmark(*current, bowl);
     if (current->expanded) {
       source = &font.glyphs.at(current->originalglyph);
-      // The caller already included the requested glyph's adjustment. Only
-      // a separately named variant can inherit another glyph's adjustment.
-      if (glyphName != current->originalglyph &&
-          (placement == Placement::SmallLetter || (current->isAlternate && (current->charlt || current->charrt)))) {
+      if (glyphName != current->originalglyph && current->isAlternate && (current->charlt || current->charrt)) {
         const auto& saved = table.classes.at(group).baseparameters;
         if (const auto it = saved.find(current->originalglyph); it != saved.end()) offset += it->second;
       }
-    }
-    if (placement == Placement::SmallLetter) {
-      // Follow the moving tip of an ascender or the middle of a left join.
-      if (current->leftAnchor) {
-        offset += Point((current->matrix.xpart - source->matrix.xpart) / 2,
-                        current->matrix.ypart - source->matrix.ypart);
-      } else if (current->expanded && group == "roundedfilledhigh") {
-        if (const auto tip = landmark(*current, smallLetterTop))
-          offset += *tip - landmark(*source, smallLetterTop).value_or(*tip);
+      // A landmark already includes the drawing transform. For join-only
+      // changes, retain the source body and follow its actual translation.
+      if (!head && !center && (current->leftAnchor || current->rightAnchor)) {
+        body = source;
+        if (current->leftAnchor)
+          offset += Point(current->matrix.xpart - source->matrix.xpart,
+                          current->matrix.ypart - source->matrix.ypart);
       }
-      return Point(0, 250) + offset;
-    }
-    const auto* body = current;
-    const auto head = landmark(*current, crown);
-    const auto center = landmark(*current, bowl);
-    // A landmark already includes the drawing transform. For join-only
-    // changes, retain the source body and follow its actual translation.
-    if (current->expanded && !head && !center && (current->leftAnchor || current->rightAnchor)) {
-      body = source;
-      if (current->leftAnchor)
-        offset += Point(current->matrix.xpart - source->matrix.xpart,
-                        current->matrix.ypart - source->matrix.ypart);
     }
     if (placement == Placement::Above) {
       Point top(int(body->width * 0.4), int(current->height));
@@ -538,7 +523,7 @@ struct Madina::Attachments {
 
     BoundRow(Madina& font, Lookup* lookup, std::string point)
         : MarkBaseSubtable(lookup), font(font) {
-      font.intrinsicPoints_.emplace(this, GlyphVis::AnchorKey{std::move(point), GlyphVis::AnchorType::MarkAnchor});
+      font.intrinsicPoints_.emplace(this, IntrinsicPoint{{std::move(point), GlyphVis::AnchorType::MarkAnchor}});
     }
     ~BoundRow() override { font.intrinsicPoints_.erase(this); }
   };
@@ -575,9 +560,14 @@ struct Madina::Attachments {
     switch (placement) {
       case Above:
       case Below:
-      case SmallLetter:
       case UpperDot:
       case LowerDot: group.basefunction = BodyAnchor(font, table, placement); break;
+      case SmallLetter: {
+        auto& binding = font.intrinsicPoints_.at(&table);
+        binding.specific = GlyphVis::AnchorKey{binding.key.name + "." + name, binding.key.type};
+        binding.fallback = Point(0, int(font.font->numericVariable("smallLetterHeight")));
+        break;
+      }
       case AboveMark: group.basefunction = Defaultmarkabovemark(font, table); break;
       case AboveDot:
       case BelowDot:
@@ -608,20 +598,30 @@ struct Madina::Attachments {
     const auto& group = className.empty() ? name : className;
     if (marks.empty()) marks.insert(group);
     const char* point = placement == Placement::UpperDot ? "dotabove" :
-                        placement == Placement::LowerDot ? "dotbelow" : "";
+                        placement == Placement::LowerDot ? "dotbelow" :
+                        placement == Placement::SmallLetter ? "smallletter" : "";
     return attach(row(name, std::move(bases), point), placement, group, std::move(marks));
   }
 };
 
 std::optional<Point> Madina::getAnchor(const GlyphVis& glyph, const MarkBaseSubtable& table,
-                                       std::string_view, const GlyphParameters&) const {
-  if (glyph.anchors.empty()) return std::nullopt;
-  const auto binding = intrinsicPoints_.find(&table);
-  if (binding == intrinsicPoints_.end()) return std::nullopt;
-  // Only the key is stable. The current glyph supplies its width-dependent point.
-  const auto point = glyph.anchors.find(binding->second);
-  if (point == glyph.anchors.end()) return std::nullopt;
-  return point->second.anchor;
+                                       std::string_view group, const GlyphParameters&) const {
+  const auto it = intrinsicPoints_.find(&table);
+  if (it == intrinsicPoints_.end()) return std::nullopt;
+  const auto& binding = it->second;
+  if (!binding.specific) return landmark(glyph, binding.key);
+
+  // Resolve the keys on the current drawing, so an editor move or a width
+  // change takes effect without rebuilding the lookup.
+  auto point = landmark(glyph, *binding.specific);
+  if (!point) point = landmark(glyph, binding.key);
+  auto result = point.value_or(binding.fallback);
+  // Only a separately named instance needs its source's saved adjustment.
+  if (glyph.isAlternate && glyph.name != glyph.originalglyph) {
+    const auto& saved = table.classes.at(std::string(group)).baseparameters;
+    if (const auto base = saved.find(glyph.originalglyph); base != saved.end()) result += base->second;
+  }
+  return result;
 }
 
 Lookup* Madina::defaultmarkposition() {
