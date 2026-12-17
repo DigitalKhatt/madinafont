@@ -2043,6 +2043,8 @@ z4 .. tension 1 and bldmv ( 1, 1, 0 ) ..
 %%endpaths
 %%beginbody
 leftbearing := leftbearing + 0;
+% The top of the ascender moves independently of the baseline.
+setAnchor(smalllettertop,z22);
 %setCursiveAnchor(basmala,(300,-200), EntryAnchorRTL);
 enddefchar;
 defchar(alef.isol.ii,-1,-1,-1,-1);

@@ -346,6 +346,7 @@ std::optional<Point> landmark(const GlyphVis& glyph, const GlyphVis::AnchorKey& 
 const GlyphVis::AnchorKey crown{"marktop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey dots{"dottop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey bowl{"bowlcenter", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey smallLetterTop{"smalllettertop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey origin{"markorigin", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey slope{"markslope", GlyphVis::AnchorType::Anchor};
 
@@ -360,24 +361,38 @@ class BodyAnchor {
 
   Point operator()(std::string glyphName, std::string group, Point offset, GlyphParameters params) const {
     const auto* current = font.glyphs.at(glyphName).getAlternate(params);
-    const auto* body = current;
     const auto* source = current;
-    const auto head = landmark(*current, crown);
-    const auto center = landmark(*current, bowl);
     if (current->expanded) {
       source = &font.glyphs.at(current->originalglyph);
-      if (current->isAlternate && (current->charlt || current->charrt)) {
+      // The caller already included the requested glyph's adjustment. Only
+      // a separately named variant can inherit another glyph's adjustment.
+      if (glyphName != current->originalglyph &&
+          (placement == Placement::SmallLetter || (current->isAlternate && (current->charlt || current->charrt)))) {
         const auto& saved = table.classes.at(group).baseparameters;
         if (const auto it = saved.find(current->originalglyph); it != saved.end()) offset += it->second;
       }
-      // A landmark already includes the drawing transform. For join-only
-      // changes, retain the source body and follow its actual translation.
-      if (!head && !center && (current->leftAnchor || current->rightAnchor)) {
-        body = source;
-        if (current->leftAnchor)
-          offset += Point(current->matrix.xpart - source->matrix.xpart,
-                          current->matrix.ypart - source->matrix.ypart);
+    }
+    if (placement == Placement::SmallLetter) {
+      // Follow the moving tip of an ascender or the middle of a left join.
+      if (current->leftAnchor) {
+        offset += Point((current->matrix.xpart - source->matrix.xpart) / 2,
+                        current->matrix.ypart - source->matrix.ypart);
+      } else if (current->expanded && group == "roundedfilledhigh") {
+        if (const auto tip = landmark(*current, smallLetterTop))
+          offset += *tip - landmark(*source, smallLetterTop).value_or(*tip);
       }
+      return Point(0, 250) + offset;
+    }
+    const auto* body = current;
+    const auto head = landmark(*current, crown);
+    const auto center = landmark(*current, bowl);
+    // A landmark already includes the drawing transform. For join-only
+    // changes, retain the source body and follow its actual translation.
+    if (current->expanded && !head && !center && (current->leftAnchor || current->rightAnchor)) {
+      body = source;
+      if (current->leftAnchor)
+        offset += Point(current->matrix.xpart - source->matrix.xpart,
+                        current->matrix.ypart - source->matrix.ypart);
     }
     if (placement == Placement::Above) {
       Point top(int(body->width * 0.4), int(current->height));
@@ -560,9 +575,9 @@ struct Madina::Attachments {
     switch (placement) {
       case Above:
       case Below:
+      case SmallLetter:
       case UpperDot:
       case LowerDot: group.basefunction = BodyAnchor(font, table, placement); break;
-      case SmallLetter: group.basefunction = Defaulbaseanchorforsmallalef(font, table); break;
       case AboveMark: group.basefunction = Defaultmarkabovemark(font, table); break;
       case AboveDot:
       case BelowDot:

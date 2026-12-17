@@ -54,6 +54,20 @@ anchor. An optional `markslope` defines the vertical movement per unit of
 advance from the neutral drawing. See `fatha` for a drop of one FU per
 seven FU of added width. Use plain `setAnchor` for these landmarks.
 
+### Small letters and mark stacks
+
+Small letters start at (0, 250) FU and follow half the horizontal movement
+of the left join and its full vertical movement. On a moving ascender,
+`setAnchor(smalllettertop,z22);` in `alef.isol` makes `roundedfilledhigh` follow the
+displacement of the tip from its neutral position. Save the full adjustment
+in [parameters.json](parameters.json). A live width instance receives it
+once. A separately named variant inherits the source adjustment and may
+add its own offset. The contextual `joinedsmallletters` rows remain separate.
+
+When a fatha carries an iqlab meem, the meem stays at the left end while
+the stroke extends to the right. The fatha's own attachment to the mark
+below it still follows its width and slope.
+
 ### Intrinsic points for individual attachment rows
 
 Keep the point that belongs to a drawing in [glyphs.mp](glyphs.mp).

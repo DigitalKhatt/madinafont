@@ -186,7 +186,8 @@ static void checkFeatureJustification(const fs::path& project) {
 static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   auto row = [&](const char* lookupName, const char* rowName) -> MarkBaseSubtable& {
     const auto* lookup = layout.lookups.at(layout.lookupsIndexByName.at(lookupName));
-    require(lookup->type == Lookup::mark2base, "Expected a mark-to-base lookup");
+    require(lookup->type == Lookup::mark2base || lookup->type == Lookup::mark2mark,
+        "Expected a mark attachment lookup");
     for (auto* subtable : lookup->subtables)
       if (subtable->name == rowName) return static_cast<MarkBaseSubtable&>(*subtable);
     throw std::runtime_error(std::string("Missing attachment row ") + rowName);
@@ -242,6 +243,53 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   checkPoint(row("defaultdotmarks", "twodotsup"), "twodotsup", "qaf.isol", "dotabove", {.lefttatweel = -0.75});
   checkPoint(lower, "lowmarks", "meem.fina.basmala", "vowelbelow", {.righttatweel = 1});
   checkPoint(upper, "topmarks", "seen.fina.expa", "vowelabove", {.lefttatweel = 1});
+
+  auto checkSmallLetter = [&](const char* rowName, const char* group, const char* name) {
+    auto& marks = row("defaultmarkposition", rowName);
+    auto& offsets = marks.classes.at(group).baseparameters;
+    const auto saved = offsets;
+    const auto& range = layout.expandableGlyphs.at(name);
+    const auto* source = layout.getGlyph(name, {});
+    offsets[name] = movement;
+    for (double left : {range.minLeft, range.minLeft / 2, 0.0, 0.01, range.maxLeft / 2, range.maxLeft}) {
+      for (double right : {range.minRight, 0.0, range.maxRight}) {
+        GlyphParameters params{.lefttatweel = left, .righttatweel = right};
+        const auto* instance = layout.getGlyph(name, params);
+        Point expected{0, 250};
+        if (std::string_view(group) == "roundedfilledhigh")
+          expected += Point(0, int(std::round(left * nuqta)));
+        else if (instance->leftAnchor)
+          expected += Point((instance->matrix.xpart - source->matrix.xpart) / 2,
+                            instance->matrix.ypart - source->matrix.ypart);
+        const auto anchor = marks.getBaseAnchor(name, group, params);
+        require(anchor.x() == expected.x() + movement.x() &&
+                    std::abs(anchor.y() - expected.y() - movement.y()) <= 1,
+            "Small letters must follow the drawing and apply a drag exactly once at every width");
+      }
+    }
+    GlyphParameters params{.lefttatweel = range.maxLeft / 2};
+    const auto expected = marks.getBaseAnchor(name, group, params);
+    const auto* variant = layout.getAlternate(source->charcode, params, true);
+    require(variant->name != name && marks.getBaseAnchor(variant->name, group, {}) == expected,
+        "Named width variants must inherit the same adjustment as live instances");
+    offsets[variant->name] = Point(3, 4);
+    require(marks.getBaseAnchor(variant->name, group, {}) == expected + Point(3, 4),
+        "An additional variant adjustment must apply once alongside the inherited adjustment");
+    offsets = saved;
+  };
+  checkSmallLetter("smallletters", "smallletters", "ain.init");
+  checkSmallLetter("smallletters", "smallletters", "alef.isol");
+  checkSmallLetter("joinedmarks", "hamzaabove", "behshape.medi");
+  checkSmallLetter("smallhighyeh", "smallhighyeh", "behshape.medi");
+  checkSmallLetter("roundedfilledhigh", "roundedfilledhigh", "alef.isol");
+  checkSmallLetter("smallhighnoon", "smallhighnoon", "behshape.init");
+
+  auto& iqlab = row("defaultmkmk", "defaultmkmkmeemiqlab");
+  const auto leftEnd = iqlab.getBaseAnchor("fatha", "meemiqlab", {});
+  const auto& fatha = layout.expandableGlyphs.at("fatha");
+  for (double left : {fatha.minLeft, fatha.minLeft / 2, fatha.maxLeft / 2, fatha.maxLeft})
+    require(iqlab.getBaseAnchor("fatha", "meemiqlab", {.lefttatweel = left}) == leftEnd,
+        "The iqlab meem must stay at the left end as the fatha changes length to the right");
 
   // Contextual rows can use the same class name without opting into the point.
   const auto* contextual = layout.lookups.at(layout.lookupsIndexByName.at("adjusttopmarks.meemiqlab.1"));

@@ -1450,40 +1450,40 @@
             "hamzaabove": {
                 "baseparameters": {
                     "behshape.init": [
-                        11,
-                        -66
+                        22,
+                        -132
                     ],
                     "behshape.medi": [
                         0,
-                        -65
+                        -130
                     ],
                     "behshape.medi.expa": [
                         0,
-                        -65
+                        -130
                     ],
                     "fehshape.init": [
-                        11,
-                        -55
+                        22,
+                        -110
                     ],
                     "kaf.medi": [
-                        22,
-                        -55
+                        44,
+                        -110
                     ],
                     "kaf.medi.ii": [
                         18,
                         -58
                     ],
                     "seen.medi": [
-                        14,
-                        -66
+                        28,
+                        -132
                     ],
                     "tah.init": [
-                        11,
-                        -66
+                        22,
+                        -132
                     ],
                     "tah.medi": [
-                        22,
-                        -66
+                        44,
+                        -132
                     ],
                     "waw.fina": [
                         77,
@@ -2248,11 +2248,11 @@
             "smallhighyeh": {
                 "baseparameters": {
                     "behshape.init": [
-                        -25,
+                        -50,
                         0
                     ],
                     "behshape.medi": [
-                        -50,
+                        -100,
                         0
                     ],
                     "behshape.medi.pluslt_200": [
@@ -2260,8 +2260,8 @@
                         -69
                     ],
                     "lam.init": [
-                        -28,
-                        -68
+                        -56,
+                        -136
                     ]
                 }
             }
@@ -2270,63 +2270,63 @@
             "smallletters": {
                 "baseparameters": {
                     "ain.init": [
-                        -11,
-                        -45
+                        -22,
+                        -90
                     ],
                     "ain.medi": [
-                        -5,
-                        -46
+                        -10,
+                        -92
                     ],
                     "behshape.init": [
-                        -19,
-                        -19
+                        -38,
+                        -38
                     ],
                     "behshape.medi": [
-                        3,
-                        -39
+                        6,
+                        -78
                     ],
                     "behshape.medi.afterlam": [
-                        -27,
-                        -46
+                        -54,
+                        -92
                     ],
                     "behshape.medi.beforeseen": [
                         -48,
                         -49
                     ],
                     "fehshape.init": [
-                        -19,
-                        3
+                        -38,
+                        6
                     ],
                     "fehshape.medi": [
-                        11,
-                        -57
+                        22,
+                        -114
                     ],
                     "hah.medi": [
-                        15,
-                        -18
+                        30,
+                        -36
                     ],
                     "hah.medi.afterbeh": [
-                        -35,
-                        -25
+                        -70,
+                        -50
                     ],
                     "hah.medi.aftermeem": [
-                        -23,
-                        23
+                        -46,
+                        46
                     ],
                     "hah.medi.lam_hah": [
-                        -23,
-                        -39
+                        -46,
+                        -78
                     ],
                     "heh.init": [
-                        9,
-                        -38
+                        18,
+                        -76
                     ],
                     "heh.medi": [
-                        2,
-                        -15
+                        4,
+                        -30
                     ],
                     "kaf.init": [
-                        10,
+                        20,
                         0
                     ],
                     "kaf.init.ii": [
@@ -2334,28 +2334,28 @@
                         -46
                     ],
                     "kaf.medi": [
-                        19,
-                        -13
+                        38,
+                        -26
                     ],
                     "kaf.medi.ii": [
-                        -3,
-                        -38
+                        -6,
+                        -76
                     ],
                     "lam.medi": [
-                        5,
-                        -40
+                        10,
+                        -80
                     ],
                     "meem.medi": [
-                        34,
-                        -46
+                        68,
+                        -92
                     ],
                     "sad.medi": [
-                        72,
-                        15
+                        144,
+                        30
                     ],
                     "seen.medi": [
-                        50,
-                        -57
+                        100,
+                        -114
                     ]
                 }
             }
