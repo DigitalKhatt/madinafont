@@ -82,7 +82,6 @@ feature curs {
   lookup rehwawvertical;
   lookup isolkern;
   lookup cursivejoinrtl;
-  lookup rehwawhorizontal.exit;
   lookup rehwawhorizontal.entry;
 } curs;
 

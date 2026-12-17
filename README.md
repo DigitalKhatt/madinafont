@@ -15,8 +15,8 @@ uses both to identify saved adjustments.
 | Contextual letter forms and swashes | [contextual-forms.fea](contextual-forms.fea) |
 | Typed tatweel and width adjustments during shaping | [tatweel.fea](tatweel.fea) |
 | Basmala substitutions and spacing | [basmala.fea](basmala.fea) |
-| Terminal joins, baselines and reh/waw placement | [cursive.fea](cursive.fea) |
-| Advances and spacing before mark attachment, including `isolkern` | [kerning.fea](kerning.fea) |
+| Terminal joins and vertical baseline corrections | [cursive.fea](cursive.fea) |
+| Default spacing, reh/waw pair corrections and other kerning | [kerning.fea](kerning.fea) |
 | Joined small letters, upper and lower vowels, and dot placement | [marks.fea](marks.fea) |
 | Parent marks, dependent marks, waqf and interline corrections | [mark-stacking.fea](mark-stacking.fea) |
 | Tajweed colors | [tajweed.fea](tajweed.fea) |
@@ -26,6 +26,17 @@ uses both to identify saved adjustments.
 The experimental [generated-shrink.fea](generated-shrink.fea) stays outside
 the active feature set. Keep the included files beside the entry point when
 copying the font.
+
+## Default spacing
+
+`isolkern` skips marks. Its `isolkern.o1` table holds the default adjustments
+for isolated and final forms, including alef (+100 FU) and reh/waw (−150 FU).
+Reh and waw keep their full advance before a space or at the end of a line.
+The reduction applies only before an initial or isolated form.
+
+After cursive attachment, `rehwawhorizontal.entry` adjusts the following
+base for specific pairs. A separate pass lets that base also start the
+next pair, as in waw followed by alef followed by another base.
 
 ## Default attachments
 
