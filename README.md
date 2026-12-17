@@ -90,6 +90,21 @@ current width instance, so do not add the glyph translation again.
 | `vowelabove` | The ordinary `topmarks` row |
 | `vowelbelow` | The ordinary `lowmarks` row |
 
+For a position that belongs to one vowel on one base, append the mark's
+glyph name. For example, `kaf.init.beforemeem` declares
+`setMarkAnchor(vowelabove.damma,z.mark1);`. The default lookup collects
+these points when the font loads. Only drawings with the point get the
+specialized row, and other vowels keep their usual attachment. Give a
+moving point the same width interpolation as its drawing. Reload after
+adding or removing a point so the lookup coverage is rebuilt.
+
+For hamza below, `@hamzabelowBases` in [contextual-forms.fea](contextual-forms.fea)
+defines the non-alef seats for substitution and default attachment. Use
+`vowelbelow.hamzabelow` on a drawing that needs its own point. The plain
+`hamzabelow` anchor would also change the separate reh/waw attachment.
+Move the hamza in the `mark` pass before `defaultmkmk` attaches the kasra.
+`hamzabelow.vowel` then applies only the difference from the alef stack.
+
 Define which bases and marks attach in [madina.cpp](madina.cpp). The
 `Attachments` helper pairs the base and mark calculations for each placement.
 In `defaultmarkposition`, use `special` for a mark with its own row. Its members

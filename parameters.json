@@ -1,16 +1,4 @@
 {
-    "adjustinterlineoverlap.2": {
-        "subtable1": {
-            "adjustinterlineoverlap.2.topmarks": {
-                "baseparameters": {
-                    "kaf.init.beforemeem": [
-                        -9,
-                        -302
-                    ]
-                }
-            }
-        }
-    },
     "adjustinterlineoverlap.3": {
         "subtable1": {
             "parameters": {
@@ -599,18 +587,6 @@
             }
         }
     },
-    "alefkern.l1": {
-        "subtable1": {
-            "parameters": {
-                "alef.isol": [
-                    -80,
-                    -20,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
     "caltmkmk.hamzaabove.joined.1": {
         "subtable1": {
             "parameters": {
@@ -714,24 +690,6 @@
                         -57
                     ]
                 }
-            }
-        }
-    },
-    "waqf.lamMeem": {
-        "subtable1": {
-            "parameters": {
-                "waqf.jeem": [
-                    14,
-                    72,
-                    0,
-                    0
-                ],
-                "waqf.sad": [
-                    -133,
-                    15,
-                    0,
-                    0
-                ]
             }
         }
     },
@@ -3227,54 +3185,6 @@
             }
         }
     },
-    "hamzaabovebelow.l1": {
-        "subtable1": {
-            "hamzaabove": {
-                "baseparameters": {
-                    "alefmaksura.isol": [
-                        117,
-                        39
-                    ],
-                    "behshape.medi": [
-                        44,
-                        33
-                    ]
-                }
-            },
-            "hamzabelow": {
-                "baseparameters": {
-                    "behshape.init": [
-                        70,
-                        46
-                    ],
-                    "behshape.init.beforenoon": [
-                        104,
-                        0
-                    ],
-                    "waw.fina": [
-                        200,
-                        33
-                    ]
-                }
-            }
-        }
-    },
-    "hamzaabovebelow.l2": {
-        "subtable1": {
-            "markclass3": {
-                "baseparameters": {
-                    "hamzaabove": [
-                        -5,
-                        106
-                    ],
-                    "hamzabelow": [
-                        13,
-                        78
-                    ]
-                }
-            }
-        }
-    },
     "joinedsmallletters.l1": {
         "subtable1": {
             "smallhighwaw": {
@@ -4340,18 +4250,6 @@
                     "shadda": [
                         62,
                         -750
-                    ]
-                }
-            }
-        }
-    },
-    "variouskern.l2": {
-        "subtable1": {
-            "dammatan": {
-                "baseparameters": {
-                    "hamza.isol": [
-                        176,
-                        342
                     ]
                 }
             }

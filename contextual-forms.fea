@@ -153,6 +153,9 @@ lookup kafsubst {
 
 } kafsubst;
 
+# Shared with the default hamza attachment and its contextual vowel offset.
+@hamzabelowBases = [/^behshape.medi/ /^behshape.init/ /yehshape|alefmaksura/ /waw/];
+
 lookup othercalt {
 
   feature rclt;
@@ -204,7 +207,7 @@ lookup othercalt {
 
   sub lam.init.beforedal'lookup gsubmark.l2 fatha' dal.fina.afterlam'lookup gsubmark.l2 shadda' damma';
 
-  sub [/^behshape.medi/ /^behshape.init/  /yehshape|alefmaksura/ /waw/] hamzaabove'lookup othercalt.l4 [kasra kasratan kasratanidgham];
+  sub @hamzabelowBases hamzaabove'lookup othercalt.l4 @kasras;
 
   lookup gsubmark.l3 {
     sub alef.isol add -1.2 0;

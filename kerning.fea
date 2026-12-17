@@ -2,6 +2,8 @@
 ## SPDX-License-Identifier: OFL-1.1
 ## See LICENSE in this directory for the full license text.
 
+lookup kern.hah { pos [hah.init hah.init.ii] <0 0 -100 0>; } kern.hah;
+
 lookup isolkern {
 
   feature curs;
@@ -36,14 +38,12 @@ lookup isolkern {
     pos /^lam.init.lamalef/ <0 0 50 0>;
   } isolkern.o2;
 
-  lookup kern.laf.hah { pos [hah.init] <0 0 -100 0>; } kern.laf.hah;
   lookup kern.dal.kafMeem { pos [kaf.init.beforemeem] <0 0 -50 0>; } kern.dal.kafMeem;
-  lookup kern.lamAlef.hah { pos [hah.init hah.init.ii] <0 0 -100 0>; } kern.lamAlef.hah;
 
-  pos [alef.fina.laf]' [hah.init]'lookup kern.laf.hah;
+  pos [alef.fina.laf]' [hah.init]'lookup kern.hah;
   pos [dal.fina]' [kaf.init.beforemeem]'lookup kern.dal.kafMeem; #added by zeeshan
 
-  pos [alef.fina.lamalef]' [hah.init hah.init.ii]'lookup kern.lamAlef.hah;
+  pos [alef.fina.lamalef]' [hah.init hah.init.ii]'lookup kern.hah;
 
   #pos [alef.fina.lamalef]'<-100 0 0 0>;
 
@@ -52,8 +52,6 @@ lookup isolkern {
   pos [alef.isol /^alef.fina/]'lookup isolkern.o2 [/^lam.init/ /^alef.isol/]'lookup isolkern.o2;
 
   pos /^reh|^waw/';
-
-  pos /^endofaya/'lookup isolkern.o1 rubelhizb;
 
   pos [/[.]isol/ /[.]fina/ smallwaw smallyeh rubelhizb]'lookup isolkern.o1  [/[.]init/ /[.]isol/ smallwaw smallyeh placeofsajdah];
 
@@ -73,46 +71,27 @@ lookup variouskern {
     pos /^hamza.isol/ < 0 -50 0 0 >;
     pos /^alef.isol/ <0 0 -100 0 >;
     pos /^dal.isol/ < -100 0 -100 0>;
-    pos shadda <-80 -50 0 0>;
     pos smallwaw <0 0 50 0>;
     pos /^lam.init/ <0 0 70 0>;
   } variouskern.l1;
-
-  lookup variouskern.l2 {
-    pos base  /^hamza.isol/ <anchor 0 0> markClass dammatan <anchor function defaultopmarkanchor> @dammatan ;
-  } variouskern.l2;
 
   lookup variouskern.l3 {
     pos /^seen\.isol/ <0 0 100 0>;
   } variouskern.l3;
 
-  lookup alefkern.l1 {
-    pos /^alef/ <100 0 100 0>;
-  } alefkern.l1;
-
-  lookup alefkern.l2 {
-    pos /^alef/ <500 0 500 0>;
-  } alefkern.l2;
-
-  #pos /^alef/'lookup alefkern.l1 (wasla | (hamzaabove [fatha damma]))  #[/behshape.init/ /fehshape.init/] /dot/ shadda [fatha fathatan #fathatanidgham];
-
-  pos /^alef.isol/ maddahabove /^hamza.isol/'lookup variouskern.l1 dammatan'lookup variouskern.l2;
-  #pos fathatanidgham /^alef.isol/'lookup variouskern.l1;
-  pos kasra lam.medi.allah shadda'lookup variouskern.l1;
+  pos /^alef.isol/ maddahabove /^hamza.isol/'lookup variouskern.l1 dammatan';
   pos /^dal.isol/'lookup variouskern.l1 fatha kaf.init.beforelam;
   pos smallwaw'lookup variouskern.l1 maddahabove;
 
   lookup kern.final.hamzaMeem { pos hamza.isol <0 0 100 0>; } kern.final.hamzaMeem;
-  lookup kern.reh.hehMeem { pos [heh.isol] <0 0 100 0>; } kern.reh.hehMeem;
+  lookup kern.hehMeem { pos [heh.isol] <0 0 100 0>; } kern.hehMeem;
   lookup kern.hamza.kafAscent { pos [kaf.init.ascent] <0 0 150 0>; } kern.hamza.kafAscent;
-  lookup kern.wasla.kaf { pos [kaf.init] <0 0 100 0>; } kern.wasla.kaf;
-  lookup kern.waw.kafMeem { pos [kaf.init.beforemeem] <0 0 -200 0>; } kern.waw.kafMeem;
-  lookup kern.rehKasra.kafMeem { pos [kaf.init.beforemeem] <0 0 -200 0>; } kern.rehKasra.kafMeem;
+  lookup kern.openKaf { pos [kaf.init] <0 0 100 0>; } kern.openKaf;
+  lookup kern.tightKafMeem { pos [kaf.init.beforemeem] <0 0 -200 0>; } kern.tightKafMeem;
   lookup kern.rehKasra.kaf { pos [kaf.init] <0 0 -100 0>; } kern.rehKasra.kaf;
   lookup kern.rehSeen.feh { pos [feh.isol] <0 0 -100 0>; } kern.rehSeen.feh;
   lookup kern.rehKasra.kafAlt { pos [kaf.init.ii] <0 0 -150 0>; } kern.rehKasra.kafAlt;
-  lookup kern.wawFatha.kafLam { pos [kaf.init.beforelam] <0 0 -250 0>; } kern.wawFatha.kafLam;
-  lookup kern.rehDamma.spaceKafLam { pos [kaf.init.beforelam] <0 0 -250 0>; } kern.rehDamma.spaceKafLam;
+  lookup kern.tightKafLam { pos [kaf.init.beforelam] <0 0 -250 0>; } kern.tightKafLam;
   lookup kern.lamAlef.spaceKafLam { pos [kaf.init.beforelam] <0 0 -150 0>; } kern.lamAlef.spaceKafLam;
   lookup kern.wawSukun.spaceKafLam { pos [kaf.init.beforelam] <0 0 -350 0>; } kern.wawSukun.spaceKafLam;
   lookup kern.rehSeen.hah { pos [hah.init.ii] <0 0 -200 0>; } kern.rehSeen.hah;
@@ -121,20 +100,14 @@ lookup variouskern {
   lookup kern.rehKasra.ain { pos [ain.init] <0 0 -150 0>; } kern.rehKasra.ain;
   lookup kern.alefMaddah.hamza { pos [hamza.isol] <0 0 -100 0>; } kern.alefMaddah.hamza;
   lookup kern.lamAlef.spaceKaf { pos [kaf.init] <0 0 -150 0>; } kern.lamAlef.spaceKaf;
-  lookup kern.hamza.hahAlt { pos [hah.init.ii] <0 0 -100 0>; } kern.hamza.hahAlt;
-  lookup kern.wasla.hah { pos [hah.init] <0 0 -100 0>; } kern.wasla.hah;
   lookup kern.wasla.allah { pos [lam.init.allah] <0 0 -50 0>; } kern.wasla.allah;
-  lookup kern.hamza.hah { pos [hah.init] <0 0 -100 0>; } kern.hamza.hah;
   lookup kern.lamAlef.sad { pos [sad.init] <0 0 -150 0>; } kern.lamAlef.sad;
   lookup kern.wasla.lamHahYeh { pos [lam.init.beforehahyeh] <0 0 -100 0>; } kern.wasla.lamHahYeh;
   lookup kern.rehKasra.sad { pos [sad.isol] <0 0 -200 0>; } kern.rehKasra.sad;
   lookup kern.lamAlef.hahYeh { pos [hah.init.beforeyeh] <0 0 -200 0>; } kern.lamAlef.hahYeh;
   lookup kern.lamAlef.initial { pos [ain.init ain.init.finjani seen.init.beforereh meem.init] <0 0 -150 0>; } kern.lamAlef.initial;
   lookup kern.rehSeenSukun.kafMeem { pos [kaf.init.beforemeem] <0 0 -150 0>; } kern.rehSeenSukun.kafMeem;
-  lookup kern.waw.dammaMaddah { pos [damma] <0 0 0 0>; } kern.waw.dammaMaddah;
   lookup kern.waw.smallWaw { pos [smallwaw] <0 0 -150 0>; } kern.waw.smallWaw;
-  lookup kern.rehFatha.spaceKafLam { pos [kaf.init.beforelam] <0 0 -250 0>; } kern.rehFatha.spaceKafLam;
-  lookup kern.wawSukun.hamzaBelow { pos [alef.isol hamza.isol] <0 0 0 0>; } kern.wawSukun.hamzaBelow;
   lookup kern.wawSukun.alef { pos [alef.isol hamza.isol] <0 0 -200 0>; } kern.wawSukun.alef;
   lookup kern.reh.spaceLam { pos [lam.init] <0 0 -200 0>; } kern.reh.spaceLam;
   lookup kern.rehKasra.initial { pos [sad.init kaf.init meem.init] <0 0 -150 0>; } kern.rehKasra.initial;
@@ -142,25 +115,24 @@ lookup variouskern {
   lookup kern.rehFatha.kafLam { pos [kaf.init.beforelam] <0 0 -200 0>; } kern.rehFatha.kafLam;
   lookup kern.rehSeen.beh { pos [behshape.isol] <0 0 -200 0>; } kern.rehSeen.beh;
   lookup kern.waqf.kaf { pos [kaf.init kaf.init.beforelam] <0 0 100 0>; } kern.waqf.kaf;
-  lookup kern.hamza.spaceKaf { pos [kaf.init] <0 0 100 0>; } kern.hamza.spaceKaf;
-  lookup kern.isolated.heh { pos [heh.isol] <0 0 100 0>; } kern.isolated.heh;
 
-  pos [reh.fina waw.fina] @topmarks? @topmarks? hamza.isol'lookup kern.final.hamzaMeem kasra smalllowmeem;
+  # Keep the preceding tail mandatory. Its ink needs room for the following low meem.
+  pos [reh.fina waw.fina] (@topmarks{0,2}) hamza.isol'lookup kern.final.hamzaMeem kasra smalllowmeem;
 
-  pos [reh.fina] @topmarks? @topmarks? /^seen\.isol/'lookup variouskern.l3 three_dots kasra smalllowmeem;
+  pos [reh.fina] (@topmarks{0,2}) /^seen\.isol/'lookup variouskern.l3 three_dots kasra smalllowmeem;
 
-  pos [reh.isol] @topmarks? @topmarks? [heh.isol]'lookup kern.reh.hehMeem twodotsup kasra smalllowmeem;
+  pos [reh.isol reh.fina] (@topmarks{0,2}) [heh.isol]'lookup kern.hehMeem twodotsup kasra smalllowmeem;
 
   pos [alef.fina.lamalef alef.fina alef.isol]' [hamzaabove]' [fatha damma sukun]' [kaf.init.ascent]'lookup kern.hamza.kafAscent;
 
-  pos [alef.isol alef.fina]' [wasla]' [kaf.init]'lookup kern.wasla.kaf;
-  pos [waw.fina]' [kaf.init.beforemeem]'lookup kern.waw.kafMeem; #added by zeeshan
-  pos [reh.fina]' [kasra]' [kaf.init.beforemeem]'lookup kern.rehKasra.kafMeem; #added by zeeshan
+  pos [alef.isol alef.fina]' [wasla]' [kaf.init]'lookup kern.openKaf;
+  pos [waw.fina]' [kaf.init.beforemeem]'lookup kern.tightKafMeem; #added by zeeshan
+  pos [reh.fina]' [kasra]' [kaf.init.beforemeem]'lookup kern.tightKafMeem; #added by zeeshan
   pos [reh.fina]' [kasra]' [kaf.init]'lookup kern.rehKasra.kaf; #added by zeeshan
   pos [reh.fina.afterseen]' [kasra]' [feh.isol]'lookup kern.rehSeen.feh; #added by zeeshan
   pos [reh.fina]' [kasra]' [kaf.init.ii]'lookup kern.rehKasra.kafAlt; #added by zeeshan
-  pos [waw.fina]' [fatha]' [kaf.init.beforelam]'lookup kern.wawFatha.kafLam; #added by zeeshan
-  pos [reh.fina]' [damma]' space' [kaf.init.beforelam]'lookup kern.rehDamma.spaceKafLam; #added by zeeshan
+  pos [waw.fina]' [fatha]' [kaf.init.beforelam]'lookup kern.tightKafLam; #added by zeeshan
+  pos [reh.fina]' [fatha damma]' space' [kaf.init.beforelam]'lookup kern.tightKafLam; #added by zeeshan
   pos [alef.fina.lamalef]' space' [kaf.init.beforelam]'lookup kern.lamAlef.spaceKafLam; #added by zeeshan
   pos [waw.fina]' [sukun]' space' [kaf.init.beforelam]'lookup kern.wawSukun.spaceKafLam; #added by zeeshan
   pos [reh.fina.afterseen]' [kasra]' [hah.init.ii]'lookup kern.rehSeen.hah; #added by zeeshan
@@ -169,20 +141,20 @@ lookup variouskern {
   pos [reh.fina]' [kasra]' [ain.init]'lookup kern.rehKasra.ain; #by zeeshan
   pos [alef.fina]' [maddahabove]' [hamza.isol]'lookup kern.alefMaddah.hamza [fatha fathatanidgham kasra damma]'; #by zeeshan
   pos [alef.fina.lamalef]' space' [kaf.init]'lookup kern.lamAlef.spaceKaf; #by zeeshan
-  pos [alef.isol]' [hamzaabove]' [damma fatha]' [hah.init.ii]'lookup kern.hamza.hahAlt; #by zeeshan
-  pos [alef.isol]' [wasla]' [hah.init]'lookup kern.wasla.hah; #by zeeshan
+  pos [alef.isol]' [wasla]' [hah.init]'lookup kern.hah; #by zeeshan
   pos [alef.isol]' [wasla]' [lam.init.allah]'lookup kern.wasla.allah; #by zeeshan
-  pos [alef.isol]' [hamzaabove]' [fatha damma]' [hah.init]'lookup kern.hamza.hah; #by zeeshan
+  pos [alef.isol]' [hamzaabove]' [fatha damma]' [hah.init hah.init.ii]'lookup kern.hah; #by zeeshan
   pos [alef.fina.lamalef]' [hamzabelow]' [kasra]' [sad.init]'lookup kern.lamAlef.sad; #by zeeshan
   pos [alef.isol]' [wasla]' [lam.init.beforehahyeh]'lookup kern.wasla.lamHahYeh; #by zeeshan
   pos [reh.fina]' [kasra]' [sad.isol]'lookup kern.rehKasra.sad; #by zeeshan
   pos [alef.fina.lamalef]' [hamzaabove]' [fatha]' [hah.init.beforeyeh]'lookup kern.lamAlef.hahYeh; #by zeeshan
   pos [alef.fina.lamalef]' [hamzaabove]' [fatha damma]' [ain.init ain.init.finjani seen.init.beforereh meem.init]'lookup kern.lamAlef.initial; #by zeeshan
   pos [reh.fina.afterseen]' [sukun]' [kaf.init.beforemeem]'lookup kern.rehSeenSukun.kafMeem; #by zeeshan
-  pos [waw.fina waw.isol]' [damma]'lookup kern.waw.dammaMaddah [smallwaw]' [maddahabove]'; #by zeeshan
+  # Guard the maddah sequence from the smallwaw tightening below.
+  pos [waw.fina waw.isol]' [damma]' [smallwaw]' [maddahabove]'; #by zeeshan
   pos [waw.fina waw.isol]'  [damma]' [smallwaw]'lookup kern.waw.smallWaw; #by zeeshan
-  pos [reh.fina]' [fatha]' space' [kaf.init.beforelam]'lookup kern.rehFatha.spaceKafLam; #by zeeshan
-  pos [waw.fina waw.isol]' [sukun]' space' [alef.isol hamza.isol]'lookup kern.wawSukun.hamzaBelow [hamzabelow]' ; #by zeeshan
+  # Preserve the room below the alef when it carries hamza.
+  pos [waw.fina waw.isol]' [sukun]' space' [alef.isol hamza.isol]' [hamzabelow]';
   pos [waw.fina]' [sukun]' space' [alef.isol hamza.isol]'lookup kern.wawSukun.alef; #by zeeshan
   pos [reh.fina]' @marks' space' [lam.init]'lookup kern.reh.spaceLam;  #by zeeshan
   pos [reh.fina reh.fina.afterseen]' [kasra]' [sad.init kaf.init meem.init]'lookup kern.rehKasra.initial; #by zeeshan
@@ -191,9 +163,9 @@ lookup variouskern {
   pos [reh.fina.afterseen]' [kasra]' [behshape.isol]'lookup kern.rehSeen.beh; #by zeeshan
 
   pos @waqfmarks space [kaf.init kaf.init.beforelam]'lookup kern.waqf.kaf;
-  pos [alef.isol]' [hamzaabove]' [sukun]' space' [kaf.init]'lookup kern.hamza.spaceKaf;
+  pos [alef.isol]' [hamzaabove]' [sukun]' space' [kaf.init]'lookup kern.openKaf;
 
-  pos [waw.isol reh.isol]' ([@topmarks @topdotmarks]?)' (@topmarks?)' [heh.isol]'lookup kern.isolated.heh [twodotsup]' [kasratanidgham]';
+  pos [waw.isol reh.isol]' ([@topmarks @topdotmarks]?)' (@topmarks?)' [heh.isol]'lookup kern.hehMeem [twodotsup]' [kasratanidgham]';
   lookup variouskern.l9 {
     pos hamza.isol <0 0 -200 0>;
   } variouskern.l9;
@@ -235,7 +207,7 @@ lookup meemkern {
     pos [meem.fina meem.isol] <100 0 100 0>;
   } meemkern.1;
 
-  pos [meem.fina meem.isol]'lookup meemkern.1 (@lowmarks?) (@lowmarks?) (@waqfmarks?) space [/^behshape.init/ /^lam.init/ /^kaf.init/ fehshape.init.beforeyeh /^alef.isol/ ]  [@downdotmarks @lowmarks];
+  pos [meem.fina meem.isol]'lookup meemkern.1 (@lowmarks{0,2}) (@waqfmarks?) space [/^behshape.init/ /^lam.init/ /^kaf.init/ fehshape.init.beforeyeh /^alef.isol/ ]  [@downdotmarks @lowmarks];
   pos [meem.fina meem.isol]'lookup meemkern.1 (@lowmarks?) (@waqfmarks) space [ /^kaf.init/];
 
 } meemkern;
@@ -254,13 +226,10 @@ lookup adjustmkmkkern {
     pos /^reh.fina/ <80 0 80 0>;
   } adjustmkmkkern.space.1;
 
-  pos [/alef.isol/ /alef.fina/ /alef.fina.lamalef/] (@marks?) (@marks?) space [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
+  pos [/alef.isol/ /alef.fina/ /alef.fina.lamalef/] (@marks{0,2}) space [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
   pos [/^heh.fina/ /^heh.isol/]' twodotsup'  @topmarks' (@waqfmarks?)' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
-  pos [/^qaf.isol/]'  @topmarks' (@waqfmarks?)' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
-  pos [/^noon.isol/ /^noon.fina.afterbeh/]' shadda' fatha' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
   pos /^dal.isol/' shadda' fatha' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
   pos [/^dal.fina/ /^dal.isol/]' onedotup' [damma sukun]' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
-  pos /^noon.isol/' dammatanidgham' space' [/^kaf.init.beforelam/ /^kaf.init/]'lookup adjustmkmkkern.space.1;
 
   pos [/^alef.isol/ /^alef.fina/]'lookup adjustmkmkkern.space.1  hamzaabove' [/fatha/ damma]' space' alef.isol' wasla';
   pos [/^heh.isol/ /^hamza.isol/]'lookup adjustmkmkkern.space.1 (twodotsup?)' (dammatanidgham|(damma meemiqlab))' (@waqfmarks?)' space' [/^lam.init/ /^endofaya/]';
@@ -275,14 +244,9 @@ lookup adjusttopmarkskern {
     pos /^alef.isol/ <50 0 50 0>;
   } adjusttopmarks.l4;
 
-  lookup adjusttopmarks.l5 {
-    pos /^alef.isol/ <0 0 100 0>;
-  } adjusttopmarks.l5;
-
   pos /^alef.fina/'lookup adjusttopmarks.l4 maddahabove' waw.isol hamzaabove [damma dammatan dammatanidgham];
   pos /^alef.fina/'lookup adjusttopmarks.l4 maddahabove' hamza.isol [damma dammatan dammatanidgham];
 
-  pos /^alef.fina/ maddahabove space /^alef.isol/'lookup adjusttopmarks.l5 wasla';
 } adjusttopmarkskern;
 
 # Move the isolated alef and its advance together before attaching its marks.

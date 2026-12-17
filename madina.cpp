@@ -628,6 +628,21 @@ Lookup* Madina::defaultmarkposition() {
   using enum Placement;
   Attachments marks(*this, m_layout, "defaultmarkposition", Lookup::mark2base);
 
+  // A drawing can specialize one vowel without splitting the default
+  // class on every other base. Bind coverage once, then let the ordinary
+  // class anchor resolver read the point from the current width instance.
+  for (const auto& [point, anchors] : markAnchors) {
+    const bool above = point.starts_with("vowelabove.");
+    if (!above && !point.starts_with("vowelbelow.")) continue;
+    const auto mark = point.substr(point.find('.') + 1);
+    if (!classes.at(above ? "topmarks" : "lowmarks").contains(mark))
+      throw std::runtime_error("Unknown vowel anchor: " + point);
+    Attachments::Bases bases;
+    for (const auto& [code, position] : anchors)
+      bases.push_back(m_layout->glyphNamePerCode.at(code));
+    marks.add(above ? Above : Below, point, std::move(bases), {mark});
+  }
+
   // These two rows take precedence only on their specified bases.
   marks.add(Above, "meemfinaafterkaf", {"meem.fina.afterkaf"}, {}, "sukun");
   auto& tah = marks.row("tah", {"^tah"});
@@ -659,7 +674,7 @@ Lookup* Madina::defaultmarkposition() {
   special(SmallLetter, "smallhighnoon", {"behshape[.]init.*"});
   special(Above, "smallhighseen", {"sad[.]medi|^alef.fina|^heh.fina|^lam.fina|^noon.fina"});
   special(Above, "hamzaabove.lamalef", {"lam.init.lamalef", "^lam.medi.laf"}, {"hamzaabove.lamalef"}, "hamzaabove");
-  special(Below, "hamzabelow", {"^alef[.]"});
+  special(Below, "hamzabelow", {"^alef[.]", "hamzabelowBases"});
   special(Above, "wasla", {"^alef[.]"});
   special(Below, "smalllowseen", {"^sad[.]medi"});
   return marks.lookup;

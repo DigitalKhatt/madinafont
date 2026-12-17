@@ -43,7 +43,7 @@ lookup adjusttopmarks {
 
   feature mark;
 
-  lookupflag UseMarkFilteringSet [@topmarks twodotsup];
+  lookupflag UseMarkFilteringSet [@topmarks @topdotmarks];
 
   lookup adjusttopmarks.l1 {
     pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [maddahabove] <anchor function defaultopmarkanchor> @maddahabove;
@@ -61,34 +61,34 @@ lookup adjusttopmarks {
     pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass @topmarks <anchor function defaultopmarkanchor> @topmarks;
   } adjusttopmarks.l6;
 
-  lookup adjusttopmarks.l7 {
-    pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [smallalef.replacement] <anchor function defaultopmarkanchor> @smallalef;
-  } adjusttopmarks.l7;
-
   pos [kaf.init.beforeyeh]' yehshape.fina.ii' [maddahabove]'lookup adjusttopmarks.l1;
   pos [kaf.medi.beforeyeh]' yehshape.fina.ii' [maddahabove]'lookup adjusttopmarks.l2;
 
   pos /hamza.isol/ fatha'lookup adjusttopmarks.l3 meemiqlab' /alef.isol/;
 
-  pos [kaf.init.beforeyeh kaf.medi.beforeyeh]' (shadda?)' ([fatha damma]?)' yehshape.fina.ii' smallalef.replacement'lookup adjusttopmarks.l7 maddahabove;
-
   pos [kaf.init.beforeyeh kaf.medi.beforeyeh]' (shadda?)' ([fatha damma]?)' yehshape.fina.ii' @topmarks'lookup adjusttopmarks.l6;
 
-  ## meemiqlab
+  # Adjust only vowels attached directly to the base. Upper dots and stacked
+  # marks supply their own anchors in mkmk.
 
   lookup adjusttopmarks.meemiqlab.1 {
-    pos base @bases <anchor function defaulbaseanchorfortop> markClass @topmarks <anchor function defaultopmarkanchor> @topmarks;
+    pos base @bases <anchor function defaulbaseanchorfortop> markClass [fatha damma] <anchor function defaultopmarkanchor> @topmarks;
   } adjusttopmarks.meemiqlab.1;
 
-  pos [fatha damma]' lookup adjusttopmarks.meemiqlab.1 meemiqlab';
+  pos [@topmarks @topdotmarks] [fatha damma]' meemiqlab';
+  pos [fatha damma]'lookup adjusttopmarks.meemiqlab.1 meemiqlab';
 
 } adjusttopmarks;
+
+# Shared by the mark and mkmk passes. A lower dot breaks a direct vowel
+# attachment, even when an upper mark intervenes.
+@lowerStack = [@kasras onedotdown twodotsdown hamzabelow smalllowmeem];
 
 lookup adjustlowmarks {
 
   feature mark;
 
-  lookupflag UseMarkFilteringSet [kasra kasratan kasratanidgham smalllowmeem hamzabelow];
+  lookupflag UseMarkFilteringSet [@kasras smalllowmeem hamzabelow];
 
   lookup adjustlowmarks.l1 {
     pos base /^reh|^waw/
@@ -111,18 +111,26 @@ lookup adjustlowmarks {
     <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } adjustlowmarks.l3;
 
-  pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l1 [ain.isol]';
+  pos /^reh|^waw/ @kasras'lookup adjustlowmarks.l1 [ain.isol]';
 
-  pos /^reh|^waw/ [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l2 [hah.isol]';
+  pos /^reh|^waw/ @kasras'lookup adjustlowmarks.l2 [hah.isol]';
 
-  pos /^reh|^waw/ /alef/ /^reh|^waw/' [kasra kasratan kasratanidgham]'lookup adjustlowmarks.l3;
+  pos /^reh|^waw/ /alef/ /^reh|^waw/' @kasras'lookup adjustlowmarks.l3;
 
 } adjustlowmarks;
 
 # Place independent low marks before dependent mark-to-mark attachments.
 lookup lowmarkafterwawandreh.mark {
   feature mark;
-  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
+  lookupflag UseMarkFilteringSet @lowerStack;
+
+  # Move the hamza before defaultmkmk attaches its vowel on every shaper.
+  lookup lowmarkafterwawandreh.hamzabelow.1 {
+    pos hamzabelow <0 0 0 0>;
+  } lowmarkafterwawandreh.hamzabelow.1;
+
+  pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/
+    hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1 @kasras;
 
   lookup lowmarkafterwawandreh.lowmarks.l2 {
     pos base /[.]init|[.]isol/
@@ -134,7 +142,7 @@ lookup lowmarkafterwawandreh.mark {
   pos /waw[.]isol|reh[.]isol/
     ([kasra]?)
     /[.](init|isol)/'
-    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l2;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l2;
 
   lookup lowmarkafterwawandreh.lowmarks.l4 {
     pos base /[.]init|[.]isol/
@@ -146,7 +154,7 @@ lookup lowmarkafterwawandreh.mark {
   pos /^waw.fina$|^waw.fina[.]added"|^reh.fina$|^reh.fina[.]added/
     ([kasra]?)
     /[.](init|isol)/'
-    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l4;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l4;
 
   lookup lowmarkafterwawandreh.lowmarks.l5 {
     pos base /[.]init|[.]isol/
@@ -158,7 +166,7 @@ lookup lowmarkafterwawandreh.mark {
   pos reh.fina.afterbehshape
     ([kasra]?)
     /[.](init|isol)/'
-    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l5;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l5;
 
   lookup lowmarkafterwawandreh.lowmarks.l6 {
     pos base /[.]init|[.]isol/
@@ -170,7 +178,7 @@ lookup lowmarkafterwawandreh.mark {
   pos reh.fina.afterseen
     ([kasra]?)
     /[.](init|isol)/'
-    [kasra kasratan kasratanidgham]'lookup lowmarkafterwawandreh.lowmarks.l6;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l6;
 } lowmarkafterwawandreh.mark;
 
 # Complete dot corrections before mark-to-dot attachment.

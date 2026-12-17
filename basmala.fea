@@ -35,6 +35,10 @@ lookup basmala {
 
 } basmala;
 
+lookup kern.basmala.alef { pos [alef.isol] <-50 0 -50 0>; } kern.basmala.alef;
+
+lookup kern.basmala.noon { pos [noon.fina.basmala] <-1700 0 0 0>; } kern.basmala.noon;
+
 lookup basmala.kern {
 
     feature basm;
@@ -42,8 +46,6 @@ lookup basmala.kern {
     lookupflag IgnoreMarks;
 
     lookup kern.basmala.meem { pos [meem.fina.basmala] <-200 0 0 0>; } kern.basmala.meem;
-    lookup kern.basmala.alef { pos [alef.isol] <-50 0 -50 0>; } kern.basmala.alef;
-    lookup kern.basmala.noon { pos [noon.fina.basmala] <-1700 0 0 0>; } kern.basmala.noon;
 
     pos [meem.fina.basmala]'lookup kern.basmala.meem space' [alef.isol]'lookup kern.basmala.alef;
 
@@ -97,12 +99,8 @@ lookup basmalafatiha.kern {
 
     lookupflag IgnoreMarks;
 
-    lookup kern.fatiha.meem { pos [meem.fina.basmala] <-0 0 0 0>; } kern.fatiha.meem;
-    lookup kern.fatiha.alef { pos [alef.isol] <-50 0 -50 0>; } kern.fatiha.alef;
-    lookup kern.fatiha.noon { pos [noon.fina.basmala] <-1700 0 0 0>; } kern.fatiha.noon;
+    pos [meem.fina.basmala]' space' [alef.isol]'lookup kern.basmala.alef;
 
-    pos [meem.fina.basmala]'lookup kern.fatiha.meem space' [alef.isol]'lookup kern.fatiha.alef;
-
-    pos [noon.fina.basmala]'lookup kern.fatiha.noon space' [alef.isol]';
+    pos [noon.fina.basmala]'lookup kern.basmala.noon space' [alef.isol]';
 
 } basmalafatiha.kern ;

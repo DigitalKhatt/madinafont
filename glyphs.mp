@@ -2284,6 +2284,8 @@ leii0 ( z2, (-maxA0 * nuqta,38.672) ) {up} ..
 enddefchar;
 defchar(behshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init.jpg,-1976.48,-1288.94,1,0,0,1
+%%beginparams
+z.mark1 = (187,-34);
 
 %%beginverbatim
 glyphParamRange[0] := (-0.5,20);
@@ -2311,6 +2313,9 @@ bldmv ( (198.612,114.489), (0,0), (2.79082,-6.04677) ) .. tension 0.856689 and 1
 %%endpaths
 %%beginbody
 smallLetterAnchor(0);
+if vmfGlyphDepth = 1:
+  setMarkAnchor(vowelbelow.hamzabelow,z.mark1);
+fi;
 enddefchar;
 defchar(behshape.init.beforebeh,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init_beh.jpg,-2195.59,-1032.19,1,0,0,1
@@ -2413,6 +2418,7 @@ enddefchar;
 defchar(behshape.init.beforenoon,-1,-1,-1,-1);
 %%backgroundimage:images/behnoon.jpg,-494.216,-855.78,1,0,0,1
 %%beginparams
+z.mark1 = (221,-80);
 leftVerticalRatio := 20;
 
 %%beginverbatim
@@ -2450,6 +2456,9 @@ ljoinvector := _temp;
 
 setCursiveAnchor(behnoon,leftanchor + (10,0), ExitAnchorRTL);
 smallLetterAnchor(0);
+if vmfGlyphDepth = 1:
+  setMarkAnchor(vowelbelow.hamzabelow,z.mark1);
+fi;
 enddefchar;
 defchar(behshape.init.beforehah,-1,-1,-1,-1);
 %%backgroundimage:images/beh_hah.init.jpg,-1546,-1086,1,0,0,1
@@ -5826,6 +5835,8 @@ setCursiveAnchor(seenreh,z1, EntryAnchorRTL);
 enddefchar;
 defchar(waw.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-254.435,-993.09,1,0,0,1
+%%beginparams
+z.mark1 = (267,-275);
 
 %%beginverbatim
 
@@ -5855,7 +5866,9 @@ fill
 
 %%endpaths
 %%beginbody
-
+if vmfGlyphDepth = 1:
+  setMarkAnchor(vowelbelow.hamzabelow,z.mark1);
+fi;
 enddefchar;
 beginchar(waw.isol,1608,-1,-1,-1);
 %%backgroundimage:images/waw.isol.jpg,-1810.05,-886.903,1,0,0,1
@@ -7493,6 +7506,7 @@ defchar(kaf.init.beforemeem,-1,-1,-1,-1);
 %%beginparams
 z1 = (5.9267,172.647);
 z4 = (-32.5136,235.672);
+z.mark1 = (131,935);
 
 %%beginverbatim
 
@@ -7527,6 +7541,9 @@ fill
 leftbearing := 0;
 
 setCursiveAnchor(kafmeem,z4, ExitAnchorRTL);
+if vmfGlyphDepth = 1:
+  setMarkAnchor(vowelabove.damma,z.mark1);
+fi;
 
 rightbearing := -150;
 

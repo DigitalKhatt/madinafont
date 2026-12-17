@@ -211,6 +211,24 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
         "A saved adjustment must be applied once to the current glyph's own point");
     offsets = saved;
   };
+  auto& damma = row("defaultmarkposition", "vowelabove.damma");
+  require(damma.classes.at("vowelabove.damma").mark.size() == 1 &&
+              damma.classes.at("vowelabove.damma").mark.contains("damma") && vowels.contains("damma"),
+          "An individual vowel anchor must keep the fallback class intact");
+  checkPoint(damma, "vowelabove.damma", "kaf.init.beforemeem", "vowelabove.damma", {});
+  auto& hamza = row("defaultmarkposition", "vowelbelow.hamzabelow");
+  checkPoint(hamza, "vowelbelow.hamzabelow", "waw.fina", "vowelbelow.hamzabelow", {});
+  for (const auto* base : {"behshape.init", "behshape.init.beforenoon"}) {
+    const auto& range = layout.expandableGlyphs.at(base);
+    const auto origin = hamza.getBaseAnchor(base, "vowelbelow.hamzabelow", {});
+    for (double left : {range.minLeft, range.minLeft / 2, 0.0, range.maxLeft / 2, range.maxLeft}) {
+      GlyphParameters params{.lefttatweel = left};
+      checkPoint(hamza, "vowelbelow.hamzabelow", base, "vowelbelow.hamzabelow", params);
+      const auto anchor = hamza.getBaseAnchor(base, "vowelbelow.hamzabelow", params);
+      require(std::abs(anchor.x() - origin.x() - left * nuqta) <= 1 && anchor.y() == origin.y(),
+          "Hamza below must follow the tooth when the left join changes width");
+    }
+  }
   const auto neutral = dots.getBaseAnchor("feh.isol", "onedotup", {});
   const digitalkhatt::layout::AnchorTarget target{"defaultdotmarks", "onedotup", "feh.isol"};
   const auto description = digitalkhatt::layout::describeAnchor(layout, target, {});

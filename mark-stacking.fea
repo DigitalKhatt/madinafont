@@ -2,6 +2,39 @@
 ## SPDX-License-Identifier: OFL-1.1
 ## See LICENSE in this directory for the full license text.
 
+# Shared by the parent and child passes. Define each adjustment once.
+lookup adjustinterlineoverlap.1 {
+  pos [twodotsup] <0 -50 0 0 >;
+  pos [shadda] <0 -20 0 0 >;
+  pos [dammatanidgham] <0 -45 0 0 >;
+  pos [waqf.sad] <0 -40 0 0 >;
+  pos alef.isol <0 -10 0 0 >;
+} adjustinterlineoverlap.1;
+
+lookup adjustinterlineoverlap.3 {
+  pos [fatha] <0 0 0 0 >;
+  pos [shadda] <0 0 0 0 >;
+} adjustinterlineoverlap.3;
+
+lookup adjustinterlineoverlap.4 {
+  pos [dammatanidgham waqf.qaf] <0 -40 0 0 >;
+} adjustinterlineoverlap.4;
+
+lookup adjustinterlineoverlap.5 {
+  pos [damma] <0 0 0 0 >;
+  pos [shadda] <0 0 0 0 >;
+} adjustinterlineoverlap.5;
+
+lookup adjustinterlineoverlap.6 {
+  pos [damma] <0 0 0 0 >;
+  pos [hamzaabove] <0 0 0 0 >;
+} adjustinterlineoverlap.6;
+
+lookup caltmkmk.hamzaabove.joined.1 {
+  pos [smallalef.joined] <0 0 0 0>;
+  pos [hamzaabove.joined] <0 0 0 0>;
+} caltmkmk.hamzaabove.joined.1;
+
 # Position these parents before defaultmkmk attaches their vowels.
 # Reuse the original adjustments, including parameters.json overrides.
 lookup positionmarkparents {
@@ -29,7 +62,6 @@ lookup positionmarkparents {
   pos [behshape.medi.afterlam]' [twodotsup]' [shadda]'lookup adjustmkmk.behmedi.shadda [fatha]' [smallalef.joined]' [maddahabove]';
   pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]'lookup adjustinterlineoverlap.1 [dammatanidgham]' [waqf.sad]' space [waw.isol];
   pos [dal.fina] [onedotup] [shadda] [fatha] [kaf.init.ascent]' [shadda]'lookup adjustinterlineoverlap.3 [fatha]' [reh.fina] [fatha];
-  pos [lam.fina]' [shadda]'lookup adjustinterlineoverlap.4 [dammatanidgham]' [waqf.qaf]';
   pos [behshape.init] [twodotsup] [fatha] [fehshape.medi] [twodotsup] [fatha] [lam.medi]' [shadda]'lookup adjustinterlineoverlap.5 [damma]' [behshape.fina] [onedotdown] [fatha];
   pos [alef.fina]' [hamzaabove]'lookup adjustinterlineoverlap.6 [damma]' [waw.isol]' [smallhighroundedzero]' [reh.isol]';
 
@@ -57,45 +89,6 @@ lookup caltmkmk {
 
   pos (smallhighyeh shadda kasra)'lookup smallhighyehshadda.kasra;
 
-  # Resolve this chain together: place hamza, apply reh/waw adjustment, attach vowel.
-  @hamzabelowBases = [/^behshape.medi/ /^behshape.init/ /yehshape|alefmaksura/ /waw/];
-  @hamzabelowVowels = [kasra kasratan kasratanidgham];
-
-  lookup hamzaabovebelow.l1 {
-    pos base  @hamzabelowBases <anchor function defaultbaseanchorforlow>
-      markClass hamzabelow <anchor function defaullowmarkanchor> @hamzabelow ;
-  } hamzaabovebelow.l1;
-
-  lookup hamzaabovebelow.l2 {
-    pos mark  hamzabelow <anchor function defaultbaseanchorforlow>
-      markClass @hamzabelowVowels <anchor function defaullowmarkanchor> @markclass3 ;
-  } hamzaabovebelow.l2;
-
-  lookup hamzabelow.rehwaw {
-    lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
-    lookup lowmarkafterwawandreh.hamzabelow.1 {
-      pos hamzabelow  <0 0 0 0>;
-    } lowmarkafterwawandreh.hamzabelow.1;
-
-    pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1;
-  } hamzabelow.rehwaw;
-
-  pos @hamzabelowBases
-    hamzabelow'lookup hamzaabovebelow.l1 lookup hamzabelow.rehwaw
-    @hamzabelowVowels'lookup hamzaabovebelow.l2;
-
-  # Preserve the reh/waw correction when the custom vowel context does not match.
-  pos hamzabelow'lookup hamzabelow.rehwaw;
-
-  lookup caltmkmk.l1 {
-    pos base  [hah.isol] <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
-    <anchor function defaultbaseanchorforlow> markClass kasra <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass kasratan <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
-  } caltmkmk.l1;
-
-  pos hah.isol'lookup caltmkmk.l1 onedotdown'lookup caltmkmk.l1 [kasra kasratan kasratanidgham] 'lookup caltmkmk.l1;
-
   lookup caltmkmk.l2 {
     pos base  [dal.isol] <anchor 0 0> markClass fatha <anchor 0 0> @fatha ;
   } caltmkmk.l2;
@@ -112,36 +105,29 @@ lookup caltmkmk {
       markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @waqfmarks;
   } caltmkmk.waqfmarks.2;
 
-  lookup caltmkmk.waqfmarks.3 {
-    pos base  [/^lam.medi/] <anchor 0 0>
-      markClass @waqfmarks <anchor 0 0> @waqfmarks;
-  } caltmkmk.waqfmarks.3;
+  lookup adjustmkmk.waqfmarks.6 {
+    pos mark  [smallhighroundedzero] <anchor function defaultmarkbelowwaqfmark>
+      markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @adjustmkmk.waqfmarks.6;
+  } adjustmkmk.waqfmarks.6;
+
+  pos [lam.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.6;
+  pos [sad.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem waqf.sad]'lookup adjustmkmk.waqfmarks.6;
 
   pos [heh.fina heh.fina.afterlam heh.isol]' twodotsup' (@marks?)' @topmarks' @waqfmarks'lookup caltmkmk.waqfmarks.1;
-  pos [/^lam[.]isol/ /^lam[.]fina/ /qaf.isol/ /qaf.fina/ /^alef.isol/ /^ain.isol/ /^alef.fina/]'  (@marks?)' (@marks?)' @topmarks'  @waqfmarks'lookup caltmkmk.waqfmarks.2;
-  lookup waqf.lamMeem { pos @waqfmarks <0 0 0 0>; } waqf.lamMeem;
+  pos [/^lam[.]isol/ /^lam[.]fina/ /qaf.isol/ /qaf.fina/ /^alef.isol/ /^ain.isol/ /^alef.fina/]'  (@marks{0,2})' @topmarks'  @waqfmarks'lookup caltmkmk.waqfmarks.2;
   lookup waqf.kafLamAlef { pos /^waqf.sad/ <0 0 0 0>; } waqf.kafLamAlef;
-  lookup waqf.fehShadda { pos /^waqf.sad/ <0 0 0 0>; } waqf.fehShadda;
   lookup waqf.lamKasra { pos /^waqf.sad/ <0 0 0 0>; } waqf.lamKasra;
   lookup waqf.fehYeh { pos /^waqf.sad/ <0 0 0 0>; } waqf.fehYeh;
 
-  pos /^lam.medi/' @marks' /^meem.fina.ii/' @marks' @waqfmarks'lookup waqf.lamMeem;
   pos /^lam.medi.laf.afterkaf/' /^shadda/' /^fatha/' /^alef.fina.laf/' (/^maddahabove/?)' /^waqf.sad/'lookup waqf.kafLamAlef;
-  pos /^feh.isol/' /^shadda/' /^fatha/' /^waqf.sad/'lookup waqf.fehShadda;
   pos /^lam.isol/' /^shadda/' /^kasra/' /^waqf.sad/'lookup waqf.lamKasra;
   pos /^fehshape.medi.beforeyeh/' /^onedotup/' /^shadda/' /^fathatanidgham/' /^yehshape.fina.ii/' /^waqf.sad/'lookup waqf.fehYeh;
-
-  lookup caltmkmk.hamzaabove.joined.1 {
-    pos [smallalef.joined] <0 0 0 0>;
-    pos [maddahabove] <0 0 0 0>;
-    pos [hamzaabove.joined] <0 0 0 0>;
-  } caltmkmk.hamzaabove.joined.1;
 
   lookup caltmkmk.hamzaabove.joined.2 {
     pos mark  [hamzaabove.joined] <anchor 0 0> markClass [kasra] <anchor 0 0> @kasra;
   } caltmkmk.hamzaabove.joined.2;
 
-  pos [smallalef.joined]' [maddahabove]'lookup caltmkmk.hamzaabove.joined.1 [hamzaabove.joined]'lookup caltmkmk.hamzaabove.joined.1
+  pos [smallalef.joined]' [maddahabove]' [hamzaabove.joined]'lookup caltmkmk.hamzaabove.joined.1
     [kasra]'lookup caltmkmk.hamzaabove.joined.2;
 
   lookup caltmkmk.smallalefjoined {
@@ -152,14 +138,22 @@ lookup caltmkmk {
 
   } caltmkmk.smallalefjoined;
 
-  pos  hamzaabove.joined fatha? smallalef.joined'lookup caltmkmk.smallalefjoined;
+  pos hamzaabove.joined (fatha?) smallalef.joined'lookup caltmkmk.smallalefjoined;
 
 } caltmkmk;
 
 # Finish existing lower-dot and vowel corrections before attaching smalllowmeem.
 lookup positionsmalllowmeemparents {
   feature mkmk;
-  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
+  lookupflag UseMarkFilteringSet @lowerStack;
+
+  lookup caltmkmk.l1 {
+    pos base  [hah.isol] <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
+    <anchor function defaultbaseanchorforlow> markClass kasra <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass kasratan <anchor function defaullowmarkanchor> @kasratan
+    <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
+  } caltmkmk.l1;
+
   lookup lowmarkafterwawandreh.wawhah.base {
     pos hah.isol <0 0 0 0>;
   } lowmarkafterwawandreh.wawhah.base;
@@ -172,9 +166,10 @@ lookup positionsmalllowmeemparents {
     pos kasra <0 0 0 0>;
   } lowmarkafterwawandreh.wawhah.kasra;
 
+  # This stack needs the ordinary jeem anchors before the relative offsets.
   pos waw.isol' hah.isol'lookup lowmarkafterwawandreh.wawhah.base
-    onedotdown'lookup lowmarkafterwawandreh.wawhah.dot
-    kasra'lookup lowmarkafterwawandreh.wawhah.kasra smalllowmeem';
+    onedotdown'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.wawhah.dot
+    kasra'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.wawhah.kasra smalllowmeem';
 
   lookup lowmarkafterwawandreh.dots.l1 {
     pos base /(behshape|hah)[.](init|isol)/ <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
@@ -193,7 +188,7 @@ lookup positionsmalllowmeemparents {
     ([kasra]?)
     /(behshape|hah)[.](init|isol)/'
     [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l1
-    ([kasra kasratan kasratanidgham])'lookup lowmarkafterwawandreh.lowmarks.l1;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l1;
 
   lookup lowmarkafterwawandreh.dots.l1.1 {
     pos base /(behshape|hah)[.](init|isol)/ <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
@@ -220,7 +215,7 @@ lookup positionsmalllowmeemparents {
     ([kasra]?)
     /(behshape|hah)[.](init|isol)/'
     [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2
-    ([kasra kasratan kasratanidgham ])'lookup lowmarkafterwawandreh.lowmarks.l3;
+    @kasras'lookup lowmarkafterwawandreh.lowmarks.l3;
 
   lookup lowmarkafterwawandreh.dots.l2.2 {
     pos base /(behshape|hah)[.](init|isol)/ <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
@@ -231,6 +226,32 @@ lookup positionsmalllowmeemparents {
     ([kasra]?)
     /(behshape|hah)[.](init|isol)/'
     [onedotdown twodotsdown]'lookup lowmarkafterwawandreh.dots.l2.2;
+
+  # Fall back to the isolated jeem anchors only when no reh/waw rule matched.
+  # Test adjacency without filtering so a shadda still separates dot and vowel.
+  lookup jeem.adjacent {
+    pos hah.isol' onedotdown'lookup caltmkmk.l1 @kasras'lookup caltmkmk.l1;
+  } jeem.adjacent;
+
+  pos hah.isol'lookup jeem.adjacent onedotdown' @kasras';
+
+  # The default rows attach hamza to its base and the vowel to hamza.
+  # On a non-alef seat keep the small difference from the alef stack.
+  lookup hamzabelow.vowel {
+    pos @kasras <4 1 0 0>;
+  } hamzabelow.vowel;
+
+  lookup lowmarkafterwawandreh.hamzabelow.2 {
+    pos base /^behshape.init/
+    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+    <anchor function defaultbaseanchorforlow> markClass [hamzabelow] <anchor function defaullowmarkanchor> @hamzabelow;
+  } lowmarkafterwawandreh.hamzabelow.2;
+
+  pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/
+    hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2
+    kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
+
+  pos @hamzabelowBases hamzabelow @kasras'lookup hamzabelow.vowel;
 
 } positionsmalllowmeemparents;
 
@@ -245,11 +266,7 @@ lookup lowmarkafterwawandreh {
 
   feature mkmk;
 
-  lookupflag UseMarkFilteringSet [kasra kasratan onedotdown twodotsdown kasratanidgham hamzabelow smalllowmeem];
-
-  #lookup lowmarkafterwawandreh.wawreh.k1 {
-  #	pos base /waw[.]|reh[.]/ <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra;
-  #} lowmarkafterwawandreh.wawreh.k1;
+  lookupflag UseMarkFilteringSet @lowerStack;
 
   # Parent corrections run before smalllowmeem attaches; keep its own correction here.
   lookup lowmarkafterwawandreh.wawhah.smalllowmeem {
@@ -257,18 +274,6 @@ lookup lowmarkafterwawandreh {
   } lowmarkafterwawandreh.wawhah.smalllowmeem;
 
   pos waw.isol' hah.isol' onedotdown' kasra' smalllowmeem'lookup lowmarkafterwawandreh.wawhah.smalllowmeem;
-
-  # Independent lower-vowel placement is in lowmarkafterwawandreh.mark.
-
-  # reh/waw beh hamzaabove
-
-  lookup lowmarkafterwawandreh.hamzabelow.2 {
-    pos base /^behshape.init/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [hamzabelow] <anchor function defaullowmarkanchor> @hamzabelow;
-  } lowmarkafterwawandreh.hamzabelow.2;
-
-  pos /waw[.]fina|reh[.]fina/ (kasra?) /^behshape.init/ hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.2 kasra'lookup lowmarkafterwawandreh.hamzabelow.2;
 
   lookup lowmarkafterwawandreh.alefbeh.kasra {
     pos [kasra] <0 -70 0 0 >;
@@ -287,17 +292,13 @@ lookup adjustmkmk {
 
   feature mkmk;
 
-   lookup adjustmkmk.space.1 {
+  lookup adjustmkmk.space.1 {
     pos kasratan <100 -180 0 0>;
-    pos waqf.jeem <50 150 0 0>;
     pos waqf.sad <0 100 0 0>;
   } adjustmkmk.space.1;
 
   pos heh.isol' twodotsup' kasratan'lookup adjustmkmk.space.1 waqf.sad' space' alef.isol' hamzabelow'; # page 419 line 12 بِعَوْرَةٍۖ إِن
-  pos heh.fina.afterlam' twodotsup' dammatan' waqf.jeem'lookup adjustmkmk.space.1 space' alef.isol' hamzaabove' damma'; # page 212 line 2 ذِلَّةٌۚ أُو۟لَٰٓئِكَ
   pos hah.isol' dammatan' waqf.sad'lookup adjustmkmk.space.1 space' alef.isol' wasla'; # page 354 line 10 مِصْبَاحٌۖ ٱلْمِصْبَاحُ
-
-  #pos /^alef.fina/'lookup adjustmkmk.space.1 maddahabove' space' /^alef.isol/' /^hamzaabove/;
 
   # hah mkmk
 
@@ -315,7 +316,7 @@ lookup adjustmkmk {
     <anchor function defaultbaseanchorforlow> markClass [smalllowmeem] <anchor function smalllowmeem> @smalllowmeem;
   } adjustmkmk.hah.2;
 
-  pos /^hah.fina/'  onedotdown'lookup adjustmkmk.hah.1 (shadda?)' [kasra kasratan kasratanidgham]'lookup adjustmkmk.hah.1;
+  pos /^hah.fina/'  onedotdown'lookup adjustmkmk.hah.1 (shadda?)' @kasras'lookup adjustmkmk.hah.1;
   pos /^hah.fina/'  kasra'lookup adjustmkmk.hah.2 [smalllowmeem]'lookup adjustmkmk.hah.2;
 
   # reh followed by heh.isol and smalllowmeem
@@ -373,11 +374,7 @@ lookup adjustmkmk {
     pos [fatha] <0 0 0 0>;
   } adjustmkmk.aleflam.fatha;
 
-  lookup adjustmkmk.aleflam.damma {
-    pos [damma] <0 0 0 0>;
-  } adjustmkmk.aleflam.damma;
-
-  pos [alef.fina]' [hamzaabove]' [fatha]'lookup adjustmkmk.aleflam.fatha [lam.init]' [damma]'lookup adjustmkmk.aleflam.damma;
+  pos [alef.fina]' [hamzaabove]' [fatha]'lookup adjustmkmk.aleflam.fatha [lam.init]' [damma]';
 
   # Parent adjustments run earlier; retain the child correction here.
   lookup adjustmkmk.rehwawalefbeh.kasra {
@@ -396,11 +393,7 @@ lookup adjustmkmk {
     pos [fatha] <0 0 0 0>;
   } adjustmkmk.lamdal.fatha;
 
-  lookup adjustmkmk.lamdal.damma {
-    pos [damma] <0 0 0 0>;
-  } adjustmkmk.lamdal.damma;
-
-  pos [lam.init.beforedal]' [fatha]'lookup adjustmkmk.lamdal.fatha [dal.fina.afterlam]' [onedotup]' [damma]'lookup adjustmkmk.lamdal.damma;
+  pos [lam.init.beforedal]' [fatha]'lookup adjustmkmk.lamdal.fatha [dal.fina.afterlam]' [onedotup]' [damma]';
 
   lookup adjustmkmk.lamheh.kasra.waqf {
     pos [waqf.sad] <0 150 0 0>;
@@ -420,12 +413,6 @@ lookup adjustmkmk {
   } adjustmkmk.alefhamza.waqf;
 
   pos [alef.fina alef.isol alef.fina.lamalef alef.fina.afterkaf]' [maddahabove]' [hamza.isol]' @marks' @waqfmarks'lookup adjustmkmk.alefhamza.waqf;
-
-  lookup adjustmkmk.kaffina.waqf {
-    pos @waqfmarks <0 200 0 0>;
-  } adjustmkmk.kaffina.waqf;
-
-  pos [kaf.fina]' [dammatanidgham]' @waqfmarks'lookup adjustmkmk.kaffina.waqf;
 
   lookup adjustmkmk.lamheh.fathatan.waqf {
     pos @waqfmarks <-100 220 0 0>;
@@ -455,24 +442,17 @@ lookup adjustmkmk {
     pos [waqf.sad] <0 0 0 0>;
   } adjustmkmk.waqfmarks.5;
 
+  pos [kaf.fina]' [dammatanidgham]' @waqfmarks'lookup adjustmkmk.waqfmarks.1;
   pos [twodotsup onedotup ]' [fatha]' [yehshape.fina.ii]' [smallalef.replacement]' ([maddahabove]?)'   @waqfmarks'lookup adjustmkmk.waqfmarks.1;
-  pos [/^lam.init.beforeyeh/]' (@marks?)' (@marks?)' [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.1;
-  pos [/^lam.medi.beforeyeh/]' [fatha]' [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.2;
-  pos [/^lam.medi.beforeyeh/]' [shadda]' [fatha fathatanidgham]'  [yehshape.fina.ii]' (@marks?)' (@marks?)' @waqfmarks'lookup adjustmkmk.waqfmarks.3;
+  pos [/^lam.init.beforeyeh/]' (@marks{0,2})' [yehshape.fina.ii]' (@marks{0,2})' @waqfmarks'lookup adjustmkmk.waqfmarks.1;
+  pos [/^lam.medi.beforeyeh/]' [fatha]' [yehshape.fina.ii]' (@marks{0,2})' @waqfmarks'lookup adjustmkmk.waqfmarks.2;
+  pos [/^lam.medi.beforeyeh/]' [shadda]' [fatha fathatanidgham]'  [yehshape.fina.ii]' (@marks{0,2})' @waqfmarks'lookup adjustmkmk.waqfmarks.3;
   pos [lam.medi.beforeyeh]' [kasra]' [yehshape.fina.ii]' [waqf.sad]'lookup adjustmkmk.waqfmarks.4;
   pos [yehshape.fina.ii]' [shadda]' [dammatanidgham]' @waqfmarks'lookup adjustmkmk.waqfmarks.1;
 
   pos [alef.fina]' [maddahabove]' [waqf.qaf]'lookup adjustmkmk.waqfmarks.5;
   pos [lam.fina]' [damma]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.5;
   pos /^fehshape.medi/' /^onedotup/' /^shadda/' /^fathatanidgham/' /^alef.fina/' /^waqf.sad/'lookup adjustmkmk.waqfmarks.5;
-
-  lookup adjustmkmk.waqfmarks.6 {
-    pos mark  [smallhighroundedzero] <anchor function defaultmarkbelowwaqfmark>
-      markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @adjustmkmk.waqfmarks.6;
-  } adjustmkmk.waqfmarks.6;
-
-  pos [lam.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.6;
-  pos [sad.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem waqf.sad]'lookup adjustmkmk.waqfmarks.6;
 
   lookup adjustmkmk.waqfmarks.7 {
      pos base  [alef.fina] <anchor function defaulbaseanchorfortop>
@@ -487,49 +467,15 @@ lookup adjustmkmk {
 lookup adjustinterlineoverlap {
   feature mkmk;
 
-  lookup adjustinterlineoverlap.1 {
-    pos [twodotsup] <0 -50 0 0 >;
-    pos [shadda] <0 -20 0 0 >;
-    pos [dammatanidgham] <0 -45 0 0 >;
-    pos [waqf.sad] <0 -40 0 0 >;
-    pos alef.isol <0 -10 0 0 >;
-  } adjustinterlineoverlap.1;
-
   pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]' [dammatanidgham]' [waqf.sad]'lookup adjustinterlineoverlap.1 space [waw.isol];
-
-  lookup adjustinterlineoverlap.2 {
-     pos base  [kaf.init.beforemeem] <anchor function defaulbaseanchorfortop>
-      markClass [damma] <anchor function defaultopmarkanchor> @adjustinterlineoverlap.2.topmarks;
-  } adjustinterlineoverlap.2;
-
-  lookup adjustinterlineoverlap.3 {
-    pos [fatha] <0 0 0 0 >;
-    pos [shadda] <0 0 0 0 >;
-  } adjustinterlineoverlap.3;
 
   pos [dal.fina] [onedotup] [shadda] [fatha] [kaf.init.ascent]' [shadda]' [fatha]'lookup adjustinterlineoverlap.3 [reh.fina] [fatha];
 
-  lookup adjustinterlineoverlap.4 {
-    pos [shadda] <0 0 0 0 >;
-    pos [dammatanidgham] <0 -40 0 0 >;
-    pos [waqf.qaf] <0 -40 0 0 >;
-  } adjustinterlineoverlap.4;
-
   pos [lam.fina]' [shadda]' [dammatanidgham]' [waqf.qaf]'lookup adjustinterlineoverlap.4;
-
-  lookup adjustinterlineoverlap.5 {
-    pos [damma] <0 0 0 0 >;
-    pos [shadda] <0 0 0 0 >;
-  } adjustinterlineoverlap.5;
 
   pos [behshape.init] [twodotsup] [fatha] [fehshape.medi] [twodotsup] [fatha] [lam.medi]' [shadda]' [damma]'lookup adjustinterlineoverlap.5 [behshape.fina] [onedotdown] [fatha];
 
-  lookup adjustinterlineoverlap.6 {
-    pos [damma] <0 0 0 0 >;
-    pos [hamzaabove] <0 0 0 0 >;
-  } adjustinterlineoverlap.6;
-
-  pos [alef.fina]'lookup adjustinterlineoverlap.6 [hamzaabove]' [damma]'lookup adjustinterlineoverlap.6 [waw.isol]'lookup adjustinterlineoverlap.6 [smallhighroundedzero]'lookup adjustinterlineoverlap.6 [reh.isol]'lookup adjustinterlineoverlap.6;
+  pos [alef.fina]' [hamzaabove]' [damma]'lookup adjustinterlineoverlap.6 [waw.isol]' [smallhighroundedzero]' [reh.isol]';
 
   lookup adjustinterlineoverlap.7 {
      pos base  [alef.isol]
@@ -539,7 +485,5 @@ lookup adjustinterlineoverlap {
 
   pos [alef.isol]'lookup adjustinterlineoverlap.1 [hamzaabove]'lookup adjustinterlineoverlap.7 [damma]'lookup adjustinterlineoverlap.7
    [behshape.init.beforeseen meem.init hah.init reh.isol] ;
-
-  pos [kaf.init.beforemeem]' [damma]'lookup adjustinterlineoverlap.2;
 
 } adjustinterlineoverlap;
