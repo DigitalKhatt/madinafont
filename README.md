@@ -29,6 +29,33 @@ copying the font.
 
 ## Default attachments
 
+### Landmarks shared by several marks
+
+Declare the drawing's reference points in the `%%beginbody` section of
+[glyphs.mp](glyphs.mp), after the outlines and joins are complete. The helpers
+in [madina.mp](madina.mp) place them in drawing coordinates. A composite
+declares its own landmarks once the parts have been assembled.
+
+| Drawing | Example | Result |
+| --- | --- | --- |
+| Head near the right edge | `headLandmark(250,200);` | The crown sits 250 FU inside the edge. The dot reference is 200 FU to its right. Use `whatever` for a separate, explicit dot anchor. |
+| Bowl that expands around its middle | `bowlLandmark;` | Upper marks keep the neutral design offset from the moving midpoint. |
+| Expanding body with an entry join | `bodyLandmark;` | The crown follows 40% of the current advance. |
+| Custom crown | `setAnchor(marktop,z1);` | Upper marks follow the given point. Use `setAnchor(dottop,z2);` for a separate dot reference. |
+
+The crown is a reference on the body. The upper anchor adds the usual
+clearance and respects the minimum height for its mark class. The upper
+dot anchor adds 80 FU to the dot reference. The ordinary lower anchors
+use the body's midpoint and depth. Without a landmark, a change to a join
+keeps the source body as the reference and follows its translation.
+
+On an attached mark, `markorigin` defines the point that meets the base
+anchor. An optional `markslope` defines the vertical movement per unit of
+advance from the neutral drawing. See `fatha` for a drop of one FU per
+seven FU of added width. Use plain `setAnchor` for these landmarks.
+
+### Intrinsic points for individual attachment rows
+
 Keep the point that belongs to a drawing in [glyphs.mp](glyphs.mp).
 Use `setMarkAnchor(dotabove,z.mark1);` for a point on a head that moves
 with the glyph transform. If the head moves **inside** the drawing, use
@@ -53,7 +80,7 @@ An explicit lookup or class anchor still takes precedence. Only the default
 rows above use these four intrinsic points. Each such row binds the point
 name when the lookup is built. Madina releases the binding when the row
 is removed. The inspector labels a resolved intrinsic point as
-`Glyph anchor group`. A missing point uses the existing geometry calculation.
+`Glyph anchor group`. A missing point uses the landmark or fallback calculation.
 Editor adjustments in [parameters.json](parameters.json)
 offset the result once. A contextual row that also uses `topmarks` keeps its
 own calculation. Use [marks.fea](marks.fea) and [mark-stacking.fea](mark-stacking.fea)

@@ -778,6 +778,12 @@ z4 .. tension 56.1185 and 29.68 ..
 savepicture:=1;
 %%backgroundimage:images/fatha.jpg,-1339.38,-204.838,1,0,0,1
 %%backgroundimage:images/fatha.max.jpg,-519.175,-364.326,1,0,0,1
+if vmfGlyphDepth = 1:
+  save foot; pair foot;
+  foot := (0.5[bodyLeft,bodyRight],1);
+  setAnchor(markorigin,foot);
+  setAnchor(markslope,foot + (7,-1));
+fi
 enddefchar;
 defchar(kasra,1616,-1,-1,-1);
 %%beginverbatim
@@ -2839,6 +2845,7 @@ fill
 %%beginbody
 %%backgroundimage:images/behshape.fina.expa.min.jpg,101,-1226,1,0,0,1
 %%backgroundimage:images/behshape.fina.expa.max.jpg,-450.191,-1262,1,0,0,1
+bowlLandmark;
 enddefchar;
 beginchar(seen.isol,1587,-1,-1,-1);
 %%backgroundimage:images/seen.isol.jpg,-18.2994,-1075.16,1,0,0,1
@@ -4323,6 +4330,7 @@ bldmvi ( (-161.596,-139.405), (-1147.66,-139.475) ) .. tension 0.814899 and 4.02
 %%backgroundimage:images/noon.expa.min.jpg,-274.598,-730,1,0,0,1
 %%backgroundimage:images/noon.expa.max.jpg,-1543.24,-750.624,1,0,0,1
 tr_ := tr_ shifted (0,100);
+bowlLandmark;
 enddefchar;
 defchar(noon.fina,-1,-1,-1,-1);
 %%backgroundimage:images/noon.fina.jpg,7.971,-873.59,1,0,0,1
@@ -4432,6 +4440,7 @@ tr_ := identity;
 
 draw pic_ shifted (z4 - z1);
 
+bodyLandmark;
 enddefchar;
 defchar(noon.fina.basmala,-1,-1,-1,-1);
 %%beginparams
@@ -4559,6 +4568,7 @@ fill
 setMarkAnchor(dotabove,z.mark1);
 
 
+headLandmark(250,whatever);
 enddefchar;
 defchar(qaf.fina,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.fina.jpg,-16.4224,-899.942,1,0,0,1
@@ -4665,6 +4675,7 @@ z2 {left} .. tension 1 and 1 ..
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
+headLandmark(350,whatever);
 enddefchar;
 defchar(feh.isol,-1,-1,-1,-1);
 %%backgroundimage:images/feh.isol.jpg,6.323,-893.369,1,0,0,1
@@ -4767,6 +4778,7 @@ fill
 %%backgroundimage:images/feh.expa.max.jpg,-909.704,-1027.94,1,0,0,1
 
 setMarkAnchor(dotabove,z.mark1);
+headLandmark(250,whatever);
 enddefchar;
 defchar(fehshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/feh.init.jpg,-770.591,-812.61,1,0,0,1
@@ -5099,6 +5111,7 @@ brdmvi ( (698.756,49.591), (6.57593,-4.09447) ) .. tension 1 and 1 ..
 %%endpaths
 %%beginbody
 setMarkAnchor(dotabove,z.mark1);
+headLandmark(350,whatever);
 enddefchar;
 defchar(hah.isol,1581,-1,-1,-1);
 %%backgroundimage:images/smalllowmeem.ii.jpg,42.3056,-691,1,0,0,1
@@ -7864,6 +7877,7 @@ fill
 
 drawcomp(minikaf,identity shifted (z0.1 + z101/2));
 
+bodyLandmark;
 enddefchar;
 defchar(kaf.fina.afterlam.expa,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.fina.expa.jpg,-447.087,-998.215,1,0,0,1
@@ -7941,6 +7955,7 @@ fill
 drawcomp(minikaf,identity shifted (z0.1 + z101/2));
 setMarkAnchor(topmarks,z.mark1  + z101/2);
 
+bodyLandmark;
 enddefchar;
 beginchar(zeroindic,1632,-1,-1,-1);
 %%backgroundimage:images/10.jpg,-177.335,-359.197,1,0,0,1
@@ -8555,6 +8570,7 @@ setAnchor(dbal,(600,-450));
 rightanchor := rightanchor shifted (points1 - z10);
 tr_ := identity shifted(0,ypart (z10 - points1)); 
 
+bodyLandmark;
 enddefchar;
 defchar(sad.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/dad.isol.expa.max.jpg,-981.751,-1103.66,1,0,0,1
@@ -8620,6 +8636,7 @@ z1 = points12 shifted (points2 -  points11 );
 
 setMarkAnchor(vowelbelow,z.mark1);
 
+headLandmark(250,200);
 enddefchar;
 defchar(sad.fina.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8636,6 +8653,7 @@ tr_ := identity shifted (0,-y1);
 
 show y1;
 
+headLandmark(350,100);
 enddefchar;
 defchar(seen.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/seen.isol.expa.max.jpg,-824,-871,1,0,0,1
@@ -8693,6 +8711,7 @@ tr_ := identity shifted (0,30);
 defAnchor(lowmarks,z.mark1,MarkAnchor);
 defAnchor(lowmarkafterwawandreh.lowmarks.l4_kasra   ,z.mark1,MarkAnchor);
 
+headLandmark(250,0);
 enddefchar;
 defchar(seen.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/seen.fina.expa.max.jpg,-650,-772,1,0,0,1
@@ -8757,6 +8776,7 @@ tr_ := identity shifted  (0,-ypart rightanchor );
 
 setMarkAnchor(vowelabove,z.mark1);
 
+headLandmark(350,50);
 enddefchar;
 defchar(behshape.init.bseen.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-10576.9,-993.264,1,0,0,1

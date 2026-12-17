@@ -251,6 +251,42 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   require(!layout.getAnchor(*seen, table, "topmarks", {}) &&
               !seen->conatinsAnchor("topmarks", GlyphVis::AnchorType::MarkAnchor),
       "The default vowel point must not replace the contextual meemiqlab anchor");
+
+  auto& shadda = row("defaultmarkposition", "shadda");
+  for (const std::string name : {"noon.isol.expa", "behshape.fina.expa"}) {
+    const auto* source = layout.getGlyph(name, {});
+    const auto& range = layout.expandableGlyphs.at(name);
+    for (auto* marks : {&upper, &shadda}) {
+      const auto& group = marks->name;
+      const auto neutral = marks->getBaseAnchor(name, group, {});
+      const auto& offsets = marks->classes.at(group).baseparameters;
+      const auto savedOffset = offsets.find(name);
+      const int dx = savedOffset == offsets.end() ? 0 : savedOffset->second.x();
+      require(neutral.x() == int(source->width * 0.4) + dx, "Preserve the neutral bowl position");
+      for (double left : {0.0, 0.01, range.maxLeft / 2, range.maxLeft}) {
+        for (double right : {range.minRight, 0.0, range.maxRight / 2, range.maxRight}) {
+          GlyphParameters params{.lefttatweel = left, .righttatweel = right};
+          const auto* instance = layout.getGlyph(name, params);
+          const auto anchor = marks->getBaseAnchor(name, group, params);
+          const auto center = instance->anchors.at({"bowlcenter", GlyphVis::AnchorType::Anchor}).anchor;
+          require(anchor.x() - center.x() == neutral.x() - int(source->width * 0.5) &&
+                      std::abs(anchor.x() - neutral.x() - (instance->width - source->width) / 2) <= 1,
+              "A width change must move the upper anchor with the bowl without a jump at neutral");
+        }
+      }
+    }
+  }
+
+  // A new landmark on a previously unclassified drawing needs no name rule.
+  auto& drawing = layout.glyphs.at("behshape.init");
+  const auto saved = drawing.anchors;
+  const auto type = GlyphVis::AnchorType::Anchor;
+  drawing.anchors[{"marktop", type}] = {Point{210, 600}, int(type)};
+  const auto first = shadda.getBaseAnchor(drawing.name, "shadda", {});
+  drawing.anchors.at({"marktop", type}).anchor += Point{24, -17};
+  require(shadda.getBaseAnchor(drawing.name, "shadda", {}) == first + Point{24, -17},
+      "A mark must follow a moved crown on both axes");
+  drawing.anchors = saved;
 }
 
 int main(int argc, char** argv) {

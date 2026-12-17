@@ -332,12 +332,101 @@ PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*
   };
 }
 
+namespace {
+enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, Waqf, AboveMark, AboveDot, BelowDot };
+
+// Landmarks are drawing geometry. Explicit mark anchors and the row's
+// intrinsic point are resolved first by MarkBaseSubtable and Madina::getAnchor.
+std::optional<Point> landmark(const GlyphVis& glyph, const GlyphVis::AnchorKey& key) {
+  const auto it = glyph.anchors.find(key);
+  if (it == glyph.anchors.end()) return std::nullopt;
+  return it->second.anchor;
+}
+
+const GlyphVis::AnchorKey crown{"marktop", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey dots{"dottop", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey bowl{"bowlcenter", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey origin{"markorigin", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey slope{"markslope", GlyphVis::AnchorType::Anchor};
+
+class BodyAnchor {
+  Madina& font;
+  MarkBaseSubtable& table;
+  Placement placement;
+
+ public:
+  BodyAnchor(Madina& font, MarkBaseSubtable& table, Placement placement)
+      : font(font), table(table), placement(placement) {}
+
+  Point operator()(std::string glyphName, std::string group, Point offset, GlyphParameters params) const {
+    const auto* current = font.glyphs.at(glyphName).getAlternate(params);
+    const auto* body = current;
+    const auto* source = current;
+    const auto head = landmark(*current, crown);
+    const auto center = landmark(*current, bowl);
+    if (current->expanded) {
+      source = &font.glyphs.at(current->originalglyph);
+      if (current->isAlternate && (current->charlt || current->charrt)) {
+        const auto& saved = table.classes.at(group).baseparameters;
+        if (const auto it = saved.find(current->originalglyph); it != saved.end()) offset += it->second;
+      }
+      // A landmark already includes the drawing transform. For join-only
+      // changes, retain the source body and follow its actual translation.
+      if (!head && !center && (current->leftAnchor || current->rightAnchor)) {
+        body = source;
+        if (current->leftAnchor)
+          offset += Point(current->matrix.xpart - source->matrix.xpart,
+                          current->matrix.ypart - source->matrix.ypart);
+      }
+    }
+    if (placement == Placement::Above) {
+      Point top(int(body->width * 0.4), int(current->height));
+      if (head) {
+        top = *head;
+      } else if (center) {
+        // Preserve the neutral 40% placement as a fixed offset from the
+        // moving middle of the bowl, including the first step off neutral.
+        const int inset = int(source->width * 0.4) - int(source->width * 0.5);
+        top = *center + Point(inset, 0);
+      }
+      const int minimum = group == "shadda" ? font.shaddamarkheight : font.markheigh;
+      return Point(top.x(), std::max(top.y() + font.spacebasetotopmark, minimum)) + offset;
+    }
+    const int middle = int(body->width * 0.5);
+    if (placement == Placement::UpperDot) {
+      const auto head = landmark(*body, dots).value_or(Point(middle, int(body->height)));
+      return head + Point(0, 80) + offset;
+    }
+    if (placement == Placement::LowerDot)
+      return Point(middle, int(body->depth - 50)) + offset;
+    return Point(middle, -std::max(int(-body->depth) + font.spacebasetobottommark, font.markdepth)) + offset;
+  }
+};
+
+CalcAnchor upperMarkOrigin(Madina& font) {
+  return [&font](std::string glyphName, std::string, Point adjust, GlyphParameters params) {
+    auto& source = font.glyphs.at(glyphName);
+    const auto* glyph = source.getAlternate(params);
+    auto foot = landmark(*glyph, origin);
+    if (!foot) return Point(int(glyph->width * 0.5), 1) + adjust;
+    // The neutral drawing defines vertical travel per unit of advance.
+    if (const auto end = landmark(source, slope)) {
+      const auto start = landmark(source, origin).value_or(*end);
+      const auto delta = *end - start;
+      if (delta.x() != 0)
+        foot->setY(int(foot->y() + (glyph->width - source.width) * delta.y() / delta.x()));
+    }
+    return *foot + adjust;
+  };
+}
+}  // namespace
+
 CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* subtable) {
   CalcAnchor ret;
   if (functionName == "defaultmarkabovemark") {
     return Defaultmarkabovemark(*this, *(MarkBaseSubtable*)(subtable));
   } else if (functionName == "defaultopmarkanchor") {
-    return Defaultopmarkanchor(*this, *(MarkBaseSubtable*)(subtable));
+    return upperMarkOrigin(*this);
   } else if (functionName == "defaultmarkbelowmark") {
     return Defaultmarkbelowmark(*this, *(MarkBaseSubtable*)(subtable));
   } else if (functionName == "defaullowmarkanchor") {
@@ -347,9 +436,9 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
   } else if (functionName == "defaultmarkbelowwaqfmark") {
     return Defaultmarkbelowwaqfmark(*this, *(MarkBaseSubtable*)(subtable));
   } else if (functionName == "defaultbaseanchorforlow") {
-    return Defaulbaseanchorforlow(*this, *(MarkBaseSubtable*)(subtable));
+    return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Below);
   } else if (functionName == "defaulbaseanchorfortop") {
-    return Defaulbaseanchorfortop(*this, *(MarkBaseSubtable*)(subtable));
+    return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Above);
   }
 
   else if (functionName == "joinedsmalllettersbaseanchor") {
@@ -426,12 +515,6 @@ Lookup* Madina::cursivejoinrtl() {
 
   return lookup;
 }
-namespace {
-// A row is one subtable. Its name, order and class names are also the keys
-// used by the editor for saved offsets. Geometry is chosen independently.
-enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, Waqf, AboveMark, AboveDot, BelowDot };
-}  // namespace
-
 struct Madina::Attachments {
   // Feature reload destroys the old rows while keeping the font alive.
   // Remove each binding before another row can reuse the same address.
@@ -475,11 +558,11 @@ struct Madina::Attachments {
     group.mark = std::move(marks);
     using enum Placement;
     switch (placement) {
-      case Above: group.basefunction = Defaulbaseanchorfortop(font, table); break;
-      case Below: group.basefunction = Defaulbaseanchorforlow(font, table); break;
+      case Above:
+      case Below:
+      case UpperDot:
+      case LowerDot: group.basefunction = BodyAnchor(font, table, placement); break;
       case SmallLetter: group.basefunction = Defaulbaseanchorforsmallalef(font, table); break;
-      case UpperDot: group.basefunction = Defaulbaseanchorfortopdots(font, table); break;
-      case LowerDot: group.basefunction = Defaulbaseanchorforlowdots(font, table); break;
       case AboveMark: group.basefunction = Defaultmarkabovemark(font, table); break;
       case AboveDot:
       case BelowDot:
@@ -501,7 +584,7 @@ struct Madina::Attachments {
     if (placement == Below || placement == LowerDot || placement == BelowDot)
       group.markfunction = Defaullowmarkanchor(font, table);
     else
-      group.markfunction = Defaultopmarkanchor(font, table);
+      group.markfunction = upperMarkOrigin(font);
     return group.mark;
   }
 
@@ -637,8 +720,8 @@ Lookup* Madina::defaultwaqfmarkabovemarkprecise() {
     marksubtable->base = {"bases"};
 
     marksubtable->classes["waqfmarks"].mark = {"waqfmarks"};
-    marksubtable->classes["waqfmarks"].basefunction = Defaulbaseanchorfortop(*this, *marksubtable);
-    marksubtable->classes["waqfmarks"].markfunction = Defaultopmarkanchor(*this, *marksubtable);
+    marksubtable->classes["waqfmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Above);
+    marksubtable->classes["waqfmarks"].markfunction = upperMarkOrigin(*this);
 
     ChainingSubtable* newsubtable = new ChainingSubtable(lookup);
     lookup->subtables.push_back(newsubtable);
@@ -788,11 +871,11 @@ Lookup* Madina::pointmarks() {
     marksubtable->base = {"bases"};
 
     marksubtable->classes["topmarks"].mark = {"topmarks"};
-    marksubtable->classes["topmarks"].basefunction = Defaulbaseanchorfortop(*this, *marksubtable);
-    marksubtable->classes["topmarks"].markfunction = Defaultopmarkanchor(*this, *marksubtable);
+    marksubtable->classes["topmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Above);
+    marksubtable->classes["topmarks"].markfunction = upperMarkOrigin(*this);
 
     marksubtable->classes["lowmarks"].mark = {"lowmarks"};
-    marksubtable->classes["lowmarks"].basefunction = Defaulbaseanchorforlow(*this, *marksubtable);
+    marksubtable->classes["lowmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Below);
     marksubtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *marksubtable);
 
     ChainingSubtable* newsubtable = new ChainingSubtable(lookup);

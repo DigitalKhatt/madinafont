@@ -17,3 +17,35 @@ defAxis("scaleX","SCLX",50,100,200,"params100");
 boolean axes[]justificationOnly;
 axes[number_of_axes-1].justificationOnly := true;
 boolean useColoredAya;useColoredAya:=false;
+
+% Drawing coordinates before endchar aligns the glyph. For a joined form
+% the advance ends at the entry join, which can be inside the ink.
+vardef bodyRight =
+  if known rightanchor: xpart rightanchor
+  else: xpart urcorner currentpicture + rightbearing fi
+enddef;
+vardef bodyLeft =
+  if known rightanchor: -round(-xpart ulcorner currentpicture + leftbearing)
+  else: xpart ulcorner currentpicture - leftbearing fi
+enddef;
+
+% The end of the head supports the vowels and, optionally, a row of dots.
+% Composite drawings declare their own landmarks after assembling the parts.
+def headLandmark(expr inset, dotshift) =
+  if vmfGlyphDepth = 1:
+    save crown; pair crown;
+    crown := (bodyRight - inset, ypart urcorner currentpicture);
+    setAnchor(marktop,crown);
+    if known dotshift: setAnchor(dottop,crown + (dotshift,0)); fi
+  fi
+enddef;
+def bowlLandmark =
+  if vmfGlyphDepth = 1:
+    setAnchor(bowlcenter,(0.5[bodyLeft,bodyRight],ypart urcorner currentpicture));
+  fi
+enddef;
+def bodyLandmark =
+  if vmfGlyphDepth = 1:
+    setAnchor(marktop,(0.4[bodyLeft,bodyRight],ypart urcorner currentpicture));
+  fi
+enddef;
