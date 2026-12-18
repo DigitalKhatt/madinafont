@@ -87,7 +87,7 @@ lookup caltmkmk {
     pos mark  shadda <anchor 0 0> markClass kasra <anchor 0 0> @smallhighyehshadda ;
   } smallhighyehshadda.kasra;
 
-  pos (smallhighyeh shadda kasra)'lookup smallhighyehshadda.kasra;
+  pos smallhighyeh' shadda' kasra'lookup smallhighyehshadda.kasra;
 
   lookup caltmkmk.l2 {
     pos base  [dal.isol] <anchor 0 0> markClass fatha <anchor 0 0> @fatha ;
@@ -110,8 +110,15 @@ lookup caltmkmk {
       markClass @waqfmarks <anchor function defaultwaqfmarkabovemark> @adjustmkmk.waqfmarks.6;
   } adjustmkmk.waqfmarks.6;
 
+  lookup wawAlef.pause {
+    pos mark smallhighroundedzero <anchor function defaultmarkbelowwaqfmark>
+      markClass waqf.sad <anchor function defaultwaqfmarkabovemark> @waqfmarks;
+  } wawAlef.pause;
+
+  # Start each rounded-zero exception at the alef so it wins before the general waqf attachment.
   pos [lam.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem]'lookup adjustmkmk.waqfmarks.6;
   pos [sad.medi] [damma] [waw.fina] [alef.isol]' [smallhighroundedzero]' [waqf.jeem waqf.sad]'lookup adjustmkmk.waqfmarks.6;
+  pos waw.isol alef.isol' smallhighroundedzero' waqf.sad'lookup wawAlef.pause;
 
   pos [heh.fina heh.fina.afterlam heh.isol]' twodotsup' (@marks?)' @topmarks' @waqfmarks'lookup caltmkmk.waqfmarks.1;
   pos [/^lam[.]isol/ /^lam[.]fina/ /qaf.isol/ /qaf.fina/ /^alef.isol/ /^ain.isol/ /^alef.fina/]'  (@marks{0,2})' @topmarks'  @waqfmarks'lookup caltmkmk.waqfmarks.2;
@@ -287,13 +294,6 @@ lookup adjustmkmk {
   @wideWawMarks = [maddahabove dammatanidgham];
   pos @wawFinal ([shadda hamzaabove]?) @wideWawMarks'lookup rehwaw.besideAlef alef.isol @marks;
   pos @wawFinal ([shadda hamzaabove]?) @wideWawMarks'lookup rehwaw.overAlef alef.isol;
-
-  # Keep the pause sign clear of the line above the tightened pair.
-  lookup wawAlef.pause {
-    pos mark smallhighroundedzero <anchor function defaultmarkbelowwaqfmark>
-      markClass waqf.sad <anchor function defaultwaqfmarkabovemark> @waqfmarks;
-  } wawAlef.pause;
-  pos waw.isol alef.isol smallhighroundedzero waqf.sad'lookup wawAlef.pause;
 
   lookup adjustmkmk.space.1 {
     pos kasratan <100 -180 0 0>;
