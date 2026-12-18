@@ -38,8 +38,8 @@ Before a word space, `isolkern` calls `isolkern.tailSpace` on the tail.
 Reh and waw keep their full advance at line end, before a trailing space
 and before a space followed by a verse number.
 
-`isolkern.rehwaw` applies the corrections in one pass before RTL cursive
-attachment. After a reh or waw, it calls `rehwawhorizontal.entry`,
+`isolkern.pairs` applies the alef, reh and waw corrections in one pass
+before RTL cursive attachment. After a reh or waw, it calls `rehwawhorizontal.entry`,
 `rehwawhorizontal.yehHamza`, `rehwawvertical` and `wawAlef` on the following
 base. It also checks an isolated waw before alef and the terminal of a
 connected section.
@@ -52,29 +52,34 @@ and rises with the alef.
 
 ### Alef and lam-alef
 
-Keep the mark-independent default in `isolkern.o1`. For alef forms it
-moves the glyph and advance together by 100 FU. The explicit hah pairs
-and the guard for `alef.isol` before `lam.init.lam_hah` take precedence.
-The `kern` feature can be switched off independently of these defaults.
+In `curs`, `isolkern.o1` moves the glyph and its advance together by
+100 FU for upright alef and 50 FU for `alef.fina.lamalef`. The explicit
+hah pairs take precedence. Two pairs keep their ordinary advances,
+`alef.isol` before `lam.init.lam_hah` and `alef.fina` before `hamza.isol`.
 
-Edit the following glyph's advance in `alef.pairs` or `lamAlef.pairs`.
-The selectors in `variouskern` distinguish wasla, hamza and maddah.
-The separate `alef.marks` pass shifts the alef and its advance together
-before its marks attach.
+Edit the following base's advance in `alef.pairs`, `alef.narrowPairs` or
+`lamAlef.pairs`. The selectors in `isolkern.pairs` skip marks. For example,
+after lam-alef, the 50 FU exit and the −150 FU correction on `hamza.isol`
+give −100 FU with or without a maddah. The net correction before
+`meem.init` or `seen.init.beforereh` is −50 FU. Base spacing stays
+active when an application disables `kern`.
 
-Across a word space, select the first matching kaf rule. Each value in
-the table is the entire `kern` correction in FU.
+In `kern`, `alef.stacks` handles three in-word exceptions. Wasla needs
+space before plain kaf. Hamza above and fatha need room before a heh
+with two dots and an upper vowel. Maddah followed by hamza with dammatan
+needs a vertical shift on the hamza.
 
-| Previous ending | `kaf.init` | `kaf.init.beforelam` | Lookup |
-| --- | ---: | ---: | --- |
-| Bare `alef.fina.lamalef` | +50 | −50 | `lamAlef.space` |
-| Isolated alef with hamza above and sukun | +300 | +100 (ordinary) | `alef.space.open` for plain kaf |
-| Alef with a pause sign and at most one mark before that sign | +300 | +200 | `alef.space.open` |
-| Other alef endings with up to two marks | +200 | +100 | `kern.space` |
+Across a word space, the first matching kaf rule supplies the full
+advance correction in FU. Check raised signs before ordinary endings.
 
-Other initial kaf forms use the ordinary +200 FU where the general
-boundary matches. Keep the pause-specific rules ahead of the general
-alef and waqf rules.
+| Previous ending | `kaf.init` | `kaf.init.beforelam` |
+| --- | ---: | ---: |
+| Isolated alef with hamza above and sukun | +275 | 0 |
+| Alef with a pause sign and at most one mark before it | +275 | +100 |
+| Other lam-alef endings with up to two marks | +50 | −50 |
+| Other alef endings with up to two marks | +200 | 0 |
+
+Other initial kaf forms take +200 FU where the general boundary matches.
 
 On the next word's isolated alef, `alef.hamzaBelow` uses the preceding
 base and the marks on alef to select a single advance. An adjacent

@@ -231,22 +231,51 @@ static void checkFeatureJustification(const fs::path& project) {
   // Alef boundaries take one net correction, independently of the
   // preceding word's internal spacing. Keep the CGJs from the source.
   checkTailSpace(u"مَا", u"كَمَا", 200);
-  checkTailSpace(u"مَا", u"كَانُوا۟", 100);
+  checkTailSpace(u"مَا", u"كَانُوا۟", 0);
   checkTailSpace(u"إ\u034Fِلَّا", u"كَمَا", 50);
   checkTailSpace(u"إ\u034Fِلَّا", u"كَانُوا۟", -50);
-  checkTailSpace(u"بِبَعْضِهَاۚ", u"كَذَٰلِكَ", 300);
-  checkTailSpace(u"زَكَرِيَّاۖ", u"كُلَّمَا", 200);
-  checkTailSpace(u"ٱقْرَا\u034Fٔ\u034Fْ", u"كِتَٰبَكَ", 300);
+  checkTailSpace(u"بِبَعْضِهَاۚ", u"كَذَٰلِكَ", 275);
+  checkTailSpace(u"زَكَرِيَّاۖ", u"كُلَّمَا", 100);
+  checkTailSpace(u"ٱقْرَا\u034Fٔ\u034Fْ", u"كِتَٰبَكَ", 275);
 
-  // A hamza below can need space at the boundary, under the kasra, or both.
-  const auto checkHamzaBelow = [&](std::u16string_view text, int expected) {
-    require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
-            "Unexpected alef advance for hamza below");
+  // Base spacing belongs to curs, so switching off kern leaves these
+  // advances intact even when the two bases are separated by marks.
+  const auto checkAlefPair = [&](const char16_t* first, const char16_t* second, int gap) {
+    const auto joined = digitalkhatt::TextString(first) + second;
+    const auto expected = textWidth(first) + textWidth(second) + gap;
+    require(textWidth(joined) == expected && advance(joined, &withoutKern, 1) == expected,
+            "Unexpected mark-independent alef pair spacing");
   };
-  checkHamzaBelow(u"إيمان", 0);
-  checkHamzaBelow(u"إ\u034Fِنَّمَا", 50);
-  checkHamzaBelow(u"قُلْ إيمان", 50);
-  checkHamzaBelow(u"قُلْ إ\u034Fِنَّمَا", 100);
+  checkAlefPair(u"ا", u"خرج", 0);
+  checkAlefPair(u"ٱ", u"خْرُجْ", 0);
+  checkAlefPair(u"أ\u034Fَ", u"خْرَجَ", 0);
+  checkAlefPair(u"جا", u"ء", 0);
+  checkAlefPair(u"جَا\u034Fٓ", u"ءَ", 0);
+  checkAlefPair(u"جَا\u034Fٓ", u"ءُ", 0);
+  checkAlefPair(u"لا", u"ء", -100);
+  checkAlefPair(u"لَا\u034Fٓ", u"ءِ", -100);
+  checkAlefPair(u"لا", u"مر", -50);
+  checkAlefPair(u"لأ\u034Fَ", u"مْرُ", -50);
+  checkAlefPair(u"لا", u"سر", -50);
+  checkAlefPair(u"لأ\u034Fَ", u"سْرَىٰ", -50);
+  checkAlefPair(u"لا", u"صل", -50);
+  checkAlefPair(u"لإ\u034Fِ", u"صْلَٰحٍ", -50);
+  checkAlefPair(u"لأ\u034Fَ", u"صْحَٰبِ", -50);
+  checkAlefPair(u"لا", u"ر", 50);
+  checkAlefPair(u"ا", u"ن", 50);
+
+  const auto checkAlefKern = [&](std::u16string_view text, int expected) {
+    require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
+            "Unexpected contextual alef kerning");
+  };
+  checkAlefKern(u"وَإ\u034Fِخْرَاجُ", 0);
+  checkAlefKern(u"اكْتُبْ", 0);
+  checkAlefKern(u"ٱكْتُبْ", 100);
+  // Hamza below can need space at the boundary, under the kasra, or both.
+  checkAlefKern(u"إيمان", 0);
+  checkAlefKern(u"إ\u034Fِنَّمَا", 50);
+  checkAlefKern(u"قُلْ إيمان", 50);
+  checkAlefKern(u"قُلْ إ\u034Fِنَّمَا", 100);
 
   checkTailSpace(u"رَ", u"مَا", -110);
   checkTailSpace(u"زَ", u"مَا", -110);
