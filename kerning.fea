@@ -121,7 +121,7 @@ lookup isolkern.rehwaw {
   lookup kern.wawSmall { pos smallwaw <0 0 -150 0>; } kern.wawSmall;
   pos [@wawFinal waw.isol] smallwaw'lookup kern.wawSmall;
   pos @rehWawExit @disconnectedEntry'lookup rehwawhorizontal.entry
-      lookup rehwawvertical lookup wawAlef;
+      lookup rehwawhorizontal.yehHamza lookup rehwawvertical lookup wawAlef;
   # An isolated waw can also start a word or follow a different letter.
   pos waw.isol'lookup wawAlef alef.isol;
   # RTL attachment propagates the terminal's height through the join.
@@ -135,7 +135,8 @@ lookup rehwawhorizontal.entry {
     pos [hah.init.ii sad.init.beforeyeh] <0 0 -160 0>;
     pos [heh.isol reh.isol] <0 0 25 0>;
     # With the final reh default, these pairs total −350 FU across vowels.
-    pos [kaf.init.beforemeem kaf.init.beforelam sad.isol] <0 0 -185 0>;
+    pos [kaf.init.beforemeem kaf.init.beforelam] <0 0 -185 0>;
+    pos [sad.isol] <0 -100 -185 0>;
     pos [kaf.init dal.isol] <0 0 -85 0>;
     pos [hah.init sad.init ain.init meem.init] <0 0 -135 0>;
     pos [hah.init.beforemeem] <0 0 -210 0>;
@@ -203,6 +204,14 @@ lookup rehwawhorizontal.entry {
   pos @wawFinal [@wawEntries kaf.init.beforelam kaf.init.beforemeem heh.isol noon.isol noon.isol.expa]'lookup rehwawhorizontal.corrections.wawfina;
   pos waw.isol [@wawEntries @isolatedTails alef.isol.ii kaf.init.beforemeem @wawIsolBehDal behshape.init.beforeseen]'lookup rehwawhorizontal.corrections.wawisol;
 } rehwawhorizontal.entry;
+
+# Only a hamza below identifies the yeh seat on the shared initial tooth.
+# Keep the pair defaults independent of marks and give this stack room.
+lookup rehwawhorizontal.yehHamza {
+  lookupflag UseMarkFilteringSet [hamzabelow];
+  lookup kern.yehHamza { pos behshape.init <0 0 110 0>; } kern.yehHamza;
+  pos behshape.init'lookup kern.yehHamza hamzabelow;
+} rehwawhorizontal.yehHamza;
 
 # A maddah needs more room above final waw.
 # For isolated waw, move the prefix toward the alef so the next letter

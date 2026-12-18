@@ -153,6 +153,11 @@ static void checkFeatureJustification(const fs::path& project) {
   checkPair(u"و", u"يُسَٰرِعُونَ", -137);
   checkPair(u"ر", u"مَا", -145);
   checkPair(u"و", u"مَا", -135);
+  // The initial tooth needs room for hamza below after a tail (pages 8 and 300).
+  checkPair(u"ر", u"ي\u034Fٔ\u034Fِكُمْ", -145 + 110);
+  checkPair(u"مو", u"ي\u034Fٔ\u034Fِلࣰا", -155 + 110);
+  checkPair(u"ر", u"يِكُمْ", -145);
+  checkPair(u"مو", u"يِلࣰا", -155);
   // Zain shares the reh body and must also kern the following qaf.
   checkPair(u"ر", u"ر", -109);
   checkPair(u"ر", u"زْقِ", -109);
@@ -272,7 +277,7 @@ static void checkFeatureJustification(const fs::path& project) {
           "XScale must use the same feature shaping before page fitting");
 
   // Check the actual outlines after both mark and mkmk have positioned the stack.
-  const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark) {
+  const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark, double minGap = 10) {
     // A full line target can stretch a short word and decompose seen–reh.
     const LineToJustify input{word, textWidth(word), LineJustification::Distribute, LineType::Line};
     const auto natural = layout.justifyPage(1, width, {input}, false, false,
@@ -290,10 +295,11 @@ static void checkFeatureJustification(const fs::path& project) {
     }
     require(!ink[0].empty() && !ink[1].empty(), "Missing tail or mark in clearance check");
     const auto contact = geometry::getDistance(ink[0], ink[1], 1000).contact;
-    require(!contact.intersect && contact.depth_or_gap >= 10, "Insufficient clearance between a body and a mark");
+    require(!contact.intersect && contact.depth_or_gap >= minGap, "Insufficient clearance between a body and a mark");
   };
   checkTailGap(u"بِسُورَةࣲ", "reh.isol", "kasratanidgham");
-  checkTailGap(u"بَارِي\u034Fٔ\u034Fِكُمْ", "reh.isol", "hamzabelow");
+  checkTailGap(u"بَارِي\u034Fٔ\u034Fِكُمْ", "reh.isol", "hamzabelow", 55);
+  checkTailGap(u"مَوْي\u034Fٔ\u034Fِلࣰا", "waw.fina", "hamzabelow", 55);
   checkTailGap(u"طَرَا\u034Fٓي\u034Fٔ\u034Fِقَ", "reh.fina", "kasra");
   checkTailGap(u"بَرَضِيَ", "reh.fina", "kasra");
   checkTailGap(u"سَرَجِيمࣱ", "reh.fina.afterseen", "kasra");

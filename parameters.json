@@ -3618,8 +3618,8 @@
             "hamzabelow": {
                 "baseparameters": {
                     "behshape.init": [
-                        -150,
-                        31
+                        -80,
+                        15
                     ],
                     "alef.isol": [
                         69,

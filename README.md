@@ -40,8 +40,9 @@ and before a space followed by a verse number.
 
 `isolkern.rehwaw` applies the corrections in one pass before RTL cursive
 attachment. After a reh or waw, it calls `rehwawhorizontal.entry`,
-`rehwawvertical` and `wawAlef` on the following base. It also checks an
-isolated waw before alef and the terminal of a connected section.
+`rehwawhorizontal.yehHamza`, `rehwawvertical` and `wawAlef` on the following
+base. It also checks an isolated waw before alef and the terminal of a
+connected section.
 
 Mark only the glyph being adjusted with an apostrophe in the guard.
 DirectWrite can skip a nested adjustment outside that input. Keeping
@@ -100,6 +101,11 @@ For a join height, edit the preceding form's table in `rehwawvertical`
 in [cursive.fea](cursive.fea). The terminal sets the baseline for the
 connected section. More specific joins precede the medial-heh and
 general fallbacks.
+
+In بَارِئِكُمْ and مَوْئِلًا the initial tooth carries a hamza below.
+`rehwawhorizontal.yehHamza` reserves 110 FU for this stack after a tail.
+The ordinary dotted yeh keeps the base pair spacing. Adjust the hamza
+relative to the tooth in `rehwaw.hamza`. Its kasra follows in `mkmk`.
 
 For a collision involving a mark, edit its contextual base anchor in
 [marks.fea](marks.fea) and the corresponding offset in
