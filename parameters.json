@@ -3672,6 +3672,26 @@
                     "reh.fina": [
                         63,
                         56
+                    ],
+                    "meem.isol": [
+                        -65,
+                        60
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.tightKasra": {
+        "subtable1": {
+            "kasra": {
+                "baseparameters": {
+                    "hah.init": [
+                        -112,
+                        -62
+                    ],
+                    "sad.init.beforeyeh": [
+                        -5,
+                        75
                     ]
                 }
             }

@@ -180,7 +180,7 @@ lookup lowmarkafterwawandreh.mark {
 
   # A low meem needs a clear path below its kasra. Move the parent
   # before defaultmkmksmalllowmeem attaches the child.
-  @lowMeemBases = [heh.isol hamza.isol seen.isol];
+  @lowMeemBases = [heh.isol hamza.isol seen.isol meem.isol];
   lookup rehwaw.kasraBeforeMeem {
     pos base [@lowMeemBases @rehFinal] <anchor function defaultbaseanchorforlow>
       markClass kasra <anchor function defaullowmarkanchor> @kasra;
@@ -205,6 +205,14 @@ lookup lowmarkafterwawandreh.mark {
       markClass kasratanidgham <anchor function defaullowmarkanchor> @lkasratanidgham;
   } rehwaw.dalKasratan;
   pos @rehFinal (kasra?) dal.isol' kasratanidgham'lookup rehwaw.dalKasratan;
+
+  # Clear the reh tail without changing the pair advance. For jeem,
+  # apply the kasra anchor after placing the dot in the stacking pass.
+  lookup rehwaw.tightKasra {
+    pos base [sad.init.beforeyeh hah.init] <anchor function defaultbaseanchorforlow>
+      markClass kasra <anchor function defaullowmarkanchor> @kasra;
+  } rehwaw.tightKasra;
+  pos @rehFinal (kasra?) sad.init.beforeyeh' kasra'lookup rehwaw.tightKasra;
 
   lookup lowmarkafterwawandreh.lowmarks.l4 {
     pos base @disconnectedEntry

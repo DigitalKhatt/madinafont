@@ -122,6 +122,16 @@ static void checkFeatureJustification(const fs::path& project) {
   checkPair(u"بر", u"مِنْ", -300);
   checkPair(u"بر", u"د", -250);
   checkPair(u"بر", u"كا", -350);
+  checkPair(u"ر", u"كا", -445);
+  checkPair(u"ر", u"كُم", -300);
+  checkPair(u"طير", u"كُم", -305);
+  checkPair(u"و", u"كُمْ", -275);
+  checkPair(u"ضر", u"عُونَ", -325);
+  checkPair(u"صر", u"خِكُمْ", -385);
+  checkPair(u"بر", u"ضَىٰ", -325);
+  // The two zains in بِمُزَحْزِحِهِۦ precede different hah forms.
+  checkPair(u"مز", u"حْزِحِهِۦ", -300);
+  checkPair(u"حز", u"حِهِۦ", -325);
   checkPair(u"بر", u"كين", -250);
   checkPair(u"شر", u"كين", -300);
   checkPair(u"صر", u"منها", -300);
@@ -141,6 +151,8 @@ static void checkFeatureJustification(const fs::path& project) {
   checkPair(u"و", u"د", -150);
   checkPair(u"و", u"يَنصُرْكُمْ", -150);
   checkPair(u"و", u"يُسَٰرِعُونَ", -137);
+  checkPair(u"ر", u"مَا", -145);
+  checkPair(u"و", u"مَا", -135);
   // Zain shares the reh body and must also kern the following qaf.
   checkPair(u"ر", u"ر", -109);
   checkPair(u"ر", u"زْقِ", -109);
@@ -204,12 +216,42 @@ static void checkFeatureJustification(const fs::path& project) {
   for (const auto* text : {u"يَبْلُوكُمْ", u"يُشْرِكُونَ", u"لَوْ كَانَ", u"بِسُورَةࣲ", u"بَارِي\u034Fٔ\u034Fِكُمْ", u"سُوٓءِۭ"})
     require(textWidth(text) == advance(text, &withoutKern, 1),
             "Reh and waw spacing must come from the defaults and base pairs alone");
-  for (const auto* tail : {u"رَ", u"وَ"}) {
-    const auto separate = textWidth(tail) + textWidth(u"مَا");
-    require(textWidth(digitalkhatt::TextString(tail) + u"مَا") < separate &&
-                textWidth(digitalkhatt::TextString(tail) + u" مَا") == separate + textWidth(u" "),
-            "A tail must kern across its vowel and keep its full advance before a space");
-  }
+  const auto checkTailSpace = [&](const char16_t* tail, const char16_t* following, int kern) {
+    const auto prefix = digitalkhatt::TextString(tail) + u" ";
+    const int separate = textWidth(tail) + textWidth(u" ");
+    require(textWidth(prefix) == separate, "A trailing space alone must retain the full tail advance");
+    require(textWidth(prefix + following) == separate + textWidth(following) + kern,
+            "Unexpected kerning across a word space");
+  };
+  checkTailSpace(u"رَ", u"مَا", -110);
+  checkTailSpace(u"زَ", u"مَا", -110);
+  checkTailSpace(u"وَ", u"مَا", -165);
+  checkTailSpace(u"بَرِ", u"مَا", -215);
+  checkTailSpace(u"لَوْ", u"مَا", -215);
+  checkTailSpace(u"سَرَ", u"مَا", -235);
+  checkTailSpace(u"خَيْرࣲ", u"مَا", -175);
+  checkTailSpace(u"لَوْ", u"كَانَ", -255);
+  checkTailSpace(u"وَ", u"خَلَقَ", -180);
+  checkTailSpace(u"وَ", u"حِينَ", -110);
+  checkTailSpace(u"خَيْرࣲ", u"عِندَ", 0);
+  checkTailSpace(u"خَيْرࣲ", u"عَظِيمࣲ", -210);
+  checkTailSpace(u"خَيْرࣲ", u"كَثِيرࣲ", -90);
+  checkTailSpace(u"بَرِ", u"مِنَ", -135);
+  checkTailSpace(u"سَرَ", u"مِنَ", -135);
+  checkTailSpace(u"لَوْ", u"مِنَ", -120);
+  checkTailSpace(u"بَرِ", u"لِمَن", -75);
+  checkTailSpace(u"وَهُوَ", u"عِندَ", 0);
+  checkTailSpace(u"لَوْ", u"شِي\u034Fٔ\u034Fْتَ", 0);
+  checkTailSpace(u"بَرٌّ", u"مَا", -135);
+  checkTailSpace(u"لَوْ", u"بِهِ", 0);
+  checkTailSpace(u"رَ", u"رَبِّ", -25);
+  checkTailSpace(u"بَرِ", u"وَ", -75);
+  checkTailSpace(u"بَرَ", u"بِهِ", 0);
+  checkTailSpace(u"رَ", u"إ\u034Fِنَّ", 0);
+  checkTailSpace(u"جَرِّۖ", u"مَا", 0);
+  checkTailSpace(u"عَدُوࣱّ", u"كَانَ", 0);
+  checkTailSpace(u"عَدُوࣱّ", u"مَا", -110);
+  checkTailSpace(u"وَٱصْبِرْ", u"فَإ\u034Fِنَّ", 0);
 
   // Page 507 line 6, using the source text with its CGJs.
   const int width = 16400;
@@ -231,7 +273,8 @@ static void checkFeatureJustification(const fs::path& project) {
 
   // Check the actual outlines after both mark and mkmk have positioned the stack.
   const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark) {
-    const LineToJustify input{word, width, LineJustification::Distribute, LineType::Line};
+    // A full line target can stretch a short word and decompose seen–reh.
+    const LineToJustify input{word, textWidth(word), LineJustification::Distribute, LineType::Line};
     const auto natural = layout.justifyPage(1, width, {input}, false, false,
         HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES, {JustType::None, JustStyle::None, ShrinkType::None},
         "qpc_v2_layout").front();
@@ -252,6 +295,9 @@ static void checkFeatureJustification(const fs::path& project) {
   checkTailGap(u"بِسُورَةࣲ", "reh.isol", "kasratanidgham");
   checkTailGap(u"بَارِي\u034Fٔ\u034Fِكُمْ", "reh.isol", "hamzabelow");
   checkTailGap(u"طَرَا\u034Fٓي\u034Fٔ\u034Fِقَ", "reh.fina", "kasra");
+  checkTailGap(u"بَرَضِيَ", "reh.fina", "kasra");
+  checkTailGap(u"سَرَجِيمࣱ", "reh.fina.afterseen", "kasra");
+  checkTailGap(u"قَوْمِۭ", "meem.isol", "kasra");
   checkTailGap(u"سُوٓءِۭ", "waw.fina", "smalllowmeem");
   checkTailGap(u"فُرُشِۭ", "reh.fina", "smalllowmeem");
   checkTailGap(u"قَالُوٓا۟", "alef.isol", "maddahabove");
@@ -260,7 +306,7 @@ static void checkFeatureJustification(const fs::path& project) {
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
-  // Page 330 line 12 used to tighten the space after waw-sukun by 350 FU.
+  // Page 330 line 12 uses the same word-space adjustment as other final waws.
   const LineToJustify kafLine{u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ",
                               width, LineJustification::Distribute, LineType::Line};
   const auto kafIndex = kafLine.text.rfind(u'ك');
@@ -272,7 +318,7 @@ static void checkFeatureJustification(const fs::path& project) {
                 std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
                   return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == "kaf.init.beforelam";
                 }),
-            "The line must fit with the short kaf and ordinary spacing after waw-sukun");
+            "The line must fit with the short kaf and the final waw space adjustment");
   }
 
   // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.

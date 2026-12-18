@@ -207,6 +207,10 @@ lookup positionsmalllowmeemparents {
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } lowmarkafterwawandreh.lowmarks.l3;
 
+  pos reh.fina.afterseen (kasra?) hah.init'
+    onedotdown'lookup lowmarkafterwawandreh.dots.l2
+    kasra'lookup rehwaw.tightKasra;
+
   # Use the after-seen anchor for open kasratan next to the tighter reh.
   pos reh.fina.afterseen (kasra?) behshape.isol'
     @downdotmarks'lookup lowmarkafterwawandreh.dots.l2

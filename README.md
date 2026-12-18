@@ -33,8 +33,10 @@ copying the font.
 Each reh and waw form has its own value, including the two final reh
 forms after beh and seen. Zain uses the corresponding reh body. Keep
 the horizontal offset and advance adjustment equal to preserve the join.
-The reduction applies only before an initial or isolated form. Reh and
-waw keep their full advance before a space and at the end of a line.
+The in-word reduction applies only before an initial or isolated form.
+Before a word space, `isolkern` calls `isolkern.tailSpace` on the tail.
+Reh and waw keep their full advance at line end, before a trailing space
+and before a space followed by a verse number.
 
 `isolkern.rehwaw` applies the corrections in one pass before RTL cursive
 attachment. After a reh or waw, it calls `rehwawhorizontal.entry`,
@@ -53,6 +55,11 @@ Keep the six form defaults and the reviewed base pairs independent of
 the vowels. For example, final reh before `kaf.init.beforemeem` takes
 −165 FU from the default and −185 FU from the pair. Final waw before
 the same kaf takes −155 FU and −195 FU. Both total −350 FU.
+Before this kaf, isolated reh totals −300 FU, reh after a beh body
+−305 FU and isolated waw −275 FU. Keep the short kaf separate from
+the long form selected during justification.
+In بِمُزَحْزِحِهِۦ the first zain precedes `hah.init` (−300 FU) and
+the second precedes `hah.init.ii` (−325 FU).
 Final waw before isolated noon takes −155 FU and +5 FU, including
 when justification selects `noon.isol.expa`.
 Final waw before `heh.isol` takes −155 FU and −28 FU, including
@@ -109,7 +116,8 @@ For a collision involving a mark, edit its contextual base anchor in
 | Hamza below a beh body after a tail or below alef after final waw | `rehwaw.hamza` |
 | The same hamza with an intervening alef | `rehwaw.hamzaAfterAlef` |
 | Hamza under the beh body following final waw and isolated alef | `rehwaw.hamzaAfterWawAlef` |
-| Kasra carrying a low meem on heh, hamza, seen or final reh before a space | `rehwaw.kasraBeforeMeem` |
+| Kasra carrying a low meem on heh, hamza, seen or isolated meem after a tail, or on final reh before a space | `rehwaw.kasraBeforeMeem` |
+| Kasra on the sad body before yeh after final reh, or under the jeem dot after seen–reh | `rehwaw.tightKasra` |
 | Open kasratan on heh after an isolated tail | `lowmarkafterwawandreh.lowmarks.l2`, class `lkasratanidgham` |
 | Damma on kaf after seen–reh | `rehwaw.kafDamma` |
 | Fatha before a close kaf after waw or a beh body after seen–reh | `rehwaw.fatha` |
@@ -119,6 +127,43 @@ Position the parent before its dependent mark attaches in `mkmk`.
 The kasra follows hamza below, and the low meem follows kasra.
 Keep dot-plus-vowel contexts ahead of the dot-only fallback in
 [mark-stacking.fea](mark-stacking.fea).
+
+### Word spaces after reh, zain and waw
+
+The `isolkern` guard calls `isolkern.tailSpace` only when a space
+follows the tail. Each inner lookup reduces placement and advance by
+the same amount, keeping the join fixed and the space available for
+justification. Line endings and spaces before verse numbers keep the
+full advance.
+
+| Tail | Ordinary entry · `adjust` | Hah, ain, kaf · `open` | Restricted · `limited` | Another tail · `short` |
+| --- | ---: | ---: | ---: | ---: |
+| Final reh | −215 | −255 | −135 | −75 |
+| Final reh after seen | −235 | −255 | −135 | −75 |
+| Final reh after a beh body | −175 | −210 | −90 | −75 |
+| Isolated reh | −110 | −180 | −110 | −25 |
+| Final waw | −215 | −255 | −120 | −75 |
+| Isolated waw | −165 | −180 | −110 | −75 |
+
+Values are in FU. The first matching rule wins. Waqf and iqlab block
+the adjustment. Plain `hah.init` has room under its head even with a
+lower mark. Other initial hah forms and all initial meem forms use
+`limited` with a lower mark. A low vowel on initial lam allows `short` after
+plain final tails and reh after seen. Other low marks on the next
+base keep the full space.
+
+Dammatan stacks generally take `limited`, with extra protection on
+isolated waw. The narrower entries `behshape.init.beforebeh` and
+`meem.init.beforehah` also use `limited`. Reh after a beh body uses
+`limited` before initial kaf and keeps the full advance before
+`fehshape.init` to preserve interline clearance on page 234.
+The smaller reduction before another tail also protects page 123.
+
+When changing these values, compare the 1441 body gaps and check the
+full ink on both sides of the space. The spacing probe in
+`tools/artifact2font` measures the remaining horizontal travel to a
+10 FU ink gap. Reserve at least 55 FU of that travel for word spaces
+being tightened, including in recombinations of complete words.
 
 ## Default attachments
 
