@@ -333,7 +333,7 @@ PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*
 }
 
 namespace {
-enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, Waqf, AboveMark, AboveDot, BelowDot };
+enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, AboveMark, AboveDot, BelowDot };
 
 // Landmarks are drawing geometry. Explicit mark anchors and the row's
 // intrinsic point are resolved first by MarkBaseSubtable and Madina::getAnchor.
@@ -431,10 +431,11 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
     return Defaultmarkbelowmark(*this, *(MarkBaseSubtable*)(subtable));
   } else if (functionName == "defaullowmarkanchor") {
     return Defaullowmarkanchor(*this, *(MarkBaseSubtable*)(subtable));
-  } else if (functionName == "defaultwaqfmarkabovemark") {
-    return Defaultwaqfmarkabovemark(*this, *(MarkBaseSubtable*)(subtable));
-  } else if (functionName == "defaultmarkbelowwaqfmark") {
-    return Defaultmarkbelowwaqfmark(*this, *(MarkBaseSubtable*)(subtable));
+  } else if (functionName == "waqfAbove") {
+    return [this](std::string name, std::string, Point adjust, GlyphParameters params) {
+      const auto* parent = glyphs.at(name).getAlternate(params);
+      return Point(0, int(parent->height) + 50) + adjust;
+    };
   } else if (functionName == "defaultbaseanchorforlow") {
     return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Below);
   } else if (functionName == "defaulbaseanchorfortop") {
@@ -451,8 +452,6 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
 Lookup* Madina::getLookup(std::string lookupName) {
   if (lookupName == "defaultmarkpositioncpp") {
     return defaultmarkposition();
-  } else if (lookupName == "defaultwaqfmarktobase") {
-    return defaultwaqfmarktobase();
   } else if (lookupName == "forsmalllalef") {
     return forsmalllalef();
   } else if (lookupName == "forhamza") {
@@ -467,8 +466,6 @@ Lookup* Madina::getLookup(std::string lookupName) {
     return defaultdotmarks();
   } else if (lookupName == "pointmarks") {
     return pointmarks();
-  } else if (lookupName == "defaultwaqfmarkabovemarkprecise") {
-    return defaultwaqfmarkabovemarkprecise();
   } else if (lookupName == "defaultmarkdotmarks") {
     return defaultmarkdotmarks();
   } else if (lookupName == "defaultmkmk") {
@@ -577,14 +574,6 @@ struct Madina::Attachments {
           return Point(int(dot->width * 0.5), y) + adjust;
         };
         break;
-      case Waqf:
-        // Waqf uses the design height, independent of a stretched ascender.
-        group.basefunction = [&font = font](std::string glyph, std::string, Point adjust, GlyphParameters) {
-          const auto& base = font.glyphs.at(glyph);
-          return Point(0, std::max(int(base.height) + font.spacebasetotopmark, font.minwaqfhigh)) + adjust;
-        };
-        group.markfunction = [](std::string, std::string, Point adjust, GlyphParameters) { return adjust; };
-        return group.mark;
     }
     if (placement == Below || placement == LowerDot || placement == BelowDot)
       group.markfunction = Defaullowmarkanchor(font, table);
@@ -680,12 +669,6 @@ Lookup* Madina::defaultmarkposition() {
   return marks.lookup;
 }
 
-Lookup* Madina::defaultwaqfmarktobase() {
-  Attachments marks(*this, m_layout, "defaultwaqfmarktobase", Lookup::mark2base);
-  marks.add(Placement::Waqf, marks.lookup->name, {"isol|fina|smallwaw|smallyeh"}, {}, "waqfmarks");
-  return marks.lookup;
-}
-
 Lookup* Madina::defaultdotmarks() {
   using enum Placement;
   Attachments dots(*this, m_layout, "defaultdotmarks", Lookup::mark2base);
@@ -706,7 +689,6 @@ Lookup* Madina::defaultmkmk() {
             {}, "topmarks");
   marks.add(Below, "defaultmkmkbottom", {"hamzabelow", "hamzaabove.joined", "smallhighyeh"}, {}, "lowmarks");
   marks.add(AboveMark, "defaultmkmkmeemiqlab", {"fatha", "damma", "onedotup"}, {}, "meemiqlab");
-  marks.add(AboveMark, "smallhighseenwaqf.qaf", {"smallhighseen"}, {}, "waqf.qaf");
   return marks.lookup;
 }
 
@@ -724,51 +706,6 @@ Lookup* Madina::defaultmarkdotmarks() {
   return lower.lookup;
 }
 
-Lookup* Madina::defaultwaqfmarkabovemarkprecise() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "defaultwaqfmarkabovemarkprecise";
-  lookup->feature = "mark";
-  lookup->type = Lookup::chainingpos;
-  lookup->flags = 0;
-
-  std::unordered_set<std::uint16_t> waqfmarks = classtoUnicode("waqfmarks");
-  std::unordered_set<std::uint16_t> bases = classtoUnicode("bases");
-
-  for (auto& topmarkStr : classes["topmarks"]) {
-    Lookup* sublookup = new Lookup(m_layout);
-    sublookup->name = lookup->name + "." + topmarkStr;
-    sublookup->feature = "";
-    sublookup->type = Lookup::mark2base;
-    sublookup->flags = 0;
-
-    m_layout->addLookup(sublookup);
-
-    MarkBaseSubtable* marksubtable = new MarkBaseSubtable(sublookup);
-    sublookup->subtables.push_back(marksubtable);
-
-    marksubtable->name = asStdString(sublookup->name);
-    marksubtable->base = {"bases"};
-
-    marksubtable->classes["waqfmarks"].mark = {"waqfmarks"};
-    marksubtable->classes["waqfmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Above);
-    marksubtable->classes["waqfmarks"].markfunction = upperMarkOrigin(*this);
-
-    ChainingSubtable* newsubtable = new ChainingSubtable(lookup);
-    lookup->subtables.push_back(newsubtable);
-
-    newsubtable->name = asStdString("topmarks_" + topmarkStr);
-
-    newsubtable->compiledRule = ChainingSubtable::CompiledRule();
-
-    newsubtable->compiledRule.backtrack.push_back(bases);
-    newsubtable->compiledRule.backtrack.push_back(std::unordered_set{(std::uint16_t)glyphs[topmarkStr].charcode});
-    newsubtable->compiledRule.input.push_back(waqfmarks);
-
-    newsubtable->compiledRule.lookupRecords.push_back({0, asStdString(topmarkStr)});
-  }
-
-  return lookup;
-}
 Lookup* Madina::tajweedcolorcpp() {
   Lookup* single = new Lookup(m_layout);
   single->name = "tajweedcolor.green";

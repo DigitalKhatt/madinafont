@@ -21,6 +21,7 @@ include(cursive.fea);
 include(kerning.fea);
 include(marks.fea);
 include(mark-stacking.fea);
+include(waqf.fea);
 include(tajweed.fea);
 
 # Composition, joining forms and contextual substitutions.
@@ -101,7 +102,7 @@ feature kern {
 feature mark {
   lookup defaultmarkpositioncpp;
   lookup defaultdotmarks;
-  lookup defaultwaqfmarktobase;
+  lookup waqf.base;
   lookup joinedsmallletters;
   lookup adjusttopmarks;
   lookup adjustlowmarks;
@@ -113,12 +114,12 @@ feature mkmk {
   lookup defaultmarkdotmarks;
   lookup positionmarkparents;
   lookup defaultmkmk;
-  lookup positionwaqfparents;
   lookup caltmkmk;
   lookup positionsmalllowmeemparents;
   lookup defaultmkmksmalllowmeem;
   lookup lowmarkafterwawandreh;
   lookup adjustmkmk;
+  lookup waqf.context;
 } mkmk;
 
 feature tjwd {

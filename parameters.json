@@ -163,72 +163,12 @@
             }
         }
     },
-    "adjustmkmk.waqfmarks.5": {
-        "subtable1": {
-            "parameters": {
-                "waqf.jeem": [
-                    -221,
-                    -292,
-                    0,
-                    0
-                ],
-                "waqf.qaf": [
-                    0,
-                    27,
-                    0,
-                    0
-                ],
-                "waqf.sad": [
-                    0,
-                    34,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "adjustmkmk.waqfmarks.6": {
-        "subtable1": {
-            "adjustmkmk.waqfmarks.6": {
-                "baseparameters": {
-                    "smallhighroundedzero": [
-                        181,
-                        -209
-                    ]
-                }
-            }
-        }
-    },
-    "adjustmkmk.waqfmarks.7": {
-        "subtable1": {
-            "waqf.sad": {
-                "baseparameters": {
-                    "alef.fina": [
-                        185,
-                        -127
-                    ]
-                }
-            }
-        }
-    },
     "adjustmkmk.lamheh.dammatan": {
         "subtable1": {
             "parameters": {
                 "dammatanidgham": [
                     55,
                     -42,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "adjustmkmk.lamheh.dammatan.waqf": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    -37,
-                    231,
                     0,
                     0
                 ]
@@ -283,30 +223,6 @@
                 "fatha": [
                     28,
                     19,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "adjustmkmk.lamheh.kasra.waqf": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    15,
-                    30,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "adjustmkmk.alefhamza.waqf": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    0,
-                    -11,
                     0,
                     0
                 ]
@@ -540,78 +456,6 @@
                         534
                     ]
                 }
-            }
-        }
-    },
-    "caltmkmk.waqfmarks.1": {
-        "subtable1": {
-            "waqfmarks": {
-                "baseparameters": {
-                    "dammatan": [
-                        19,
-                        18
-                    ],
-                    "dammatanidgham": [
-                        64,
-                        8
-                    ],
-                    "fathatanidgham": [
-                        17,
-                        53
-                    ],
-                    "meemiqlab": [
-                        13,
-                        55
-                    ]
-                }
-            }
-        }
-    },
-    "caltmkmk.waqfmarks.2": {
-        "subtable1": {
-            "waqfmarks": {
-                "baseparameters": {
-                    "maddahabove": [
-                        -14,
-                        -57
-                    ]
-                }
-            }
-        }
-    },
-    "waqf.kafLamAlef": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    -108,
-                    31,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "waqf.lamKasra": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    -55,
-                    194,
-                    0,
-                    0
-                ]
-            }
-        }
-    },
-    "waqf.fehYeh": {
-        "subtable1": {
-            "parameters": {
-                "waqf.sad": [
-                    0,
-                    277,
-                    0,
-                    0
-                ]
             }
         }
     },
@@ -2895,180 +2739,6 @@
                     ]
                 }
             }
-        },
-        "smallhighseenwaqf.qaf": {
-            "waqf.qaf": {
-                "baseparameters": {
-                    "smallhighseen": [
-                        -115,
-                        -67
-                    ]
-                }
-            }
-        }
-    },
-    "defaultwaqfmarktobase": {
-        "defaultwaqfmarktobase": {
-            "waqfmarks": {
-                "baseparameters": {
-                    "alef.fina": [
-                        -65,
-                        -44
-                    ],
-                    "alef.fina.afterkaf": [
-                        -23,
-                        0
-                    ],
-                    "alef.fina.laf": [
-                        -73,
-                        66
-                    ],
-                    "alef.fina.lamalef": [
-                        -91,
-                        17
-                    ],
-                    "alef.isol": [
-                        -58,
-                        -67
-                    ],
-                    "behshape.fina": [
-                        97,
-                        -69
-                    ],
-                    "behshape.isol": [
-                        24,
-                        24
-                    ],
-                    "dal.fina": [
-                        14,
-                        58
-                    ],
-                    "dal.fina.afterlam": [
-                        -40,
-                        96
-                    ],
-                    "feh.isol.expa": [
-                        0,
-                        63
-                    ],
-                    "hamza.isol": [
-                        17,
-                        -147
-                    ],
-                    "heh.fina": [
-                        41,
-                        -27
-                    ],
-                    "heh.fina.afterlam": [
-                        -63,
-                        -4
-                    ],
-                    "heh.fina.allah": [
-                        0,
-                        -96
-                    ],
-                    "kaf.fina": [
-                        22,
-                        -58
-                    ],
-                    "kaf.fina.afterlam": [
-                        40,
-                        136
-                    ],
-                    "kaf.fina.afterlam.expa": [
-                        -12,
-                        149
-                    ],
-                    "kaf.fina.expa": [
-                        9,
-                        -105
-                    ],
-                    "lam.isol": [
-                        -30,
-                        -87
-                    ],
-                    "meem.fina": [
-                        12,
-                        -60
-                    ],
-                    "meem.fina.afterkaf": [
-                        34,
-                        -144
-                    ],
-                    "meem.fina.ii": [
-                        0,
-                        -154
-                    ],
-                    "meem.isol": [
-                        67,
-                        66
-                    ],
-                    "noon.fina": [
-                        57,
-                        0
-                    ],
-                    "noon.fina.afterbeh": [
-                        97,
-                        27
-                    ],
-                    "noon.isol": [
-                        69,
-                        0
-                    ],
-                    "qaf.fina.expa": [
-                        57,
-                        -172
-                    ],
-                    "reh.fina": [
-                        56,
-                        -33
-                    ],
-                    "reh.fina.afterbehshape": [
-                        83,
-                        -97
-                    ],
-                    "sad.fina": [
-                        69,
-                        0
-                    ],
-                    "sad.isol": [
-                        28,
-                        -115
-                    ],
-                    "seen.fina": [
-                        24,
-                        0
-                    ],
-                    "seen.isol": [
-                        127,
-                        0
-                    ],
-                    "smallwaw": [
-                        55,
-                        0
-                    ],
-                    "smallyeh": [
-                        17,
-                        -280
-                    ],
-                    "waw.fina": [
-                        18,
-                        -85
-                    ],
-                    "waw.isol": [
-                        -55,
-                        97
-                    ],
-                    "yehshape.fina.afterbeh": [
-                        0,
-                        57
-                    ],
-                    "yehshape.fina.ii": [
-                        33,
-                        -192
-                    ]
-                }
-            }
         }
     },
     "joinedsmallletters.l1": {
@@ -3570,18 +3240,6 @@
                     "behshape.init.beforeseen": [
                         0,
                         27
-                    ]
-                }
-            }
-        }
-    },
-    "wawAlef.pause": {
-        "subtable1": {
-            "waqfmarks": {
-                "baseparameters": {
-                    "smallhighroundedzero": [
-                        -100,
-                        0
                     ]
                 }
             }

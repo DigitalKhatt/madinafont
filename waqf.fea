@@ -1,0 +1,252 @@
+## Copyright (c) 2020-2026 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+## See LICENSE in this directory for the full license text.
+
+# A pause belongs to the left edge of the ending. Width changes on the
+# joining side leave this edge in place. The last row covers other forms.
+@pauseLam = [/^lam[.](isol|fina)/];
+@pauseHeh = [heh.isol heh.fina heh.fina.afterlam];
+@pauseQaf = [/^qaf[.](isol|fina)/];
+@pauseKaf = [/^kaf[.](isol|fina)/];
+@pauseYeh = [/^yehshape[.](isol|fina)/ alefmaksura.isol];
+@pauseTanwin = [fathatan fathatanidgham dammatan dammatanidgham];
+
+@pauseCompact = [waqf.jeem waqf.smallhighthreedots];
+@pauseQafSign = [waqf.qaf];
+@pauseNarrow = [@pauseCompact @pauseQafSign];
+@pauseWide = [waqf.sad waqf.meem waqf.lam];
+@pauseDal = [dal.fina dal.fina.afterlam dal.isol];
+@pauseBowls = [/^(noon|behshape|feh|ain|hah)[.](fina|isol)/];
+
+lookup waqf.base {
+  feature mark;
+  # Split by sign width only where a single anchor displaces a whole group.
+  pos base [meem.fina meem.isol]
+    <anchor 200 725> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 150 775> markClass @pauseWide <anchor 0 0> @pauseWide;
+  # Above the kaf–meem join, qaf needs more room beside the damma.
+  pos base meem.fina.afterkaf
+    <anchor 125 800> markClass @pauseCompact <anchor 0 0> @pauseCompact
+    <anchor 145 765> markClass @pauseQafSign <anchor 0 0> @pauseQafSign
+    <anchor 25 912> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base alef.fina.lamalef
+    <anchor -50 850> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor -150 950> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base heh.fina.allah
+    <anchor 25 815> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 0 850> markClass @pauseWide <anchor 0 0> @pauseWide;
+
+  # Small letters take the sign over the preceding body.
+  pos base smallyeh <anchor 375 700> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base smallwaw <anchor 350 900> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base meem.fina.afterheh <anchor 100 800> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base @finalTails <anchor 175 775> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base reh.isol <anchor 125 795> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base waw.isol <anchor 125 1050> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base alef.fina.laf <anchor -5 1015> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base alef.fina
+    <anchor 5 850> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 5 870> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base lam.fina <anchor 25 725> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base [@pauseLam alef.isol] <anchor 0 850> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base [heh.fina.afterlam @pauseDal hamza.isol] <anchor 0 975> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base alef.fina.afterkaf <anchor -50 965> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base [ain.isol heh.isol] <anchor -25 825> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base qaf.isol <anchor 30 710> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base alefmaksura.isol <anchor 50 825> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base /^kaf[.]fina([.]expa)?$/
+    <anchor 45 820> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 30 835> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base /^kaf[.]isol/ <anchor 35 850> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base [@pauseKaf /^qaf[.]fina/] <anchor 25 810> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base heh.fina
+    <anchor 25 800> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 0 815> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base /^tah[.](isol|fina)/ <anchor 95 865> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base yehshape.fina.ii <anchor 25 750> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base /^yehshape[.](isol|fina)/ <anchor 25 875> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base /^(sad|seen)[.](fina|isol)/
+    <anchor 55 660> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 25 670> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base /^noon[.]fina/ <anchor 25 745> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  pos base /^noon[.]isol/
+    <anchor 55 750> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+    <anchor 30 795> markClass @pauseWide <anchor 0 0> @pauseWide;
+  pos base @pauseBowls <anchor 50 750> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+
+  # Keep last so every other final or isolated variant can attach.
+  pos base /isol|fina/ <anchor 25 825> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+} waqf.base;
+
+# Only the pause is an input. The ending selects a single attachment
+# after the dots, vowels and small letters have reached their final positions.
+lookup waqf.context {
+  feature mkmk;
+  lookup waqf.stack {
+    pos mark smallhighroundedzero <anchor function waqfAbove> markClass @waqfmarks <anchor -55 -15> @waqfmarks;
+    pos mark maddahabove <anchor function waqfAbove> markClass @waqfmarks <anchor -60 10> @waqfmarks;
+    pos mark smallhighseen <anchor function waqfAbove> markClass @waqfmarks <anchor -70 50> @waqfmarks;
+    pos mark meemiqlab <anchor function waqfAbove> markClass @waqfmarks <anchor -70 -40> @waqfmarks;
+    pos mark damma <anchor function waqfAbove> markClass @waqfmarks <anchor 0 -5> @waqfmarks;
+    pos mark dammatanidgham <anchor function waqfAbove> markClass @waqfmarks <anchor -90 -30> @waqfmarks;
+    pos mark @topmarks <anchor function waqfAbove> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.stack;
+  # On lam and qaf the upper vowel sits to the right of the body edge.
+  lookup waqf.stackLeft {
+    pos mark damma <anchor function waqfAbove> markClass @waqfmarks <anchor 150 20> @waqfmarks;
+    pos mark fatha <anchor function waqfAbove> markClass @waqfmarks <anchor 145 0> @waqfmarks;
+    pos mark dammatan <anchor function waqfAbove> markClass @waqfmarks <anchor 130 15> @waqfmarks;
+    pos mark dammatanidgham <anchor function waqfAbove> markClass @waqfmarks <anchor 25 -5> @waqfmarks;
+  } waqf.stackLeft;
+  # More headroom above stacked vowels or a neighbouring ascender.
+  lookup waqf.high {
+    pos base heh.fina.afterlam <anchor -65 1160> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.fina <anchor 0 940> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alefmaksura.isol <anchor 40 845> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base [@pauseLam @pauseYeh ain.isol] <anchor 10 1050> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base @pauseDal <anchor 10 980> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base @pauseKaf <anchor 20 960> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.fina.laf <anchor -15 1045> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base hamza.isol <anchor -5 1005> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base qaf.isol <anchor 25 900> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.isol <anchor 0 880> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.high;
+  # Keep the pause close to the current body edge on low, open forms.
+  lookup waqf.mid {
+    pos base smallwaw
+      <anchor 250 915> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+      <anchor 185 925> markClass @pauseWide <anchor 0 0> @pauseWide;
+    pos base smallyeh <anchor 330 820> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base heh.fina.afterlam <anchor -90 925> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base heh.isol <anchor -25 900> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base meem.isol <anchor 95 870> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base meem.fina
+      <anchor 110 840> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+      <anchor 80 915> markClass @pauseWide <anchor 0 0> @pauseWide;
+    pos base [@finalTails reh.isol] <anchor 160 870> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base /^behshape[.]fina/ <anchor 60 810> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base /^noon[.]fina/ <anchor 25 840> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base yehshape.fina.ii <anchor 10 850> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base lam.fina <anchor 0 910> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base [heh.fina @pauseBowls @pauseYeh] <anchor 25 950> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.mid;
+  lookup waqf.low {
+    pos base dal.isol <anchor 0 825> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base [dal.fina heh.fina] <anchor 25 725> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base hamza.isol
+      <anchor 15 630> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+      <anchor 10 715> markClass @pauseWide <anchor 0 0> @pauseWide;
+    pos base [ain.fina hah.isol] <anchor -10 850> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base qaf.isol <anchor -65 630> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base @pauseYeh <anchor 10 910> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.fina.laf <anchor -185 1105> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.low;
+  lookup waqf.hamzaAfterYeh {
+    pos base hamza.isol <anchor 0 746> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.hamzaAfterYeh;
+  lookup waqf.beside {
+    pos base alef.isol <anchor 175 900> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base [heh.isol heh.fina] <anchor 15 875> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base lam.fina <anchor -50 900> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base hamza.isol <anchor -5 980> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.fina <anchor -50 925> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base meem.fina.afterkaf
+      <anchor 100 805> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+      <anchor 60 870> markClass @pauseWide <anchor 0 0> @pauseWide;
+    pos base meem.fina
+      <anchor 200 690> markClass @pauseNarrow <anchor 0 0> @pauseNarrow
+      <anchor 120 825> markClass @pauseWide <anchor 0 0> @pauseWide;
+  } waqf.beside;
+  lookup waqf.overLam {
+    pos base @pauseYeh <anchor 25 1215> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base alef.fina.laf <anchor -55 1175> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.overLam;
+
+  lookup waqf.beforeKaf {
+    pos base /^noon[.]fina/ <anchor 60 750> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base heh.fina.allah <anchor 35 825> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base meem.fina.afterkaf <anchor 60 960> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base heh.fina <anchor 60 725> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+    pos base hamza.isol <anchor 40 985> markClass @waqfmarks <anchor 0 0> @waqfmarks;
+  } waqf.beforeKaf;
+
+  @pauseUpper = [@pauseTanwin fatha damma meemiqlab];
+  @pauseRounded = [damma dammatan dammatanidgham meemiqlab];
+
+  # An initial kaf can reach across a narrow word space.
+  pos /^noon[.]fina/ onedotup fatha waqf.jeem'lookup waqf.beforeKaf space kaf.init;
+  pos [heh.fina heh.fina.allah hamza.isol] kasra waqf.jeem'lookup waqf.beforeKaf space kaf.init;
+  pos meem.fina.afterkaf sukun @pauseWide'lookup waqf.beforeKaf space kaf.init;
+  pos heh.fina twodotsup @lowmarks waqf.jeem'lookup waqf.beforeKaf space kaf.init;
+
+  # Use the parent mark when the sign follows its movement. A narrow
+  # sign can sit beside a rounded zero instead of adding another tier.
+  pos [alef.isol alef.fina] maddahabove @waqfmarks'lookup waqf.stack;
+  pos smallhighseen @waqfmarks'lookup waqf.stack;
+  pos alef.isol smallhighroundedzero @pauseCompact'lookup waqf.beside;
+  # An isolated waw or a low joining letter leaves room for wider signs too.
+  pos waw.isol alef.isol smallhighroundedzero @waqfmarks'lookup waqf.beside;
+  pos [/^(ain|meem|sad|tah)[.](init|medi)/ onedotdown] damma waw.fina alef.isol smallhighroundedzero @waqfmarks'lookup waqf.beside;
+  pos smallhighroundedzero @waqfmarks'lookup waqf.stack;
+  pos lam.fina damma waqf.jeem'lookup waqf.beside;
+
+  # At a tall lam, keep the sign clear of the stem and of stacked vowels.
+  pos heh.fina.afterlam [damma kasra] [smallwaw smallyeh] (maddahabove?) @waqfmarks'lookup waqf.mid;
+  pos heh.fina.afterlam twodotsup kasra @pauseNarrow'lookup waqf.mid;
+  pos heh.fina.afterlam twodotsup [kasra @pauseRounded] @waqfmarks'lookup waqf.high;
+  pos @pauseHeh twodotsup [fatha fathatan fathatanidgham] @waqfmarks'lookup waqf.mid;
+  pos @pauseHeh twodotsup ([damma fatha]?) @pauseRounded @waqfmarks'lookup waqf.stack;
+
+  pos [@pauseQaf @pauseLam] (@marks{0,2}) [damma fatha dammatan dammatanidgham] @waqfmarks'lookup waqf.stackLeft;
+  pos lam.fina shadda @lowmarks @waqfmarks'lookup waqf.mid;
+  pos [@pauseQaf @pauseLam] (@marks{0,2}) [fathatan fathatanidgham meemiqlab] @waqfmarks'lookup waqf.stack;
+  pos [@pauseLam kaf.fina] shadda @lowmarks @waqfmarks'lookup waqf.high;
+  pos [@pauseKaf ain.isol hah.isol] @pauseTanwin @waqfmarks'lookup waqf.stack;
+  pos [@pauseKaf ain.isol] damma @waqfmarks'lookup waqf.high;
+  pos [heh.fina heh.isol] damma @waqfmarks'lookup waqf.beside;
+  pos @pauseHeh @pauseRounded @waqfmarks'lookup waqf.mid;
+  pos heh.fina kasra @waqfmarks'lookup waqf.low;
+
+  # The damma on an initial kaf leaves a different opening above meem.
+  pos kaf.init.beforemeem damma meem.fina.afterkaf (sukun?) @waqfmarks'lookup waqf.beside;
+  pos kaf.medi.ii damma meem.fina sukun @waqfmarks'lookup waqf.beside;
+  pos [meem.fina meem.isol] [@pauseRounded fatha kasratan kasratanidgham] @waqfmarks'lookup waqf.mid;
+
+  # Dots over a low bowl and the tails of reh and waw leave room under
+  # the usual stack height. Use a body anchor even with an upper vowel.
+  pos [@finalTails reh.isol] (shadda?) @pauseTanwin @waqfmarks'lookup waqf.mid;
+  pos /^noon[.]fina/ onedotup shadda fatha @waqfmarks'lookup waqf.mid;
+  pos [ain.fina hah.isol] (onedotup?) [fatha sukun] @waqfmarks'lookup waqf.low;
+  pos shadda fatha qaf.isol twodotsup @lowmarks @waqfmarks'lookup waqf.high;
+  pos qaf.isol twodotsup maddahabove @waqfmarks'lookup waqf.low;
+  pos @pauseBowls (@marks{0,2}) @pauseRounded @waqfmarks'lookup waqf.mid;
+  pos [/^feh[.]/ /^behshape[.]/] @topdotmarks shadda fatha @waqfmarks'lookup waqf.mid;
+
+  # A preceding alef with maddah occupies the low position over hamza.
+  pos @alefForms maddahabove hamza.isol damma @waqfmarks';
+  pos alef.fina.afterkaf maddahabove hamza.isol fatha @waqfmarks'lookup waqf.high;
+  pos @alefForms maddahabove hamza.isol @lowmarks @waqfmarks'lookup waqf.beside;
+  pos hamza.isol [fatha fathatanidgham] @pauseWide'lookup waqf.beside;
+  # The lower maddah on yeh leaves room for the pause above damma.
+  pos /^yehshape[.](isol|fina)/ maddahabove hamza.isol damma @waqfmarks'lookup waqf.hamzaAfterYeh;
+  pos [hamza.isol dal.fina dal.isol] @lowmarks (smalllowmeem?) @waqfmarks'lookup waqf.low;
+  pos @pauseDal @pauseTanwin @waqfmarks'lookup waqf.high;
+  pos [shadda onedotup] @pauseTanwin alef.fina @waqfmarks'lookup waqf.high;
+
+  # Account for tall neighbours reaching over a terminal alef or yeh.
+  pos behshape.medi.afterlam onedotup fatha alef.fina @pauseWide'lookup waqf.beside;
+  pos @pauseDal onedotup [fatha @pauseTanwin] alef.isol @waqfmarks'lookup waqf.high;
+  pos alefmaksura.isol smallalef.replacement maddahabove @waqfmarks'lookup waqf.high;
+  pos fathatan alef.fina.laf @waqfmarks'lookup waqf.high;
+  pos alef.fina.laf maddahabove @waqfmarks'lookup waqf.low;
+  pos lam.medi.laf.afterkaf shadda @pauseUpper alef.fina.laf @pauseWide'lookup waqf.overLam;
+  pos @topdotmarks shadda @pauseTanwin @pauseYeh @waqfmarks'lookup waqf.high;
+  pos /^lam[.](init|medi)[.]beforeyeh/ shadda @pauseTanwin @pauseYeh @waqfmarks'lookup waqf.overLam;
+  # A medial lam with an upper vowel reaches farther over yeh.
+  pos lam.init.beforeyeh @marks @pauseYeh shadda fatha @waqfmarks'lookup waqf.low;
+  pos lam.init.beforeyeh @marks @pauseYeh (smallalef.replacement?) @waqfmarks'lookup waqf.low;
+  pos lam.medi.beforeyeh kasra @pauseYeh @waqfmarks'lookup waqf.low;
+  pos @pauseYeh shadda @pauseUpper @waqfmarks'lookup waqf.high;
+  pos lam.medi.beforeyeh @marks @pauseYeh (smallalef.replacement?) @waqfmarks'lookup waqf.high;
+  pos /^yehshape[.]fina/ smallalef.replacement (maddahabove?) @waqfmarks'lookup waqf.mid;
+} waqf.context;

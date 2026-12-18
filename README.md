@@ -18,7 +18,8 @@ uses both to identify saved adjustments.
 | Terminal joins and vertical baseline corrections | [cursive.fea](cursive.fea) |
 | Default spacing, reh/waw pair corrections and other kerning | [kerning.fea](kerning.fea) |
 | Joined small letters, upper and lower vowels, and dot placement | [marks.fea](marks.fea) |
-| Parent marks, dependent marks, waqf and interline corrections | [mark-stacking.fea](mark-stacking.fea) |
+| Parent marks and dependent marks | [mark-stacking.fea](mark-stacking.fea) |
+| Waqf base anchors and final attachment | [waqf.fea](waqf.fea) |
 | Tajweed colors | [tajweed.fea](tajweed.fea) |
 | Shrink, stretch and justification alternates | [justification.fea](justification.fea) |
 | Kashida selection and expansion | [kashida.fea](kashida.fea) |
@@ -181,7 +182,7 @@ For a collision involving a mark, edit its contextual base anchor in
 | Open kasratan under isolated dal after final reh | `rehwaw.vowel.exceptions`, class `lkasratanidgham` |
 | The same marks with room over a bare alef | `rehwaw.overAlef` |
 | Fatha or shadda supporting an iqlab stack before alef | `rehwaw.besideAlef` |
-| Waqf sad on the rounded zero after isolated waw and alef | `wawAlef.pause` |
+| Waqf beside the rounded zero after isolated waw and alef | `waqf.beside` |
 | Hamza below a beh body after a tail or below alef after final waw | `rehwaw.hamza` |
 | The same hamza with an intervening alef | `rehwaw.hamzaAfterAlef` |
 | Hamza under the beh body following final waw and isolated alef | `rehwaw.hamzaAfterWawAlef` |
@@ -255,6 +256,27 @@ full ink on both sides of the space. The spacing probe in
 being tightened, including in recombinations of complete words.
 
 ## Default attachments
+
+### Waqf signs
+
+Edit the shared anchors in [waqf.fea](waqf.fea). `waqf.base` attaches
+each sign to a final or isolated form, small waw or small yeh. Coordinates
+are relative to the left origin of the current glyph. A longer join on the
+right leaves the pause over the same end of the letter. Keep the general
+fallback last. Only split a row by sign width when a shared position
+cannot accommodate both groups.
+
+`waqf.context` runs last in `mkmk`. Only the pause is marked as input.
+The first matching context can keep the base position, select another
+base anchor, or attach to the preceding mark through `waqf.stack`.
+The latter uses the parent’s current height and follows any adjustment
+to that parent. For instance, an alef with maddah carries the pause
+above it, while small waw and small yeh leave space beside the maddah.
+
+Adjust the selected attachment in the editor. Saved offsets in
+[parameters.json](parameters.json) apply to that anchor. Check the
+other endings that share it at natural, stretched and reduced widths.
+Keep line spacing corrections out of these word-level rules.
 
 ### Landmarks shared by several marks
 
