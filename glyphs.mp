@@ -3129,6 +3129,8 @@ enddefchar;
 defchar(seen.medi.beforereh,-1,-1,-1,-1);
 %%backgroundimage:images/seen.medi_reh.jpg,-1441,-1161.22,1,0,0,1
 %%beginparams
+z.mark1 = (397,359);
+z.mark2 = (337,364);
 z3 = (-43.4809,25.107);
 
 %%beginverbatim
@@ -3181,6 +3183,14 @@ brdmv ( (543.586,35.6169), (0.933147,0.619097), (-0.154328,-3.94163) ) ..
 %%beginbody
 leftbearing := 0;
 setCursiveAnchor(seenreh,z3 + (0,15), ExitAnchorRTL);
+% Keep the dots over the teeth. A shorter right join brings the
+% preceding marks closer, so give them the width lost at that join.
+if vmfGlyphDepth = 1:
+  save retreat; pair retreat;
+  retreat := (min(0,righttatweel) * nuqta,0);
+  setMarkAnchor(dotabove,z.mark1 + retreat);
+  setMarkAnchor(sheen.afterUpperDots,z.mark2 + retreat);
+fi;
 enddefchar;
 defchar(seen.fina,-1,-1,-1,-1);
 %%backgroundimage:images/seen.fina.jpg,9.83724,-879,1,0,0,1

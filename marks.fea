@@ -248,6 +248,17 @@ lookup lowmarkafterwawandreh.mark {
 # Complete dot corrections before mark-to-dot attachment.
 lookup positionmarkdots {
   feature mark;
+  # Both dot anchors follow the right join in seen.medi.beforereh.
+  # Allow room for the preceding tooth's upper dots and vowel before
+  # attaching the sheen's own vowel to its dots.
+  lookup sheen.afterUpperDots {
+    pos base seen.medi.beforereh <anchor 0 0>
+      markClass three_dots <anchor function defaultopmarkanchor> @three_dots;
+  } sheen.afterUpperDots;
+
+  pos behshape.init.beforeseen @topdotmarks (@topmarks{0,2})
+    seen.medi.beforereh three_dots'lookup sheen.afterUpperDots;
+
   # Move the dot before its kasra attaches. The same lookup supplies
   # the final kasra correction after mark-to-dot positioning.
   lookup rehwaw.alefBeh.final {
