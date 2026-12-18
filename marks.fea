@@ -262,5 +262,4 @@ lookup positionmarkdots {
   } adjustmkmk.lamheh.dots;
 
   pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]'lookup adjustmkmk.lamheh.dots [dammatanidgham]' [waqf.sad]';
-  pos [hah.init] [fatha] [qaf.fina] [twodotsup]'lookup adjustinterlineoverlap.1 [shadda]' [dammatanidgham]' [waqf.sad]' space [waw.isol];
 } positionmarkdots;

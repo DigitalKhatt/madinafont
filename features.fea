@@ -119,7 +119,6 @@ feature mkmk {
   lookup defaultmkmksmalllowmeem;
   lookup lowmarkafterwawandreh;
   lookup adjustmkmk;
-  lookup adjustinterlineoverlap;
 } mkmk;
 
 feature tjwd {

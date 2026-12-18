@@ -2,34 +2,6 @@
 ## SPDX-License-Identifier: OFL-1.1
 ## See LICENSE in this directory for the full license text.
 
-# Shared by the parent and child passes. Define each adjustment once.
-lookup adjustinterlineoverlap.1 {
-  pos [twodotsup] <0 -50 0 0 >;
-  pos [shadda] <0 -20 0 0 >;
-  pos [dammatanidgham] <0 -45 0 0 >;
-  pos [waqf.sad] <0 -40 0 0 >;
-  pos alef.isol <0 -10 0 0 >;
-} adjustinterlineoverlap.1;
-
-lookup adjustinterlineoverlap.3 {
-  pos [fatha] <0 0 0 0 >;
-  pos [shadda] <0 0 0 0 >;
-} adjustinterlineoverlap.3;
-
-lookup adjustinterlineoverlap.4 {
-  pos [dammatanidgham waqf.qaf] <0 -40 0 0 >;
-} adjustinterlineoverlap.4;
-
-lookup adjustinterlineoverlap.5 {
-  pos [damma] <0 0 0 0 >;
-  pos [shadda] <0 0 0 0 >;
-} adjustinterlineoverlap.5;
-
-lookup adjustinterlineoverlap.6 {
-  pos [damma] <0 0 0 0 >;
-  pos [hamzaabove] <0 0 0 0 >;
-} adjustinterlineoverlap.6;
-
 lookup caltmkmk.hamzaabove.joined.1 {
   pos [smallalef.joined] <0 0 0 0>;
   pos [hamzaabove.joined] <0 0 0 0>;
@@ -60,10 +32,6 @@ lookup positionmarkparents {
   } adjustmkmk.behmedi.shadda;
 
   pos [behshape.medi.afterlam]' [twodotsup]' [shadda]'lookup adjustmkmk.behmedi.shadda [fatha]' [smallalef.joined]' [maddahabove]';
-  pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]'lookup adjustinterlineoverlap.1 [dammatanidgham]' [waqf.sad]' space [waw.isol];
-  pos [dal.fina] [onedotup] [shadda] [fatha] [kaf.init.ascent]' [shadda]'lookup adjustinterlineoverlap.3 [fatha]' [reh.fina] [fatha];
-  pos [behshape.init] [twodotsup] [fatha] [fehshape.medi] [twodotsup] [fatha] [lam.medi]' [shadda]'lookup adjustinterlineoverlap.5 [damma]' [behshape.fina] [onedotdown] [fatha];
-  pos [alef.fina]' [hamzaabove]'lookup adjustinterlineoverlap.6 [damma]' [waw.isol]' [smallhighroundedzero]' [reh.isol]';
 
 } positionmarkparents;
 
@@ -75,8 +43,6 @@ lookup positionwaqfparents {
   } adjustmkmk.lamheh.dammatan;
 
   pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]' [dammatanidgham]'lookup adjustmkmk.lamheh.dammatan [waqf.sad]';
-  pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]' [dammatanidgham]'lookup adjustinterlineoverlap.1 [waqf.sad]' space [waw.isol];
-  pos [lam.fina]' [shadda]' [dammatanidgham]'lookup adjustinterlineoverlap.4 [waqf.qaf]';
 } positionwaqfparents;
 
 lookup caltmkmk {
@@ -455,28 +421,3 @@ lookup adjustmkmk {
   pos [hamzaabove.joined] [fathatanidgham] [alef.fina] [waqf.sad]'lookup adjustmkmk.waqfmarks.7;
 
 } adjustmkmk;
-
-# TODO cleanup adjustinterlineoverlap all the waqf marks adjustment
-lookup adjustinterlineoverlap {
-  feature mkmk;
-
-  pos [hah.init] [fatha] [qaf.fina] [twodotsup]' [shadda]' [dammatanidgham]' [waqf.sad]'lookup adjustinterlineoverlap.1 space [waw.isol];
-
-  pos [dal.fina] [onedotup] [shadda] [fatha] [kaf.init.ascent]' [shadda]' [fatha]'lookup adjustinterlineoverlap.3 [reh.fina] [fatha];
-
-  pos [lam.fina]' [shadda]' [dammatanidgham]' [waqf.qaf]'lookup adjustinterlineoverlap.4;
-
-  pos [behshape.init] [twodotsup] [fatha] [fehshape.medi] [twodotsup] [fatha] [lam.medi]' [shadda]' [damma]'lookup adjustinterlineoverlap.5 [behshape.fina] [onedotdown] [fatha];
-
-  pos [alef.fina]' [hamzaabove]' [damma]'lookup adjustinterlineoverlap.6 [waw.isol]' [smallhighroundedzero]' [reh.isol]';
-
-  lookup adjustinterlineoverlap.7 {
-     pos base  [alef.isol]
-      <anchor function defaulbaseanchorfortop> markClass [hamzaabove] <anchor function defaultopmarkanchor> @adjustinterlineoverlap.7.hamzaabove
-      <anchor function defaulbaseanchorfortop> markClass [damma] <anchor function defaultopmarkanchor> @adjustinterlineoverlap.7.damma;
-  } adjustinterlineoverlap.7;
-
-  pos [alef.isol]'lookup adjustinterlineoverlap.1 [hamzaabove]'lookup adjustinterlineoverlap.7 [damma]'lookup adjustinterlineoverlap.7
-   [behshape.init.beforeseen meem.init hah.init reh.isol] ;
-
-} adjustinterlineoverlap;
