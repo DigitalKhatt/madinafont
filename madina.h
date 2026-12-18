@@ -38,9 +38,9 @@ class Madina : public Automedina {
   Lookup* forheh();
   Lookup* forwaw();
   Lookup* cursivejoinrtl();
-  Lookup* pointmarks();
   Lookup* defaultdotmarks();
-  Lookup* defaultmarkdotmarks();
+  Lookup* defaultmarkdotmarkstop();
+  Lookup* defaultmarkdotmarksbottom();
   Lookup* defaultmkmk();
   Lookup* ayanumbers();
   Lookup* ayanumberskern();

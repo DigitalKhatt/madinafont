@@ -257,6 +257,26 @@ being tightened, including in recombinations of complete words.
 
 ## Default attachments
 
+### Dots and their vowels
+
+Each row in `dotRows` in [madina.cpp](madina.cpp) declares the dot, its
+side and the eligible bases. This supplies the `defaultdotmarks` rows and
+the dot classes used by substitutions and mark filtering. For a correction
+shared by all occurrences, adjust the corresponding row on the base.
+Use `dotabove` or `dotbelow` in the drawing for a point that moves with
+the outline.
+
+In [marks.fea](marks.fea), `positionmarkdots` moves a dot before a vowel
+attaches to it. The two `defaultmarkdotmarks` lookups in
+[features.fea](features.fea) run separately because lower vowels need a
+filter that skips upper marks.
+
+When a dot and a lower vowel both need their own base anchor, edit the
+pair in [mark-stacking.fea](mark-stacking.fea). The reh/waw rules take
+precedence. Otherwise `jeem.stack` handles isolated and final jeem, with
+separate saved offsets per base. Only final jeem permits a shadda between
+the dot and the vowel. Finish these attachments before small low meem.
+
 ### Waqf signs
 
 Edit the shared anchors in [waqf.fea](waqf.fea). `waqf.base` attaches

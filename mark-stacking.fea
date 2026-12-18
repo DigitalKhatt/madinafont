@@ -75,13 +75,6 @@ lookup positionsmalllowmeemparents {
   feature mkmk;
   lookupflag UseMarkFilteringSet @lowerStack;
 
-  lookup caltmkmk.l1 {
-    pos base  [hah.isol] <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
-    <anchor function defaultbaseanchorforlow> markClass kasra <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass kasratan <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
-  } caltmkmk.l1;
-
   # When the kasra carries a small meem, place both parent marks
   # directly at their own anchors on the jeem body.
   lookup rehwaw.stack.wawJeem {
@@ -148,13 +141,25 @@ lookup positionsmalllowmeemparents {
   pos @finalTails (kasra?) @dottedEntries'
     @downdotmarks'lookup rehwaw.dot.final;
 
-  # Fall back to the isolated jeem anchors only when no reh/waw rule matched.
-  # Test adjacency without filtering so a shadda still separates dot and vowel.
+  # Jeem without a tail correction uses one base attachment for both
+  # the dot and the vowel. Only the final form allows an intervening
+  # shadda. The nested lookup checks adjacency without the outer filter.
+  @jeemEnd = [hah.isol /^hah[.]fina/];
+  lookup jeem.stack {
+    pos base @jeemEnd
+      <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
+      <anchor function defaultbaseanchorforlow> markClass kasra <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass kasratan <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
+  } jeem.stack;
+
   lookup jeem.adjacent {
-    pos hah.isol' onedotdown'lookup caltmkmk.l1 @kasras'lookup caltmkmk.l1;
+    pos @jeemEnd' onedotdown'lookup jeem.stack @kasras'lookup jeem.stack;
+    pos /^hah[.]fina/' onedotdown'lookup jeem.stack shadda' @kasras'lookup jeem.stack;
   } jeem.adjacent;
 
-  pos hah.isol'lookup jeem.adjacent onedotdown' @kasras';
+  # DirectWrite needs the full input span for the nested pair adjustment.
+  pos @jeemEnd'lookup jeem.adjacent onedotdown' @kasras';
 
   # The default rows attach hamza to its base and the vowel to hamza.
   # On a non-alef seat keep the small difference from the alef stack.
@@ -229,23 +234,12 @@ lookup adjustmkmk {
   } heh.beforeHamza;
   pos heh.isol' twodotsup' kasratan'lookup heh.beforeHamza waqf.sad' space' alef.isol' hamzabelow';
 
-  # hah mkmk
-
-  lookup adjustmkmk.hah.1 {
-    pos base /^hah.fina/
-    <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
-      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @kasratanidgham;
-  } adjustmkmk.hah.1;
-
   lookup adjustmkmk.hah.2 {
     pos base /^hah.fina/
     <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
     <anchor function defaultbaseanchorforlow> markClass [smalllowmeem] <anchor function smalllowmeem> @smalllowmeem;
   } adjustmkmk.hah.2;
 
-  pos /^hah.fina/'  onedotdown'lookup adjustmkmk.hah.1 (shadda?)' @kasras'lookup adjustmkmk.hah.1;
   pos /^hah.fina/'  kasra'lookup adjustmkmk.hah.2 [smalllowmeem]'lookup adjustmkmk.hah.2;
 
   # 	kaf.medi.beforelam

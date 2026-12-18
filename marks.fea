@@ -261,5 +261,5 @@ lookup positionmarkdots {
     pos [twodotsup] <0 0 0 0>;
   } adjustmkmk.lamheh.dots;
 
-  pos [lam.init.beforedal]' [shadda]' [fatha]' [heh.fina.afterlam]' [twodotsup]'lookup adjustmkmk.lamheh.dots [dammatanidgham]' [waqf.sad]';
+  pos lam.init.beforedal shadda fatha heh.fina.afterlam twodotsup'lookup adjustmkmk.lamheh.dots dammatanidgham waqf.sad;
 } positionmarkdots;

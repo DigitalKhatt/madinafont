@@ -15,6 +15,25 @@
 
 using namespace std;
 
+namespace {
+enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, AboveMark, AboveDot, BelowDot };
+
+// Keep coverage, mark filtering and the editable attachment row in sync.
+struct DotRow {
+  const char* name;
+  Placement placement;
+  const char* bases;
+};
+
+constexpr DotRow dotRows[] = {
+    {"onedotup", Placement::UpperDot, "^behshape|^hah|^fehshape|^dal|^reh|^sad|^tah|^ain|^noon|^feh[.]"},
+    {"twodotsup", Placement::UpperDot, "^behshape|^fehshape|^heh|^qaf"},
+    {"three_dots", Placement::UpperDot, "^behshape|^seen"},
+    {"onedotdown", Placement::LowerDot, "^behshape|^hah"},
+    {"twodotsdown", Placement::LowerDot, "^behshape"},
+};
+}  // namespace
+
 void Madina::generateGlyphs() {
   auto edgess = font->renderedGlyphs();
 
@@ -118,12 +137,6 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   isForCoreText = font->boolVariable("isForCoreText");
   // m_metafont = layout->m_font;
   classes["marks"] = {
-      //"cgj",
-      "onedotup",
-      "onedotdown",
-      "twodotsup",
-      "twodotsdown",
-      "three_dots",
       "fathatanidgham",
       "kasratanidgham",
       "dammatanidgham",
@@ -166,9 +179,6 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
       "space.ii"};
 
   classes["topmarks"] = {
-      //"onedotup",
-      //"twodotsup",
-      //"three_dots",
       "fathatanidgham",
       "dammatanidgham",
       "fatha",
@@ -198,8 +208,6 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
   };
 
   classes["lowmarks"] = {
-      //"onedotdown",
-      //"twodotsdown",
       "kasratanidgham",
       "kasra",
       "kasratan",
@@ -221,21 +229,11 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
       "waqf.sad",
       "waqf.smallhighthreedots"};
 
-  classes["dotmarks"] = {
-      "onedotup",
-      "onedotdown",
-      "twodotsup",
-      "twodotsdown",
-      "three_dots"};
-
-  classes["topdotmarks"] = {
-      "onedotup",
-      "twodotsup",
-      "three_dots"};
-
-  classes["downdotmarks"] = {
-      "onedotdown",
-      "twodotsdown"};
+  for (const auto& dot : dotRows) {
+    classes["marks"].insert(dot.name);
+    classes["dotmarks"].insert(dot.name);
+    classes[dot.placement == Placement::UpperDot ? "topdotmarks" : "downdotmarks"].insert(dot.name);
+  }
 
   classes["digits"] = {
       "zeroindic",
@@ -333,8 +331,6 @@ PairAdjustFunc Madina::getPairAdjustFunction(std::string functionName, Subtable*
 }
 
 namespace {
-enum class Placement { Above, Below, SmallLetter, UpperDot, LowerDot, AboveMark, AboveDot, BelowDot };
-
 // Landmarks are drawing geometry. Explicit mark anchors and the row's
 // intrinsic point are resolved first by MarkBaseSubtable and Madina::getAnchor.
 std::optional<Point> landmark(const GlyphVis& glyph, const GlyphVis::AnchorKey& key) {
@@ -464,10 +460,10 @@ Lookup* Madina::getLookup(std::string lookupName) {
     return cursivejoinrtl();
   } else if (lookupName == "defaultdotmarks") {
     return defaultdotmarks();
-  } else if (lookupName == "pointmarks") {
-    return pointmarks();
-  } else if (lookupName == "defaultmarkdotmarks") {
-    return defaultmarkdotmarks();
+  } else if (lookupName == "defaultmarkdotmarkstop") {
+    return defaultmarkdotmarkstop();
+  } else if (lookupName == "defaultmarkdotmarksbottom") {
+    return defaultmarkdotmarksbottom();
   } else if (lookupName == "defaultmkmk") {
     return defaultmkmk();
   } else if (lookupName == "ayanumbers") {
@@ -670,13 +666,9 @@ Lookup* Madina::defaultmarkposition() {
 }
 
 Lookup* Madina::defaultdotmarks() {
-  using enum Placement;
   Attachments dots(*this, m_layout, "defaultdotmarks", Lookup::mark2base);
-  dots.add(UpperDot, "onedotup", {"^behshape|^hah|^fehshape|^dal|^reh|^sad|^tah|^ain|^noon|^feh[.]"});
-  dots.add(UpperDot, "twodotsup", {"^behshape|^fehshape|^heh|^qaf"});
-  dots.add(UpperDot, "three_dots", {"^behshape|^seen"});
-  dots.add(LowerDot, "onedotdown", {"^behshape|^hah"});
-  dots.add(LowerDot, "twodotsdown", {"^behshape"});
+  for (const auto& dot : dotRows)
+    dots.add(dot.placement, dot.name, {dot.bases});
   return dots.lookup;
 }
 
@@ -692,14 +684,16 @@ Lookup* Madina::defaultmkmk() {
   return marks.lookup;
 }
 
-Lookup* Madina::defaultmarkdotmarks() {
+Lookup* Madina::defaultmarkdotmarkstop() {
   Attachments upper(*this, m_layout, "defaultmarkdotmarkstop", Lookup::mark2mark);
   auto& table = upper.row(upper.lookup->name, {"topdotmarks"});
   auto& marks = upper.attach(table, Placement::AboveDot, "topmarks", classes.at("topmarks"));
   marks.erase("shadda");
   upper.attach(table, Placement::AboveDot, "shadda", {"shadda"});
-  m_layout->addLookup(upper.lookup);
+  return upper.lookup;
+}
 
+Lookup* Madina::defaultmarkdotmarksbottom() {
   Attachments lower(*this, m_layout, "defaultmarkdotmarksbottom", Lookup::mark2mark);
   lower.lookup->setGlyphSet({"downdotmarks", "lowmarks"});
   lower.add(Placement::BelowDot, lower.lookup->name, {"downdotmarks"}, {}, "lowmarks");
@@ -810,54 +804,6 @@ Lookup* Madina::tajweedcolorcpp() {
   chainingsubtable->compiledRule.lookupRecords.push_back({0, "green"});
   chainingsubtable->compiledRule.lookupRecords.push_back({1, "green"});
   chainingsubtable->compiledRule.lookupRecords.push_back({2, "green"});
-
-  return lookup;
-}
-Lookup* Madina::pointmarks() {
-  Lookup* lookup = new Lookup(m_layout);
-  lookup->name = "pointmarks";
-  lookup->feature = "mark";
-  lookup->type = Lookup::chainingpos;
-  lookup->flags = 0;
-  // lookup->markGlyphSetIndex = m_layout->addMarkSet({ (std::uint16_t)glyphs["smallalef"].charcode });
-  // lookup->flags = lookup->flags | Lookup::Flags::UseMarkFilteringSet;
-
-  for (auto& pointmarkStr : classes["dotmarks"]) {
-    Lookup* sublookup = new Lookup(m_layout);
-    sublookup->name = lookup->name + "." + pointmarkStr;
-    sublookup->feature = "";
-    sublookup->type = Lookup::mark2base;
-    sublookup->flags = 0;
-
-    m_layout->addLookup(sublookup);
-
-    MarkBaseSubtable* marksubtable = new MarkBaseSubtable(sublookup);
-    sublookup->subtables.push_back(marksubtable);
-
-    marksubtable->name = asStdString(sublookup->name);
-    marksubtable->base = {"bases"};
-
-    marksubtable->classes["topmarks"].mark = {"topmarks"};
-    marksubtable->classes["topmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Above);
-    marksubtable->classes["topmarks"].markfunction = upperMarkOrigin(*this);
-
-    marksubtable->classes["lowmarks"].mark = {"lowmarks"};
-    marksubtable->classes["lowmarks"].basefunction = BodyAnchor(*this, *marksubtable, Placement::Below);
-    marksubtable->classes["lowmarks"].markfunction = Defaullowmarkanchor(*this, *marksubtable);
-
-    ChainingSubtable* newsubtable = new ChainingSubtable(lookup);
-    lookup->subtables.push_back(newsubtable);
-
-    newsubtable->name = asStdString("pointmarks_" + pointmarkStr);
-
-    newsubtable->compiledRule = ChainingSubtable::CompiledRule();
-
-    newsubtable->compiledRule.backtrack.push_back({classtoUnicode("bases")});
-    newsubtable->compiledRule.input.push_back(std::unordered_set{(std::uint16_t)glyphs[pointmarkStr].charcode});
-    newsubtable->compiledRule.input.push_back(classtoUnicode("marks"));
-
-    newsubtable->compiledRule.lookupRecords.push_back({1, asStdString(pointmarkStr)});
-  }
 
   return lookup;
 }

@@ -111,7 +111,8 @@ feature mark {
 } mark;
 
 feature mkmk {
-  lookup defaultmarkdotmarks;
+  lookup defaultmarkdotmarkstop;
+  lookup defaultmarkdotmarksbottom;
   lookup positionmarkparents;
   lookup defaultmkmk;
   lookup caltmkmk;

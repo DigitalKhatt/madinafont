@@ -496,6 +496,27 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
     throw std::runtime_error(std::string("Missing attachment row ") + rowName);
   };
   auto& dots = row("defaultdotmarks", "onedotup");
+  const auto allDots = layout.classtoUnicode("dotmarks");
+  const auto upperDots = layout.classtoUnicode("topdotmarks");
+  const auto lowerDots = layout.classtoUnicode("downdotmarks");
+  const auto marks = layout.classtoUnicode("marks");
+  for (const std::string name : {"onedotup", "twodotsup", "three_dots", "onedotdown", "twodotsdown"}) {
+    const auto code = layout.glyphCodePerName.at(name);
+    const bool below = name.ends_with("down");
+    const auto& group = row("defaultdotmarks", name.c_str()).classes.at(name);
+    require(group.mark.size() == 1 && group.mark.contains(name) &&
+                marks.contains(code) && allDots.contains(code) &&
+                upperDots.contains(code) == !below && lowerDots.contains(code) == below,
+            "Each dot needs its own attachment and the corresponding mark filters");
+  }
+  auto& jeem = row("jeem.stack", "subtable1");
+  const auto& jeemRange = layout.expandableGlyphs.at("hah.fina");
+  for (const auto* group : {"onedotdown", "kasra", "kasratan", "kasratanidgham"}) {
+    const auto neutral = jeem.getBaseAnchor("hah.fina", group, {});
+    for (double right : {jeemRange.minRight, jeemRange.minRight / 2, jeemRange.maxRight / 2, jeemRange.maxRight})
+      require(jeem.getBaseAnchor("hah.fina", group, {.righttatweel = right}) == neutral,
+              "The final jeem dot and vowel must stay on the bowl when its right join changes");
+  }
   auto& upper = row("defaultmarkposition", "topmarks");
   auto& lower = row("defaultmarkposition", "lowmarks");
   const auto& vowels = upper.classes.at("topmarks").mark;
