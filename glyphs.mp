@@ -8750,7 +8750,7 @@ draw pic2 shifted (points2 -  points11 );
 tr_ := identity shifted (0,30);
 
 defAnchor(lowmarks,z.mark1,MarkAnchor);
-defAnchor(lowmarkafterwawandreh.lowmarks.l4_kasra   ,z.mark1,MarkAnchor);
+defAnchor(rehwaw.vowel.final_kasra,z.mark1,MarkAnchor);
 
 headLandmark(250,0);
 enddefchar;

@@ -154,80 +154,71 @@ lookup positionsmalllowmeemparents {
     <anchor function defaultbaseanchorforlow> markClass kasratanidgham <anchor function defaullowmarkanchor> @kasratanidgham;
   } caltmkmk.l1;
 
-  lookup lowmarkafterwawandreh.wawhah.dot {
-    pos onedotdown <0 0 0 0>;
-  } lowmarkafterwawandreh.wawhah.dot;
+  # When the kasra carries a small meem, place both parent marks
+  # directly at their own anchors on the jeem body.
+  lookup rehwaw.stack.wawJeem {
+    pos base hah.isol
+      <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
+      <anchor function defaultbaseanchorforlow> markClass kasra <anchor function defaullowmarkanchor> @kasra;
+  } rehwaw.stack.wawJeem;
 
-  lookup lowmarkafterwawandreh.wawhah.kasra {
-    pos kasra <0 0 0 0>;
-  } lowmarkafterwawandreh.wawhah.kasra;
-
-  # This stack needs the ordinary jeem anchors before the relative offsets.
   pos waw.isol' hah.isol'
-    onedotdown'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.wawhah.dot
-    kasra'lookup caltmkmk.l1 lookup lowmarkafterwawandreh.wawhah.kasra smalllowmeem';
+    onedotdown'lookup rehwaw.stack.wawJeem
+    kasra'lookup rehwaw.stack.wawJeem smalllowmeem';
 
   # For each tail form, match dot plus vowel before the dot-only fallback.
-  lookup lowmarkafterwawandreh.dots.l1 {
+  lookup rehwaw.stack.isolated {
     pos base @dottedEntries
       <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
-      <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
-  } lowmarkafterwawandreh.dots.l1;
-
-  lookup lowmarkafterwawandreh.lowmarks.l1 {
-    pos base @dottedEntries
+      <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
       <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l1;
+  } rehwaw.stack.isolated;
 
   pos @isolatedTails (kasra?) @dottedEntries'
-    @downdotmarks'lookup lowmarkafterwawandreh.dots.l1
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l1;
+    @downdotmarks'lookup rehwaw.stack.isolated
+    @kasras'lookup rehwaw.stack.isolated;
 
-  lookup lowmarkafterwawandreh.dots.l1.1 {
+  lookup rehwaw.dot.isolated {
     pos base @dottedEntries
       <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
       <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
-  } lowmarkafterwawandreh.dots.l1.1;
+  } rehwaw.dot.isolated;
 
   pos @isolatedTails (kasra?) @dottedEntries'
-    @downdotmarks'lookup lowmarkafterwawandreh.dots.l1.1;
+    @downdotmarks'lookup rehwaw.dot.isolated;
 
-  lookup lowmarkafterwawandreh.dots.l2 {
+  lookup rehwaw.stack.final {
     pos base @dottedEntries
       <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
-      <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
-  } lowmarkafterwawandreh.dots.l2;
-
-  lookup lowmarkafterwawandreh.lowmarks.l3 {
-    pos base @dottedEntries
+      <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
       <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l3;
+  } rehwaw.stack.final;
 
   pos reh.fina.afterseen (kasra?) hah.init'
-    onedotdown'lookup lowmarkafterwawandreh.dots.l2
-    kasra'lookup rehwaw.tightKasra;
+    onedotdown'lookup rehwaw.stack.final
+    kasra'lookup rehwaw.vowel.exceptions;
 
   # Use the after-seen anchor for open kasratan next to the tighter reh.
   pos reh.fina.afterseen (kasra?) behshape.isol'
-    @downdotmarks'lookup lowmarkafterwawandreh.dots.l2
-    kasratanidgham'lookup lowmarkafterwawandreh.lowmarks.l6;
+    @downdotmarks'lookup rehwaw.stack.final
+    kasratanidgham'lookup rehwaw.vowel.afterSeen;
 
   pos @finalTails (kasra?) @dottedEntries'
-    @downdotmarks'lookup lowmarkafterwawandreh.dots.l2
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l3;
+    @downdotmarks'lookup rehwaw.stack.final
+    @kasras'lookup rehwaw.stack.final;
 
-  lookup lowmarkafterwawandreh.dots.l2.2 {
+  lookup rehwaw.dot.final {
     pos base @dottedEntries
       <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
       <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
-  } lowmarkafterwawandreh.dots.l2.2;
+  } rehwaw.dot.final;
 
   pos @finalTails (kasra?) @dottedEntries'
-    @downdotmarks'lookup lowmarkafterwawandreh.dots.l2.2;
+    @downdotmarks'lookup rehwaw.dot.final;
 
   # Fall back to the isolated jeem anchors only when no reh/waw rule matched.
   # Test adjacency without filtering so a shadda still separates dot and vowel.
@@ -260,19 +251,21 @@ lookup lowmarkafterwawandreh {
 
   lookupflag UseMarkFilteringSet @lowerStack;
 
-  # Parent corrections run before smalllowmeem attaches; keep its own correction here.
-  lookup lowmarkafterwawandreh.wawhah.smalllowmeem {
+  # These offsets follow the ordinary mark-to-mark attachments.
+  lookup rehwaw.lowerOffsets {
     pos smalllowmeem <0 0 0 0>;
-  } lowmarkafterwawandreh.wawhah.smalllowmeem;
+    pos kasra <0 0 0 0>;
+  } rehwaw.lowerOffsets;
 
-  pos waw.isol' hah.isol' onedotdown' kasra' smalllowmeem'lookup lowmarkafterwawandreh.wawhah.smalllowmeem;
+  pos waw.isol hah.isol onedotdown kasra smalllowmeem'lookup rehwaw.lowerOffsets;
 
-  lookup lowmarkafterwawandreh.alefbeh.kasra {
-    pos [kasra] <0 -70 0 0 >;
-  } lowmarkafterwawandreh.alefbeh.kasra;
-
-  pos @rehWawExit [alef.isol smallalef.isol]' /^behshape.init/' onedotdown' [kasra]'lookup lowmarkafterwawandreh.alefbeh.kasra;
-
+  # The outer rule ignores upper marks. Check exact adjacency here so
+  # a shadda or a different beh form keeps the ordinary correction.
+  lookup rehwaw.alefBeh {
+    pos @finalTails fatha [alef.isol smallalef.isol] behshape.init onedotdown kasra'lookup rehwaw.alefBeh.final;
+    pos kasra'lookup rehwaw.lowerOffsets;
+  } rehwaw.alefBeh;
+  pos @rehWawExit [alef.isol smallalef.isol] /^behshape.init/ onedotdown kasra'lookup rehwaw.alefBeh;
 } lowmarkafterwawandreh;
 
 # Shared by early lam-parent placement and its later top-mark fallback.
@@ -307,7 +300,14 @@ lookup adjustmkmk {
     pos waqf.sad <0 100 0 0>;
   } adjustmkmk.space.1;
 
-  pos heh.isol' twodotsup' kasratan'lookup adjustmkmk.space.1 waqf.sad' space' alef.isol' hamzabelow'; # page 419 line 12 بِعَوْرَةٍۖ إِن
+  # Use one width-aware anchor after an isolated tail. Other preceding
+  # letters retain the ordinary adjustment across the word boundary.
+  lookup heh.beforeHamza {
+    lookupflag UseMarkFilteringSet @lowerStack;
+    pos @isolatedTails (kasra?) heh.isol kasratan'lookup rehwaw.vowel.exceptions;
+    pos kasratan'lookup adjustmkmk.space.1;
+  } heh.beforeHamza;
+  pos heh.isol' twodotsup' kasratan'lookup heh.beforeHamza waqf.sad' space' alef.isol' hamzabelow';
   pos hah.isol' dammatan' waqf.sad'lookup adjustmkmk.space.1 space' alef.isol' wasla'; # page 354 line 10 مِصْبَاحٌۖ ٱلْمِصْبَاحُ
 
   # hah mkmk
@@ -375,13 +375,6 @@ lookup adjustmkmk {
   } adjustmkmk.aleflam.fatha;
 
   pos [alef.fina]' [hamzaabove]' [fatha]'lookup adjustmkmk.aleflam.fatha [lam.init]' [damma]';
-
-  # Parent adjustments run earlier; retain the child correction here.
-  lookup adjustmkmk.rehwawalefbeh.kasra {
-    pos [kasra] <0 0 0 0>;
-  } adjustmkmk.rehwawalefbeh.kasra;
-
-  pos @finalTails' [fatha]' [alef.isol smallalef.isol]' [behshape.init]' [onedotdown]' [kasra]'lookup adjustmkmk.rehwawalefbeh.kasra;
 
   lookup adjustmkmk.rehwawaleflam.kasra {
     pos [kasra] <0 0 0 0>;

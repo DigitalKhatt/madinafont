@@ -115,24 +115,44 @@ For a collision involving a mark, edit its contextual base anchor in
 | --- | --- |
 | Maddah or open dammatan on final waw before a marked alef | `rehwaw.besideAlef` |
 | Maddah on small waw after final waw with damma | `rehwaw.smallWawMaddah` |
-| Open kasratan under isolated dal after final reh | `rehwaw.dalKasratan` |
+| Open kasratan under isolated dal after final reh | `rehwaw.vowel.exceptions`, class `lkasratanidgham` |
 | The same marks with room over a bare alef | `rehwaw.overAlef` |
 | Fatha or shadda supporting an iqlab stack before alef | `rehwaw.besideAlef` |
 | Waqf sad on the rounded zero after isolated waw and alef | `wawAlef.pause` |
 | Hamza below a beh body after a tail or below alef after final waw | `rehwaw.hamza` |
 | The same hamza with an intervening alef | `rehwaw.hamzaAfterAlef` |
 | Hamza under the beh body following final waw and isolated alef | `rehwaw.hamzaAfterWawAlef` |
-| Kasra carrying a low meem on heh, hamza, seen or isolated meem after a tail, or on final reh before a space | `rehwaw.kasraBeforeMeem` |
-| Kasra on the sad body before yeh after final reh, or under the jeem dot after seen–reh | `rehwaw.tightKasra` |
-| Open kasratan on heh after an isolated tail | `lowmarkafterwawandreh.lowmarks.l2`, class `lkasratanidgham` |
+| Kasra carrying a low meem on heh, hamza, seen or isolated meem after a tail, or on final reh before a space | `rehwaw.vowel.exceptions`, class `kasra` |
+| Kasra on the sad body before yeh after final reh, or under the jeem dot after seen–reh | `rehwaw.vowel.exceptions`, class `kasra` |
+| Kasratan on teh marbuta after an isolated tail, with waqf sad before a word starting with hamza below | `rehwaw.vowel.exceptions`, class `kasratan` |
 | Damma on kaf after seen–reh | `rehwaw.kafDamma` |
 | Fatha before a close kaf after waw or a beh body after seen–reh | `rehwaw.fatha` |
-| Open kasratan under a dotted beh body after seen–reh | `lowmarkafterwawandreh.lowmarks.l6`, class `lkasratanidgham` |
+| Open kasratan under a dotted beh body after seen–reh | `rehwaw.vowel.afterSeen`, class `lkasratanidgham` |
 
-Position the parent before its dependent mark attaches in `mkmk`.
-The kasra follows hamza below, and the low meem follows kasra.
-Keep dot-plus-vowel contexts ahead of the dot-only fallback in
-[mark-stacking.fea](mark-stacking.fea).
+### Lower marks after reh, zain and waw
+
+Select the lookup for the preceding tail and the marks on the following
+base. Each column uses the current width of that base. A missing offset
+in `parameters.json` still selects the calculated contextual anchor.
+
+| Tail | Direct lower vowel | Lower dot alone | Lower dot with a vowel |
+| --- | --- | --- | --- |
+| Isolated | `rehwaw.vowel.isolated` | `rehwaw.dot.isolated` | `rehwaw.stack.isolated` |
+| Ordinary final | `rehwaw.vowel.final` | `rehwaw.dot.final` | `rehwaw.stack.final` |
+| Final reh after a beh body | `rehwaw.vowel.afterBeh` | `rehwaw.dot.final` | `rehwaw.stack.final` |
+| Final reh after seen | `rehwaw.vowel.afterSeen` | `rehwaw.dot.final` | `rehwaw.stack.final` |
+
+Place direct vowels in [marks.fea](marks.fea). In
+[mark-stacking.fea](mark-stacking.fea), match the full stack before
+the dot-only fallback. The dot and vowel have independent anchors in
+the same lookup. In زَوْجِۭ, edit both on `hah.isol` in
+`rehwaw.stack.wawJeem`. The small low meem attaches to the positioned
+kasra and receives its own offset in `rehwaw.lowerOffsets`.
+
+With an intervening alef, the exact final-tail, fatha, alef and plain
+initial beh sequence uses `rehwaw.alefBeh.final` for the dot and kasra.
+The dot moves before the kasra attaches. Other matching beh forms and
+stacks with shadda use the kasra offset in `rehwaw.lowerOffsets` instead.
 
 ### Word spaces after reh, zain and waw
 

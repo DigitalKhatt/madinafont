@@ -178,78 +178,85 @@ lookup lowmarkafterwawandreh.mark {
   pos @wawFinal alef.isol behshape.init hamzabelow'lookup rehwaw.hamzaAfterWawAlef @kasras;
   pos @rehWawExit [alef.isol smallalef.isol] behshape.init hamzabelow'lookup rehwaw.hamzaAfterAlef @kasras;
 
-  # A low meem needs a clear path below its kasra. Move the parent
-  # before defaultmkmksmalllowmeem attaches the child.
+  # Each exceptional base and lower vowel has one anchor. Keep separate
+  # rows for the three mark classes so the editor shows only valid pairs.
   @lowMeemBases = [heh.isol hamza.isol seen.isol meem.isol];
-  lookup rehwaw.kasraBeforeMeem {
-    pos base [@lowMeemBases @rehFinal] <anchor function defaultbaseanchorforlow>
+  lookup rehwaw.vowel.exceptions {
+    pos base [@lowMeemBases @rehFinal sad.init.beforeyeh hah.init] <anchor function defaultbaseanchorforlow>
       markClass kasra <anchor function defaullowmarkanchor> @kasra;
-  } rehwaw.kasraBeforeMeem;
-  # Before a space the stack can move left to clear the next line.
-  pos @rehFinal kasra'lookup rehwaw.kasraBeforeMeem smalllowmeem space;
-  pos @rehWawExit @lowMeemBases' kasra'lookup rehwaw.kasraBeforeMeem smalllowmeem;
-
-  # Direct vowels use the preceding form. A dot below selects the stack rules instead.
-  lookup lowmarkafterwawandreh.lowmarks.l2 {
-    pos base @disconnectedEntry
-      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l2;
-
-  pos @isolatedTails (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l2;
-
-  # Only the tight reh–dal pair needs the lower mark farther left.
-  lookup rehwaw.dalKasratan {
     pos base dal.isol <anchor function defaultbaseanchorforlow>
       markClass kasratanidgham <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } rehwaw.dalKasratan;
-  pos @rehFinal (kasra?) dal.isol' kasratanidgham'lookup rehwaw.dalKasratan;
+    pos base heh.isol <anchor function defaultbaseanchorforlow>
+      markClass kasratan <anchor function defaullowmarkanchor> @kasratan;
+  } rehwaw.vowel.exceptions;
 
-  # Clear the reh tail without changing the pair advance. For jeem,
-  # apply the kasra anchor after placing the dot in the stacking pass.
-  lookup rehwaw.tightKasra {
-    pos base [sad.init.beforeyeh hah.init] <anchor function defaultbaseanchorforlow>
-      markClass kasra <anchor function defaullowmarkanchor> @kasra;
-  } rehwaw.tightKasra;
-  pos @rehFinal (kasra?) sad.init.beforeyeh' kasra'lookup rehwaw.tightKasra;
+  # Position the parent before defaultmkmksmalllowmeem attaches its child.
+  # Before a space the stack can move left to clear the next line.
+  pos @rehFinal kasra'lookup rehwaw.vowel.exceptions smalllowmeem space;
+  pos @rehWawExit @lowMeemBases' kasra'lookup rehwaw.vowel.exceptions smalllowmeem;
 
-  lookup lowmarkafterwawandreh.lowmarks.l4 {
+  # Direct vowels use the preceding form. A dot below selects the stack rules instead.
+  lookup rehwaw.vowel.isolated {
     pos base @disconnectedEntry
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
       <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l4;
+  } rehwaw.vowel.isolated;
 
-  pos @plainFinalTails (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l4;
+  # A word boundary before hamza below has its own kasratan anchor.
+  # Check the two upper marks without the outer lower-mark filter.
+  lookup rehwaw.hehKasratan {
+    pos heh.isol twodotsup kasratan' waqf.sad space alef.isol hamzabelow;
+    pos kasratan'lookup rehwaw.vowel.isolated;
+  } rehwaw.hehKasratan;
+  pos @isolatedTails (kasra?) heh.isol' kasratan'lookup rehwaw.hehKasratan;
+  pos @isolatedTails (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.isolated;
 
-  lookup lowmarkafterwawandreh.lowmarks.l5 {
+  # Tight pairs precede the plain final fallback. Jeem uses its
+  # exceptional kasra after the dot is positioned in the stacking pass.
+  pos @rehFinal (kasra?) dal.isol' kasratanidgham'lookup rehwaw.vowel.exceptions;
+  pos @rehFinal (kasra?) sad.init.beforeyeh' kasra'lookup rehwaw.vowel.exceptions;
+
+  lookup rehwaw.vowel.final {
     pos base @disconnectedEntry
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
       <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l5;
+  } rehwaw.vowel.final;
 
-  pos reh.fina.afterbehshape (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l5;
+  pos @plainFinalTails (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.final;
 
-  lookup lowmarkafterwawandreh.lowmarks.l6 {
+  lookup rehwaw.vowel.afterBeh {
     pos base @disconnectedEntry
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
       <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
-  } lowmarkafterwawandreh.lowmarks.l6;
+  } rehwaw.vowel.afterBeh;
 
-  pos reh.fina.afterseen (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l6;
+  pos reh.fina.afterbehshape (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.afterBeh;
+
+  lookup rehwaw.vowel.afterSeen {
+    pos base @disconnectedEntry
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } rehwaw.vowel.afterSeen;
+
+  pos reh.fina.afterseen (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.afterSeen;
 } lowmarkafterwawandreh.mark;
 
 # Complete dot corrections before mark-to-dot attachment.
 lookup positionmarkdots {
   feature mark;
-  lookup adjustmkmk.rehwawalefbeh.dot {
-    pos [onedotdown] <0 0 0 0>;
-  } adjustmkmk.rehwawalefbeh.dot;
+  # Move the dot before its kasra attaches. The same lookup supplies
+  # the final kasra correction after mark-to-dot positioning.
+  lookup rehwaw.alefBeh.final {
+    pos onedotdown <0 0 0 0>;
+    pos kasra <0 0 0 0>;
+  } rehwaw.alefBeh.final;
 
-  pos @finalTails' [fatha]' [alef.isol smallalef.isol]' [behshape.init]' [onedotdown]'lookup adjustmkmk.rehwawalefbeh.dot [kasra]';
+  pos @finalTails fatha [alef.isol smallalef.isol] behshape.init onedotdown'lookup rehwaw.alefBeh.final kasra;
+
   lookup adjustmkmk.lamheh.dots {
     pos [twodotsup] <0 0 0 0>;
   } adjustmkmk.lamheh.dots;
