@@ -70,11 +70,11 @@ lookup rehwawvertical {
   lookup rehwawvertical.rehIsol {
     pos noon.fina.afterbeh <0 -69 0 0>;
     pos noon.fina.expa.afterbeh <0 -46 0 0>;
-    pos yehshape.fina.ii <0 124 0 0>;
+    pos @joinedYeh <0 124 0 0>;
     pos meem.fina <0 -25 0 0>;
   } rehwawvertical.rehIsol;
   pos reh.isol behshape.init.beforenoon @joinedNoon'lookup rehwawvertical.rehIsol;
-  pos reh.isol behshape.init.beforeyeh yehshape.fina.ii'lookup rehwawvertical.rehIsol;
+  pos reh.isol behshape.init.beforeyeh @joinedYeh'lookup rehwawvertical.rehIsol;
   pos reh.isol behshape.init.beforebeh behshape.medi.afterlam heh.medi
       meem.fina'lookup rehwawvertical.rehIsol;
 

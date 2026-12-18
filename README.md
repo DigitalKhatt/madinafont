@@ -52,16 +52,20 @@ and rises with the alef.
 
 ### Alef and lam-alef
 
-In `curs`, `isolkern.o1` moves the glyph and its advance together by
-100 FU for upright alef and 50 FU for `alef.fina.lamalef`. The explicit
-hah pairs take precedence. Two pairs keep their ordinary advances,
-`alef.isol` before `lam.init.lam_hah` and `alef.fina` before `hamza.isol`.
+In `curs`, `isolkern.o1` shifts the alef and its advance together by
+50 FU for upright forms and 10 FU for `alef.fina.lamalef`. This keeps the
+preceding join fixed. The guards in `isolkern` skip the exit for isolated
+alef before the selected hah and lam forms and for final alef before hamza.
 
-Edit the following base's advance in `alef.pairs`, `alef.narrowPairs` or
-`lamAlef.pairs`. The selectors in `isolkern.pairs` skip marks. For example,
-after lam-alef, the 50 FU exit and the −150 FU correction on `hamza.isol`
-give −100 FU with or without a maddah. The net correction before
-`meem.init` or `seen.init.beforereh` is −50 FU. Base spacing stays
+Edit the following base's advance in `alef.pairs` or `lamAlef.pairs`.
+The first matching rule in `isolkern.pairs` selects the correction,
+skipping marks. For example, after lam-alef the 10 FU exit and the
+−110 FU correction on `hamza.isol` give −100 FU with or without a maddah.
+The net correction before `meem.init` or `seen.init.beforereh` is −50 FU.
+
+Only isolated alef before `behshape.init` calls `alef.tooth`. It restores
+50 FU of space for hamza below after a maddah or a shadda above two or
+three dots next to a wasla. Both protections and the base spacing stay
 active when an application disables `kern`.
 
 In `kern`, `alef.stacks` handles three in-word exceptions. Wasla needs

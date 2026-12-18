@@ -195,16 +195,16 @@ static void checkFeatureJustification(const fs::path& project) {
   for (const auto* suffix : {u"ابٌ", u"انٌ", u"آءُ"}) {
     const int continued = finalWidth + textWidth(suffix) - textWidth(u"ا");
     const auto text = digitalkhatt::TextString(u"لُوَ") + suffix;
-    checkWawAlef(text.c_str(), continued - 61, -155, 100);
+    checkWawAlef(text.c_str(), continued - 61, -155, 50);
   }
-  checkWawAlef(u"لُوٓابٌ", finalWidth + textWidth(u"ابٌ") - textWidth(u"ا") - 25, -155, 100);
+  checkWawAlef(u"لُوٓابٌ", finalWidth + textWidth(u"ابٌ") - textWidth(u"ا") - 25, -155, 50);
   const int isolatedWidth = textWidth(u"و") + textWidth(u"ا") - 135 + 60;
   for (const auto* text : {u"وا", u"وَا"}) checkWawAlef(text, isolatedWidth, -180, 0);
   for (const auto* text : {u"وا۟", u"وٓا۟"}) checkWawAlef(text, isolatedWidth, -135, 99);
   // Keep the same alef–sajdah spacing when the silent alef moves towards waw.
   const int withSajdah = isolatedWidth + textWidth(u"ا۩") - textWidth(u"ا");
-  checkWawAlef(u"وا۩", withSajdah, -180, 100);
-  for (const auto* text : {u"وا۟۩", u"وٓا۟۩"}) checkWawAlef(text, withSajdah - 99, -135, 100);
+  checkWawAlef(u"وا۩", withSajdah, -180, 50);
+  for (const auto* text : {u"وا۟۩", u"وٓا۟۩"}) checkWawAlef(text, withSajdah - 99, -135, 50);
   // Moving waw towards alef must leave the preceding base gap intact.
   checkWawAlef(u"عَدُوࣰّا", textWidth(u"عَدُ") + 80 + isolatedWidth - 45, -180, 0);
   checkWawAlef(u"هُزُوࣰاۖ", textWidth(u"هُزُ") - 165 + isolatedWidth - 45, -180, 0);
@@ -242,9 +242,12 @@ static void checkFeatureJustification(const fs::path& project) {
   // advances intact even when the two bases are separated by marks.
   const auto checkAlefPair = [&](const char16_t* first, const char16_t* second, int gap) {
     const auto joined = digitalkhatt::TextString(first) + second;
-    const auto expected = textWidth(first) + textWidth(second) + gap;
-    require(textWidth(joined) == expected && advance(joined, &withoutKern, 1) == expected,
-            "Unexpected mark-independent alef pair spacing");
+    const auto pairAdvance = [&](const hb_feature_t* features, unsigned count) {
+      const auto separate = advance(first, features, count) + advance(second, features, count);
+      return advance(joined, features, count) - separate;
+    };
+    require(pairAdvance(nullptr, 0) == gap && pairAdvance(&withoutKern, 1) == gap,
+            "Unexpected alef pair spacing with kern enabled or disabled");
   };
   checkAlefPair(u"ا", u"خرج", 0);
   checkAlefPair(u"ٱ", u"خْرُجْ", 0);
@@ -261,8 +264,32 @@ static void checkFeatureJustification(const fs::path& project) {
   checkAlefPair(u"لا", u"صل", -50);
   checkAlefPair(u"لإ\u034Fِ", u"صْلَٰحٍ", -50);
   checkAlefPair(u"لأ\u034Fَ", u"صْحَٰبِ", -50);
-  checkAlefPair(u"لا", u"ر", 50);
+  checkAlefPair(u"لا", u"ر", 10);
+  checkAlefPair(u"ا", u"ر", 90);
+  checkAlefPair(u"ا", u"د", 50);
+  checkAlefPair(u"جا", u"د", 50);
+  checkAlefPair(u"ا", u"۩", 100);
   checkAlefPair(u"ا", u"ن", 50);
+  checkAlefPair(u"إ\u034Fِ", u"نَّمَا", 50);
+  checkAlefPair(u"ٱ", u"تَّقُوا۟", 100);
+  checkAlefPair(u"ٱ", u"ثَّاقَلْتُمْ", 100);
+  checkAlefPair(u"ا\u034Fٓ", u"ي\u034Fٔ\u034Fِقَ", 100);
+
+  // The same join must clear the reh when justification expands the final yeh.
+  for (unsigned expanded : {0u, 1u}) {
+    const hb_feature_t jalt{HB_TAG('j', 'a', 'l', 't'), expanded, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END};
+    advance(u"رَبِّي", &jalt, 1);
+    unsigned count = 0;
+    const auto* info = hb_buffer_get_glyph_infos(buffer.get(), &count);
+    const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), nullptr);
+    bool yeh = false, raisedTooth = false;
+    for (unsigned i = 0; i < count; ++i) {
+      const auto& name = layout.glyphNamePerCode.at(info[i].codepoint);
+      if (name == (expanded ? "yehshape.fina.ii.expa" : "yehshape.fina.ii")) yeh = true;
+      if (name == "behshape.init.beforeyeh") raisedTooth = positions[i].y_offset == 124;
+    }
+    require(yeh && raisedTooth, "The upper join in رَبِّي must keep the dot clear of reh");
+  }
 
   const auto checkAlefKern = [&](std::u16string_view text, int expected) {
     require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
@@ -361,19 +388,22 @@ static void checkFeatureJustification(const fs::path& project) {
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
-  // Page 330 line 12 uses the same word-space adjustment as other final waws.
-  const LineToJustify kafLine{u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ",
-                              width, LineJustification::Distribute, LineType::Line};
-  const auto kafIndex = kafLine.text.rfind(u'ك');
+  // Page 330 line 12. Keeping the 50 FU alef exit before expanded noon
+  // leaves room for the longer kaf. With 50 FU less, the short kaf fits.
+  const digitalkhatt::TextString kafLine = u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ";
+  const auto kafIndex = kafLine.rfind(u'ك');
   for (const auto shrink : {ShrinkType::None, ShrinkType::Standard}) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
-    const auto result = shape(kafLine, JustStyle::None, shrink);
-    require(result.currentLineWidth == width &&
-                std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
-                  return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == "kaf.init.beforelam";
-                }),
-            "The line must fit with the short kaf and the final waw space adjustment");
+    for (const auto& [target, expectedKaf] : {std::pair{width - 50, "kaf.init.beforelam"}, std::pair{width, "kaf.init.ii"}}) {
+      const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
+      const auto result = shape(input, JustStyle::None, shrink);
+      require(result.currentLineWidth == target &&
+                  std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
+                    return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf;
+                  }),
+              "Kaf selection must include the final waw space adjustment and the alef exit before expanded noon");
+    }
   }
 
   // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.

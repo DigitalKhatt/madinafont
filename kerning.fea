@@ -2,20 +2,7 @@
 ## SPDX-License-Identifier: OFL-1.1
 ## See LICENSE in this directory for the full license text.
 
-# Group following forms by the room they leave for an upright alef.
 @alefHah = [hah.init hah.init.ii hah.init.beforemeem hah.init.beforeyeh];
-@alefCompact = [noon.isol behshape.isol meem.isol meem.init seen.init seen.init.beforereh heh.init];
-@alefAinSad = [ain.init ain.init.finjani sad.init];
-
-# The hah adjustment replaces the exit in isolkern. For ordinary
-# pairs it corrects the advance of the following glyph in isolkern.pairs.
-lookup alef.pairs {
-  pos [@alefHah lam.init.beforehahyeh] <0 0 -100 0>;
-  pos [@alefCompact lam.init.allah lam.init.beforeyeh hamza.isol dal.isol] <0 0 -50 0>;
-  pos @alefAinSad <0 0 -70 0>;
-  pos kaf.init.ascent <0 0 150 0>;
-} alef.pairs;
-
 @alefForms = [/^alef[.](isol|fina)/];
 @otherExit = [/^(?!reh|waw).*[.](isol|fina)/ smallwaw smallyeh rubelhizb];
 
@@ -30,9 +17,10 @@ lookup isolkern {
     pos meem.fina <-50 0 -50 0>;
     pos [meem.isol meem.fina.afterkaf] <-100 0 -100 0>;
     pos meem.fina.afterheh <-150 0 -150 0>;
-    # The lam-alef diagonal leaves more room than the upright forms.
-    pos [rubelhizb @alefForms] <100 0 100 0>;
-    pos alef.fina.lamalef <50 0 50 0>;
+    pos rubelhizb <100 0 100 0>;
+    # Shift the alef with its advance to preserve the preceding join.
+    pos @alefForms <50 0 50 0>;
+    pos alef.fina.lamalef <10 0 10 0>;
     # Move each tail and its advance together to keep the preceding join fixed.
     pos @rehFinal <-165 0 -165 0>;
     pos reh.fina.afterbehshape <-150 0 -150 0>;
@@ -108,10 +96,8 @@ lookup isolkern {
   pos @rehWawExit'lookup isolkern.tailSpace space;
 
   pos dal.fina' kaf.init.beforemeem'lookup kern.dal.kafMeem;
-  # These pairs replace the default. Leave the following base free for its own exit.
-  pos alef.fina.laf' hah.init'lookup alef.pairs;
-  pos alef.fina.lamalef' [hah.init hah.init.ii]'lookup alef.pairs;
-  pos alef.isol' lam.init.lam_hah';
+  # Keep the ordinary advances when the two outlines already fit.
+  pos alef.isol' [@alefHah lam.init.lam_hah lam.init.beforehahyeh];
   pos alef.fina' hamza.isol;
 
   # Apply the default to both glyphs only when the second has a value.
@@ -126,6 +112,14 @@ lookup isolkern {
 
   pos [meem.fina meem.isol]'lookup isolkern.meem space;
 } isolkern;
+
+# Shared by the tooth clearance check in curs and the other stacks in kern.
+lookup alef.stacks {
+  pos behshape.init <0 0 50 0>;
+  pos /^hamza[.]isol/ <0 -50 0 0>;
+  pos kaf.init <0 0 100 0>;
+  pos @alefForms <50 0 50 0>;
+} alef.stacks;
 
 # Guard the corrections at the glyph they move. DirectWrite limits nested
 # positioning to the marked input. Leave the preceding tail in backtrack so
@@ -142,32 +136,42 @@ lookup isolkern.pairs {
   # An isolated waw can also start a word or follow a different letter.
   pos waw.isol'lookup wawAlef alef.isol;
 
-  # Correct the following base once. For lam-alef the default is 50 FU,
-  # so an additional 50 FU restores the ordinary gap before a tall lam.
-  lookup lamAlef.pairs {
-    pos [lam.init lam.init.beforebeh meem.init.beforeyeh] <0 0 50 0>;
-    pos behshape.init.beforebeh <0 0 25 0>;
+  # Inspect marks only on the initial tooth after isolated alef. The low
+  # stack can reach a preceding tail, and a high stack can reach the wasla.
+  lookup alef.tooth {
+    pos alef.isol maddahabove behshape.init'lookup alef.stacks hamzabelow;
+    pos alef.isol wasla behshape.init'lookup alef.stacks [twodotsup three_dots] shadda;
+  } alef.tooth;
+  pos alef.isol behshape.init'lookup alef.tooth;
+
+  # Only the following bases need a correction to the ordinary alef exit.
+  @alefOpen = [lam.init lam.init.beforebeh behshape.init.beforebeh /^kaf[.]init/ kaf.isol placeofsajdah];
+  @alefMedium = [lam.init.lamalef lam.init.beforedal lam.isol seen.isol behshape.init.beforenoon];
+  @alefAinSad = [ain.init ain.init.finjani sad.init];
+  lookup alef.pairs {
+    pos @alefOpen <0 0 50 0>;
     pos kaf.init.ascent <0 0 200 0>;
-    pos [hah.init.beforeyeh hamza.isol] <0 0 -150 0>;
-    pos [@alefAinSad seen.init.beforereh meem.init] <0 0 -100 0>;
+    pos reh.isol <0 0 40 0>;
+    pos [@alefMedium behshape.init] <0 0 30 0>;
+    pos [@alefAinSad lam.init.lam_hah] <0 0 -20 0>;
+    pos [@alefHah hamza.isol] <0 0 -40 0>;
+  } alef.pairs;
+
+  lookup lamAlef.pairs {
+    pos [lam.init lam.init.beforebeh meem.init.beforeyeh] <0 0 90 0>;
+    pos behshape.init.beforebeh <0 0 65 0>;
+    pos kaf.init.ascent <0 0 240 0>;
+    pos [hah.init hah.init.ii] <0 0 -150 0>;
+    pos [hah.init.beforeyeh hamza.isol] <0 0 -110 0>;
+    pos [@alefAinSad seen.init.beforereh meem.init] <0 0 -60 0>;
   } lamAlef.pairs;
 
-  lookup alef.narrowPairs {
-    pos [@alefHah hamza.isol] <0 0 -90 0>;
-    pos lam.init.lam_hah <0 0 -70 0>;
-  } alef.narrowPairs;
-
-  @alefIsolated = [alef.isol alef.isol.ii];
-  @alefFinal = [alef.fina alef.fina.afterkaf];
-  pos [@alefIsolated @alefFinal] [@alefCompact @alefAinSad]'lookup alef.pairs;
-  pos [alef.isol @alefFinal] [lam.init.allah kaf.init.ascent]'lookup alef.pairs;
-  pos @alefIsolated lam.init.beforeyeh'lookup alef.pairs;
-  pos alef.isol.ii dal.isol'lookup alef.pairs;
-  pos alef.isol [@alefHah lam.init.beforehahyeh hamza.isol]'lookup alef.pairs;
-  pos [alef.isol.ii @alefFinal] @alefHah'lookup alef.narrowPairs;
-  pos @alefFinal lam.init.lam_hah'lookup alef.narrowPairs;
-  pos [alef.fina.afterkaf alef.fina.laf] hamza.isol'lookup alef.narrowPairs;
+  # Match lam-alef first so it never takes the upright corrections.
   pos alef.fina.lamalef @disconnectedEntry'lookup lamAlef.pairs;
+  pos alef.fina.laf hah.init'lookup lamAlef.pairs;
+  pos [alef.fina.laf alef.fina.afterkaf] [behshape.init hamza.isol]'lookup alef.pairs;
+  pos [alef.isol.ii alef.fina alef.fina.afterkaf] [@alefHah lam.init.lam_hah]'lookup alef.pairs;
+  pos @alefForms [@alefOpen @alefMedium @alefAinSad reh.isol]'lookup alef.pairs;
 
   # RTL attachment propagates the terminal's height through the join.
   pos /[.]fina/'lookup rehwawvertical;
@@ -298,12 +302,6 @@ lookup kern.space {
 lookup variouskern {
   feature kern;
 
-  # These stacks need clearance beyond the base-pair spacing.
-  lookup alef.stacks {
-    pos /^hamza[.]isol/ <0 -50 0 0>;
-    pos kaf.init <0 0 100 0>;
-    pos @alefForms <50 0 50 0>;
-  } alef.stacks;
   pos /^alef[.]isol/ maddahabove /^hamza[.]isol/'lookup alef.stacks dammatan';
   pos [alef.isol alef.fina] wasla kaf.init'lookup alef.stacks;
   pos /^alef[.]isol/'lookup alef.stacks hamzaabove fatha heh.isol twodotsup [damma dammatan dammatanidgham];
