@@ -97,9 +97,8 @@ feature kern {
   lookup variouskern;
   lookup meemkern;
   lookup adjustmkmkkern;
-  lookup adjusttopmarkskern;
-  lookup positionmarkbases;
-  lookup adjustmkmk.hamzabelow;
+  lookup alef.marks;
+  lookup alef.hamzaBelow;
 } kern;
 
 feature mark {

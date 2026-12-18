@@ -50,6 +50,38 @@ defaults separate lets a letter belong to two pairs. In تَشْتَرُوا۟ t
 waw receives the reh correction, keeps its own spacing before alef
 and rises with the alef.
 
+### Alef and lam-alef
+
+Keep the mark-independent default in `isolkern.o1`. For alef forms it
+moves the glyph and advance together by 100 FU. The explicit hah pairs
+and the guard for `alef.isol` before `lam.init.lam_hah` take precedence.
+The `kern` feature can be switched off independently of these defaults.
+
+Edit the following glyph's advance in `alef.pairs` or `lamAlef.pairs`.
+The selectors in `variouskern` distinguish wasla, hamza and maddah.
+The separate `alef.marks` pass shifts the alef and its advance together
+before its marks attach.
+
+Across a word space, select the first matching kaf rule. Each value in
+the table is the entire `kern` correction in FU.
+
+| Previous ending | `kaf.init` | `kaf.init.beforelam` | Lookup |
+| --- | ---: | ---: | --- |
+| Bare `alef.fina.lamalef` | +50 | −50 | `lamAlef.space` |
+| Isolated alef with hamza above and sukun | +300 | +100 (ordinary) | `alef.space.open` for plain kaf |
+| Alef with a pause sign and at most one mark before that sign | +300 | +200 | `alef.space.open` |
+| Other alef endings with up to two marks | +200 | +100 | `kern.space` |
+
+Other initial kaf forms use the ordinary +200 FU where the general
+boundary matches. Keep the pause-specific rules ahead of the general
+alef and waqf rules.
+
+On the next word's isolated alef, `alef.hamzaBelow` uses the preceding
+base and the marks on alef to select a single advance. An adjacent
+hamza below and kasra on `alef.isol` normally take +50 FU. After a
+base in `@hamzaBelowExit` and a space, the same stack takes +100 FU.
+The boundary alone still gives hamza below +50 FU without a kasra.
+
 ### Reh, zain and waw
 
 Keep the six form defaults and the reviewed base pairs independent of

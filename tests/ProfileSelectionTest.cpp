@@ -228,6 +228,26 @@ static void checkFeatureJustification(const fs::path& project) {
     require(textWidth(prefix + following) == separate + textWidth(following) + kern,
             "Unexpected kerning across a word space");
   };
+  // Alef boundaries take one net correction, independently of the
+  // preceding word's internal spacing. Keep the CGJs from the source.
+  checkTailSpace(u"مَا", u"كَمَا", 200);
+  checkTailSpace(u"مَا", u"كَانُوا۟", 100);
+  checkTailSpace(u"إ\u034Fِلَّا", u"كَمَا", 50);
+  checkTailSpace(u"إ\u034Fِلَّا", u"كَانُوا۟", -50);
+  checkTailSpace(u"بِبَعْضِهَاۚ", u"كَذَٰلِكَ", 300);
+  checkTailSpace(u"زَكَرِيَّاۖ", u"كُلَّمَا", 200);
+  checkTailSpace(u"ٱقْرَا\u034Fٔ\u034Fْ", u"كِتَٰبَكَ", 300);
+
+  // A hamza below can need space at the boundary, under the kasra, or both.
+  const auto checkHamzaBelow = [&](std::u16string_view text, int expected) {
+    require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
+            "Unexpected alef advance for hamza below");
+  };
+  checkHamzaBelow(u"إيمان", 0);
+  checkHamzaBelow(u"إ\u034Fِنَّمَا", 50);
+  checkHamzaBelow(u"قُلْ إيمان", 50);
+  checkHamzaBelow(u"قُلْ إ\u034Fِنَّمَا", 100);
+
   checkTailSpace(u"رَ", u"مَا", -110);
   checkTailSpace(u"زَ", u"مَا", -110);
   checkTailSpace(u"وَ", u"مَا", -165);
