@@ -45,6 +45,40 @@ lookup adjusttopmarks {
 
   lookupflag UseMarkFilteringSet [@topmarks @topdotmarks];
 
+  # Move the parent before mkmk attaches the iqlab meem. The wide
+  # marks use these anchors in adjustmkmk when the alef has a mark.
+  lookup rehwaw.besideAlef {
+    pos base @wawFinal
+      <anchor function defaulbaseanchorfortop> markClass maddahabove <anchor function defaultopmarkanchor> @maddahabove
+      <anchor function defaulbaseanchorfortop> markClass shadda <anchor function defaultopmarkanchor> @shadda
+      <anchor function defaulbaseanchorfortop> markClass dammatanidgham <anchor function defaultopmarkanchor> @dammatanidgham
+      <anchor function defaulbaseanchorfortop> markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } rehwaw.besideAlef;
+  pos @wawFinal shadda'lookup rehwaw.besideAlef damma meemiqlab alef.isol;
+  pos @wawFinal fatha'lookup rehwaw.besideAlef meemiqlab alef.isol;
+
+  # Keep the maddah clear of the preceding damma without moving small waw.
+  lookup rehwaw.smallWawMaddah {
+    pos base smallwaw <anchor function defaulbaseanchorfortop>
+      markClass maddahabove <anchor function defaultopmarkanchor> @maddahabove;
+  } rehwaw.smallWawMaddah;
+  pos @wawFinal damma smallwaw maddahabove'lookup rehwaw.smallWawMaddah;
+
+  # Clear the following base without widening the pair.
+  lookup rehwaw.fatha {
+    pos base [reh.fina.afterseen @wawFinal] <anchor function defaulbaseanchorfortop>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } rehwaw.fatha;
+  pos reh.fina.afterseen fatha'lookup rehwaw.fatha behshape.isol;
+  pos @wawFinal fatha'lookup rehwaw.fatha kaf.init.beforemeem;
+
+  # Keep the damma clear of the line above, even at the natural width.
+  lookup rehwaw.kafDamma {
+    pos base kaf.init <anchor function defaulbaseanchorfortop>
+      markClass damma <anchor function defaultopmarkanchor> @damma;
+  } rehwaw.kafDamma;
+  pos reh.fina.afterseen kaf.init damma'lookup rehwaw.kafDamma;
+
   lookup adjusttopmarks.l1 {
     pos base yehshape.fina.ii <anchor function defaulbaseanchorfortop> markClass [maddahabove] <anchor function defaultopmarkanchor> @maddahabove;
   } adjusttopmarks.l1;
@@ -82,7 +116,8 @@ lookup adjusttopmarks {
 
 # Shared by the mark and mkmk passes. A lower dot breaks a direct vowel
 # attachment, even when an upper mark intervenes.
-@lowerStack = [@kasras onedotdown twodotsdown hamzabelow smalllowmeem];
+@lowerStack = [@kasras @downdotmarks hamzabelow smalllowmeem];
+@dottedEntries = [/(behshape|hah)[.](init|isol)/];
 
 lookup adjustlowmarks {
 
@@ -91,31 +126,31 @@ lookup adjustlowmarks {
   lookupflag UseMarkFilteringSet [@kasras smalllowmeem hamzabelow];
 
   lookup adjustlowmarks.l1 {
-    pos base /^reh|^waw/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @rehWawExit
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } adjustlowmarks.l1;
 
   lookup adjustlowmarks.l2 {
-    pos base /^reh|^waw/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @rehWawExit
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } adjustlowmarks.l2;
 
   lookup adjustlowmarks.l3 {
-    pos base /^reh|^waw/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @rehWawExit
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } adjustlowmarks.l3;
 
-  pos /^reh|^waw/ @kasras'lookup adjustlowmarks.l1 [ain.isol]';
+  pos @rehWawExit @kasras'lookup adjustlowmarks.l1 [ain.isol]';
 
-  pos /^reh|^waw/ @kasras'lookup adjustlowmarks.l2 [hah.isol]';
+  pos @rehWawExit @kasras'lookup adjustlowmarks.l2 [hah.isol]';
 
-  pos /^reh|^waw/ /alef/ /^reh|^waw/' @kasras'lookup adjustlowmarks.l3;
+  pos @rehWawExit /alef/ @rehWawExit' @kasras'lookup adjustlowmarks.l3;
 
 } adjustlowmarks;
 
@@ -124,61 +159,79 @@ lookup lowmarkafterwawandreh.mark {
   feature mark;
   lookupflag UseMarkFilteringSet @lowerStack;
 
-  # Move the hamza before defaultmkmk attaches its vowel on every shaper.
-  lookup lowmarkafterwawandreh.hamzabelow.1 {
-    pos hamzabelow <0 0 0 0>;
-  } lowmarkafterwawandreh.hamzabelow.1;
+  # Place the parent once. The lower vowel follows the hamza in mkmk.
+  lookup rehwaw.hamza {
+    pos base [behshape.init alef.isol] <anchor function defaultbaseanchorforlow>
+      markClass hamzabelow <anchor function defaullowmarkanchor> @hamzabelow;
+  } rehwaw.hamza;
+  lookup rehwaw.hamzaAfterAlef {
+    pos base behshape.init <anchor function defaultbaseanchorforlow>
+      markClass hamzabelow <anchor function defaullowmarkanchor> @hamzabelow;
+  } rehwaw.hamzaAfterAlef;
+  pos @wawFinal (@kasras?) alef.isol hamzabelow'lookup rehwaw.hamza @kasras;
+  pos @rehWawExit (kasra?) behshape.init hamzabelow'lookup rehwaw.hamza @kasras;
+  # Keep hamza and its kasra clear of the closer final waw.
+  lookup rehwaw.hamzaAfterWawAlef {
+    pos base behshape.init <anchor function defaultbaseanchorforlow>
+      markClass hamzabelow <anchor function defaullowmarkanchor> @hamzabelow;
+  } rehwaw.hamzaAfterWawAlef;
+  pos @wawFinal alef.isol behshape.init hamzabelow'lookup rehwaw.hamzaAfterWawAlef @kasras;
+  pos @rehWawExit [alef.isol smallalef.isol] behshape.init hamzabelow'lookup rehwaw.hamzaAfterAlef @kasras;
 
-  pos /waw[.]isol|reh[.]isol/ (kasra?) /^behshape.init/
-    hamzabelow'lookup lowmarkafterwawandreh.hamzabelow.1 @kasras;
+  # A low meem needs a clear path below its kasra. Move the parent
+  # before defaultmkmksmalllowmeem attaches the child.
+  @lowMeemBases = [heh.isol hamza.isol seen.isol];
+  lookup rehwaw.kasraBeforeMeem {
+    pos base [@lowMeemBases @rehFinal] <anchor function defaultbaseanchorforlow>
+      markClass kasra <anchor function defaullowmarkanchor> @kasra;
+  } rehwaw.kasraBeforeMeem;
+  # Before a space the stack can move left to clear the next line.
+  pos @rehFinal kasra'lookup rehwaw.kasraBeforeMeem smalllowmeem space;
+  pos @rehWawExit @lowMeemBases' kasra'lookup rehwaw.kasraBeforeMeem smalllowmeem;
 
+  # Direct vowels use the preceding form. A dot below selects the stack rules instead.
   lookup lowmarkafterwawandreh.lowmarks.l2 {
-    pos base /[.]init|[.]isol/
+    pos base @disconnectedEntry
       <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } lowmarkafterwawandreh.lowmarks.l2;
 
-  pos /waw[.]isol|reh[.]isol/
-    ([kasra]?)
-    /[.](init|isol)/'
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l2;
+  pos @isolatedTails (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l2;
+
+  # Only the tight reh–dal pair needs the lower mark farther left.
+  lookup rehwaw.dalKasratan {
+    pos base dal.isol <anchor function defaultbaseanchorforlow>
+      markClass kasratanidgham <anchor function defaullowmarkanchor> @lkasratanidgham;
+  } rehwaw.dalKasratan;
+  pos @rehFinal (kasra?) dal.isol' kasratanidgham'lookup rehwaw.dalKasratan;
 
   lookup lowmarkafterwawandreh.lowmarks.l4 {
-    pos base /[.]init|[.]isol/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @disconnectedEntry
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } lowmarkafterwawandreh.lowmarks.l4;
 
-  pos /^waw.fina$|^waw.fina[.]added"|^reh.fina$|^reh.fina[.]added/
-    ([kasra]?)
-    /[.](init|isol)/'
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l4;
+  pos @plainFinalTails (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l4;
 
   lookup lowmarkafterwawandreh.lowmarks.l5 {
-    pos base /[.]init|[.]isol/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @disconnectedEntry
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } lowmarkafterwawandreh.lowmarks.l5;
 
-  pos reh.fina.afterbehshape
-    ([kasra]?)
-    /[.](init|isol)/'
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l5;
+  pos reh.fina.afterbehshape (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l5;
 
   lookup lowmarkafterwawandreh.lowmarks.l6 {
-    pos base /[.]init|[.]isol/
-    <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
-    <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
-    <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
+    pos base @disconnectedEntry
+      <anchor function defaultbaseanchorforlow> markClass [kasra] <anchor function defaullowmarkanchor> @kasra
+      <anchor function defaultbaseanchorforlow> markClass [kasratan] <anchor function defaullowmarkanchor> @kasratan
+      <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } lowmarkafterwawandreh.lowmarks.l6;
 
-  pos reh.fina.afterseen
-    ([kasra]?)
-    /[.](init|isol)/'
-    @kasras'lookup lowmarkafterwawandreh.lowmarks.l6;
+  pos reh.fina.afterseen (kasra?) @disconnectedEntry' @kasras'lookup lowmarkafterwawandreh.lowmarks.l6;
 } lowmarkafterwawandreh.mark;
 
 # Complete dot corrections before mark-to-dot attachment.
@@ -188,7 +241,7 @@ lookup positionmarkdots {
     pos [onedotdown] <0 0 0 0>;
   } adjustmkmk.rehwawalefbeh.dot;
 
-  pos [/^reh.fina/ /^waw.fina/]' [fatha]' [alef.isol smallalef.isol]' [behshape.init]' [onedotdown]'lookup adjustmkmk.rehwawalefbeh.dot [kasra]';
+  pos @finalTails' [fatha]' [alef.isol smallalef.isol]' [behshape.init]' [onedotdown]'lookup adjustmkmk.rehwawalefbeh.dot [kasra]';
   lookup adjustmkmk.lamheh.dots {
     pos [twodotsup] <0 0 0 0>;
   } adjustmkmk.lamheh.dots;

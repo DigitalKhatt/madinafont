@@ -8,6 +8,15 @@ include(ligatures.fea);
 include(contextual-forms.fea);
 include(tatweel.fea);
 include(basmala.fea);
+# Shared by base spacing and contextual mark attachments. Zain uses the reh body.
+@disconnectedEntry = [/[.](isol|init)/];
+@rehFinal = [/^reh[.]fina($|[.]added)/];
+@wawFinal = [/^waw[.]fina($|[.]added)/];
+@isolatedTails = [reh.isol waw.isol];
+@plainFinalTails = [@rehFinal @wawFinal];
+@finalTails = [@plainFinalTails reh.fina.afterbehshape reh.fina.afterseen];
+@rehWawExit = [@isolatedTails @finalTails];
+
 include(cursive.fea);
 include(kerning.fea);
 include(marks.fea);
@@ -79,10 +88,9 @@ feature rclt {
 # Position bases and dots before attaching dependent marks.
 feature curs {
   lookup terminaljoinbaseline;
-  lookup rehwawvertical;
   lookup isolkern;
+  lookup isolkern.rehwaw;
   lookup cursivejoinrtl;
-  lookup rehwawhorizontal.entry;
 } curs;
 
 feature kern {
@@ -91,7 +99,6 @@ feature kern {
   lookup adjustmkmkkern;
   lookup adjusttopmarkskern;
   lookup positionmarkbases;
-  lookup lowmarkafterwawandreh.kern;
   lookup adjustmkmk.hamzabelow;
 } kern;
 

@@ -29,14 +29,96 @@ copying the font.
 
 ## Default spacing
 
-`isolkern` skips marks. Its `isolkern.o1` table holds the default adjustments
-for isolated and final forms, including alef (+100 FU) and reh/waw (−150 FU).
-Reh and waw keep their full advance before a space or at the end of a line.
-The reduction applies only before an initial or isolated form.
+`isolkern` skips marks. Edit the default adjustments in `isolkern.o1`.
+Each reh and waw form has its own value, including the two final reh
+forms after beh and seen. Zain uses the corresponding reh body. Keep
+the horizontal offset and advance adjustment equal to preserve the join.
+The reduction applies only before an initial or isolated form. Reh and
+waw keep their full advance before a space and at the end of a line.
 
-After cursive attachment, `rehwawhorizontal.entry` adjusts the following
-base for specific pairs. A separate pass lets that base also start the
-next pair, as in waw followed by alef followed by another base.
+`isolkern.rehwaw` applies the corrections in one pass before RTL cursive
+attachment. After a reh or waw, it calls `rehwawhorizontal.entry`,
+`rehwawvertical` and `wawAlef` on the following base. It also checks an
+isolated waw before alef and the terminal of a connected section.
+
+Mark only the glyph being adjusted with an apostrophe in the guard.
+DirectWrite can skip a nested adjustment outside that input. Keeping
+defaults separate lets a letter belong to two pairs. In تَشْتَرُوا۟ the
+waw receives the reh correction, keeps its own spacing before alef
+and rises with the alef.
+
+### Reh, zain and waw
+
+Keep the six form defaults and the reviewed base pairs independent of
+the vowels. For example, final reh before `kaf.init.beforemeem` takes
+−165 FU from the default and −185 FU from the pair. Final waw before
+the same kaf takes −155 FU and −195 FU. Both total −350 FU.
+Final waw before isolated noon takes −155 FU and +5 FU, including
+when justification selects `noon.isol.expa`.
+Final waw before `heh.isol` takes −155 FU and −28 FU, including
+when the heh carries the two dots of ta marbuta. After
+`reh.fina.afterbehshape`, isolated reh takes +85 FU and isolated
+waw takes +46 FU on top of the −150 FU default.
+For two isolated tails, reh–reh and waw–waw each total −109 FU,
+reh–waw totals −81 FU and waw–reh −95 FU. In رِزْقِ the dot above
+the second reh makes it zain. That base also takes −150 FU before
+qaf, whether qaf is isolated or uses the initial feh body.
+Small waw has its own advance. It takes −150 FU
+after either waw form. After final waw, its maddah uses a separate
+anchor so it needs no extra advance.
+The shared classes in [features.fea](features.fea) select the same
+forms for spacing and attachment.
+
+For `alef.isol` after waw, `rehwawhorizontal.entry` sets the advance
+correction. The `wawAlef` lookup considers only maddah and the small
+high rounded zero among the marks. When isolated waw moves 45 FU left
+within a word, `wawAlef.afterBase` also reduces its advance by 45 FU
+to preserve the preceding gap. It uses the same exit classes as
+`isolkern`. A space breaks the match.
+
+| Waw form | Default placement | Special placement |
+| --- | --- | --- |
+| Final | Move alef 61 FU right | With maddah on waw, move alef only 25 FU right |
+| Isolated | Move waw 45 FU left, keeping alef aligned with the next letter | With a rounded zero on alef, leave waw in place and move alef 99 FU right |
+
+At a word boundary the shifts above affect placement only. When another
+base or sign in `@spacingEntry` follows alef, apply the shift through
+its advance so the following glyphs move with it. After final waw,
+`wawAlef.inside` uses −49 FU (12 − 61), and a maddah on waw adds
+36 FU back. After isolated waw, `wawAlef.silentInside` shortens the
+silent alef advance by 99 FU. This preserves the usual 492 FU between
+the origins of alef and `placeofsajdah`.
+
+For a join height, edit the preceding form's table in `rehwawvertical`
+in [cursive.fea](cursive.fea). The terminal sets the baseline for the
+connected section. More specific joins precede the medial-heh and
+general fallbacks.
+
+For a collision involving a mark, edit its contextual base anchor in
+[marks.fea](marks.fea) and the corresponding offset in
+[parameters.json](parameters.json). Keep the base advance unchanged.
+
+| Context | Anchor to adjust |
+| --- | --- |
+| Maddah or open dammatan on final waw before a marked alef | `rehwaw.besideAlef` |
+| Maddah on small waw after final waw with damma | `rehwaw.smallWawMaddah` |
+| Open kasratan under isolated dal after final reh | `rehwaw.dalKasratan` |
+| The same marks with room over a bare alef | `rehwaw.overAlef` |
+| Fatha or shadda supporting an iqlab stack before alef | `rehwaw.besideAlef` |
+| Waqf sad on the rounded zero after isolated waw and alef | `wawAlef.pause` |
+| Hamza below a beh body after a tail or below alef after final waw | `rehwaw.hamza` |
+| The same hamza with an intervening alef | `rehwaw.hamzaAfterAlef` |
+| Hamza under the beh body following final waw and isolated alef | `rehwaw.hamzaAfterWawAlef` |
+| Kasra carrying a low meem on heh, hamza, seen or final reh before a space | `rehwaw.kasraBeforeMeem` |
+| Open kasratan on heh after an isolated tail | `lowmarkafterwawandreh.lowmarks.l2`, class `lkasratanidgham` |
+| Damma on kaf after seen–reh | `rehwaw.kafDamma` |
+| Fatha before a close kaf after waw or a beh body after seen–reh | `rehwaw.fatha` |
+| Open kasratan under a dotted beh body after seen–reh | `lowmarkafterwawandreh.lowmarks.l6`, class `lkasratanidgham` |
+
+Position the parent before its dependent mark attaches in `mkmk`.
+The kasra follows hamza below, and the low meem follows kasra.
+Keep dot-plus-vowel contexts ahead of the dot-only fallback in
+[mark-stacking.fea](mark-stacking.fea).
 
 ## Default attachments
 

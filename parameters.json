@@ -173,26 +173,6 @@
             }
         }
     },
-    "adjustmkmk.heh.1": {
-        "subtable1": {
-            "kasra": {
-                "baseparameters": {
-                    "heh.isol": [
-                        0,
-                        112
-                    ]
-                }
-            },
-            "smalllowmeem": {
-                "baseparameters": {
-                    "heh.isol": [
-                        -92,
-                        -395
-                    ]
-                }
-            }
-        }
-    },
     "adjustmkmk.l2": {
         "subtable1": {
             "damma": {
@@ -3565,33 +3545,185 @@
             }
         }
     },
-    "lowmarkafterwawandreh.hamzabelow.1": {
+    "wawAlef.pause": {
         "subtable1": {
-            "parameters": {
-                "hamzabelow": [
-                    -104,
-                    11,
-                    0,
-                    0
-                ]
+            "waqfmarks": {
+                "baseparameters": {
+                    "smallhighroundedzero": [
+                        -100,
+                        0
+                    ]
+                }
             }
         }
     },
-    "lowmarkafterwawandreh.hamzabelow.2": {
+    "rehwaw.besideAlef": {
+        "subtable1": {
+            "maddahabove": {
+                "baseparameters": {
+                    "waw.fina": [
+                        144,
+                        -69
+                    ]
+                }
+            },
+            "shadda": {
+                "baseparameters": {
+                    "waw.fina": [
+                        161,
+                        235
+                    ]
+                }
+            },
+            "dammatanidgham": {
+                "baseparameters": {
+                    "waw.fina": [
+                        200,
+                        29
+                    ]
+                }
+            },
+            "fatha": {
+                "baseparameters": {
+                    "waw.fina": [
+                        150,
+                        55
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.overAlef": {
+        "subtable1": {
+            "maddahabove": {
+                "baseparameters": {
+                    "waw.fina": [
+                        119,
+                        46
+                    ]
+                }
+            },
+            "dammatanidgham": {
+                "baseparameters": {
+                    "waw.fina": [
+                        -5,
+                        330
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.hamza": {
         "subtable1": {
             "hamzabelow": {
                 "baseparameters": {
                     "behshape.init": [
-                        -24,
+                        -150,
+                        31
+                    ],
+                    "alef.isol": [
+                        69,
+                        -200
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.hamzaAfterAlef": {
+        "subtable1": {
+            "hamzabelow": {
+                "baseparameters": {
+                    "behshape.init": [
+                        30,
+                        46
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.hamzaAfterWawAlef": {
+        "subtable1": {
+            "hamzabelow": {
+                "baseparameters": {
+                    "behshape.init": [
+                        7,
+                        46
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.kasraBeforeMeem": {
+        "subtable1": {
+            "kasra": {
+                "baseparameters": {
+                    "hamza.isol": [
+                        -73,
+                        97
+                    ],
+                    "heh.isol": [
+                        -95,
+                        80
+                    ],
+                    "seen.isol": [
+                        208,
+                        278
+                    ],
+                    "reh.fina": [
+                        63,
                         56
                     ]
                 }
-            },
-            "kasra": {
+            }
+        }
+    },
+    "rehwaw.smallWawMaddah": {
+        "subtable1": {
+            "maddahabove": {
                 "baseparameters": {
-                    "behshape.init": [
-                        8,
-                        -176
+                    "smallwaw": [
+                        64,
+                        -271
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.dalKasratan": {
+        "subtable1": {
+            "lkasratanidgham": {
+                "baseparameters": {
+                    "dal.isol": [
+                        -147,
+                        -9
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.fatha": {
+        "subtable1": {
+            "fatha": {
+                "baseparameters": {
+                    "reh.fina.afterseen": [
+                        208,
+                        -192
+                    ],
+                    "waw.fina": [
+                        162,
+                        -160
+                    ]
+                }
+            }
+        }
+    },
+    "rehwaw.kafDamma": {
+        "subtable1": {
+            "damma": {
+                "baseparameters": {
+                    "kaf.init": [
+                        33,
+                        -235
                     ]
                 }
             }
@@ -3802,8 +3934,8 @@
                         86
                     ],
                     "heh.isol": [
-                        -1,
-                        70
+                        -81,
+                        80
                     ],
                     "noon.isol": [
                         -60,
@@ -4153,6 +4285,10 @@
             },
             "lkasratanidgham": {
                 "baseparameters": {
+                    "behshape.isol": [
+                        -89,
+                        -142
+                    ],
                     "heh.isol": [
                         -100,
                         50

@@ -101,6 +101,116 @@ static void checkFeatureJustification(const fs::path& project) {
     require(advance(text, nullptr, 0) == advance(text, withoutMarks, 2),
             "Mark attachment must preserve the line advance");
 
+  // The reh receives a pair correction from waw and still kerns the following meem.
+  const auto textWidth = [&](std::u16string_view text) { return advance(text, nullptr, 0); };
+  require(textWidth(u"وَرَمَا") - textWidth(u"وَرَ") == textWidth(u"رَمَا") - textWidth(u"رَ"),
+          "A pair correction must leave the next tail available for its own spacing");
+  require(textWidth(u"ذِكْرِكُمْ") == textWidth(u"ذِكْرُكُمْ"),
+          "Final reh must use the same kaf-meem spacing across kasra and damma");
+  require(textWidth(u"يَبْلُوَكُمْ") == textWidth(u"يَبْلُوكُمْ"),
+          "Waw and kaf-meem must use the same spacing with and without fatha");
+  const auto checkPair = [&](const char16_t* first, const char16_t* second, int kern) {
+    for (const auto* vowel : {u"", u"ِ", u"َ", u"ُ", u"ْ"}) {
+      const auto prefix = digitalkhatt::TextString(first) + vowel;
+      require(textWidth(prefix + second) == textWidth(prefix) + textWidth(second) + kern,
+              "Reh and waw pair spacing must be independent of vowels");
+    }
+  };
+  checkPair(u"عر", u"ضون", -300);
+  checkPair(u"عر", u"ض", -350);
+  checkPair(u"عر", u"عُونَ", -300);
+  checkPair(u"بر", u"مِنْ", -300);
+  checkPair(u"بر", u"د", -250);
+  checkPair(u"بر", u"كا", -350);
+  checkPair(u"بر", u"كين", -250);
+  checkPair(u"شر", u"كين", -300);
+  checkPair(u"صر", u"منها", -300);
+  checkPair(u"صر", u"كُمْ", -300);
+  checkPair(u"صر", u"خه", -350);
+  checkPair(u"شر", u"ك", -250);
+  checkPair(u"صر", u"ف", -250);
+  checkPair(u"ضر", u"ب", -350);
+  checkPair(u"خنز", u"ير", -203);
+  checkPair(u"ٱشْتَر", u"وُا۟", -104);
+  checkPair(u"ٱشْتَر", u"ر", -65);
+  checkPair(u"لو", u"ن", -150);
+  checkPair(u"لو", u"ة", -183);
+  checkPair(u"لو", u"كلْ", -400);
+  checkPair(u"لو", u"كُم", -350);
+  checkPair(u"و", u"تَوَكَّلْ", -150);
+  checkPair(u"و", u"د", -150);
+  checkPair(u"و", u"يَنصُرْكُمْ", -150);
+  checkPair(u"و", u"يُسَٰرِعُونَ", -137);
+  // Zain shares the reh body and must also kern the following qaf.
+  checkPair(u"ر", u"ر", -109);
+  checkPair(u"ر", u"زْقِ", -109);
+  checkPair(u"ز", u"ق", -150);
+  checkPair(u"ز", u"قْنَٰهُمْ", -150);
+  checkPair(u"ر", u"و", -81);
+  checkPair(u"و", u"ر", -95);
+  checkPair(u"و", u"و", -109);
+  require(textWidth(u"وُۥدَ") == textWidth(u"وُ") + textWidth(u"ۥدَ") - 150,
+          "Small waw must retain its own exit spacing after isolated waw");
+  require(textWidth(u"لوُۥنَ") == textWidth(u"لوُ") + textWidth(u"ۥنَ") - 150 &&
+              textWidth(u"لوُۥٓا۟") == textWidth(u"لوُۥا۟"),
+          "Small waw after final waw must keep its spacing with or without maddah");
+  const hb_feature_t withoutKern{HB_TAG('k', 'e', 'r', 'n'), 0, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END};
+  const auto checkWawAlef = [&](const char16_t* text, int expectedWidth, int wawX, int alefX, int height = 0) {
+    require(textWidth(text) == expectedWidth && advance(text, &withoutKern, 1) == expectedWidth,
+            "Waw and alef must retain the same advance across marks");
+    unsigned count = 0;
+    const auto* info = hb_buffer_get_glyph_infos(buffer.get(), &count);
+    const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), nullptr);
+    bool waw = false, alef = false;
+    for (unsigned i = 0; i < count; ++i) {
+      const auto& name = layout.glyphNamePerCode.at(info[i].codepoint);
+      if (name == "waw.isol" || name == "waw.fina")
+        waw = positions[i].x_offset == wawX && positions[i].y_offset == height;
+      if (name == "alef.isol")
+        alef = positions[i].x_offset == alefX && positions[i].y_offset == height;
+    }
+    require(waw && alef, "Unexpected waw or alef placement");
+  };
+  const int finalWidth = textWidth(u"لو") + textWidth(u"ا") - 155 + 12;
+  for (const auto* text : {u"لوا", u"لُوا۟", u"لَوْا۟"}) checkWawAlef(text, finalWidth, -155, 61);
+  checkWawAlef(u"لُوٓا۟", finalWidth, -155, 25);
+  // Within a word the next base follows the alef, including across marks.
+  for (const auto* suffix : {u"ابٌ", u"انٌ", u"آءُ"}) {
+    const int continued = finalWidth + textWidth(suffix) - textWidth(u"ا");
+    const auto text = digitalkhatt::TextString(u"لُوَ") + suffix;
+    checkWawAlef(text.c_str(), continued - 61, -155, 100);
+  }
+  checkWawAlef(u"لُوٓابٌ", finalWidth + textWidth(u"ابٌ") - textWidth(u"ا") - 25, -155, 100);
+  const int isolatedWidth = textWidth(u"و") + textWidth(u"ا") - 135 + 60;
+  for (const auto* text : {u"وا", u"وَا"}) checkWawAlef(text, isolatedWidth, -180, 0);
+  for (const auto* text : {u"وا۟", u"وٓا۟"}) checkWawAlef(text, isolatedWidth, -135, 99);
+  // Keep the same alef–sajdah spacing when the silent alef moves towards waw.
+  const int withSajdah = isolatedWidth + textWidth(u"ا۩") - textWidth(u"ا");
+  checkWawAlef(u"وا۩", withSajdah, -180, 100);
+  for (const auto* text : {u"وا۟۩", u"وٓا۟۩"}) checkWawAlef(text, withSajdah - 99, -135, 100);
+  // Moving waw towards alef must leave the preceding base gap intact.
+  checkWawAlef(u"عَدُوࣰّا", textWidth(u"عَدُ") + 80 + isolatedWidth - 45, -180, 0);
+  checkWawAlef(u"هُزُوࣰاۖ", textWidth(u"هُزُ") - 165 + isolatedWidth - 45, -180, 0);
+  checkWawAlef(u"دَوَا", textWidth(u"دَ") + 80 + isolatedWidth - 45, -180, 0);
+  checkWawAlef(u"دَ وَا", textWidth(u"دَ ") + isolatedWidth, -180, 0);
+  require(textWidth(u"أَوَّابٌ") == textWidth(u"أَوَّ") + textWidth(u"وَّابٌ") - textWidth(u"وَّ") - 45,
+          "An isolated waw moving towards alef must preserve the preceding alef gap");
+  checkWawAlef(u"رَوَا", textWidth(u"رَ") - 81 + isolatedWidth - 45, -180, 0);
+  checkWawAlef(u"رُوا۟", textWidth(u"رُ") - 81 + isolatedWidth, -135, 99);
+  // Page 7 line 6. The waw receives the preceding reh's pair correction,
+  // starts the next pair, and rises together with the silent alef.
+  const int afterReh = textWidth(u"تَشْتَرُ") - 150 + 46;
+  checkWawAlef(u"تَشْتَرُوا۟", afterReh + isolatedWidth, -135, 99, 62);
+  for (const auto* text : {u"يَبْلُوكُمْ", u"يُشْرِكُونَ", u"لَوْ كَانَ", u"بِسُورَةࣲ", u"بَارِي\u034Fٔ\u034Fِكُمْ", u"سُوٓءِۭ"})
+    require(textWidth(text) == advance(text, &withoutKern, 1),
+            "Reh and waw spacing must come from the defaults and base pairs alone");
+  for (const auto* tail : {u"رَ", u"وَ"}) {
+    const auto separate = textWidth(tail) + textWidth(u"مَا");
+    require(textWidth(digitalkhatt::TextString(tail) + u"مَا") < separate &&
+                textWidth(digitalkhatt::TextString(tail) + u" مَا") == separate + textWidth(u" "),
+            "A tail must kern across its vowel and keep its full advance before a space");
+  }
+
   // Page 507 line 6, using the source text with its CGJs.
   const int width = 16400;
   const LineToJustify line{u"ٱلَّذِينَ ءَامَنُوا۟ ٱتَّبَعُوا۟ ٱلْحَقَّ مِن رَّبِّهِمْۚ كَذَٰلِكَ يَضْرِبُ ٱللَّهُ لِلنَّاسِ ا\u034Fٔ\u034Fَمْثَٰلَهُمْ ۝٣",
@@ -119,10 +229,38 @@ static void checkFeatureJustification(const fs::path& project) {
   require(fitted.currentLineWidth == compact.currentLineWidth && fitted.renderedOverflow() <= 1,
           "XScale must use the same feature shaping before page fitting");
 
+  // Check the actual outlines after both mark and mkmk have positioned the stack.
+  const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark) {
+    const LineToJustify input{word, width, LineJustification::Distribute, LineType::Line};
+    const auto natural = layout.justifyPage(1, width, {input}, false, false,
+        HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES, {JustType::None, JustStyle::None, ShrinkType::None},
+        "qpc_v2_layout").front();
+    std::array<geometry::GeometrySet, 2> ink;
+    int pen = 0;
+    for (const auto& glyph : natural.glyphs) {
+      pen -= glyph.x_advance;
+      const auto& name = layout.glyphNamePerCode.at(glyph.codepoint);
+      if (name != tail && name != mark) continue;
+      ink[name == tail ? 0 : 1] =
+          geometry::buildConvexPartsFromCubics(geometry::getGlyphCubic(layout.getGlyph(glyph)->mpPath()), .1)
+              .translated(pen + glyph.x_offset, glyph.y_offset);
+    }
+    require(!ink[0].empty() && !ink[1].empty(), "Missing tail or mark in clearance check");
+    const auto contact = geometry::getDistance(ink[0], ink[1], 1000).contact;
+    require(!contact.intersect && contact.depth_or_gap >= 10, "Insufficient clearance between a body and a mark");
+  };
+  checkTailGap(u"بِسُورَةࣲ", "reh.isol", "kasratanidgham");
+  checkTailGap(u"بَارِي\u034Fٔ\u034Fِكُمْ", "reh.isol", "hamzabelow");
+  checkTailGap(u"طَرَا\u034Fٓي\u034Fٔ\u034Fِقَ", "reh.fina", "kasra");
+  checkTailGap(u"سُوٓءِۭ", "waw.fina", "smalllowmeem");
+  checkTailGap(u"فُرُشِۭ", "reh.fina", "smalllowmeem");
+  checkTailGap(u"قَالُوٓا۟", "alef.isol", "maddahabove");
+  checkTailGap(u"بَلَٰٓو\u034Fٔ\u034Fࣱا۟", "alef.isol", "dammatanidgham");
+
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
-  // On page 330 line 12, stretching the last kaf would lose the kerning after waw-sukun.
+  // Page 330 line 12 used to tighten the space after waw-sukun by 350 FU.
   const LineToJustify kafLine{u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ",
                               width, LineJustification::Distribute, LineType::Line};
   const auto kafIndex = kafLine.text.rfind(u'ك');
@@ -134,14 +272,23 @@ static void checkFeatureJustification(const fs::path& project) {
                 std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
                   return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == "kaf.init.beforelam";
                 }),
-            "The kaf stretch must include the 350 units of kerning it would remove");
+            "The line must fit with the short kaf and ordinary spacing after waw-sukun");
   }
 
   // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.
   // Its interaction with the preceding meem changes the cost of cv03 from 945 to 1045.
   const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
   const auto medialKaf = beforeFeh.find(u'ك');
-  for (const auto& [target, expectedKaf] : {std::pair{16530, "kaf.medi.beforemeem"}, std::pair{16590, "kaf.medi.ii"}}) {
+  // Measure in the same layout as the original example. The reference line was
+  // 11,652 FU wide, so targets 16,530 and 16,590 leave 4,878 and 4,938 FU.
+  const auto naturalLineWidth = [&](const digitalkhatt::TextString& text) {
+    const LineToJustify input{text, 0, LineJustification::Distribute, LineType::Line};
+    return layout.justifyPage(1, width, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
+        {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
+  };
+  const auto baseWidth = naturalLineWidth(beforeFeh);
+  for (const auto& [budget, expectedKaf] : {std::pair{4878, "kaf.medi.beforemeem"}, std::pair{4938, "kaf.medi.ii"}}) {
+    const auto target = baseWidth + budget;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
         {JustType::Experimental, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front();
@@ -152,8 +299,9 @@ static void checkFeatureJustification(const fs::path& project) {
 
   // Check hamza-below kerning at the natural width of page 439 line 11
   // and the stretched width of page 232 line 8.
+  const auto* hamzaLine = u"وَلَا يَحِيقُ ٱلْمَكْرُ ٱلسَّيِّي\u034Fٔ\u034Fُ إ\u034Fِلَّا بِا\u034Fٔ\u034Fَهْلِهِۦۚ فَهَلْ يَنظُرُونَ إ\u034Fِلَّا سُنَّتَ";
   for (const auto& [text, target] : {
-           std::pair{u"وَلَا يَحِيقُ ٱلْمَكْرُ ٱلسَّيِّي\u034Fٔ\u034Fُ إ\u034Fِلَّا بِا\u034Fٔ\u034Fَهْلِهِۦۚ فَهَلْ يَنظُرُونَ إ\u034Fِلَّا سُنَّتَ", 16745},
+           std::pair{hamzaLine, naturalLineWidth(hamzaLine)},
            std::pair{u"مُحِيطࣱ ۝٩٢ وَيَٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إ\u034Fِنِّي عَٰمِلࣱۖ", width}}) {
     const LineToJustify lineWithKerning{text, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {lineWithKerning}, false, false,
@@ -217,6 +365,16 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
           "An individual vowel anchor must keep the fallback class intact");
   checkPoint(damma, "vowelabove.damma", "kaf.init.beforemeem", "vowelabove.damma", {});
   auto& hamza = row("defaultmarkposition", "vowelbelow.hamzabelow");
+  for (const auto* lookup : {"rehwaw.hamza", "rehwaw.hamzaAfterAlef"}) {
+    auto& seat = row(lookup, "subtable1");
+    const auto& range = layout.expandableGlyphs.at("behshape.init");
+    const auto neutral = seat.getBaseAnchor("behshape.init", "hamzabelow", {});
+    for (double left : {range.minLeft, range.minLeft / 2, range.maxLeft / 2, range.maxLeft}) {
+      const auto point = seat.getBaseAnchor("behshape.init", "hamzabelow", {.lefttatweel = left});
+      require(std::abs(point.x() - neutral.x() - left * nuqta) <= 1 && point.y() == neutral.y(),
+              "The contextual hamza must follow the tooth throughout its width range");
+    }
+  }
   checkPoint(hamza, "vowelbelow.hamzabelow", "waw.fina", "vowelbelow.hamzabelow", {});
   for (const auto* base : {"behshape.init", "behshape.init.beforenoon"}) {
     const auto& range = layout.expandableGlyphs.at(base);
