@@ -91,6 +91,28 @@ hamza below and kasra on `alef.isol` normally take +50 FU. After a
 base in `@hamzaBelowExit` and a space, the same stack takes +100 FU.
 The boundary alone still gives hamza below +50 FU without a kasra.
 
+### Contextual kerning
+
+`kern.context` checks the base being moved. Leave the surrounding letters,
+marks and spaces outside the marked input so the other side of the space can
+still receive its own correction. Keep the mark filter local to the rule
+that needs it.
+
+* `kern.meem` looks through upper vowels. Before a low mark on the selected
+  initial forms, or a pause followed by kaf, it restores the 100 FU removed
+  by `isolkern.meem`. Turning off `kern` leaves the `curs` default in place.
+* `kern.beforeLamOrAya` chooses the full adjustment for isolated heh or
+  hamza before lam or a verse number. The ordinary boundary takes 70 FU.
+  Dotted heh and hamza with dammatan idgham take 120 FU, including the
+  50 FU they would take at an ordinary ending.
+* `kern.kaf` checks the preceding ending before falling back to the generic
+  pause rule. After dotted heh with an upper mark and a pause, plain kaf
+  takes 300 FU and kaf before lam takes 200 FU. In صِدِّيقَةࣱۖ كَانَا the
+  heh also takes its own 50 FU.
+
+Use `kern.stackedSpace` for the combined values. The separate
+`alef.hamzaBelow` pass checks marks on the next word's alef.
+
 ### Reh, zain and waw
 
 Keep the six form defaults and the reviewed base pairs independent of

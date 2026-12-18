@@ -291,18 +291,42 @@ static void checkFeatureJustification(const fs::path& project) {
     require(yeh && raisedTooth, "The upper join in رَبِّي must keep the dot clear of reh");
   }
 
-  const auto checkAlefKern = [&](std::u16string_view text, int expected) {
+  const auto checkKern = [&](std::u16string_view text, int expected) {
     require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
-            "Unexpected contextual alef kerning");
+            "Unexpected contextual kerning");
   };
-  checkAlefKern(u"وَإ\u034Fِخْرَاجُ", 0);
-  checkAlefKern(u"اكْتُبْ", 0);
-  checkAlefKern(u"ٱكْتُبْ", 100);
+  checkKern(u"وَإ\u034Fِخْرَاجُ", 0);
+  checkKern(u"اكْتُبْ", 0);
+  checkKern(u"ٱكْتُبْ", 100);
   // Hamza below can need space at the boundary, under the kasra, or both.
-  checkAlefKern(u"إيمان", 0);
-  checkAlefKern(u"إ\u034Fِنَّمَا", 50);
-  checkAlefKern(u"قُلْ إيمان", 50);
-  checkAlefKern(u"قُلْ إ\u034Fِنَّمَا", 100);
+  checkKern(u"إيمان", 0);
+  checkKern(u"إ\u034Fِنَّمَا", 50);
+  checkKern(u"قُلْ إيمان", 50);
+  checkKern(u"قُلْ إ\u034Fِنَّمَا", 100);
+
+  // A single ending takes the combined correction before lam.
+  checkKern(u"بَقَرَةࣱ", 50);
+  checkKern(u"بَقَرَةࣱ لَّا", 120);
+  checkKern(u"كُرْهࣱ لَّكُمْ", 70);
+  checkKern(u"شِفَا\u034Fٓءࣱ لِّمَا", 120);
+  checkKern(u"بُكْمࣱ فِي", 100);
+  checkKern(u"دَكࣰّا", -100);
+  checkKern(u"عَهْدَهُۥٓۖ", 50);
+
+  // The kaf advance is independent of the preceding ending's own shift.
+  checkTailSpace(u"صِدِّيقَةࣱۖ", u"كَانَا", 200);
+  checkTailSpace(u"طَيِّبَةࣰۚ", u"كَذَٰلِكَ", 300);
+  checkTailSpace(u"قَبْلُۚ", u"كَذَٰلِكَ", 200);
+  checkTailSpace(u"وَدَّ", u"كَثِيرࣱ", 200);
+  checkTailSpace(u"يَا\u034Fٔ\u034Fْخُذُ", u"كُلَّ", 100);
+
+  // The filtered meem rule sees through sukun. A pause before kaf
+  // needs 100 FU on each side of the space, even with kasra on kaf.
+  checkKern(u"رَزَقْنَٰهُمْ قَدْ", 0);
+  checkKern(u"رَزَقْنَٰهُمْ يُنفِقُونَ", 100);
+  checkKern(u"مِنْهُمْ كِتَٰبٌ", 100);
+  checkKern(u"مِنْهُمْۖ كِتَٰبٌ", 200);
+  checkKern(u"مَّشْرَبَهُمْۖ كُلُوا۟", 200);
 
   checkTailSpace(u"رَ", u"مَا", -110);
   checkTailSpace(u"زَ", u"مَا", -110);

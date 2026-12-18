@@ -4,6 +4,7 @@
 
 @alefHah = [hah.init hah.init.ii hah.init.beforemeem hah.init.beforeyeh];
 @alefForms = [/^alef[.](isol|fina)/];
+@meemExit = [meem.fina meem.isol];
 @otherExit = [/^(?!reh|waw).*[.](isol|fina)/ smallwaw smallyeh rubelhizb];
 
 @spacingEntry = [@disconnectedEntry smallwaw smallyeh placeofsajdah];
@@ -107,10 +108,10 @@ lookup isolkern {
   pos @otherExit'lookup isolkern.o1 @spacingEntry;
 
   lookup isolkern.meem {
-    pos [meem.fina meem.isol] <-100 0 -100 0>;
+    pos @meemExit <-100 0 -100 0>;
   } isolkern.meem;
 
-  pos [meem.fina meem.isol]'lookup isolkern.meem space;
+  pos @meemExit'lookup isolkern.meem space;
 } isolkern;
 
 # Shared by the tooth clearance check in curs and the other stacks in kern.
@@ -291,99 +292,102 @@ lookup wawAlef {
   pos waw.isol'lookup wawAlef.left (maddahabove?) alef.isol;
 } wawAlef;
 
-# Ordinary word-boundary values are shared by alef, heh and dal.
-@kafInitial = [/^kaf[.]init/];
-lookup kern.space {
-  pos @kafInitial <0 0 200 0>;
-  pos /^kaf[.]init[.]beforelam/ <0 0 100 0>;
-  pos [@alefForms /^heh[.]isol/ /^hamza[.]isol/] <70 0 70 0>;
-} kern.space;
-
-lookup variouskern {
+# Mark only the base being adjusted. Both sides of a space can need room.
+lookup kern.context {
   feature kern;
 
-  pos /^alef[.]isol/ maddahabove /^hamza[.]isol/'lookup alef.stacks dammatan';
+  @kafInitial = [/^kaf[.]init/];
+  @dottedHeh = [/^heh[.](fina|isol)/];
+  @tanwinHeh = [heh.fina.afterlam heh.isol heh.fina];
+  @tanwinExit = [/^heh[.]isol/ /^hamza[.]isol/];
+
+  lookup kern.space {
+    pos @kafInitial <0 0 200 0>;
+    pos /^kaf[.]init[.]beforelam/ <0 0 100 0>;
+    pos [@alefForms @tanwinExit] <70 0 70 0>;
+  } kern.space;
+
+  # Full adjustments when the ending and the boundary both need room.
+  lookup kern.stackedSpace {
+    pos [heh.isol hamza.isol] <120 0 120 0>;
+    pos kaf.init <0 0 300 0>;
+    pos kaf.init.beforelam <0 0 200 0>;
+  } kern.stackedSpace;
+
+  lookup kern.ending {
+    pos /^dal[.]isol/ <-100 0 -100 0>;
+    pos smallwaw <0 0 50 0>;
+    pos [@tanwinHeh hamza.isol] <50 0 50 0>;
+    pos [@meemExit meem.fina.afterkaf] <100 0 100 0>;
+  } kern.ending;
+
+  # Inside a word.
+  pos /^alef[.]isol/ maddahabove /^hamza[.]isol/'lookup alef.stacks dammatan;
   pos [alef.isol alef.fina] wasla kaf.init'lookup alef.stacks;
   pos /^alef[.]isol/'lookup alef.stacks hamzaabove fatha heh.isol twodotsup [damma dammatan dammatanidgham];
+  pos /^dal[.]isol/'lookup kern.ending fatha kaf.init.beforelam;
 
-  # Select one total advance for the kaf. Handle raised signs before
-  # the ordinary boundaries so the two adjustments cannot accumulate.
-  @alefSpaceExit = [/alef[.](isol|fina)/];  # Includes the small alef.
-  @spaceKaf = [kaf.init kaf.init.beforelam];
-  lookup lamAlef.space {
-    pos kaf.init <0 0 50 0>;
-    pos kaf.init.beforelam <0 0 -50 0>;
-  } lamAlef.space;
-  lookup alef.space.open {
-    pos kaf.init <0 0 275 0>;
-    pos kaf.init.beforelam <0 0 100 0>;
-  } alef.space.open;
-  lookup kern.waqf.kaf { pos @spaceKaf <0 0 100 0>; } kern.waqf.kaf;
-
-  pos @alefForms'lookup kern.space hamzaabove [/fatha/ damma] space alef.isol wasla;
-  pos alef.isol hamzaabove sukun space kaf.init'lookup alef.space.open;
-  pos @alefSpaceExit (@marks?) @waqfmarks space @spaceKaf'lookup alef.space.open;
-  pos alef.fina.lamalef (@marks{0,2}) space @spaceKaf'lookup lamAlef.space;
-  # Before lam, kaf needs no extra space after an ordinary alef ending.
-  pos @alefSpaceExit (@marks{0,2}) space kaf.init.beforelam';
-  pos @alefSpaceExit (@marks{0,2}) space @kafInitial'lookup kern.space;
-  pos @waqfmarks space @spaceKaf'lookup kern.waqf.kaf;
-
-  # Remaining adjustments for other letters.
-  lookup variouskern.l1 {
-    pos /^dal.isol/ <-100 0 -100 0>;
-    pos smallwaw <0 0 50 0>;
-  } variouskern.l1;
-  pos /^dal.isol/'lookup variouskern.l1 fatha kaf.init.beforelam;
   # Keep the small-waw advance after final waw. Its maddah has its own anchor.
   lookup kern.smallWawMaddah {
     lookupflag IgnoreMarks;
     pos @wawFinal smallwaw';
-    pos smallwaw'lookup variouskern.l1;
+    pos smallwaw'lookup kern.ending;
   } kern.smallWawMaddah;
   pos smallwaw'lookup kern.smallWawMaddah maddahabove;
 
-  lookup variouskern.smallletters {
-    pos [heh.fina.afterlam hamza.isol heh.isol heh.fina] <50 0 50 0>;
-    pos meem.fina.afterkaf <100 0 100 0>;
-  } variouskern.smallletters;
+  # Before lam or a verse number, use the full 120 FU for an ending
+  # that would already take 50 FU on its own. Other stacks take 70 FU.
+  lookup kern.beforeLamOrAya {
+    pos heh.isol'lookup kern.stackedSpace twodotsup dammatanidgham;
+    pos hamza.isol'lookup kern.stackedSpace dammatanidgham;
+    pos @tanwinExit'lookup kern.space;
+  } kern.beforeLamOrAya;
+  pos @tanwinExit'lookup kern.beforeLamOrAya (twodotsup?)
+      (dammatanidgham|(damma meemiqlab)) (@waqfmarks?) space [/^lam[.]init/ /^endofaya/];
+  pos @tanwinHeh'lookup kern.ending twodotsup dammatanidgham;
+  pos [hamza.isol meem.fina.afterkaf]'lookup kern.ending dammatanidgham;
+  pos @alefForms'lookup kern.space hamzaabove [/fatha/ damma] space alef.isol wasla;
 
-  pos [heh.fina.afterlam heh.isol heh.fina]'lookup variouskern.smallletters [twodotsup]' [dammatanidgham]';
+  # Restore the 100 FU removed by isolkern.meem when the next low mark
+  # or a pause before kaf needs room. The curs default also works without kern.
+  lookup kern.meem {
+    lookupflag UseMarkFilteringSet [@waqfmarks @lowmarks @downdotmarks];
+    @meemEntry = [/^(behshape|lam)[.]init/ @kafInitial fehshape.init.beforeyeh /^alef[.]isol/];
+    pos @meemExit'lookup kern.ending (@lowmarks?) @waqfmarks space @kafInitial;
+    pos @meemExit'lookup kern.ending (@lowmarks{0,2}) (@waqfmarks?) space @meemEntry [@downdotmarks @lowmarks];
+  } kern.meem;
+  pos @meemExit'lookup kern.meem;
 
-  pos [hamza.isol]'lookup variouskern.smallletters [dammatanidgham]';
+  # The initial kaf takes one advance. Test specific endings before the
+  # general pause sign, which can also follow alef, dotted heh or lam.
+  lookup kern.kaf {
+    @alefSpaceExit = [/alef[.](isol|fina)/];  # Includes the small alef.
+    @spaceKaf = [kaf.init kaf.init.beforelam];
+    lookup lamAlef.space {
+      pos kaf.init <0 0 50 0>;
+      pos kaf.init.beforelam <0 0 -50 0>;
+    } lamAlef.space;
+    lookup alef.space.open {
+      pos kaf.init <0 0 275 0>;
+      pos kaf.init.beforelam <0 0 100 0>;
+    } alef.space.open;
+    lookup kern.waqf.kaf { pos @spaceKaf <0 0 100 0>; } kern.waqf.kaf;
 
-  pos [meem.fina.afterkaf]'lookup variouskern.smallletters [dammatanidgham]';
+    pos alef.isol hamzaabove sukun space kaf.init'lookup alef.space.open;
+    pos @alefSpaceExit (@marks?) @waqfmarks space @spaceKaf'lookup alef.space.open;
+    pos alef.fina.lamalef (@marks{0,2}) space @spaceKaf'lookup lamAlef.space;
+    # Ordinary alef before kaf joined to lam keeps its natural spacing.
+    pos @alefSpaceExit (@marks{0,2}) space /^kaf[.]init(?![.]beforelam$)/'lookup kern.space;
 
-  lookup kern.lam.waqfKaf { pos [kaf.init] <0 0 200 0>; } kern.lam.waqfKaf;
-  pos [lam.fina]' [damma]' [waqf.jeem]' space' [kaf.init]'lookup kern.lam.waqfKaf;
-
-} variouskern;
-
-lookup meemkern {
-
-  feature kern;
-
-  lookupflag UseMarkFilteringSet [@waqfmarks @lowmarks @downdotmarks];
-
-  lookup meemkern.1 {
-    pos [meem.fina meem.isol] <100 0 100 0>;
-  } meemkern.1;
-
-  pos [meem.fina meem.isol]'lookup meemkern.1 (@lowmarks{0,2}) (@waqfmarks?) space [/^behshape.init/ /^lam.init/ /^kaf.init/ fehshape.init.beforeyeh /^alef.isol/ ]  [@downdotmarks @lowmarks];
-  pos [meem.fina meem.isol]'lookup meemkern.1 (@lowmarks?) (@waqfmarks) space [ /^kaf.init/];
-
-} meemkern;
-
-lookup adjustmkmkkern {
-
-  feature kern;
-
-  pos [/^heh.fina/ /^heh.isol/]' twodotsup'  @topmarks' (@waqfmarks?)' space' @kafInitial'lookup kern.space;
-  pos /^dal.isol/' shadda' fatha' space' @kafInitial'lookup kern.space;
-  pos [/^dal.fina/ /^dal.isol/]' onedotup' [damma sukun]' space' @kafInitial'lookup kern.space;
-
-  pos [/^heh.isol/ /^hamza.isol/]'lookup kern.space (twodotsup?)' (dammatanidgham|(damma meemiqlab))' (@waqfmarks?)' space' [/^lam.init/ /^endofaya/]';
-} adjustmkmkkern;
+    pos @dottedHeh twodotsup @topmarks @waqfmarks space @spaceKaf'lookup kern.stackedSpace;
+    pos @dottedHeh twodotsup @topmarks (@waqfmarks?) space @kafInitial'lookup kern.space;
+    pos /^dal[.]isol/ shadda fatha space @kafInitial'lookup kern.space;
+    pos /^dal[.](fina|isol)/ onedotup [damma sukun] space @kafInitial'lookup kern.space;
+    pos lam.fina damma waqf.jeem space kaf.init'lookup kern.space;
+    pos @waqfmarks space @spaceKaf'lookup kern.waqf.kaf;
+  } kern.kaf;
+  pos space @kafInitial'lookup kern.kaf;
+} kern.context;
 
 # Ignore marks on the preceding word when testing its last base. The
 # inner rules check the exact hamza and kasra sequence on the new word.
