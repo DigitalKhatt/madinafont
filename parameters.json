@@ -337,13 +337,25 @@
                         83,
                         0
                     ],
+                    "kaf.isol": [
+                        80,
+                        -220
+                    ],
+                    "lam.fina": [
+                        50,
+                        -50
+                    ],
                     "lam.init.lamalef": [
                         67,
                         0
                     ],
+                    "lam.isol": [
+                        75,
+                        -85
+                    ],
                     "reh.fina": [
-                        72,
-                        28
+                        207,
+                        -47
                     ],
                     "reh.fina.afterbehshape": [
                         97,
