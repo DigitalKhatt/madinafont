@@ -86,6 +86,15 @@ feature rclt {
   lookup tatweels;
 } rclt;
 
+# Resolve explicit width alternates before choosing a stroke for plain fatha.
+if isJustificationProfile {
+  feature cv01 {
+    lookup glyphalternates;
+  } cv01;
+}
+
+feature mark { lookup fatha.width; } mark;
+
 # Position bases and dots before attaching dependent marks.
 feature curs {
   lookup terminaljoinbaseline;
@@ -130,12 +139,6 @@ feature tjwd {
 feature ss01 {
  lookup kafswash;
 } ss01;
-
-if isJustificationProfile {
-  feature cv01 {
-    lookup glyphalternates;
-  } cv01;
-}
 
 # Keep shr1, shr2 and jalt after the profile-specific alternates.
 include(justification.fea);

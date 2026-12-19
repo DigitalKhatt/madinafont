@@ -233,3 +233,99 @@ lookup marks.addwidth {
   sub lam.medi.allah' shadda' fatha'lookup marks.addwidth.1;
 
 } marks.addwidth;
+
+# Fatha grows along its existing width axis. The short and medium strokes
+# add 3/8 and 5/8 nuqta. Reuse the Allah extension for one full nuqta.
+# Unmatched contexts keep the original stroke and all advances stay zero.
+lookup fatha.width {
+  feature mark;
+
+  lookup fatha.medium { sub fatha add 0.625 0; } fatha.medium;
+  lookup fatha.short { sub fatha add 0.375 0; } fatha.short;
+
+  @fathaStack = [@dotmarks shadda];
+
+  # Preserve explicit cv01 widths, including the earlier Allah extension.
+  if isJustificationProfile {
+    sub [fatha coord 1 0 fatha coord 2 0 fatha coord 3 0
+         fatha coord 4 0 fatha coord 5 0 fatha coord 6 0]';
+  }
+
+  # Preserve the compact forms before a joined alef and under iqlab.
+  # Only these two joins leave room to widen beside the joined alef.
+  sub [meem.medi.afterhah] fatha'lookup fatha.medium smallalef.joined;
+  sub [behshape.medi.afterlam] onedotup fatha'lookup fatha.medium smallalef.joined;
+  sub fatha' [meemiqlab smallalef.joined];
+  sub /[.]basmala/ (@dotmarks?) fatha';
+  sub [kaf.isol /[.]expa/] (@fathaStack{0,2}) fatha';
+  sub [hah.medi.afterlam.beforeyeh] fatha';
+  sub [lam.init.beforebeh] fatha' behshape.medi.afterlam onedotup;
+  sub [hamzaabove.lamalef] fatha'lookup fatha.short;
+  sub [behshape.medi.afterlam] onedotup fatha'lookup fatha.short alef.fina;
+  sub [ain.init.finjani] onedotup fatha'lookup fatha.medium;
+
+  # Use the smaller widths in narrow openings before the broader classes below.
+  sub [tah.init] onedotup fatha'lookup fatha.medium;
+  sub [lam.init.beforedal] fatha'lookup fatha.short heh.fina.afterlam;
+  sub [reh.isol reh.fina reh.fina.afterbehshape waw.fina] fatha'lookup fatha.medium kaf.init.beforemeem;
+  sub [lam.init] shadda fatha'lookup fatha.medium kaf.medi.beforemeem;
+  sub [behshape.init] twodotsup fatha'lookup fatha.medium fehshape.medi;
+  sub [wasla] [behshape.init behshape.init.beforebeh] twodotsup shadda fatha'lookup fatha.medium;
+
+  # Open bowls and joins with room over the base or its dots take a full nuqta.
+  sub [ain.init hah.medi heh.init kaf.fina kaf.fina.afterlam kaf.init kaf.medi lam.init.beforeyeh
+    lam.init.lamalef lam.medi.beforeyeh meem.fina meem.isol meem.medi sad.init sad.medi seen.fina seen.init
+    seen.init.beforeyeh] fatha'lookup marks.addwidth.1;
+  sub [behshape.fina behshape.isol dal.fina hah.medi hah.medi.afterbeh heh.fina lam.init.beforebeh
+    lam.init.lamalef meem.fina meem.medi noon.fina noon.isol qaf.fina qaf.isol sad.init sad.isol sad.medi
+    seen.init seen.init.beforeyeh] @fathaStack fatha'lookup marks.addwidth.1;
+  sub [shadda lam.medi] fatha'lookup marks.addwidth.1 [behshape.medi.beforeyeh dal.fina.afterlam hah.init
+    meem.fina yehshape.fina.afterbeh];
+  sub [alef.fina alef.isol kasra onedotup space] [dal.fina hah.init hamza.isol lam.init.beforebeh lam.isol
+    meem.init seen.medi] fatha'lookup marks.addwidth.1;
+
+  # An upper component or a tall neighbour leaves less room on the right.
+  sub [alef.isol] hamzaabove fatha'lookup fatha.medium [ain.init ain.init.finjani behshape.init
+    behshape.init.beforebeh hah.init hah.init.ii heh.init meem.init meem.isol sad.init seen.init tah.init
+    waw.isol /^noon[.]isol/];
+  sub [waw.isol reh.isol reh.fina reh.fina.afterbehshape dal.isol heh.fina.allah] fatha'lookup fatha.medium
+    [ain.init.finjani alef.isol alef.isol.ii behshape.isol dal.isol hah.init hah.init.beforemeem hah.init.ii
+    heh.isol kaf.init kaf.init.beforelam lam.init.beforebeh sad.init seen.init space waw.isol];
+  sub [ain.init ain.medi feh.fina fehshape.medi.beforeyeh hah.init heh.init meem.medi.afterhah
+    noon.fina.afterbeh seen.medi] @fathaStack fatha'lookup fatha.medium;
+  sub [behshape.medi fehshape.medi] [twodotsup twodotsdown three_dots] fatha'lookup fatha.medium;
+  sub [ain.medi lam.medi] fatha'lookup fatha.medium [behshape.medi dal.fina heh.medi lam.medi meem.medi];
+  sub fatha'lookup fatha.medium [ain.init.finjani alef.fina.afterkaf behshape.init.beforeseen
+    behshape.init.beforeyeh hah.init.beforemeem meem.medi.afterhah reh.fina.afterseen];
+  sub [behshape.medi hah.init.ii] onedotup fatha'lookup fatha.medium [alef.fina behshape.medi.beforereh
+    heh.fina heh.medi lam.medi];
+  sub [onedotup] shadda fatha'lookup fatha.medium [space behshape.init];
+  sub [reh.isol waw.isol hamzaabove] fatha'lookup fatha.medium behshape.init @downdotmarks;
+  sub fatha'lookup fatha.medium reh.isol [fatha sukun];
+  sub [waw.fina onedotdown] fatha'lookup fatha.medium space;
+
+  # Keep a shorter stroke over narrow joins and between two ascenders.
+  sub [ain.fina hah.init heh.fina.allah heh.medi kaf.medi.beforelam lam.fina] fatha'lookup fatha.medium;
+  sub [ain.init.finjani dal.isol hah.init.ii lam.init.beforebeh seen.medi dal.fina hamza.isol] fatha'lookup fatha.short;
+  sub [behshape.medi.beforeseen hah.init.ii] @dotmarks fatha'lookup fatha.short;
+  sub fatha'lookup fatha.short [hah.init.ii lam.medi.afterkaf tah.init yehshape.fina.ii];
+
+  # At word openings, also check for signs that reach across the space.
+  sub [dammatanidgham waqf.sad waqf.jeem] space waw.isol fatha';
+  sub [waw.isol] fatha' [behshape.init behshape.init.beforebeh];
+  sub [waw.isol] fatha'lookup fatha.medium;
+  sub [dammatanidgham] space fehshape.init @topdotmarks fatha';
+  sub [fehshape.init] onedotup fatha' [kaf.medi.beforelam fehshape.medi ain.medi];
+  sub [space] [fehshape.init dal.isol] @topdotmarks fatha'lookup fatha.medium;
+  sub [lam.init] fatha' [fehshape.medi kaf.medi.beforemeem behshape.medi.beforeseen];
+  sub [space] lam.init fatha'lookup fatha.medium;
+
+  # Between teeth, a short extension fits when the preceding mark leaves room.
+  sub [meem.init] shadda fatha'lookup fatha.short [ain.medi alef.fina heh.fina noon.fina reh.fina];
+  sub [alef.isol fatha space] behshape.init @dotmarks fatha'lookup fatha.short [behshape.medi.beforeseen
+    dal.fina kaf.medi lam.fina lam.medi meem.medi sad.medi.beforereh tah.medi];
+  sub [damma kasra onedotup smallalef.joined sukun] [behshape.medi fehshape.medi] @dotmarks fatha'lookup fatha.short;
+  sub [alef.isol damma kasra space sukun] behshape.init @topdotmarks fatha'lookup fatha.short [ain.medi
+    alef.fina fehshape.medi];
+  sub [fatha] meem.init fatha'lookup fatha.medium [noon.fina noon.fina.expa];
+} fatha.width;

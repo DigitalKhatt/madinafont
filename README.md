@@ -190,7 +190,7 @@ For a collision involving a mark, edit its contextual base anchor in
 | Kasra on the sad body before yeh after final reh, or under the jeem dot after seen–reh | `rehwaw.vowel.exceptions`, class `kasra` |
 | Kasratan on teh marbuta after an isolated tail, with waqf sad before a word starting with hamza below | `rehwaw.vowel.exceptions`, class `kasratan` |
 | Damma on kaf after seen–reh | `rehwaw.kafDamma` |
-| Fatha before a close kaf after waw or a beh body after seen–reh | `rehwaw.fatha` |
+| Fatha before kaf–meem after a tail, or a beh body after seen–reh | `rehwaw.fatha` |
 | Open kasratan under a dotted beh body after seen–reh | `rehwaw.vowel.afterSeen`, class `lkasratanidgham` |
 
 ### Lower marks after reh, zain and waw
@@ -212,6 +212,18 @@ the dot-only fallback. The dot and vowel have independent anchors in
 the same lookup. In زَوْجِۭ, edit both on `hah.isol` in
 `rehwaw.stack.wawJeem`. The small low meem attaches to the positioned
 kasra and receives its own offset in `rehwaw.lowerOffsets`.
+
+`rehwaw.dot.open` places the dot in the wider gap below a tooth.
+The selector considers the preceding tail and the join out of the tooth.
+After isolated waw before yeh, the dot uses this opening while the vowel
+keeps its own `rehwaw.stack.isolated` anchor. After a shorter final reh
+following beh, the single dot keeps the same `rehwaw.dot.final` anchor
+with or without kasra. Each mark receives one attachment.
+
+When editing a lower mark, check the ink on both sides. Measure from
+the mark to the tail and to the nearer of its own letter and the next
+join. Centre it in this gap when there is enough space to keep the mark
+clearly associated with its own letter.
 
 With an intervening alef, the exact final-tail, fatha, alef and plain
 initial beh sequence uses `rehwaw.alefBeh.final` for the dot and kasra.
@@ -277,21 +289,52 @@ precedence. Otherwise `jeem.stack` handles isolated and final jeem, with
 separate saved offsets per base. Only final jeem permits a shadda between
 the dot and the vowel. Finish these attachments before small low meem.
 
+### Fatha length and placement
+
+`fatha.width` in [tatweel.fea](tatweel.fea) selects the stroke length
+from the available room over the base, its dots and the adjacent forms.
+The original stroke is about 232 FU wide. Adding 3/8, 5/8 or one nuqta
+on its existing axis gives about 278, 309 or 355 FU of ink. The advance
+stays zero. The original stroke remains available in tight groups, under
+iqlab and in the basmala. Explicit `cv01` widths and the earlier
+extension over the Allah ligature take precedence.
+
+Native layout groups `fatha.width` with `mark` so it can skip this
+zero-advance substitution while measuring a line. The final shaping
+pass fits the stroke before positioning its anchors. For OpenType
+export, `Madina::prepareAnchorResolution` moves these substitutions
+to `rclt` because DirectWrite runs `mark` only for positioning.
+
+For a fatha on the body, edit the usual upper anchor or `fatha.opening`
+in [marks.fea](marks.fea). For a stroke carried by dots, shadda or hamza,
+edit the mark-to-mark row selected in [mark-stacking.fea](mark-stacking.fea).
+The rows `fatha.over`, `fatha.beside`, `fatha.high` and `fatha.inset`
+each attach the stroke once. The stroke grows to the right, so its
+attachment follows its centre while iqlab stays at the left end.
+
 ### Waqf signs
 
-Edit the shared anchors in [waqf.fea](waqf.fea). `waqf.base` attaches
-each sign to a final or isolated form, small waw or small yeh. Coordinates
-are relative to the left origin of the current glyph. A longer join on the
-right leaves the pause over the same end of the letter. Keep the general
-fallback last. Only split a row by sign width when a shared position
-cannot accommodate both groups.
+The drawings in [glyphs.mp](glyphs.mp) supply both ends of the attachment.
+`pauseLandmark` sets the ending's `pauseAnchor` relative to its left edge
+and baseline. A longer right join leaves that edge in place. On alef the
+height follows the moving tip. `pauseSign` sets the optical point
+`pauseAnchor_mark` on the sign relative to its lower left corner.
+
+`waqf.base` in [waqf.fea](waqf.fea) first handles three endings that
+use the sign origin. Hamza uses one point for all signs. The lam-alef and
+kaf–meem drawings also have a separate point for wide signs, and kaf–meem
+has a point for qaf. The second row covers all final and isolated forms,
+small waw and small yeh, including a numeric fallback for forms without
+a drawn landmark.
 
 `waqf.context` runs last in `mkmk`. Only the pause is marked as input.
 The first matching context can keep the base position, select another
 base anchor, or attach to the preceding mark through `waqf.stack`.
-The latter uses the parent’s current height and follows any adjustment
-to that parent. For instance, an alef with maddah carries the pause
-above it, while small waw and small yeh leave space beside the maddah.
+Use `pauseAbove` on the supporting mark. Where a tall lam or qaf needs
+the sign farther left, `waqf.stackLeft` reads the point supplied by
+`pauseLeft`. On a fatha its point follows the middle of the sloping
+stroke. An alef with maddah carries the pause above it. A yeh
+with maddah before hamza and damma leaves room to attach to the damma.
 
 Adjust the selected attachment in the editor. Saved offsets in
 [parameters.json](parameters.json) apply to that anchor. Check the

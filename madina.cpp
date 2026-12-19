@@ -445,6 +445,25 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
   }
 }
 
+void Madina::prepareAnchorResolution() {
+  Automedina::prepareAnchorResolution();
+
+  // Native measurement disables mark attachment. Defer zero-advance mark
+  // substitutions until the final shape, when their anchors are needed.
+  // OpenType clients such as DirectWrite only run 'mark' in GPOS, so
+  // expose the same substitutions under 'rclt' when exporting.
+  if (m_layout->isExtended()) return;
+  auto& features = m_layout->allFeatures;
+  const auto marks = features.find("mark");
+  if (marks == features.end()) return;
+  std::erase_if(marks->second, [&](Lookup* lookup) {
+    if (!lookup->isGsubLookup()) return false;
+    lookup->feature = "rclt";
+    features[lookup->feature].insert(lookup);
+    return true;
+  });
+}
+
 Lookup* Madina::getLookup(std::string lookupName) {
   if (lookupName == "defaultmarkpositioncpp") {
     return defaultmarkposition();

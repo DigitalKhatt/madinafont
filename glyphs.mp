@@ -783,6 +783,11 @@ if vmfGlyphDepth = 1:
   foot := (0.5[bodyLeft,bodyRight],1);
   setAnchor(markorigin,foot);
   setAnchor(markslope,foot + (7,-1));
+  % The stroke grows to the right. Centre the upper support on the stroke.
+  if (charname = "fatha") or (charname = "alternatechar"):
+    setMarkAnchor(waqf.stackLeft_pauseAnchor,
+      (xpart foot,ypart (z2 + .5z4)) + (-200,70));
+  fi
 fi
 enddefchar;
 defchar(kasra,1616,-1,-1,-1);
@@ -898,6 +903,8 @@ fill
 leftbearing := rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 savepicture:=1;
+pauseAbove((70,69));
+pauseLeft((-90,20));
 endchar;
 beginchar(damma.ii,-1,-1,-1,-1);
 %%backgroundimage:images/damma.jpg,-843.117,-807.995,1,0,0,1
@@ -981,6 +988,8 @@ tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 leftbearing := 0;
 rightbearing := 0;
 
+pauseAbove((65,50));
+pauseLeft((-60,20));
 endchar;
 beginchar(dammatanidgham,2289,477,327,-2);
 %%backgroundimage:images/dammatanidgham.jpg,-212.552,-629.828,1,0,0,1
@@ -1017,6 +1026,8 @@ leftbearing := 0;
 rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 
+pauseAbove((170,65));
+pauseLeft((45,50));
 endchar;
 beginchar(shadda,1617,-1,-1,-1);
 %%backgroundimage:images/shadda.jpg,-342.279,-466.986,1,0,0,1
@@ -1120,6 +1131,7 @@ fill
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 leftbearing := 0;
 rightbearing := 0;
+pauseAbove((125,25));
 endchar;
 beginchar(smallalef,1648,-1,-1,-1);
 %%backgroundimage:images/madda.jpg,-1564.32,-1003.38,1,0,0,1
@@ -1228,6 +1240,7 @@ rightbearing := 0;
 
 currentpicture := currentpicture shifted (0,-ypart llcorner currentpicture);
 savepicture:=1;
+pauseAbove((145,85));
 endchar;
 beginchar(smalllowmeem,1773,-1,-1,-1);
 %%backgroundimage:images/smalllowmeem.ii.jpg,-309.356,-1102.49,1,0,0,1
@@ -1293,6 +1306,7 @@ fill
 %%endpaths
 %%beginbody
 savepicture:=1;
+pauseLandmark((440,880));
 endchar;
 beginchar(smallyeh,1766,-1,-1,-1);
 %%backgroundimage:images/smallyeh.jpg,-398.51,-799.78,1,0,0,1
@@ -1321,6 +1335,7 @@ fill
 %%endpaths
 %%beginbody
 savepicture:=1;
+pauseLandmark((485,675));
 endchar;
 beginchar(smallhighyeh,1767,-1,-1,-1);
 %%beginbody
@@ -1367,6 +1382,7 @@ leftbearing := 0;
 rightbearing := 0;
 
 
+pauseAbove((170,50));
 endchar;
 beginchar(rectangularzero,1760,-1,-1,-1);
 %%backgroundimage:images/rectangularzero.jpg,-22.7756,-432.196,1,0,0,1
@@ -1507,6 +1523,7 @@ rightbearing := 0;
 
 currentpicture := currentpicture scaled 0.5;
 currentpicture := currentpicture shifted (0,-ypart llcorner currentpicture);
+pauseSign((65,0));
 endchar;
 beginchar(waqf.qaf,1751,-1,-1,-1);
 %%backgroundimage:images/qaf.waqf.jpg,-133.528,-459.914,1,0,0,1
@@ -1573,6 +1590,7 @@ tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 
 
 
+pauseSign((65,0));
 endchar;
 beginchar(waqf.jeem,1754,287,1199,0);
 %%backgroundimage:images/jeem_waqf.jpg,-65.4552,-391.503,1,0,0,1
@@ -1615,6 +1633,7 @@ tr_ := tr_ shifted (-xpart llcorner currentpicture,-ypart llcorner currentpictur
 leftbearing := 0;
 rightbearing := 0;
 
+pauseSign((65,0));
 endchar;
 beginchar(waqf.sad,1750,-1,-1,-1);
 %%backgroundimage:images/saad_waqf.jpg,-40.4985,-402.806,1,0,0,1
@@ -1665,6 +1684,7 @@ tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 leftbearing := 0;
 rightbearing := 0;
 
+pauseSign((80,-20));
 endchar;
 beginchar(waqf.smallhighthreedots,1755,-1,-1,-1);
 %%backgroundimage:images/waqf_threedots.jpg,-311.534,-317.685,1,0,0,1
@@ -1699,6 +1719,7 @@ draw pic  shifted z2;
 leftbearing := 0;
 rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
+pauseSign((55,0));
 endchar;
 beginchar(waqf.meem,1752,-1,-1,-1);
 %%backgroundimage:images/meem.waqf.jpg,-21.4431,-407.884,1,0,0,1
@@ -1730,6 +1751,7 @@ fill
 leftbearing := 0;
 rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
+pauseSign((110,-5));
 endchar;
 beginchar(smallhighseen,1756,-1,-1,-1);
 %%backgroundimage:images/smallhighseen.jpg,-35.6576,-481.022,1,0,0,1
@@ -1768,6 +1790,7 @@ tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 leftbearing := 0;
 rightbearing := 0;
 savepicture:=1;
+pauseAbove((135,0));
 endchar;
 beginchar(smalllowseen,1763,-1,-1,-1);
 %%backgroundimage:images/smalllowseen.jpg,-2877,-1569,1,0,0,1
@@ -1829,6 +1852,7 @@ cutGlyph(z1,z4,false);
 fill p;
 rightanchor := z4;
 
+pauseLandmark((85,825));
 endchar;
 beginchar(lam.medi.allah,-1,-1,-1,-1);
 %%beginbody
@@ -1991,7 +2015,8 @@ fill
 %%beginbody
 
 currentpicture := currentpicture shifted (0,-ypart llcorner currentpicture);
-
+% Use the same reference for all signs beside a preceding alef and maddah.
+setMarkAnchor(waqf.base,pauseOrigin + (0,975));
 endchar;
 defchar(alef.isol,1575,-1,-1,-1);
 %%backgroundimage:images/alef.isol.jpg,-1261.77,-1244.68,1,0,0,1
@@ -2048,10 +2073,14 @@ if vmfGlyphDepth = 1:
   setMarkAnchor(smallletter.roundedfilledhigh,(x22,smallLetterHeight + floor y22 - floor y2));
 fi
 %setCursiveAnchor(basmala,(300,-200), EntryAnchorRTL);
+if vmfGlyphDepth = 1:
+  setMarkAnchor(pauseAnchor,(bodyLeft,ypart urcorner currentpicture) + (75,72));
+fi
 enddefchar;
 defchar(alef.isol.ii,-1,-1,-1,-1);
 %%beginbody
 alef.isol_(-1.6,0);
+pauseLandmark((75,855));
 enddefchar;
 defchar(alef.fina,-1,-1,-1,-1);
 %%backgroundimage:images/alef.fina.jpg,7.03549,-1291.34,1,0,0,1
@@ -2085,6 +2114,9 @@ bldmv ( bldmv ( (81.5177,593.035), (-526.989,4886.14), (11,-121) ), (17.9159,-10
 %%beginbody
 
 
+if vmfGlyphDepth = 1:
+  setMarkAnchor(pauseAnchor,(bodyLeft,ypart urcorner currentpicture) + (85,45));
+fi
 enddefchar;
 defchar(alef.fina.afterkaf,-1,-1,-1,-1);
 %%beginbody
@@ -2092,6 +2124,7 @@ alef.fina_(lefttatweel  ,righttatweel-0.4);
 
 tr_ := tr_ shifted (0,-17);
 
+pauseLandmark((15,965));
 enddefchar;
 defchar(alef.fina.laf,-1,-1,-1,-1);
 %%backgroundimage:images/lamaleffina.jpg,56.639,-1166.47,1,0,0,1
@@ -2125,6 +2158,7 @@ fill
 
 setCursiveAnchor(aleffinalaf,z11, EntryAnchorRTL);
 
+pauseLandmark((65,1015));
 enddefchar;
 beginchar(lam.init.lamalef,-1,-1,-1,-1);
 %%backgroundimage:images/lamalef.jpg,-3318.6,-1251.8,1,0,0,1
@@ -2196,9 +2230,8 @@ setCursiveAnchor(lamalef,z1, EntryAnchorRTL);
 rightbearing := -250;
 %charwd := x1 -  xpart llcorner currentpicture  +leftbearing;
 %currentpicture := currentpicture shifted (-xpart llcorner currentpicture + leftbearing,0);
-
-
-
+setMarkAnchor(waqf.base,pauseOrigin + (-50,850));
+setMarkAnchor(waqf.base_pauseWide,pauseOrigin + (-150,950));
 endchar;
 defchar(behshape.isol,-1,-1,-1,-1);
 %%backgroundimage:images/beh.isol.max.jpg,-38.1818,-1017.9,1,0,0,1
@@ -2239,6 +2272,7 @@ liii0 ( (0,130.769), (0,7.96836), (0,-9.86509) ) {up} .. tension itens0 ( 2.2226
 %%endpaths
 %%beginbody
 %%backgroundimage:images/beh.isol.min.jpg,-29.3349,-1102,1,0,0,1
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(behshape.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/beh.isol.expa.min.jpg,-203.33,-1364.91,1,0,0,1
@@ -2281,6 +2315,7 @@ leii0 ( z2, (-maxA0 * nuqta,38.672) ) {up} ..
 %%beginbody
 %%backgroundimage:images/beh.isol.expa.min.jpg,-203.33,-1364.91,1,0,0,1
 %%backgroundimage:images/beh.isol.expa.max.jpg,-990.526,-1166.19,1,0,0,1
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(behshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/beh.init.jpg,-1976.48,-1288.94,1,0,0,1
@@ -2814,6 +2849,7 @@ brdmv ( (764.934,57.464), (28.7454,15.9077), (-3.85802,-8.1983) ) .. tension 1 a
 %%endpaths
 %%beginbody
 
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(behshape.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/behshape.fina.expa.min.jpg,101,-1226,1,0,0,1
@@ -2862,6 +2898,7 @@ fill
 %%backgroundimage:images/behshape.fina.expa.min.jpg,101,-1226,1,0,0,1
 %%backgroundimage:images/behshape.fina.expa.max.jpg,-450.191,-1262,1,0,0,1
 bowlLandmark;
+pauseLandmark(bowlPause);
 enddefchar;
 beginchar(seen.isol,1587,-1,-1,-1);
 %%backgroundimage:images/seen.isol.jpg,-18.2994,-1075.16,1,0,0,1
@@ -2902,6 +2939,7 @@ fill
 %%endpaths
 %%beginbody
 savepicture:=1;
+pauseLandmark(teethPause);
 endchar;
 defchar(seen.init,-1,-1,-1,-1);
 %%backgroundimage:images/seen.init.jpg,-272.93,-1235.28,1,0,0,1
@@ -3245,6 +3283,7 @@ brdmv ( (871.425,58.7849), (25.8429,-15.2937), (-3.46153,-31.3754) ) .. tension 
 %%endpaths
 %%beginbody
 
+pauseLandmark(teethPause);
 enddefchar;
 beginchar(lam.isol,1604,-1,-1,-1);
 %%backgroundimage:images/lam.isol.jpg,12.7765,-1053.28,1,0,0,1
@@ -3272,6 +3311,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((90,845));
 endchar;
 defchar(lam.init.beforeyeh,-1,-1,-1,-1);
 %%backgroundimage:images/lamyeh.jpg,-347.662,-1033.51,1,0,0,1
@@ -3719,6 +3760,8 @@ brdmv ( (569.549,45.5454), (7.63889,-5.55556), (-3.01209,-33.052) ) .. tension 0
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((95,715));
 enddefchar;
 defchar(lam.medi.laf,-1,-1,-1,-1);
 %%backgroundimage:images/lamaleffina.jpg,122.52,-1071.4,1,0,0,1
@@ -3781,6 +3824,7 @@ defchar(lam.fina.afterkaf,-1,-1,-1,-1);
 
 lam.fina_(lefttatweel,righttatweel-0.35);
 tr_ := tr_ shifted (0,-17);
+pauseLandmark((90,845));
 enddefchar;
 beginchar(meem.isol,1605,-1,-1,-1);
 %%backgroundimage:images/meem.isol.jpg,39.5792,-1125.28,1,0,0,1
@@ -3812,6 +3856,7 @@ fill
 %%endpaths
 %%beginbody
 
+pauseLandmark((225,745));
 endchar;
 beginchar(meem.isol.ii,-1,-1,-1,-1);
 %%backgroundimage:images/meem.isol.ii.jpg,66.1346,-1227.87,1,0,0,1
@@ -3838,6 +3883,7 @@ fill
 %%endpaths
 %%beginbody
 
+pauseLandmark((225,745));
 endchar;
 defchar(meem.init,-1,-1,-1,-1);
 %%backgroundimage:images/meem.init.jpg,-280.536,-849.593,1,0,0,1
@@ -4145,6 +4191,7 @@ fill
 
 setMarkAnchor(buttonmark,z.mark1);
 
+pauseLandmark((260,735));
 enddefchar;
 defchar(meem.fina.ii,-1,-1,-1,-1);
 %%backgroundimage:images/meem.fina.ii.jpg,-21.2397,-1086.95,1,0,0,1
@@ -4191,6 +4238,7 @@ fill
 %%endpaths
 %%beginbody
 
+pauseLandmark((260,735));
 enddefchar;
 defchar(meem.fina.afterheh,-1,-1,-1,-1);
 %%backgroundimage:images/hehmeem.jpg,-555.865,-977,1,0,0,1
@@ -4237,10 +4285,16 @@ fill
 setCursiveAnchor(kafmeem,z1 , EntryAnchorRTL);
 setCursiveAnchor(hehmeem,z1, EntryAnchorRTL);
 
+pauseLandmark((180,775));
 enddefchar;
 defchar(meem.fina.afterkaf,-1,-1,-1,-1);
 %%beginbody
 meem.fina.afterheh_(0,0);
+if vmfGlyphDepth = 1:
+  setMarkAnchor(waqf.base,pauseOrigin + (125,800));
+  setMarkAnchor(waqf.base_pauseQafSign,pauseOrigin + (145,765));
+  setMarkAnchor(waqf.base_pauseWide,pauseOrigin + (45,927));
+fi
 enddefchar;
 defchar(meem.fina.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-7058.52,-1179.17,1,0,0,1
@@ -4320,6 +4374,7 @@ fill
 
 
 
+pauseLandmark((115,760));
 enddefchar;
 defchar(noon.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/noon.expa.max.jpg,-1543.24,-750.624,1,0,0,1
@@ -4363,6 +4418,7 @@ bldmvi ( (-161.596,-139.405), (-1147.66,-139.475) ) .. tension 0.814899 and 4.02
 %%backgroundimage:images/noon.expa.max.jpg,-1543.24,-750.624,1,0,0,1
 tr_ := tr_ shifted (0,100);
 bowlLandmark;
+pauseLandmark((115,760));
 enddefchar;
 defchar(noon.fina,-1,-1,-1,-1);
 %%backgroundimage:images/noon.fina.jpg,7.971,-873.59,1,0,0,1
@@ -4395,6 +4451,7 @@ brdmv ( (524.594,28.3653), (0,0), (7.18182,-53.4056) ) {curl1} .. tension 2.1499
 %%endpaths
 %%beginbody
 
+pauseLandmark((95,715));
 enddefchar;
 defchar(noon.fina.afterbeh,-1,-1,-1,-1);
 %%beginparams
@@ -4413,6 +4470,7 @@ setCursiveAnchor(behmedinoon,z2, EntryAnchorRTL);
 
 tr_ := tr_ shifted (0,-50);
 
+pauseLandmark(noonAfterBehPause);
 enddefchar;
 defchar(noon.fina.expa.afterbeh,-1,-1,-1,-1);
 %%beginparams
@@ -4437,6 +4495,7 @@ setCursiveAnchor(behmedinoon,z.mark1, EntryAnchorRTL);
 
 
 
+pauseLandmark(noonAfterBehPause);
 enddefchar;
 defchar(noon.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/noon.fina.expa.jpg,-800,-1185,1,0,0,1
@@ -4473,6 +4532,7 @@ tr_ := identity;
 draw pic_ shifted (z4 - z1);
 
 bodyLandmark;
+pauseLandmark((95,715));
 enddefchar;
 defchar(noon.fina.basmala,-1,-1,-1,-1);
 %%beginparams
@@ -4544,6 +4604,7 @@ liii0 ( (493.397,357.531), (-26.795,-5.272), (-3.766,-0.733) ) .. tension 1.3378
 savepicture:=1;
 % Keep the dot anchor at its neutral offset from the counter centre.
 setMarkAnchor(dotabove,liii0(z.mark1,(-25.725,-14.018),(-3.771,-1.155)));
+pauseLandmark((100,705));
 enddefchar;
 defchar(qaf.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.expa.max.jpg,-803.527,-801.486,1,0,0,1
@@ -4601,6 +4662,7 @@ setMarkAnchor(dotabove,z.mark1);
 
 
 headLandmark(250,whatever);
+pauseLandmark((100,705));
 enddefchar;
 defchar(qaf.fina,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.fina.jpg,-16.4224,-899.942,1,0,0,1
@@ -4648,6 +4710,7 @@ z2 {left} .. tension 1.42542 and 1 ..
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
+pauseLandmark((100,785));
 enddefchar;
 defchar(qaf.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/qaf.expa.max.jpg,-1297.64,-545.6,1,0,0,1
@@ -4708,6 +4771,7 @@ z2 {left} .. tension 1 and 1 ..
 
 setMarkAnchor(dotabove,z.mark1);
 headLandmark(350,whatever);
+pauseLandmark((100,785));
 enddefchar;
 defchar(feh.isol,-1,-1,-1,-1);
 %%backgroundimage:images/feh.isol.jpg,6.323,-893.369,1,0,0,1
@@ -4757,6 +4821,7 @@ bldmvi ( (713.722,289.889), (865.15,-2.80376) ) .. tension 28.056 and 1 ..
 % Follow the same moving head as the top of the bowl.
 setMarkAnchor(dotabove,bldmvi(z.mark1,nuqta * (7,0)));
 
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(feh.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/feh.expa.max.jpg,-909.704,-1027.94,1,0,0,1
@@ -4811,6 +4876,7 @@ fill
 
 setMarkAnchor(dotabove,z.mark1);
 headLandmark(250,whatever);
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(fehshape.init,-1,-1,-1,-1);
 %%backgroundimage:images/feh.init.jpg,-770.591,-812.61,1,0,0,1
@@ -5076,6 +5142,7 @@ brdmv ( (721.985,43.2363), (0,0), (0,-37) ) .. tension 1 and 0.900327 ..
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(feh.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/feh.expa.min.jpg,-207.583,-1090.05,1,0,0,1
@@ -5146,6 +5213,7 @@ brdmvi ( (698.756,49.591), (6.57593,-4.09447) ) .. tension 1 and 1 ..
 %%beginbody
 setMarkAnchor(dotabove,z.mark1);
 headLandmark(350,whatever);
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(hah.isol,1581,-1,-1,-1);
 %%backgroundimage:images/smalllowmeem.ii.jpg,42.3056,-691,1,0,0,1
@@ -5181,6 +5249,7 @@ fill
 %%endpaths
 %%beginbody
 rightbearing := rightbearing - (x2-x1);
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(hah.isol.ii,-1,-1,-1,-1);
 %%backgroundimage:images/hah.isol.jpg,92.8614,-879.69,1,0,0,1
@@ -5216,6 +5285,7 @@ fill
 %%endpaths
 %%beginbody
 rightbearing := rightbearing - (x2-x1);
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(hah.init,-1,-1,-1,-1);
 %%backgroundimage:images/hah.init.jpg,-1251,-983,1,0,0,1
@@ -5630,6 +5700,8 @@ brdmv ( (496.521,50.4521), (34.8,-21.6), (0,0) ) ..
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark(bowlPause);
 enddefchar;
 beginchar(dal.isol,1583,-1,-1,-1);
 %%backgroundimage:images/dal.isol.jpg,-712.39,-836.382,1,0,0,1
@@ -5654,6 +5726,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((55,955));
 endchar;
 defchar(dal.fina,-1,-1,-1,-1);
 %%backgroundimage:images/dal.fina.jpg,-1106.16,-1061.94,1,0,0,1
@@ -5689,6 +5763,7 @@ brdmv ( (380.196,168.775), (4.30098,-22.1417), (0,0) ) {dir -104.031} .. tension
 %%endpaths
 %%beginbody
 %show rightanchor;
+pauseLandmark((55,955));
 enddefchar;
 defchar(dal.fina.afterlam,-1,-1,-1,-1);
 %%backgroundimage:images/lamdal.jpg,-713.517,-1213.87,1,0,0,1
@@ -5720,6 +5795,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((55,955));
 enddefchar;
 defchar(reh.isol,1585,-1,-1,-1);
 %%backgroundimage:images/reh.isol.jpg,-1127.19,-1158.47,1,0,0,1
@@ -5747,6 +5824,7 @@ z2 .. tension 1 and 4.21397 ..
 
 %%backgroundimage:images/waw.isol.jpg,-1809.47,-886.903,1,0,0,1
 %%backgroundimage:images/reh.isol.jpg,-1206.19,-992.468,1,0,0,1
+pauseLandmark((195,790));
 enddefchar;
 defchar(reh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-311.214,-975.07,1,0,0,1
@@ -5783,6 +5861,7 @@ brdmv ( (363.546,1.25381), (166,-49.2), (-65.0061,-1.88214) ) .. tension 1.3584 
 %%endpaths
 %%beginbody
 
+pauseLandmark(tailPause);
 enddefchar;
 defchar(reh.fina.afterbehshape,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterbehshape.jpg,-1071.93,-1017.95,1,0,0,1
@@ -5812,6 +5891,7 @@ z1 .. tension 1.05194 and 4.90205 ..
 %%beginbody
 
 setCursiveAnchor(behshapereh,z1, EntryAnchorRTL);
+pauseLandmark(tailPause);
 enddefchar;
 defchar(reh.fina.afterseen,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterseen.jpg,-597.212,-835.377,1,0,0,1
@@ -5842,6 +5922,7 @@ z1 .. tension 0.75 and 1.38403 ..
 
 setCursiveAnchor(seenreh,z1, EntryAnchorRTL);
 
+pauseLandmark(tailPause);
 enddefchar;
 defchar(waw.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-254.435,-993.09,1,0,0,1
@@ -5879,6 +5960,7 @@ fill
 if vmfGlyphDepth = 1:
   setMarkAnchor(vowelbelow.hamzabelow,z.mark1);
 fi;
+pauseLandmark(tailPause);
 enddefchar;
 beginchar(waw.isol,1608,-1,-1,-1);
 %%backgroundimage:images/waw.isol.jpg,-1810.05,-886.903,1,0,0,1
@@ -5915,6 +5997,7 @@ fill
 %%beginbody
 
 
+pauseLandmark((205,1025));
 endchar;
 defchar(heh.isol,1607,-1,-1,-1);
 %%backgroundimage:images/heh.isol.jpg,-61.442,-1072.84,1,0,0,1
@@ -5946,6 +6029,8 @@ bldmv ( (110.406,256.807), (0,0), (-6,-9) ) {dir -121.708} .. tension 4.11826 an
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((45,805));
 enddefchar;
 defchar(heh.init,-1,-1,-1,-1);
 %%backgroundimage:images/heh.init.jpg,-839.657,-980.179,1,0,0,1
@@ -6237,6 +6322,8 @@ fill
 ;
 
 %%endpaths
+%%beginbody
+pauseLandmark((85,800));
 enddefchar;
 defchar(heh.fina.afterlam,-1,-1,-1,-1);
 %%backgroundimage:images/lam.medi.hah.fina.jpg,-130.217,-1178.26,1,0,0,1
@@ -6275,6 +6362,7 @@ fill
 %%beginbody
 
 
+pauseLandmark((55,955));
 enddefchar;
 defchar(sad.isol,1589,-1,-1,-1);
 %%backgroundimage:images/dad.isol.jpg,10,-1139.96,1,0,0,1
@@ -6326,6 +6414,7 @@ fill
 
 setMarkAnchor(vowelbelow,z.mark1);
 
+pauseLandmark(teethPause);
 enddefchar;
 defchar(sad.init,-1,-1,-1,-1);
 %%backgroundimage:images/sad.init.jpg,-1592,-954,1,0,0,1
@@ -6566,6 +6655,7 @@ rightanchor := z1;
 
 tr_ := tr_ shifted (0,-y1 );
 
+pauseLandmark(teethPause);
 enddefchar;
 defchar(ain.isol,1593,-1,-1,-1);
 %%backgroundimage:images/ain.isol.jpg,-0.111,-1008,1,0,0,1
@@ -6601,6 +6691,7 @@ fill
 %%endpaths
 %%beginbody
 rightbearing := rightbearing - (x2-x1);
+pauseLandmark((80,795));
 enddefchar;
 defchar(ain.init,-1,-1,-1,-1);
 %%backgroundimage:images/ain.init.jpg,-1936.19,-938.331,1,0,0,1
@@ -6845,6 +6936,7 @@ brdmv ( (259.909,77.6577), (0,0), (-4.52216,-0.323011) ) .. tension 1 and 10000 
 %%endpaths
 %%beginbody
 
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(tah.isol,1591,-1,-1,-1);
 %%backgroundimage:images/tah.isol.jpg,23.0042,-1227.63,1,0,0,1
@@ -6900,6 +6992,7 @@ fill
 %%beginbody
 
 setMarkAnchor(topmark,z.mark1);
+pauseLandmark((170,870));
 enddefchar;
 defchar(tah.init,-1,-1,-1,-1);
 %%backgroundimage:images/tah.init.jpg,-1518.04,-922.581,1,0,0,1
@@ -7063,6 +7156,7 @@ tah.isol_(lefttatweel,righttatweel);
 
 rightanchor := z1;
 
+pauseLandmark((170,870));
 enddefchar;
 beginchar(alefmaksura.isol.min,-1,-1,-1,-1);
 %%backgroundimage:images/yeh.isol.min.jpg,25.806,-749,1,0,0,1
@@ -7135,6 +7229,7 @@ lefttatweel := lefttatweel + 1;
 draw interpolatepic(alefmaksura.isol.min.pic,alefmaksura.isol.max.pic,lefttatweel);
 
 savepicture:=1;
+pauseLandmark((110,805));
 enddefchar;
 defchar(yehshape.fina,-1,-1,-1,-1);
 %%backgroundimage:images/yehfina.jpg,52.5244,-1005,1,0,0,1
@@ -7173,6 +7268,7 @@ z3 .. tension 1 and 30.6386 ..
 %%beginbody
 
 savepicture:=1;
+pauseLandmark(yehPause);
 enddefchar;
 defchar(yehshape.isol,1610,-1,-1,-1);
 %%beginverbatim
@@ -7182,6 +7278,7 @@ glyphParamRange[1] := (0,0);
 %%beginbody
 draw alefmaksura.isol.pic;
 
+pauseLandmark(yehPause);
 enddefchar;
 defchar(yehshape.fina.ii,-1,-1,-1,-1);
 %%backgroundimage:images/yeh.fina.ii.jpg,-53.071,-1269.48,1,0,0,1
@@ -7212,6 +7309,7 @@ fill
 rightbearing := x1 - x2;
 setCursiveAnchor(yehcursive1,z1,EntryAnchorRTL);
 
+pauseLandmark(shortYehPause);
 enddefchar;
 defchar(yehshape.fina.afterbeh,-1,-1,-1,-1);
 %%beginbody
@@ -7227,6 +7325,7 @@ setCursiveAnchor(behmediyehfinartl,z2, EntryAnchorRTL);
 
 
 
+pauseLandmark(yehPause);
 enddefchar;
 defchar(kaf.isol,1603,-1,-1,-1);
 %%backgroundimage:images/kaf.isol.jpg,-94.8333,-1320.17,1,0,0,1
@@ -7277,6 +7376,7 @@ bldmv ( (439.561,22.6852), (0,12.096), (0,0) ) .. tension 2.41501 and 1 ..
 draw minikaf.pic shifted z1;
 
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
+pauseLandmark((105,840));
 enddefchar;
 defchar(kaf.init,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.jpg,-1260.18,-1140.59,1,0,0,1
@@ -7818,6 +7918,7 @@ brdmv ( (652.911,75.6614), (24.3056,-25.6944), (0,0) ) ..
 %%beginbody
 
 draw minikaf.pic shifted z1;
+pauseLandmark((110,835));
 enddefchar;
 defchar(kaf.fina.afterlam,-1,-1,-1,-1);
 %%backgroundimage:images/lamkaffina.jpg,4,-1039,1,0,0,1
@@ -7852,6 +7953,7 @@ fill
 %%beginbody
 
 draw minikaf.pic shifted z1;
+pauseLandmark((100,805));
 enddefchar;
 defchar(kaf.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.fina.expa.jpg,-447.087,-998.215,1,0,0,1
@@ -7929,6 +8031,7 @@ fill
 drawcomp(minikaf,identity shifted (z0.1 + z101/2));
 
 bodyLandmark;
+pauseLandmark((110,835));
 enddefchar;
 defchar(kaf.fina.afterlam.expa,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.fina.expa.jpg,-447.087,-998.215,1,0,0,1
@@ -8007,6 +8110,7 @@ drawcomp(minikaf,identity shifted (z0.1 + z101/2));
 setMarkAnchor(topmarks,z.mark1  + z101/2);
 
 bodyLandmark;
+pauseLandmark((100,805));
 enddefchar;
 beginchar(zeroindic,1632,-1,-1,-1);
 %%backgroundimage:images/10.jpg,-177.335,-359.197,1,0,0,1
@@ -8447,6 +8551,7 @@ draw sinna shifted (z35 - z2behsinna);
 
 
 
+pauseLandmark(bowlPause);
 enddefchar;
 defchar(alefmaksura.isol.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8483,6 +8588,7 @@ endgroup;
 draw pic shifted (points1 - z10);
 
 
+pauseLandmark((110,805));
 enddefchar;
 defchar(yehshape.isol.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8491,6 +8597,7 @@ glyphParamRange[1] := (0,0);
 %%endverbatim
 %%beginbody
 alefmaksura.isol.expa_(lefttatweel,0);
+pauseLandmark(yehPause);
 enddefchar;
 defchar(yehshape.fina.afterbeh.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8537,6 +8644,7 @@ setCursiveAnchor(behmediyehfinartl,z2 shifted (points1 - z10), EntryAnchorRTL);
 
 
 
+pauseLandmark(yehPause);
 enddefchar;
 defchar(yehshape.fina.ii.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8576,6 +8684,7 @@ draw pic shifted (points1 - z10);
 rightbearing := x1 - x2;
 setCursiveAnchor(yehcursive1,z1 shifted (points1 - z10),EntryAnchorRTL);
 
+pauseLandmark(shortYehPause);
 enddefchar;
 defchar(yehshape.fina.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8622,6 +8731,7 @@ rightanchor := rightanchor shifted (points1 - z10);
 tr_ := identity shifted(0,ypart (z10 - points1)); 
 
 bodyLandmark;
+pauseLandmark(yehPause);
 enddefchar;
 defchar(sad.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/dad.isol.expa.max.jpg,-981.751,-1103.66,1,0,0,1
@@ -8688,6 +8798,7 @@ z1 = points12 shifted (points2 -  points11 );
 setMarkAnchor(vowelbelow,z.mark1);
 
 headLandmark(250,200);
+pauseLandmark(teethPause);
 enddefchar;
 defchar(sad.fina.expa,-1,-1,-1,-1);
 %%beginverbatim
@@ -8705,6 +8816,7 @@ tr_ := identity shifted (0,-y1);
 show y1;
 
 headLandmark(350,100);
+pauseLandmark(teethPause);
 enddefchar;
 defchar(seen.isol.expa,-1,-1,-1,-1);
 %%backgroundimage:images/seen.isol.expa.max.jpg,-824,-871,1,0,0,1
@@ -8763,6 +8875,7 @@ defAnchor(lowmarks,z.mark1,MarkAnchor);
 defAnchor(rehwaw.vowel.final_kasra,z.mark1,MarkAnchor);
 
 headLandmark(250,0);
+pauseLandmark(teethPause);
 enddefchar;
 defchar(seen.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/seen.fina.expa.max.jpg,-650,-772,1,0,0,1
@@ -8828,6 +8941,7 @@ tr_ := identity shifted  (0,-ypart rightanchor );
 setMarkAnchor(vowelabove,z.mark1);
 
 headLandmark(350,50);
+pauseLandmark(teethPause);
 enddefchar;
 defchar(behshape.init.bseen.basmala,-1,-1,-1,-1);
 %%backgroundimage:images/basmala.4.jpg,-10576.9,-993.264,1,0,0,1

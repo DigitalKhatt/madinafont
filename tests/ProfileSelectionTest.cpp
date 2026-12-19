@@ -71,12 +71,26 @@ static geometry::GeometrySet inkAbove(const geometry::GeometrySet& glyph, double
   return geometry::GeometrySet(std::move(pieces));
 }
 
+static void checkMarkScheduling(OtLayout& layout) {
+  const auto& features = layout.allFeatures;
+  const auto* expected = layout.isExtended() ? "mark" : "rclt";
+  auto* stroke = layout.lookups.at(layout.lookupsIndexByName.at("fatha.width"));
+  require(stroke->isGsubLookup() && stroke->feature == expected &&
+              features.at(expected).contains(stroke) &&
+              !features.at(layout.isExtended() ? "rclt" : "mark").contains(stroke),
+          "Mark width must run once, on final native shaping and in exported rclt");
+  auto* base = layout.lookups.at(layout.lookupsIndexByName.at("waqf.base"));
+  require(features.at("mark").contains(base) && !features.at("rclt").contains(base),
+          "The mark positioning feature must retain the waqf anchors");
+}
+
 static void checkFeatureJustification(const fs::path& project) {
   MPFont font;
   initialize(font, project);
   OtLayout layout(&font, true, true);
   layout.useNormAxisValues = false;
   layout.loadLookupFile("features.fea");
+  checkMarkScheduling(layout);
 
   const std::unique_ptr<hb_font_t, decltype(&hb_font_destroy)> measurementFont(layout.createFont(1), hb_font_destroy);
   const std::unique_ptr<hb_buffer_t, decltype(&hb_buffer_destroy)> buffer(hb_buffer_create(), hb_buffer_destroy);
@@ -657,9 +671,68 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   auto& iqlab = row("defaultmkmk", "defaultmkmkmeemiqlab");
   const auto leftEnd = iqlab.getBaseAnchor("fatha", "meemiqlab", {});
   const auto& fatha = layout.expandableGlyphs.at("fatha");
-  for (double left : {fatha.minLeft, fatha.minLeft / 2, fatha.maxLeft / 2, fatha.maxLeft})
-    require(iqlab.getBaseAnchor("fatha", "meemiqlab", {.lefttatweel = left}) == leftEnd,
+  auto& pauseOnStroke = row("waqf.stackLeft", "subtable1");
+  const GlyphVis::AnchorKey strokeCentre{"markorigin", GlyphVis::AnchorType::Anchor};
+  const auto inset = pauseOnStroke.getBaseAnchor("fatha", "pauseAnchor", {}).x() -
+      layout.getGlyph("fatha", {})->anchors.at(strokeCentre).anchor.x();
+  const double strokeWidth = layout.getGlyph("fatha", {})->width;
+  for (double left : {fatha.minLeft, fatha.minLeft / 2, 0.0, 0.375, 0.625, 1.0, fatha.maxLeft / 2, fatha.maxLeft}) {
+    GlyphParameters params{.lefttatweel = left};
+    const auto* stroke = layout.getGlyph("fatha", params);
+    const double growth = stroke->width - strokeWidth;
+    require(std::abs(growth - left * nuqta) <= 1,
+        "Fatha must grow by one nuqta per width unit");
+    require(iqlab.getBaseAnchor("fatha", "meemiqlab", params) == leftEnd,
         "The iqlab meem must stay at the left end as the fatha changes length to the right");
+    checkPoint(pauseOnStroke, "pauseAnchor", "fatha", "waqf.stackLeft_pauseAnchor", params);
+    const auto current = pauseOnStroke.getBaseAnchor("fatha", "pauseAnchor", params);
+    const auto centre = stroke->anchors.at(strokeCentre).anchor.x();
+    // Both anchors are quantized separately, sometimes on opposite sides of zero.
+    require(std::abs(centre - stroke->width / 2) <= 1 && std::abs(current.x() - centre - inset) <= 1,
+        "The pause on a fatha must follow the middle of the stroke");
+  }
+
+  auto& originPause = row("waqf.base", "subtable1");
+  checkPoint(originPause, "pauseCompact", "meem.fina.afterkaf", "waqf.base", {});
+  checkPoint(originPause, "pauseQafSign", "meem.fina.afterkaf", "waqf.base_pauseQafSign", {});
+  checkPoint(originPause, "pauseWide", "meem.fina.afterkaf", "waqf.base_pauseWide", {});
+  checkPoint(originPause, "pauseQafSign", "alef.fina.lamalef", "waqf.base", {});
+  checkPoint(originPause, "pauseWide", "alef.fina.lamalef", "waqf.base_pauseWide", {});
+  for (const auto* group : {"pauseCompact", "pauseQafSign", "pauseWide"})
+    checkPoint(originPause, group, "hamza.isol", "waqf.base", {});
+
+  auto& pause = row("waqf.base", "subtable2");
+  auto& stack = row("waqf.stack", "subtable1");
+  const auto signs = layout.classtoUnicode("waqfmarks");
+  require(!signs.empty(), "Missing pause signs");
+  for (const auto code : signs) {
+    const auto& name = layout.glyphNamePerCode.at(code);
+    const auto* glyph = layout.getGlyph(name, {});
+    const auto point = glyph->anchors.at({"pauseAnchor_mark", markType}).anchor;
+    require(std::count_if(originPause.classes.begin(), originPause.classes.end(),
+                [code](const auto& entry) { return entry.second.markCodes.contains(code); }) == 1,
+        "Each pause sign must belong to exactly one group on the special endings");
+    for (auto* table : {&pause, &stack, &pauseOnStroke}) {
+      require(table->classes.at("pauseAnchor").markCodes.contains(code),
+          "All pause signs must be available on the base and both kinds of mark stack");
+      require(table->getMarkAnchor(name, "pauseAnchor", {}) == point,
+          "A pause sign must present the same optical point to a base and a mark");
+    }
+  }
+  const auto& stem = layout.expandableGlyphs.at("alef.isol");
+  const auto tip = pause.getBaseAnchor("alef.isol", "pauseAnchor", {});
+  for (double left : {stem.minLeft, stem.minLeft / 2, 0.0, stem.maxLeft / 2, stem.maxLeft}) {
+    GlyphParameters params{.lefttatweel = left};
+    checkPoint(pause, "pauseAnchor", "alef.isol", "pauseAnchor", params);
+    const auto current = pause.getBaseAnchor("alef.isol", "pauseAnchor", params);
+    require(current.x() == tip.x() && std::abs(current.y() - tip.y() - left * nuqta) <= 1,
+        "The pause on alef must follow its tip");
+  }
+  const auto& join = layout.expandableGlyphs.at("behshape.fina");
+  const auto edge = pause.getBaseAnchor("behshape.fina", "pauseAnchor", {});
+  for (double right : {join.minRight, join.minRight / 2, join.maxRight / 2, join.maxRight})
+    require(pause.getBaseAnchor("behshape.fina", "pauseAnchor", {.righttatweel = right}) == edge,
+        "Lengthening the join must keep the pause over the left edge of the bowl");
 
   // Contextual rows can use the same class name without opting into the point.
   const auto* contextual = layout.lookups.at(layout.lookupsIndexByName.at("adjusttopmarks.meemiqlab.1"));
@@ -758,6 +831,7 @@ feature test {
       OtLayout liveLayout(&font, false, true);
       require(liveLayout.isOTVar, "Justification may export the SCLX axis");
       liveLayout.loadLookupFile("features.fea");
+      checkMarkScheduling(liveLayout);
       const auto minimum = liveLayout.expandableGlyphs.at("heh.isol").minLeft;
       require(minimum < 0 && liveLayout.getGlyph("heh.isol", {.lefttatweel = minimum})->width <
                                  liveLayout.getGlyph("heh.isol", {})->width,
@@ -766,6 +840,7 @@ feature test {
       const double nuqta = font.internalNumericVariable("nuqta");
       checkDefaultAttachments(liveLayout, nuqta);
       liveLayout.loadLookupFile("features.fea");
+      checkMarkScheduling(liveLayout);
       checkDefaultAttachments(liveLayout, nuqta);
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
       for (double left : {qafLimits.minLeft - 1, qafLimits.minLeft, narrowQafDelta / nuqta, -0.5,
@@ -787,6 +862,7 @@ feature test {
         OtLayout exportLayout(&font, false, true);
         require(!exportLayout.isOTVar, "Portable export must omit the justification-only SCLX axis");
         exportLayout.loadLookupFile("features.fea");
+        checkMarkScheduling(exportLayout);
         require(font.boolVariable("isPortableProfile") &&
                     !exportLayout.lookupsIndexByName.contains("cv01") &&
                     !exportLayout.lookupsIndexByName.contains("cv18"),

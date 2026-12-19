@@ -13,7 +13,8 @@ lookup positionmarkparents {
   feature mkmk;
   lookup adjustmkmk.l2 {
     pos base /^tah/
-    <anchor function defaulbaseanchorfortop> markClass [fatha shadda sukun] <anchor function defaultopmarkanchor> @fathashadda
+    <anchor function defaulbaseanchorfortop> markClass fatha <anchor function defaultopmarkanchor> @fatha
+    <anchor function defaulbaseanchorfortop> markClass [shadda sukun] <anchor function defaultopmarkanchor> @fathashadda
     <anchor function defaulbaseanchorfortop> markClass [damma] <anchor function defaultopmarkanchor> @damma
     <anchor function defaulbaseanchorfortop> markClass [fathatan dammatan] <anchor function defaultopmarkanchor> @fathatandammatan
     <anchor function defaulbaseanchorfortop> markClass [fathatanidgham  dammatanidgham] <anchor function defaultopmarkanchor> @idgham;
@@ -38,6 +39,50 @@ lookup positionmarkparents {
 lookup caltmkmk {
 
   feature mkmk;
+
+  # Each row attaches directly to the upper component. The horizontal
+  # offsets use the width of the selected stroke, including explicit widths.
+  lookup fatha.over {
+    pos mark [twodotsup three_dots shadda hamzaabove onedotup] <anchor function defaultmarkabovemark>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } fatha.over;
+  lookup fatha.beside {
+    pos mark [twodotsup shadda hamzaabove onedotup] <anchor function defaultmarkabovemark>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } fatha.beside;
+  lookup fatha.high {
+    pos mark [twodotsup onedotup shadda hamzaabove.joined] <anchor function defaultmarkabovemark>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } fatha.high;
+  lookup fatha.inset {
+    pos mark [shadda] <anchor function defaultmarkabovemark>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } fatha.inset;
+
+  # If the dots are below the line, retain the attachment to the tooth.
+  pos behshape.init.beforebeh @downdotmarks' fatha'lookup fatha.opening behshape.medi.afterlam twodotsup shadda;
+
+  # Leave the opening next to an ascender clear, then handle stacked dots.
+  pos [fatha wasla] [behshape.init behshape.init.beforebeh] onedotup shadda' fatha'lookup fatha.inset;
+  pos alef.fina hamzaabove' fatha'lookup fatha.beside lam.init.beforebeh;
+  pos alef.isol hamzaabove' fatha'lookup fatha.over fehshape.init twodotsup;
+  pos [behshape.init.beforebeh behshape.init.beforeseen] twodotsup' fatha'lookup fatha.beside;
+  pos lam.init shadda' fatha'lookup fatha.beside kaf.medi.beforemeem;
+  pos tah.init (onedotup?) shadda' fatha'lookup fatha.beside;
+  pos reh.isol shadda' fatha'lookup fatha.beside behshape.init.beforebeh;
+  pos ain.init.finjani onedotup' fatha'lookup fatha.beside;
+
+  pos [behshape.init behshape.init.beforebeh] @downdotmarks shadda' fatha'lookup fatha.over;
+  pos behshape.init twodotsup' fatha'lookup fatha.over fehshape.medi;
+  pos seen.medi three_dots' fatha'lookup fatha.over;
+  pos behshape.medi.afterlam onedotup' fatha'lookup fatha.over alef.fina;
+  pos shadda' fatha'lookup fatha.over /^noon[.]isol/;
+
+  pos hamzaabove.joined' fatha'lookup fatha.high smallalef.joined;
+  pos wasla [behshape.init behshape.init.beforebeh] twodotsup shadda' fatha'lookup fatha.high;
+  pos behshape.medi.afterlam twodotsup' fatha'lookup fatha.high;
+  pos behshape.medi.afterlam onedotup' fatha'lookup fatha.high smallalef.joined;
+  pos behshape.medi.afterlam @downdotmarks' fatha'lookup fatha.opening [fehshape.medi heh.fina];
 
   lookup smallhighyehshadda.kasra {
     pos mark  shadda <anchor 0 0> markClass kasra <anchor 0 0> @smallhighyehshadda ;
@@ -97,9 +142,24 @@ lookup positionsmalllowmeemparents {
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } rehwaw.stack.isolated;
 
+  # A low final tail leaves more room under the next tooth. The tail
+  # after a beh and the high join into noon need the closer dot row.
+  lookup rehwaw.dot.open {
+    pos base [behshape.init behshape.init.beforenoon behshape.init.beforebeh behshape.init.beforeyeh]
+      <anchor function defaultbaseanchorforlow> markClass onedotdown <anchor function defaullowmarkanchor> @onedotdown
+      <anchor function defaultbaseanchorforlow> markClass twodotsdown <anchor function defaullowmarkanchor> @twodotsdown;
+  } rehwaw.dot.open;
+
+  # The high join into yeh leaves the pocket on the left of isolated waw.
+  pos waw.isol (kasra?) behshape.init.beforeyeh'
+    onedotdown'lookup rehwaw.dot.open
+    @kasras'lookup rehwaw.stack.isolated;
+
   pos @isolatedTails (kasra?) @dottedEntries'
     @downdotmarks'lookup rehwaw.stack.isolated
     @kasras'lookup rehwaw.stack.isolated;
+
+  pos reh.isol (kasra?) behshape.init.beforebeh' onedotdown'lookup rehwaw.dot.open;
 
   lookup rehwaw.dot.isolated {
     pos base @dottedEntries
@@ -128,15 +188,27 @@ lookup positionsmalllowmeemparents {
     @downdotmarks'lookup rehwaw.stack.final
     kasratanidgham'lookup rehwaw.vowel.afterSeen;
 
-  pos @finalTails (kasra?) @dottedEntries'
-    @downdotmarks'lookup rehwaw.stack.final
-    @kasras'lookup rehwaw.stack.final;
-
   lookup rehwaw.dot.final {
     pos base @dottedEntries
       <anchor function defaultbaseanchorforlow> markClass [onedotdown] <anchor function defaullowmarkanchor> @onedotdown
       <anchor function defaultbaseanchorforlow> markClass [twodotsdown] <anchor function defaullowmarkanchor> @twodotsdown;
   } rehwaw.dot.final;
+
+  # The shorter tail after beh leaves the same opening with or without kasra.
+  pos reh.fina.afterbehshape (kasra?) behshape.init'
+    onedotdown'lookup rehwaw.dot.final
+    @kasras'lookup rehwaw.stack.final;
+
+  pos @finalTails (kasra?) @dottedEntries'
+    @downdotmarks'lookup rehwaw.stack.final
+    @kasras'lookup rehwaw.stack.final;
+
+  pos [@rehFinal reh.fina.afterseen] (kasra?) behshape.init'
+    @downdotmarks'lookup rehwaw.dot.open;
+  pos @wawFinal (kasra?) behshape.init' onedotdown'lookup rehwaw.dot.open;
+  pos @wawFinal (kasra?) behshape.init' twodotsdown'lookup rehwaw.stack.final;
+  pos [@plainFinalTails reh.fina.afterbehshape] (kasra?) behshape.init.beforenoon'
+    twodotsdown'lookup rehwaw.dot.open;
 
   pos @finalTails (kasra?) @dottedEntries'
     @downdotmarks'lookup rehwaw.dot.final;

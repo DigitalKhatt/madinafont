@@ -58,3 +58,28 @@ def smallLetterAnchor(expr neutralJoinX) =
     setMarkAnchor(smallletter,(0.5[neutralJoinX,xpart leftanchor], smallLetterHeight));
   fi
 enddef;
+
+% Pause signs sit at the open end of a word. The left ink edge stays
+% on the same side as the join grows. A tall stem carries the sign up.
+vardef pauseOrigin = (bodyLeft,-ypart tr_) enddef;
+def pauseLandmark(expr offset) =
+  if vmfGlyphDepth < 2:
+    setMarkAnchor(pauseAnchor,pauseOrigin + offset);
+  fi
+enddef;
+def pauseAbove(expr offset) =
+  setMarkAnchor(pauseAnchor,ulcorner currentpicture + offset);
+enddef;
+def pauseLeft(expr offset) =
+  setMarkAnchor(waqf.stackLeft_pauseAnchor,ulcorner currentpicture + offset);
+enddef;
+def pauseSign(expr offset) =
+  setMarkAnchor(pauseAnchor_mark,llcorner currentpicture + offset);
+enddef;
+
+pair bowlPause; bowlPause := (115,720);
+pair teethPause; teethPause := (95,655);
+pair tailPause; tailPause := (265,765);
+pair yehPause; yehPause := (100,830);
+pair shortYehPause; shortYehPause := (100,740);
+pair noonAfterBehPause; noonAfterBehPause := (95,735);

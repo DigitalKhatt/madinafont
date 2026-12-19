@@ -14,6 +14,7 @@ class Madina : public Automedina {
   Madina(OtLayout* layout, MPFont* font, bool extended);
   Profile fontProfile() const { return profile_; }
   Lookup* getLookup(std::string lookupName) override;
+  void prepareAnchorResolution() override;
   PairAdjustFunc getPairAdjustFunction(std::string functionName, Subtable* subtable) override;
   CalcAnchor getanchorCalcFunctions(std::string functionName, Subtable* subtable) override;
   std::optional<Point> getAnchor(const GlyphVis&, const MarkBaseSubtable&, std::string_view,

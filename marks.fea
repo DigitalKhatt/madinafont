@@ -39,6 +39,12 @@ lookup joinedsmallletters {
 
 } joinedsmallletters;
 
+lookup fatha.opening {
+  pos base [hah.medi.lam_hah lam.init.beforedal behshape.init meem.medi.afterhah reh.isol heh.medi waw.isol
+    behshape.init.beforebeh behshape.medi.afterlam]
+    <anchor function defaulbaseanchorfortop> markClass fatha <anchor function defaultopmarkanchor> @fatha;
+} fatha.opening;
+
 lookup adjusttopmarks {
 
   feature mark;
@@ -64,13 +70,21 @@ lookup adjusttopmarks {
   } rehwaw.smallWawMaddah;
   pos @wawFinal damma smallwaw maddahabove'lookup rehwaw.smallWawMaddah;
 
+  # The tall neighbour leaves a separate opening for fatha. Resolve
+  # the attachment on the body, before any dependent mark is placed.
+  pos waw.isol fatha'lookup fatha.opening behshape.init.beforebeh;
+  pos hah.medi.lam_hah fatha'lookup fatha.opening;
+  pos lam.init.beforedal fatha'lookup fatha.opening heh.fina.afterlam;
+  pos [behshape.init meem.medi.afterhah] fatha'lookup fatha.opening smallalef.joined;
+  pos reh.isol fatha'lookup fatha.opening behshape.init.beforebeh shadda;
+
   # Clear the following base without widening the pair.
   lookup rehwaw.fatha {
-    pos base [reh.fina.afterseen @wawFinal] <anchor function defaulbaseanchorfortop>
+    pos base [reh.isol reh.fina reh.fina.afterbehshape reh.fina.afterseen @wawFinal] <anchor function defaulbaseanchorfortop>
       markClass fatha <anchor function defaultopmarkanchor> @fatha;
   } rehwaw.fatha;
   pos reh.fina.afterseen fatha'lookup rehwaw.fatha behshape.isol;
-  pos @wawFinal fatha'lookup rehwaw.fatha kaf.init.beforemeem;
+  pos [reh.isol reh.fina reh.fina.afterbehshape @wawFinal] fatha'lookup rehwaw.fatha kaf.init.beforemeem;
 
   # Keep the damma clear of the line above, even at the natural width.
   lookup rehwaw.kafDamma {
@@ -112,6 +126,8 @@ lookup adjusttopmarks {
   pos [@topmarks @topdotmarks] [fatha damma]' meemiqlab';
   pos [fatha damma]'lookup adjusttopmarks.meemiqlab.1 meemiqlab';
 
+  pos heh.medi fatha' smallalef.joined;
+  pos heh.medi fatha'lookup fatha.opening;
 } adjusttopmarks;
 
 # Shared by the mark and mkmk passes. A lower dot breaks a direct vowel
