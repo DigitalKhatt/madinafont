@@ -289,21 +289,26 @@ static void checkFeatureJustification(const fs::path& project) {
   checkAlefPair(u"ٱ", u"ثَّاقَلْتُمْ", 100);
   checkAlefPair(u"ا\u034Fٓ", u"ي\u034Fٔ\u034Fِقَ", 100);
 
-  // The same join must clear the reh when justification expands the final yeh.
-  for (unsigned expanded : {0u, 1u}) {
-    const hb_feature_t jalt{HB_TAG('j', 'a', 'l', 't'), expanded, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END};
-    advance(u"رَبِّي", &jalt, 1);
-    unsigned count = 0;
-    const auto* info = hb_buffer_get_glyph_infos(buffer.get(), &count);
-    const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), nullptr);
-    bool yeh = false, raisedTooth = false;
-    for (unsigned i = 0; i < count; ++i) {
-      const auto& name = layout.glyphNamePerCode.at(info[i].codepoint);
-      if (name == (expanded ? "yehshape.fina.ii.expa" : "yehshape.fina.ii")) yeh = true;
-      if (name == "behshape.init.beforeyeh") raisedTooth = positions[i].y_offset == 124;
+  // RTL attachment carries the terminal's vertical correction back to the initial.
+  const auto checkYehJoin = [&](std::u16string_view text, std::string_view initial, int regularY, int expandedY) {
+    for (unsigned expanded : {0u, 1u}) {
+      const hb_feature_t jalt{HB_TAG('j', 'a', 'l', 't'), expanded, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END};
+      advance(text, &jalt, 1);
+      unsigned count = 0;
+      const auto* info = hb_buffer_get_glyph_infos(buffer.get(), &count);
+      const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), nullptr);
+      bool yeh = false, correctHeight = false;
+      for (unsigned i = 0; i < count; ++i) {
+        const auto& name = layout.glyphNamePerCode.at(info[i].codepoint);
+        if (name == (expanded ? "yehshape.fina.ii.expa" : "yehshape.fina.ii")) yeh = true;
+        if (name == initial) correctHeight = positions[i].y_offset == (expanded ? expandedY : regularY);
+      }
+      require(yeh && correctHeight, "Unexpected join height before final yeh after reh or waw");
     }
-    require(yeh && raisedTooth, "The upper join in رَبِّي must keep the dot clear of reh");
-  }
+  };
+  checkYehJoin(u"رَبِّي", "behshape.init.beforeyeh", 124, 124);
+  checkYehJoin(u"يَتَوَفَّى", "fehshape.init.beforeyeh", 0, 30);
+  checkYehJoin(u"فَتَوَلَّىٰ", "lam.init.beforeyeh", 0, 30);
 
   const auto checkKern = [&](std::u16string_view text, int expected) {
     require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
