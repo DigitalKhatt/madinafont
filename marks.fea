@@ -2,40 +2,42 @@
 ## SPDX-License-Identifier: OFL-1.1
 ## See LICENSE in this directory for the full license text.
 
+@joinedAbove = [smallalef.joined hamzaabove.joined];
+
 lookup joinedsmallletters {
   feature mark;
-  lookupflag UseMarkFilteringSet [hamzaabove.joined smallalef.joined maddahabove smallhighwaw];
+  lookupflag UseMarkFilteringSet [@joinedAbove maddahabove smallhighwaw];
 
   lookup joinedsmallletters.l1 {
     pos base  /^seen.medi/  <anchor function joinedsmalllettersbaseanchor>  markClass smallhighwaw <anchor function defaultopmarkanchor> @smallhighwaw ;
-    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [hamzaabove.joined smallalef.joined] <anchor function defaultopmarkanchor> @jsl;
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @jsl;
   } joinedsmallletters.l1;
 
   lookup joinedsmallletters.l2 {
-    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforeheh;
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforeheh;
   } joinedsmallletters.l2;
 
   lookup joinedsmallletters.l3 {
-    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforewaw;
+    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforewaw;
   } joinedsmallletters.l3;
 
   lookup joinedsmallletters.l4 {
-    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforesad;
+    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforesad;
   } joinedsmallletters.l4;
 
   lookup joinedsmallletters.l5 {
-    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass [smallalef.joined hamzaabove.joined] <anchor function defaultopmarkanchor> @beforetah;
+    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforetah;
   } joinedsmallletters.l5;
 
   pos hamzaabove.joined'lookup joinedsmallletters.l1 smallalef.joined;
 
   pos [smallalef.joined smallhighwaw]'lookup joinedsmallletters.l1 maddahabove hamzaabove.joined;
 
-  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l2 /^heh.medi/;
-  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l3 /^waw.fina/;
-  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
-  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l4 [/^sad.medi/ /^sad.fina/];
-  pos [smallalef.joined hamzaabove.joined]'lookup joinedsmallletters.l5 [tah.medi /^tah.medi[.]added/ tah.medi.beforeyeh /^tah.fina/];
+  pos @joinedAbove'lookup joinedsmallletters.l2 @medialHeh;
+  pos @joinedAbove'lookup joinedsmallletters.l3 /^waw.fina/;
+  pos @joinedAbove'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
+  pos @joinedAbove'lookup joinedsmallletters.l4 [/^sad.medi/ /^sad.fina/];
+  pos @joinedAbove'lookup joinedsmallletters.l5 [tah.medi /^tah.medi[.]added/ tah.medi.beforeyeh /^tah.fina/];
 
 } joinedsmallletters;
 

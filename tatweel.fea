@@ -134,91 +134,79 @@ lookup kashida.standard.fina {
 
 } kashida.standard.fina;
 
-lookup leftexpand {
+@medialHeh = [/^heh.medi/];
 
-  lookup forsmallhighwawfea {
+lookup leftexpand {
+  lookup leftexpand.addHalf {
+    sub @haslefttatweel add 0.5 0;
+  } leftexpand.addHalf;
+
+  lookup leftexpand.addOne {
+    sub @haslefttatweel add 1 0;
+  } leftexpand.addOne;
+
+  lookup leftexpand.addTwo {
+    sub @haslefttatweel add 2 0;
+  } leftexpand.addTwo;
+
+  lookup leftexpand.addTwoAndHalf {
+    sub @haslefttatweel add 2.5 0;
+  } leftexpand.addTwoAndHalf;
+
+  lookup leftexpand.addThree {
+    sub @haslefttatweel add 3 0;
+  } leftexpand.addThree;
+
+  lookup leftexpand.smallWaw {
 
     feature rclt;
     lookupflag UseMarkFilteringSet [smallhighwaw];
 
-    sub @haslefttatweel'lookup forwawfea.l1 smallhighwaw';
+    sub @haslefttatweel'lookup leftexpand.addHalf smallhighwaw';
 
-  } forsmallhighwawfea;
+  } leftexpand.smallWaw;
 
-  lookup forhamzafea {
+  lookup leftexpand.upperMarks {
 
     feature rclt;
 
     lookupflag UseMarkFilteringSet [hamzaabove.joined smallhighyeh smallhighnoon roundedfilledhigh meemiqlab];
 
-     lookup forhamzafea.l1 {
-      sub @haslefttatweel add 2.5 0;
-    } forhamzafea.l1;
+    sub behshape.medi'lookup leftexpand.addTwoAndHalf hamzaabove.joined meemiqlab;
 
-    sub behshape.medi'lookup forhamzafea.l1 hamzaabove.joined meemiqlab;
+    sub @haslefttatweel'lookup leftexpand.addTwo [hamzaabove.joined smallhighyeh smallhighnoon roundedfilledhigh];
 
-    sub @haslefttatweel'lookup forwawfea.l2 [hamzaabove.joined smallhighyeh smallhighnoon];
+  } leftexpand.upperMarks;
 
-    sub @haslefttatweel'lookup forwawfea.l2 roundedfilledhigh;
-
-  } forhamzafea;
-
-  lookup forwawheh {
+  lookup leftexpand.followingBase {
 
     feature rclt;
     lookupflag IgnoreMarks;
 
-    lookup forwawfea.l1 {
-      sub @haslefttatweel add 0.5 0;
-    } forwawfea.l1;
+    sub @haslefttatweel'lookup leftexpand.addHalf [waw.fina qaf.fina qaf.fina.expa];
 
-    lookup forwawfea.l2 {
-      sub @haslefttatweel add 2 0;
-    } forwawfea.l2;
+    sub @haslefttatweel'lookup leftexpand.addTwo @medialHeh;
 
-    lookup forwawfea.l3 {
-      sub @haslefttatweel add 3 0;
-    } forwawfea.l3;
+    sub @haslefttatweel'lookup leftexpand.addThree [sad.medi sad.medi.beforereh sad.medi.beforeyeh sad.fina sad.fina.expa tah.fina /^tah.medi/];
 
-    lookup forwawfea.l4 {
-      sub @haslefttatweel add 3 0;
-    } forwawfea.l4;
+  } leftexpand.followingBase;
 
-    sub @haslefttatweel'lookup forwawfea.l1 [waw.fina qaf.fina qaf.fina.expa];
-
-    sub @haslefttatweel'lookup forwawfea.l2 [/^heh.medi/ ];
-
-    sub @haslefttatweel'lookup forwawfea.l3 [sad.medi sad.medi.beforereh sad.medi.beforeyeh sad.fina sad.fina.expa tah.fina];
-
-    sub @haslefttatweel'lookup forwawfea.l4 [/^tah.medi/];
-
-  } forwawheh;
-
-  lookup forsmalllaleffea {
+  lookup leftexpand.smallAlef {
 
     feature rclt;
 
     lookupflag UseMarkFilteringSet [smallalef maddahabove smallalef.joined];
 
-    lookup forsmalllaleffea.smallalef {
+    lookup leftexpand.joinSmallAlef {
       sub smallalef by smallalef.joined;
-    } forsmalllaleffea.smallalef;
+    } leftexpand.joinSmallAlef;
 
-    #sub @haslefttatweel'lookup forwawfea.add1 tatweel'lookup forsmalllaleffea_lig lookup forsmalllaleffea.smallalef smallalef';
+    sub @haslefttatweel'lookup leftexpand.addTwo [smallalef smallalef.joined]'lookup leftexpand.joinSmallAlef maddahabove;
 
-    lookup forwawfea.add2 {
-      sub @haslefttatweel add 2 0;
-    } forwawfea.add2;
+    sub @haslefttatweel'lookup leftexpand.addOne [smallalef smallalef.joined]'lookup leftexpand.joinSmallAlef;
+    sub @haslefttatweel'lookup leftexpand.addOne maddahabove' [smallalef smallalef.joined]'lookup leftexpand.joinSmallAlef;
 
-    sub @haslefttatweel'lookup forwawfea.add2 [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef maddahabove;
-    lookup forwawfea.add1 {
-      sub @haslefttatweel add 1 0;
-    } forwawfea.add1;
-
-    sub @haslefttatweel'lookup forwawfea.add1 [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef;
-    sub @haslefttatweel'lookup forwawfea.add1 maddahabove' [smallalef smallalef.joined]'lookup forsmalllaleffea.smallalef;
-
-  } forsmalllaleffea;
+  } leftexpand.smallAlef;
 
 } leftexpand;
 
