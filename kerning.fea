@@ -7,6 +7,8 @@
 @meemExit = [meem.fina meem.isol];
 @otherExit = [/^(?!reh|waw).*[.](isol|fina)/ smallwaw smallyeh rubelhizb];
 
+@beforeInternalWaw = [@otherExit @rehWawExit @lowerStack];
+
 @spacingEntry = [@disconnectedEntry smallwaw smallyeh placeofsajdah];
 
 lookup isolkern {
@@ -136,6 +138,20 @@ lookup isolkern.pairs {
       lookup rehwawhorizontal.yehHamza lookup rehwawvertical lookup wawAlef;
   # An isolated waw can also start a word or follow a different letter.
   pos waw.isol'lookup wawAlef alef.isol;
+
+  # Move the base before its vowel attaches. Leave internal waw and
+  # lower vowel stacks alone. The dots use rehwaw.dot.open in mkmk.
+  lookup rehwaw.opening {
+    lookupflag UseMarkFilteringSet @lowerStack;
+    lookup rehwaw.openingWaw { pos waw.isol <0 -60 0 0>; } rehwaw.openingWaw;
+    lookup rehwaw.openingAfterMeem { pos waw.isol <-15 -60 0 0>; } rehwaw.openingAfterMeem;
+    pos @beforeInternalWaw waw.isol' behshape.init twodotsdown;
+    pos waw.isol' behshape.init twodotsdown @kasras;
+    # The descending stroke of isolated meem can reach across a narrow space.
+    pos meem.isol space waw.isol'lookup rehwaw.openingAfterMeem behshape.init twodotsdown;
+    pos waw.isol'lookup rehwaw.openingWaw behshape.init twodotsdown;
+  } rehwaw.opening;
+  pos waw.isol'lookup rehwaw.opening behshape.init;
 
   # Inspect marks only on the initial tooth after isolated alef. The low
   # stack can reach a preceding tail, and a high stack can reach the wasla.

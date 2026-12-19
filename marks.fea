@@ -130,9 +130,6 @@ lookup adjusttopmarks {
   pos heh.medi fatha'lookup fatha.opening;
 } adjusttopmarks;
 
-# Shared by the mark and mkmk passes. A lower dot breaks a direct vowel
-# attachment, even when an upper mark intervenes.
-@lowerStack = [@kasras @downdotmarks hamzabelow smalllowmeem];
 @dottedEntries = [/(behshape|hah)[.](init|isol)/];
 
 lookup adjustlowmarks {

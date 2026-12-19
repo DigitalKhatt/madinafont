@@ -215,10 +215,18 @@ kasra and receives its own offset in `rehwaw.lowerOffsets`.
 
 `rehwaw.dot.open` places the dot in the wider gap below a tooth.
 The selector considers the preceding tail and the join out of the tooth.
-After isolated waw before yeh, the dot uses this opening while the vowel
-keeps its own `rehwaw.stack.isolated` anchor. After a shorter final reh
-following beh, the single dot keeps the same `rehwaw.dot.final` anchor
-with or without kasra. Each mark receives one attachment.
+In وَيَمُدُّهُمْ, `rehwaw.opening` lowers the word-initial waw before
+the fatha attaches. The two dots on the plain initial tooth then use
+`rehwaw.dot.open`. Keep the opening guards in `isolkern.pairs` and
+`positionsmalllowmeemparents` in sync. Internal waw and a lower vowel
+under the dots need the original anchors. After an isolated meem across
+a space, the lowered waw also moves left to clear the descending stroke.
+
+For a single dot on `behshape.init.beforeyeh` after isolated waw, the dot
+uses the opening while the vowel keeps its own `rehwaw.stack.isolated` anchor.
+After a shorter final reh following beh, the single dot keeps the same
+`rehwaw.dot.final` anchor with or without kasra. Each mark receives one
+attachment.
 
 When editing a lower mark, check the ink on both sides. Measure from
 the mark to the tail and to the nearer of its own letter and the next

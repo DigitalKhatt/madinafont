@@ -310,6 +310,24 @@ static void checkFeatureJustification(const fs::path& project) {
   checkYehJoin(u"يَتَوَفَّى", "fehshape.init.beforeyeh", 0, 30);
   checkYehJoin(u"فَتَوَلَّىٰ", "lam.init.beforeyeh", 0, 30);
 
+  // Only a word-initial waw may move into the opening below a plain yeh.
+  const auto checkOpeningWaw = [&](std::u16string_view text, int expectedY) {
+    textWidth(text);
+    unsigned count = 0;
+    const auto* info = hb_buffer_get_glyph_infos(buffer.get(), &count);
+    const auto* positions = hb_buffer_get_glyph_positions(buffer.get(), nullptr);
+    bool found = false;
+    for (unsigned i = 0; i < count; ++i) {
+      if (layout.glyphNamePerCode.at(info[i].codepoint) != "waw.isol") continue;
+      found = true;
+      require(positions[i].y_offset == expectedY, "Unexpected isolated waw height before yeh");
+    }
+    require(found, "Missing isolated waw in opening check");
+  };
+  checkOpeningWaw(u"وَيَمُدُّهُمْ", -60);
+  checkOpeningWaw(u"وَوَيْلٌ", 0);
+  checkOpeningWaw(u"وَيِدٌ", 0);
+
   const auto checkKern = [&](std::u16string_view text, int expected) {
     require(textWidth(text) - advance(text, &withoutKern, 1) == expected,
             "Unexpected contextual kerning");
@@ -416,6 +434,9 @@ static void checkFeatureJustification(const fs::path& project) {
     const auto contact = geometry::getDistance(ink[0], ink[1], 1000).contact;
     require(!contact.intersect && contact.depth_or_gap >= minGap, "Insufficient clearance between a body and a mark");
   };
+  checkTailGap(u"وَيَمُدُّهُمْ", "waw.isol", "twodotsdown", 50);
+  checkTailGap(u"وَيَمُدُّهُمْ", "behshape.init", "twodotsdown", 50);
+  checkTailGap(u"ٱلطَّعَامَ وَيَمْشِي", "meem.isol", "waw.isol", 50);
   checkTailGap(u"بِسُورَةࣲ", "reh.isol", "kasratanidgham");
   checkTailGap(u"بَارِي\u034Fٔ\u034Fِكُمْ", "reh.isol", "hamzabelow", 55);
   checkTailGap(u"مَوْي\u034Fٔ\u034Fِلࣰا", "waw.fina", "hamzabelow", 55);

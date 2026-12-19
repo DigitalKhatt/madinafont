@@ -16,6 +16,8 @@ include(basmala.fea);
 @plainFinalTails = [@rehFinal @wawFinal];
 @finalTails = [@plainFinalTails reh.fina.afterbehshape reh.fina.afterseen];
 @rehWawExit = [@isolatedTails @finalTails];
+# The base and mark passes must see the same lower stack through upper marks.
+@lowerStack = [@kasras @downdotmarks hamzabelow smalllowmeem];
 
 include(cursive.fea);
 include(kerning.fea);

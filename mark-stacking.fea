@@ -150,6 +150,12 @@ lookup positionsmalllowmeemparents {
       <anchor function defaultbaseanchorforlow> markClass twodotsdown <anchor function defaullowmarkanchor> @twodotsdown;
   } rehwaw.dot.open;
 
+  # Only the lowered word-initial waw leaves room for this anchor.
+  # Match the same opening as rehwaw.opening in isolkern.pairs.
+  pos @beforeInternalWaw waw.isol' behshape.init twodotsdown;
+  pos waw.isol' behshape.init twodotsdown @kasras;
+  pos waw.isol' behshape.init' twodotsdown'lookup rehwaw.dot.open;
+
   # The high join into yeh leaves the pocket on the left of isolated waw.
   pos waw.isol (kasra?) behshape.init.beforeyeh'
     onedotdown'lookup rehwaw.dot.open
