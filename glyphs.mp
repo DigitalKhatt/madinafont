@@ -3092,7 +3092,8 @@ brdmv ( (551.191,44.1535), (6.00801,2.32568), (-3.6169,0.803755) ) .. tension 0.
 %%endpaths
 %%beginbody
 
-setMarkAnchor(smallhighwaw,z.mark1);
+% The waw, hamza and following waw reserve three nuqtas together.
+setMarkAnchor(smallhighwaw,z.mark1 + (0.5 * (xpart leftanchor + round(3nuqta)),0));
 smallLetterAnchor(0);
 enddefchar;
 defchar(seen.medi.beforeyeh,-1,-1,-1,-1);

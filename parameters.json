@@ -2771,6 +2771,22 @@
             }
         }
     },
+    "joinedsmallletters.l2": {
+        "subtable1": {
+            "beforeheh": {
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        -53,
+                        50
+                    ],
+                    "smallalef.joined": [
+                        -115,
+                        50
+                    ]
+                }
+            }
+        }
+    },
     "joinedsmallletters.l3": {
         "subtable1": {
             "beforewaw": {
@@ -2822,7 +2838,27 @@
                 },
                 "markparameters": {
                     "hamzaabove.joined": [
-                        -16,
+                        38,
+                        100
+                    ],
+                    "smallalef.joined": [
+                        -8,
+                        50
+                    ]
+                }
+            }
+        }
+    },
+    "joinedsmallletters.l4": {
+        "subtable1": {
+            "beforesad": {
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        -112,
+                        50
+                    ],
+                    "smallalef.joined": [
+                        -174,
                         50
                     ]
                 }
@@ -2880,6 +2916,48 @@
                     "seen.init": [
                         125,
                         -13
+                    ]
+                },
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        83,
+                        50
+                    ],
+                    "smallalef.joined": [
+                        21,
+                        50
+                    ]
+                }
+            }
+        }
+    },
+    "joinedsmallletters.pairBeforeAlef": {
+        "subtable1": {
+            "joinedPair": {
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        46,
+                        107
+                    ],
+                    "smallalef.joined": [
+                        -111,
+                        -40
+                    ]
+                }
+            }
+        }
+    },
+    "joinedsmallletters.pairBeforeWaw": {
+        "subtable1": {
+            "joinedPair": {
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        -5,
+                        100
+                    ],
+                    "smallalef.joined": [
+                        -282,
+                        40
                     ]
                 }
             }
@@ -4124,6 +4202,22 @@
                     "behshape.init.beforeyeh": [
                         -55,
                         -130
+                    ]
+                }
+            }
+        }
+    },
+    "fatha.beforeJoinedPair": {
+        "subtable1": {
+            "fatha": {
+                "baseparameters": {
+                    "behshape.init": [
+                        83,
+                        -17
+                    ],
+                    "seen.init": [
+                        110,
+                        0
                     ]
                 }
             }

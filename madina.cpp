@@ -344,6 +344,17 @@ const GlyphVis::AnchorKey dots{"dottop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey bowl{"bowlcenter", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey origin{"markorigin", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey slope{"markslope", GlyphVis::AnchorType::Anchor};
+const GlyphVis::AnchorKey joinMidpoint{"smallletter", GlyphVis::AnchorType::MarkAnchor};
+
+// Live instances already receive the source adjustment. Named variants
+// have their own parameters and must inherit the source adjustment as well.
+Point inheritedAdjustment(const GlyphVis& glyph, const MarkBaseSubtable& table, std::string_view group) {
+  if (glyph.isAlternate && glyph.name != glyph.originalglyph) {
+    const auto& saved = table.classes.at(std::string(group)).baseparameters;
+    if (const auto base = saved.find(glyph.originalglyph); base != saved.end()) return base->second;
+  }
+  return {};
+}
 
 class BodyAnchor {
   Madina& font;
@@ -436,9 +447,14 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
     return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Below);
   } else if (functionName == "defaulbaseanchorfortop") {
     return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Above);
-  }
-
-  else if (functionName == "joinedsmalllettersbaseanchor") {
+  } else if (functionName == "joinedMidpoint") {
+    auto* table = static_cast<MarkBaseSubtable*>(subtable);
+    const Point fallback(0, int(font->numericVariable("smallLetterHeight")));
+    return [this, table, fallback](std::string name, std::string group, Point adjust, GlyphParameters params) {
+      const auto& glyph = *glyphs.at(name).getAlternate(params);
+      return landmark(glyph, joinMidpoint).value_or(fallback) + inheritedAdjustment(glyph, *table, group) + adjust;
+    };
+  } else if (functionName == "joinedsmalllettersbaseanchor") {
     return Joinedsmalllettersbaseanchor(*this, *(MarkBaseSubtable*)(subtable));
   } else {
     return ret;
@@ -619,13 +635,7 @@ std::optional<Point> Madina::getAnchor(const GlyphVis& glyph, const MarkBaseSubt
   // change takes effect without rebuilding the lookup.
   auto point = landmark(glyph, *binding.specific);
   if (!point) point = landmark(glyph, binding.key);
-  auto result = point.value_or(binding.fallback);
-  // Only a separately named instance needs its source's saved adjustment.
-  if (glyph.isAlternate && glyph.name != glyph.originalglyph) {
-    const auto& saved = table.classes.at(std::string(group)).baseparameters;
-    if (const auto base = saved.find(glyph.originalglyph); base != saved.end()) result += base->second;
-  }
-  return result;
+  return point.value_or(binding.fallback) + inheritedAdjustment(glyph, table, group);
 }
 
 Lookup* Madina::defaultmarkposition() {

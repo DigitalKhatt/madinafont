@@ -636,8 +636,9 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   checkPoint(lower, "lowmarks", "meem.fina.basmala", "vowelbelow", {.righttatweel = 1});
   checkPoint(upper, "topmarks", "seen.fina.expa", "vowelabove", {.lefttatweel = 1});
 
-  auto checkSmallLetter = [&](const char* rowName, const char* group, const char* name) {
-    auto& marks = row("defaultmarkposition", rowName);
+  auto checkSmallLetter = [&](const char* rowName, const char* group, const char* name,
+                              const char* lookup = "defaultmarkposition") {
+    auto& marks = row(lookup, rowName);
     auto& offsets = marks.classes.at(group).baseparameters;
     const auto saved = offsets;
     const auto& range = layout.expandableGlyphs.at(name);
@@ -676,6 +677,26 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   checkSmallLetter("roundedfilledhigh", "roundedfilledhigh", "alef.isol");
   checkSmallLetter("smallhighnoon", "smallhighnoon", "behshape.init");
   checkSmallLetter("smallletters", "smallletters", "seen.medi.basmala");
+  checkSmallLetter("subtable1", "beforeheh", "ain.init", "joinedsmallletters.l2");
+  checkSmallLetter("subtable1", "beforewaw", "meem.medi", "joinedsmallletters.l3");
+  checkSmallLetter("subtable1", "beforesad", "behshape.init", "joinedsmallletters.l4");
+  checkSmallLetter("subtable1", "beforetah", "behshape.medi", "joinedsmallletters.l5");
+  checkSmallLetter("subtable1", "beforeSadMaddah", "hah.medi.afterbeh", "joinedsmallletters.alefMaddah");
+  checkSmallLetter("subtable1", "afterWawMaddah", "seen.medi", "joinedsmallletters.wawMaddah");
+  auto checkJoinedPair = [&](const char* lookup, const char* base) {
+    checkSmallLetter("subtable1", "joinedPair", base, lookup);
+    auto& pair = row(lookup, "subtable1");
+    const auto& members = pair.classes.at("joinedPair").markCodes;
+    require(members.contains(layout.glyphCodePerName.at("smallalef.joined")) &&
+                members.contains(layout.glyphCodePerName.at("hamzaabove.joined")),
+            "The small alef and hamza must use the same adjustable base anchor");
+    const auto alef = pair.getMarkAnchor("smallalef.joined", "joinedPair", {});
+    const auto hamza = pair.getMarkAnchor("hamzaabove.joined", "joinedPair", {});
+    require(alef.x() < hamza.x() && alef.y() < hamza.y(),
+            "The small alef must sit to the right of and above the joined hamza");
+  };
+  checkJoinedPair("joinedsmallletters.pairBeforeAlef", "behshape.init");
+  checkJoinedPair("joinedsmallletters.pairBeforeWaw", "seen.init");
   checkPoint(row("defaultmarkposition", "smallletters"), "smallletters", "ain.init",
              "smallletter", {.lefttatweel = 2});
   checkPoint(row("defaultmarkposition", "roundedfilledhigh"), "roundedfilledhigh", "alef.isol",

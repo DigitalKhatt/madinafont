@@ -13,29 +13,58 @@ lookup joinedsmallletters {
     pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @jsl;
   } joinedsmallletters.l1;
 
+  # Follow the left join, excluding the right join and the body. Each
+  # mark's origin compensates for its normal leftexpand width and the
+  # optical offset of the following letter.
   lookup joinedsmallletters.l2 {
-    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforeheh;
+    pos base  /init|medi/ <anchor function joinedMidpoint> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforeheh;
   } joinedsmallletters.l2;
 
   lookup joinedsmallletters.l3 {
-    pos base  /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforewaw;
+    pos base  /init|medi/ <anchor function joinedMidpoint> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforewaw;
   } joinedsmallletters.l3;
 
   lookup joinedsmallletters.l4 {
-    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforesad;
+    pos base   /init|medi/ <anchor function joinedMidpoint> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforesad;
   } joinedsmallletters.l4;
 
   lookup joinedsmallletters.l5 {
-    pos base   /init|medi/ <anchor function joinedsmalllettersbaseanchor> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforetah;
+    pos base   /init|medi/ <anchor function joinedMidpoint> markClass @joinedAbove <anchor function defaultopmarkanchor> @beforetah;
   } joinedsmallletters.l5;
+
+  # Both signs share a base anchor. Their incoming offsets set the
+  # separation, while the base adjustment moves the whole pair.
+  lookup joinedsmallletters.pairBeforeAlef {
+    pos base @haslefttatweel <anchor function joinedMidpoint>
+      markClass @joinedAbove <anchor function defaultopmarkanchor> @joinedPair;
+  } joinedsmallletters.pairBeforeAlef;
+
+  lookup joinedsmallletters.pairBeforeWaw {
+    pos base @haslefttatweel <anchor function joinedMidpoint>
+      markClass @joinedAbove <anchor function defaultopmarkanchor> @joinedPair;
+  } joinedsmallletters.pairBeforeWaw;
+
+  lookup joinedsmallletters.alefMaddah {
+    pos base @haslefttatweel <anchor function joinedMidpoint> markClass smallalef.joined <anchor -62 51> @beforeSadMaddah;
+  } joinedsmallletters.alefMaddah;
+
+  lookup joinedsmallletters.wawMaddah {
+    pos base @haslefttatweel <anchor function joinedMidpoint> markClass hamzaabove.joined <anchor 123 109> @afterWawMaddah;
+  } joinedsmallletters.wawMaddah;
 
   pos hamzaabove.joined'lookup joinedsmallletters.l1 smallalef.joined;
 
+  pos smallalef.joined'lookup joinedsmallletters.pairBeforeAlef maddahabove'
+    hamzaabove.joined'lookup joinedsmallletters.pairBeforeAlef /^alef.fina/;
+  pos smallalef.joined'lookup joinedsmallletters.pairBeforeWaw maddahabove'
+    hamzaabove.joined'lookup joinedsmallletters.pairBeforeWaw /^waw.fina/;
   pos [smallalef.joined smallhighwaw]'lookup joinedsmallletters.l1 maddahabove hamzaabove.joined;
 
   pos @joinedAbove'lookup joinedsmallletters.l2 @medialHeh;
+  pos smallhighwaw maddahabove hamzaabove.joined'lookup joinedsmallletters.wawMaddah /^waw.fina/;
   pos @joinedAbove'lookup joinedsmallletters.l3 /^waw.fina/;
-  pos @joinedAbove'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
+  pos smallalef.joined'lookup joinedsmallletters.alefMaddah maddahabove [/^sad.medi/ /^sad.fina/];
+  pos hamzaabove.joined'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
   pos @joinedAbove'lookup joinedsmallletters.l4 [/^sad.medi/ /^sad.fina/];
   pos @joinedAbove'lookup joinedsmallletters.l5 [tah.medi /^tah.medi[.]added/ tah.medi.beforeyeh /^tah.fina/];
 
@@ -71,6 +100,13 @@ lookup adjusttopmarks {
       markClass maddahabove <anchor function defaultopmarkanchor> @maddahabove;
   } rehwaw.smallWawMaddah;
   pos @wawFinal damma smallwaw maddahabove'lookup rehwaw.smallWawMaddah;
+
+  # Keep the preceding fatha on its own letter as the pair moves.
+  lookup fatha.beforeJoinedPair {
+    pos base [behshape.init seen.init] <anchor function defaulbaseanchorfortop>
+      markClass fatha <anchor function defaultopmarkanchor> @fatha;
+  } fatha.beforeJoinedPair;
+  pos [behshape.init seen.init] fatha'lookup fatha.beforeJoinedPair smallalef.joined maddahabove hamzaabove.joined;
 
   # The tall neighbour leaves a separate opening for fatha. Resolve
   # the attachment on the body, before any dependent mark is placed.
