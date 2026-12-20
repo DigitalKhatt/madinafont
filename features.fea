@@ -88,6 +88,9 @@ feature rclt {
   lookup tatweels;
 } rclt;
 
+feature basm { lookup basmala.meemWidth; } basm;
+feature bism { lookup basmala.meemWidth; } bism;
+
 # Resolve explicit width alternates before choosing a stroke for plain fatha.
 if isJustificationProfile {
   feature cv01 {

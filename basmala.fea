@@ -15,7 +15,6 @@ lookup basmala {
       sub meem.fina by meem.fina.basmala add 0 6;
       sub behshape.medi by behshape.medi.basmala add 9 0;
       sub hah.init by hah.init.basmala;
-      sub meem.medi.afterhah  add -0.7 0;
       sub noon.fina by noon.fina.basmala add 10 -0.5;
       sub lam.init  add -0.5 0;
       sub reh.fina  add 0 -0.5;
@@ -73,7 +72,6 @@ lookup basmalafatiha {
       sub meem.fina by meem.fina.basmala add 0 0;
       sub behshape.medi by behshape.medi.basmala add 0 0;
       sub hah.init by hah.init.basmala;
-      sub meem.medi.afterhah  add -0.7 0;
       sub noon.fina by noon.fina.basmala add 9 -0.5;
       sub lam.init  add -0.5 0;
       sub reh.fina  add 0 -0.5;
@@ -104,3 +102,10 @@ lookup basmalafatiha.kern {
     pos [noon.fina.basmala]'lookup kern.basmala.noon space' [alef.isol]';
 
 } basmalafatiha.kern ;
+
+# Apply the correction after leftexpand adds one unit for the joined alef.
+# The intermediate -0.7 would be outside the meem's range in OpenType.
+lookup basmala.meemWidth {
+  feature inherited;
+  sub meem.medi.afterhah add -0.7 0;
+} basmala.meemWidth;
