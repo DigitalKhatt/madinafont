@@ -272,7 +272,7 @@ lookup lowmarkafterwawandreh.mark {
   # Position the parent before defaultmkmksmalllowmeem attaches its child.
   # Before a space the stack can move left to clear the next line.
   pos @rehFinal kasra'lookup rehwaw.vowel.exceptions smalllowmeem space;
-  pos @rehWawExit @lowMeemBases' kasra'lookup rehwaw.vowel.exceptions smalllowmeem;
+  pos @rehWawExit @lowMeemBases kasra'lookup rehwaw.vowel.exceptions smalllowmeem;
 
   # Direct vowels use the preceding form. A dot below selects the stack rules instead.
   lookup rehwaw.vowel.isolated {
@@ -288,13 +288,13 @@ lookup lowmarkafterwawandreh.mark {
     pos heh.isol twodotsup kasratan' waqf.sad space alef.isol hamzabelow;
     pos kasratan'lookup rehwaw.vowel.isolated;
   } rehwaw.hehKasratan;
-  pos @isolatedTails (kasra?) heh.isol' kasratan'lookup rehwaw.hehKasratan;
-  pos @isolatedTails (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.isolated;
+  pos @isolatedTails (kasra?) heh.isol kasratan'lookup rehwaw.hehKasratan;
+  pos @isolatedTails (kasra?) @disconnectedEntry @kasras'lookup rehwaw.vowel.isolated;
 
   # Tight pairs precede the plain final fallback. Jeem uses its
   # exceptional kasra after the dot is positioned in the stacking pass.
-  pos @rehFinal (kasra?) dal.isol' kasratanidgham'lookup rehwaw.vowel.exceptions;
-  pos @rehFinal (kasra?) sad.init.beforeyeh' kasra'lookup rehwaw.vowel.exceptions;
+  pos @rehFinal (kasra?) dal.isol kasratanidgham'lookup rehwaw.vowel.exceptions;
+  pos @rehFinal (kasra?) sad.init.beforeyeh kasra'lookup rehwaw.vowel.exceptions;
 
   lookup rehwaw.vowel.final {
     pos base @disconnectedEntry
@@ -303,7 +303,7 @@ lookup lowmarkafterwawandreh.mark {
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } rehwaw.vowel.final;
 
-  pos @plainFinalTails (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.final;
+  pos @plainFinalTails (kasra?) @disconnectedEntry @kasras'lookup rehwaw.vowel.final;
 
   lookup rehwaw.vowel.afterBeh {
     pos base @disconnectedEntry
@@ -312,7 +312,7 @@ lookup lowmarkafterwawandreh.mark {
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } rehwaw.vowel.afterBeh;
 
-  pos reh.fina.afterbehshape (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.afterBeh;
+  pos reh.fina.afterbehshape (kasra?) @disconnectedEntry @kasras'lookup rehwaw.vowel.afterBeh;
 
   lookup rehwaw.vowel.afterSeen {
     pos base @disconnectedEntry
@@ -321,7 +321,7 @@ lookup lowmarkafterwawandreh.mark {
       <anchor function defaultbaseanchorforlow> markClass [kasratanidgham] <anchor function defaullowmarkanchor> @lkasratanidgham;
   } rehwaw.vowel.afterSeen;
 
-  pos reh.fina.afterseen (kasra?) @disconnectedEntry' @kasras'lookup rehwaw.vowel.afterSeen;
+  pos reh.fina.afterseen (kasra?) @disconnectedEntry @kasras'lookup rehwaw.vowel.afterSeen;
 } lowmarkafterwawandreh.mark;
 
 # Complete dot corrections before mark-to-dot attachment.
