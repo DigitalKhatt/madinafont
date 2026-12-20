@@ -1,0 +1,237 @@
+## Copyright (c) 2026 DigitalKhatt contributors
+## SPDX-License-Identifier: OFL-1.1
+
+table(justdfa) madina.experimental {
+  pagepolicy {
+    measure [Line Sura Bism];
+    sizing style SameSizeByPage { min_fit 1; }
+    # lower threshold, upper threshold, maximum shrink, maximum stretch
+    sizing style FontSizeXScale { bounded_fit 0.95 1.2 0.02 0.02; }
+    # Per-page width, allowing each nominal margin to decrease/increase by
+    # these physical font units. Headings/short lines do not choose the frame.
+    sizing style AdaptiveMargins {
+      margins decrease 150 increase 150;
+      bounded_fit 0.9 1.3 0.02 0.02;
+    }
+    sizing default { fixed_size 1; }
+
+    # First matching line rule wins. Features here affect final shaping only.
+    line type Bism when basm2 { natural; final_features [bism]; }
+    line type Bism { natural; final_features [basm]; }
+    line type Sura { natural; }
+    line default { use_line_policy; }
+
+    render style FontSize { font_scale; normal_output; }
+    render style FontSizeXScale { xscale_output; }
+    render style AdaptiveMargins { xscale_output; }
+    render style SCLX { axis_output; }
+    render style XScale { xscale_output; }
+    render default { normal_output; }
+  }
+
+  linepolicy {
+    stretch experimental;
+    shrink standard;
+  }
+
+  facts {
+    fact FirstBase position first;
+    fact LastBase position last;
+    fact FollowingBase position nonfirst;
+    fact BehFirst position interior chars ["بتثنيسشصض"];
+    fact BehSecond position interior chars ["بتثنيم"];
+    fact Kaf chars ["ك"];
+    fact Qaf chars ["ق"];
+    fact Heh chars ["ه"];
+    fact Meem chars ["م"];
+    fact Hah chars ["جحخ"];
+    fact RehZay chars ["رز"];
+    fact Sinna chars ["بتثنيئ"];
+    fact YehGroup chars ["ئبتثنيى"];
+    fact TallFinal position last chars ["آادذٱأإكلهة"];
+    fact FehQaf chars ["فق"];
+    fact Ain chars ["عغ"];
+    fact Ascender chars ["آادذٱأإل"];
+    fact HehFinal position last chars ["هة"];
+    fact Seen chars ["سش"];
+    fact SeenSad chars ["سشصض"];
+    fact Tail position last chars ["رزن"];
+    fact Lam chars ["ل"];
+    fact Dal chars ["د"];
+    fact Noon chars ["ن"];
+    fact LamBlocked chars ["كة"];
+    fact Alternate1 position last chars ["بتثكن"];
+    fact Alternate2 position last chars ["ىصضسشفقيئ"];
+    fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
+    fact RightOrLam chars ["بتثنيئجحخسشصضطظعغفقمهل"];
+    fact LeftJoin chars ["ئبتثنيجحخطظعغفقةلم"];
+  }
+
+  attachments {
+    attachment Fatha find [1614] skip [1617] within 2;
+  }
+
+  actions {
+    action IncrementAlternate {
+      prepare {
+        forbid $self:cv02 > 0;
+        add $self:cv01 1 clamp 12;
+        replace $self@Fatha { cv01 = sum(1, floordiv($self:cv01, 3)); }
+      }
+    }
+
+    action ApplyKafPair {
+      prepare {
+        forbid isfact($2, Noon) and $2:cv01 > 0;
+        update $1:cv03 = 1;
+        update $2:cv03 = 1;
+        replace $1@Fatha { cv01 = sum(1, floordiv($2:cv01, 3)); }
+      }
+    }
+
+    action StretchPair {
+      prepare {
+        forbid has($2:cv01);
+        forbid isfact($2, Qaf) and isfact($2, LastBase);
+        forbid isfact($1, Lam) and (isfact($2, LamBlocked) or isfact($2, HehFinal));
+        forbid isfact($1, YehGroup) and not isfact($1, FirstBase) and isfact($2, RehZay);
+        add $1:cv01 1 clamp 6;
+        clear $2;
+        when isfact($1, Sinna) { update $1:cv10 = 1; }
+
+        # Open only the ligature that spans the selected connection.
+        when isfact($1, Heh) and isfact($2, Meem) and isfact($2, LastBase) {
+          update $1:cv11 = 1; update $2:cv11 = 1;
+        }
+        when isfact($1, FirstBase) and isfact($2, Hah) {
+          when isfact($1, Sinna) { update $1:cv12 = 1; update $2:cv12 = 1; }
+          when isfact($1, Meem) { update $1:cv13 = 1; update $2:cv13 = 1; }
+          when isfact($1, FehQaf) { update $1:cv14 = 1; update $2:cv14 = 1; }
+        }
+        when (isfact($1, Ain) and isfact($1, FirstBase) and
+              (isfact($2, Ascender) or (isfact($2, Sinna) and isfact($3, Seen))))
+          or (isfact($1, Hah) and (isfact($2, Ascender) or isfact($2, HehFinal)
+              or (isfact($2, Sinna) and isfact($3, Tail)))) {
+          update $1:cv16 = 1; update $2:cv16 = 1;
+        }
+        when isfact($1, SeenSad) and isfact($2, RehZay) {
+          update $1:cv17 = 1; update $2:cv17 = 1;
+        }
+        when isfact($1, Hah) and isfact($1, FirstBase) and isfact($2, Meem) {
+          update $1:cv18 = 1; update $2:cv18 = 1;
+        }
+        when isfact($1, Lam) and isfact($1, FirstBase) and isfact($2, Dal) {
+          update $1:cv19 = 1; update $2:cv19 = 1;
+        }
+        update $2:cv02 = select(isfact($2, TallFinal), $1:cv01, prod(2, $1:cv01));
+      }
+    }
+  }
+
+  opportunities {
+    opportunity BehKashida { match [BehFirst BehSecond]; action StretchPair; }
+    opportunity OtherRehKashida { match [RightJoin RehZay]; action StretchPair; }
+    opportunity OtherJoinedKashida { match [RightJoin LeftJoin]; action StretchPair; }
+    opportunity KafAction { match [Kaf FollowingBase]; action ApplyKafPair; }
+    opportunity FinalAscendantKashida { match [RightOrLam TallFinal]; action StretchPair; }
+    opportunity SecondFinal { match [RightJoin TallFinal]; action StretchPair; }
+    opportunity AlternateGroup1 { match [Alternate1]; action IncrementAlternate; }
+    opportunity AlternateGroup2 { match [Alternate2]; action IncrementAlternate; }
+  }
+
+  selections {
+    selection Beh {
+      choose BehKashida last selected_only;
+      traversal last_first;
+      record Beh;
+      forbid_recorded [FinalAscendant OtherKashidas];
+    }
+    selection AlternateGroup1 {
+      choose AlternateGroup1 last selected_only;
+      traversal last_first;
+    }
+    selection FinalAscendant {
+      choose FinalAscendantKashida last selected_only;
+      traversal last_first;
+      record FinalAscendant;
+      forbid_recorded [Beh OtherKashidas];
+    }
+    selection Kaf {
+      choose KafAction last selected_only;
+      traversal last_first;
+      record Kaf;
+    }
+    selection Other {
+      choose OtherRehKashida last selected_only;
+      choose OtherJoinedKashida last selected_only;
+      traversal last_first;
+      record OtherKashidas;
+      forbid_recorded [Beh FinalAscendant];
+    }
+    selection AlternateGroup2 {
+      choose AlternateGroup2 last selected_only;
+      traversal last_first;
+    }
+    selection AlternateAll {
+      choose AlternateGroup1 last selected_only;
+      choose AlternateGroup2 last selected_only;
+      traversal last_first;
+    }
+    selection SecondKashidaDifferentSubword {
+      choose BehKashida last selected_only;
+      choose SecondFinal last selected_only;
+      choose OtherRehKashida last selected_only;
+      choose OtherJoinedKashida last selected_only;
+      traversal last_first;
+      record SecondKashidaDifferentSubword;
+      different_subword [Beh FinalAscendant OtherKashidas];
+    }
+    selection SecondKashidaSameSubword {
+      choose BehKashida last selected_only;
+      choose SecondFinal last selected_only;
+      choose OtherRehKashida first all_non_overlapping;
+      choose OtherJoinedKashida first all_non_overlapping;
+      traversal last_first;
+      record SecondKashidaSameSubword;
+      different_position [Beh FinalAscendant OtherKashidas SecondKashidaDifferentSubword];
+    }
+  }
+
+  stages {
+    stage Experimental {
+      phase Beh 2;
+      phase AlternateGroup1 2;
+      phase FinalAscendant 3;
+      phase Other 2;
+      phase AlternateGroup2 2;
+      phase Kaf 1;
+      phase Beh 1;
+      phase AlternateGroup1 1;
+      phase FinalAscendant 1;
+      phase Other 1;
+      phase AlternateGroup2 1;
+      phase AlternateGroup1 2;
+      phase AlternateAll 2;
+      phase Beh 1;
+      phase FinalAscendant 1;
+      phase Other 1;
+      phase AlternateAll 2;
+      phase SecondKashidaDifferentSubword 2;
+      phase SecondKashidaSameSubword 2;
+    }
+  }
+
+  stretchpolicy experimental {
+    candidate_width source_context;
+    cap_spaces 250 250;
+    stage Experimental;
+    fill_shaped_spaces;
+  }
+
+  shrinkpolicy standard {
+    fit_prefix [sk01 sk02 sk03];
+    balance;
+  }
+  shrinkpolicy scale { scale; }
+  shrinkpolicy sclx { fit_sclx 100; }
+};

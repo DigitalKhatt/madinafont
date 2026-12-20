@@ -184,3 +184,5 @@ table(just) {
     lookup markexpansion;
   }
 };
+
+include(justification-policy.fea);
