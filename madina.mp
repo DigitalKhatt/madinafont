@@ -50,12 +50,13 @@ def bodyLandmark =
   fi
 enddef;
 
-% The join ends at the glyph origin after endchar. Measure the midpoint
-% from that end, including on composites whose neutral join is off zero.
+% endchar moves the connection to x = 0. Ordinary small letters stay
+% there. Uneven joins use the midpoint of the left extension instead.
 smallLetterHeight := 250;
 def smallLetterAnchor(expr neutralJoinX) =
   if vmfGlyphDepth = 1:
-    setMarkAnchor(smallletter,(0.5[neutralJoinX,xpart leftanchor], smallLetterHeight));
+    setMarkAnchor(smallletter,(xpart leftanchor, smallLetterHeight));
+    setMarkAnchor(joinmidpoint,(0.5[neutralJoinX,xpart leftanchor], smallLetterHeight));
   fi
 enddef;
 

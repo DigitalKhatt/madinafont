@@ -30,6 +30,7 @@ class Madina : public Automedina {
     Point fallback{};
   };
   std::unordered_map<const MarkBaseSubtable*, IntrinsicPoint> intrinsicPoints_;
+  std::unordered_map<std::string, MarkBaseSubtable*> smallLetterRows_;
   Profile profile_ = Profile::Justification;
   bool isForCoreText = false;
   Lookup* defaultmarkposition();

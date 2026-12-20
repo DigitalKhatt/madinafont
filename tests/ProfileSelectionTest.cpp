@@ -652,7 +652,8 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
         if (std::string_view(group) == "roundedfilledhigh")
           expected += Point(0, int(std::round(left * nuqta)));
         else if (instance->leftAnchor)
-          expected += Point((instance->matrix.xpart - source->matrix.xpart) / 2,
+          expected += Point(std::string_view(lookup) == "defaultmarkposition" ? 0 :
+                                (instance->matrix.xpart - source->matrix.xpart) / 2,
                             instance->matrix.ypart - source->matrix.ypart);
         const auto anchor = marks.getBaseAnchor(name, group, params);
         require(anchor.x() == expected.x() + movement.x() &&
@@ -699,6 +700,10 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   checkJoinedPair("joinedsmallletters.pairBeforeWaw", "seen.init");
   checkPoint(row("defaultmarkposition", "smallletters"), "smallletters", "ain.init",
              "smallletter", {.lefttatweel = 2});
+  checkPoint(row("joinedsmallletters.l2", "subtable1"), "beforeheh", "ain.init",
+             "joinmidpoint", {.lefttatweel = 2});
+  checkPoint(row("defaultmarkposition", "joinedmarks"), "hamzaabove", "fehshape.init",
+             "smallletter.hamzaabove", {.lefttatweel = 5});
   checkPoint(row("defaultmarkposition", "roundedfilledhigh"), "roundedfilledhigh", "alef.isol",
              "smallletter.roundedfilledhigh", {.lefttatweel = -1.5});
 
@@ -708,6 +713,22 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
   const auto markType = GlyphVis::AnchorType::MarkAnchor;
   auto& joined = row("defaultmarkposition", "joinedmarks");
   auto& letters = row("defaultmarkposition", "smallletters");
+  {
+    auto& stack = row("joinedsmallletters.maddah", "subtable1");
+    auto& offsets = letters.classes.at("smallletters").baseparameters;
+    const auto saved = offsets;
+    offsets[base.name] = movement;
+    for (double left : {-0.5, 2.0, 5.0}) {
+      GlyphParameters params{.lefttatweel = left};
+      const auto point = letters.getBaseAnchor(base.name, "smallletters", params);
+      require(stack.getBaseAnchor(base.name, "smallletters", params) == point,
+              "A different mark origin must still follow the edited small-letter base");
+      require(letters.getMarkAnchor("smallalef.joined", "smallletters", {}) -
+                  stack.getMarkAnchor("smallalef.joined", "smallletters", {}) == Point(62, 0),
+              "The extra maddah reservation must stay constant across widths");
+    }
+    offsets = saved;
+  }
   const auto original = letters.getBaseAnchor(base.name, "smallletters", {});
   base.anchors[{"smallletter.hamzaabove", markType}] = {Point{35, 60}, int(markType)};
   checkPoint(joined, "hamzaabove", base.name.c_str(), "smallletter.hamzaabove", {});

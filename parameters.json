@@ -1177,6 +1177,12 @@
                         77,
                         -95
                     ]
+                },
+                "markparameters": {
+                    "hamzaabove.joined": [
+                        -123,
+                        0
+                    ]
                 }
             }
         },
@@ -1581,6 +1587,10 @@
         "roundedfilledhigh": {
             "roundedfilledhigh": {
                 "baseparameters": {
+                    "meem.init": [
+                        123,
+                        0
+                    ],
                     "alef.isol": [
                         51,
                         583
@@ -1899,6 +1909,12 @@
                         48,
                         -81
                     ]
+                },
+                "markparameters": {
+                    "smallhighnoon": [
+                        -123,
+                        0
+                    ]
                 }
             }
         },
@@ -1950,6 +1966,12 @@
                     "lam.init": [
                         -56,
                         -136
+                    ]
+                },
+                "markparameters": {
+                    "smallhighyeh": [
+                        -123,
+                        0
                     ]
                 }
             }
@@ -2044,6 +2066,16 @@
                     "seen.medi": [
                         100,
                         -114
+                    ]
+                },
+                "markparameters": {
+                    "smallalef.joined": [
+                        -61,
+                        0
+                    ],
+                    "smallhighwaw": [
+                        -31,
+                        0
                     ]
                 }
             }

@@ -4919,6 +4919,12 @@ fill
 %%endpaths
 %%beginbody
 smallLetterAnchor(0);
+% Keep the hamza stack at its natural height for its two-nuqta seat.
+% Beyond that width the kasra needs to follow the descending connection.
+if vmfGlyphDepth = 1:
+  setMarkAnchor(smallletter.hamzaabove,
+    (xpart leftanchor,smallLetterHeight + min(0,ypart leftanchor + round(2nuqta / leftVerticalRatio))));
+fi
 enddefchar;
 defchar(fehshape.init.beforehah,-1,-1,-1,-1);
 %%backgroundimage:images/fehhah.jpg,-2231.58,-885.42,1,0,0,1

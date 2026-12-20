@@ -344,7 +344,7 @@ const GlyphVis::AnchorKey dots{"dottop", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey bowl{"bowlcenter", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey origin{"markorigin", GlyphVis::AnchorType::Anchor};
 const GlyphVis::AnchorKey slope{"markslope", GlyphVis::AnchorType::Anchor};
-const GlyphVis::AnchorKey joinMidpoint{"smallletter", GlyphVis::AnchorType::MarkAnchor};
+const GlyphVis::AnchorKey joinMidpoint{"joinmidpoint", GlyphVis::AnchorType::MarkAnchor};
 
 // Live instances already receive the source adjustment. Named variants
 // have their own parameters and must inherit the source adjustment as well.
@@ -447,6 +447,12 @@ CalcAnchor Madina::getanchorCalcFunctions(std::string functionName, Subtable* su
     return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Below);
   } else if (functionName == "defaulbaseanchorfortop") {
     return BodyAnchor(*this, *static_cast<MarkBaseSubtable*>(subtable), Placement::Above);
+  } else if (functionName == "joinedOrigin") {
+    // A different mark origin still uses the ordinary small-letter point
+    // and its saved base adjustment. Keep the contextual edit independent.
+    return [this](std::string name, std::string group, Point adjust, GlyphParameters params) {
+      return smallLetterRows_.at(group)->getBaseAnchor(name, group, params) + adjust;
+    };
   } else if (functionName == "joinedMidpoint") {
     auto* table = static_cast<MarkBaseSubtable*>(subtable);
     const Point fallback(0, int(font->numericVariable("smallLetterHeight")));
@@ -553,7 +559,10 @@ struct Madina::Attachments {
         : MarkBaseSubtable(lookup), font(font) {
       font.intrinsicPoints_.emplace(this, IntrinsicPoint{{std::move(point), GlyphVis::AnchorType::MarkAnchor}});
     }
-    ~BoundRow() override { font.intrinsicPoints_.erase(this); }
+    ~BoundRow() override {
+      font.intrinsicPoints_.erase(this);
+      std::erase_if(font.smallLetterRows_, [this](const auto& entry) { return entry.second == this; });
+    }
   };
 
   Madina& font;
@@ -591,6 +600,7 @@ struct Madina::Attachments {
       case UpperDot:
       case LowerDot: group.basefunction = BodyAnchor(font, table, placement); break;
       case SmallLetter: {
+        font.smallLetterRows_[name] = &table;
         auto& binding = font.intrinsicPoints_.at(&table);
         binding.specific = GlyphVis::AnchorKey{binding.key.name + "." + name, binding.key.type};
         binding.fallback = Point(0, int(font.font->numericVariable("smallLetterHeight")));

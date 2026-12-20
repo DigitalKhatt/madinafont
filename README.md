@@ -377,9 +377,16 @@ seven FU of added width. Use plain `setAnchor` for these landmarks.
 ### Small letters and mark stacks
 
 Define the small-letter anchor in the drawing's `%%beginbody`. Use
-`smallLetterAnchor(0);` for a standard left join. It places the point
-halfway between the neutral and current join. Pass the neutral join's
-x coordinate if it starts away from zero, as in `seen.medi.basmala`.
+`smallLetterAnchor(0);` for a standard left join. It defines two points.
+`smallletter` stays at the connection (x = 0 after the drawing is placed).
+`joinmidpoint` follows half the left extension for uneven joins and paired
+signs. Pass the neutral join's x coordinate if it starts away from zero,
+as in `seen.medi.basmala`.
+
+The incoming mark origin accounts for the natural space reserved by
+`leftexpand`. When the reservation changes, the `joinedOrigin` rows in
+[marks.fea](marks.fea) reuse the editable default base point with a
+different mark origin. Neither point depends on the justification policy.
 
 Use `setMarkAnchor(smallletter,z.mark1);` to supply a different point for
 all small letters. To override a single class, append the class name.

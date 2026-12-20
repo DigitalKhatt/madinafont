@@ -6,7 +6,7 @@
 
 lookup joinedsmallletters {
   feature mark;
-  lookupflag UseMarkFilteringSet [@joinedAbove maddahabove smallhighwaw];
+  lookupflag UseMarkFilteringSet [@joinedAbove maddahabove smallhighwaw meemiqlab];
 
   lookup joinedsmallletters.l1 {
     pos base  /^seen.medi/  <anchor function joinedsmalllettersbaseanchor>  markClass smallhighwaw <anchor function defaultopmarkanchor> @smallhighwaw ;
@@ -52,6 +52,26 @@ lookup joinedsmallletters {
     pos base @haslefttatweel <anchor function joinedMidpoint> markClass hamzaabove.joined <anchor 123 109> @afterWawMaddah;
   } joinedsmallletters.wawMaddah;
 
+  # Keep the default base anchor editable. Only the incoming mark origin
+  # changes with the space left by leftexpand or the shortened basmala.
+  lookup joinedsmallletters.halfExtra {
+    pos base @haslefttatweel <anchor function joinedOrigin> markClass smallalef.joined <anchor -42 1> @smallletters;
+    pos base @haslefttatweel <anchor function joinedOrigin> markClass hamzaabove.joined <anchor -55 1> @hamzaabove;
+  } joinedsmallletters.halfExtra;
+
+  lookup joinedsmallletters.maddah {
+    pos base @haslefttatweel <anchor function joinedOrigin> markClass smallalef.joined <anchor -73 1> @smallletters;
+    pos base @haslefttatweel <anchor function joinedOrigin> markClass hamzaabove.joined <anchor -147 1> @hamzaabove;
+  } joinedsmallletters.maddah;
+
+  lookup joinedsmallletters.maddahHalfExtra {
+    pos base @haslefttatweel <anchor function joinedOrigin> markClass smallalef.joined <anchor -104 1> @smallletters;
+  } joinedsmallletters.maddahHalfExtra;
+
+  lookup joinedsmallletters.basmala {
+    pos base meem.medi.afterhah <anchor function joinedOrigin> markClass smallalef.joined <anchor 32 1> @smallletters;
+  } joinedsmallletters.basmala;
+
   pos hamzaabove.joined'lookup joinedsmallletters.l1 smallalef.joined;
 
   pos smallalef.joined'lookup joinedsmallletters.pairBeforeAlef maddahabove'
@@ -67,6 +87,14 @@ lookup joinedsmallletters {
   pos hamzaabove.joined'lookup joinedsmallletters.l4 maddahabove [/^sad.medi/ /^sad.fina/];
   pos @joinedAbove'lookup joinedsmallletters.l4 [/^sad.medi/ /^sad.fina/];
   pos @joinedAbove'lookup joinedsmallletters.l5 [tah.medi /^tah.medi[.]added/ tah.medi.beforeyeh /^tah.fina/];
+
+  pos smallalef.joined'lookup joinedsmallletters.basmala noon.fina.basmala;
+  pos smallalef.joined'lookup joinedsmallletters.maddahHalfExtra maddahabove [waw.fina qaf.fina qaf.fina.expa];
+  pos smallalef.joined'lookup joinedsmallletters.maddah maddahabove;
+  pos smallalef.joined'lookup joinedsmallletters.halfExtra [qaf.fina qaf.fina.expa];
+  pos smallalef.joined maddahabove hamzaabove.joined'lookup joinedsmallletters.maddah;
+  pos behshape.medi hamzaabove.joined'lookup joinedsmallletters.halfExtra meemiqlab;
+  pos behshape.medi maddahabove hamzaabove.joined'lookup joinedsmallletters.halfExtra meemiqlab;
 
 } joinedsmallletters;
 
