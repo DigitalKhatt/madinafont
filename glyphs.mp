@@ -5803,6 +5803,7 @@ defchar(reh.isol,1585,-1,-1,-1);
 %%beginparams
 z1 = (-113.897,-177.493);
 z2 = (273,215.333);
+z.mark1 = (-19,229) + z2;
 
 %%beginpaths
 
@@ -5824,10 +5825,15 @@ z2 .. tension 1 and 4.21397 ..
 
 %%backgroundimage:images/waw.isol.jpg,-1809.47,-886.903,1,0,0,1
 %%backgroundimage:images/reh.isol.jpg,-1206.19,-992.468,1,0,0,1
+setMarkAnchor(dotabove,z.mark1);
 pauseLandmark((195,790));
 enddefchar;
 defchar(reh.fina,-1,-1,-1,-1);
 %%backgroundimage:images/waw.fina.jpg,-311.214,-975.07,1,0,0,1
+
+%%beginparams
+z1 = (257.475,168.275);
+z.mark1 = (-57,129) + z1;
 
 %%beginverbatim
 glyphParamRange[0] := (0,0);
@@ -5846,7 +5852,7 @@ fill
 (215.961,-107.024) .. tension 1 and 3.12081 ..
  {up}brdmv ( (298.611,22.2222), (0,0), (-7.78866,-9.96948) ) .. tension 33.6013 and 0.792016 ..
  {up}(234.722,102.778) .. tension 1 and 5.22376 ..
- {right}(257.475,168.275) .. tension 1.77596 and 1 ..
+ {right}z1 .. tension 1.77596 and 1 ..
 (269.353,150.219) .. tension 1.22707 and 1.22707 ..
 (283.041,131.019) .. tension 1.13331 and 0.869847 ..
 brdmv ( (308.619,108.579), (166.4,-68.2), (16.0096,-23.4166) ) setranchor
@@ -5861,12 +5867,14 @@ brdmv ( (363.546,1.25381), (166,-49.2), (-65.0061,-1.88214) ) .. tension 1.3584 
 %%endpaths
 %%beginbody
 
+setMarkAnchor(dotabove,z.mark1);
 pauseLandmark(tailPause);
 enddefchar;
 defchar(reh.fina.afterbehshape,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterbehshape.jpg,-1071.93,-1017.95,1,0,0,1
 %%beginparams
 z1 = (246,126);
+z.mark1 = (-176,202) + z1;
 
 %%beginverbatim
 
@@ -5891,12 +5899,14 @@ z1 .. tension 1.05194 and 4.90205 ..
 %%beginbody
 
 setCursiveAnchor(behshapereh,z1, EntryAnchorRTL);
+setMarkAnchor(dotabove,z.mark1);
 pauseLandmark(tailPause);
 enddefchar;
 defchar(reh.fina.afterseen,-1,-1,-1,-1);
 %%backgroundimage:images/reh.fina.afterseen.jpg,-597.212,-835.377,1,0,0,1
 %%beginparams
 z1 = (256.262,21.2006);
+z.mark1 = (-92,253) + z1;
 
 %%beginverbatim
 
@@ -5922,6 +5932,7 @@ z1 .. tension 0.75 and 1.38403 ..
 
 setCursiveAnchor(seenreh,z1, EntryAnchorRTL);
 
+setMarkAnchor(dotabove,z.mark1);
 pauseLandmark(tailPause);
 enddefchar;
 defchar(waw.fina,-1,-1,-1,-1);
