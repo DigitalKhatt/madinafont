@@ -212,7 +212,7 @@ table(justdfa) madina.experimental {
   }
 
   shrinkpolicy standard {
-    fit_prefix [sk01 sk02 sk03];
+    fit_prefix [sk01 sk02];
     balance;
   }
 };

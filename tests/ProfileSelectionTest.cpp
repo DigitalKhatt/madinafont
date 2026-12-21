@@ -411,12 +411,32 @@ static void checkFeatureJustification(const fs::path& project) {
   const auto plain = shape(line, JustStyle::None, none);
   const auto compact = shape(line, JustStyle::None, standard);
   const auto fitted = shape(line, JustStyle::XScale, standard);
-  require(plain.currentLineWidth > width && compact.currentLineWidth <= plain.currentLineWidth,
-          "Standard shrinking must not widen this overfull line");
+  require(plain.currentLineWidth > width && compact.currentLineWidth < plain.currentLineWidth,
+          "Standard shrinking must shorten this overfull line before XScale");
   require(compact.xscale == 1 && compact.overfull == compact.currentLineWidth - width,
           "No Style must expose the unscaled advance after the shrink features");
   require(fitted.currentLineWidth == compact.currentLineWidth && fitted.renderedOverflow() <= 1,
           "XScale must use the same feature shaping before page fitting");
+
+  // The initial tooth and the isolated bowl belong to different shrink steps.
+  const hb_feature_t shrinkSteps[] = {
+      {HB_TAG('s', 'k', '0', '1'), 1, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END},
+      {HB_TAG('s', 'k', '0', '2'), 1, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END}};
+  const digitalkhatt::TextString door = u"بَابٌ";
+  const auto natural = textWidth(door);
+  const auto first = advance(door, shrinkSteps, 1);
+  const auto second = advance(door, shrinkSteps, 2);
+  require(natural > first && first > second,
+          "Each shrink step must contribute independently");
+  for (const auto target : {natural, first, second}) {
+    const LineToJustify input{door, target, LineJustification::Distribute, LineType::Line};
+    require(shape(input, JustStyle::None, standard).currentLineWidth == target &&
+                shape(input, JustStyle::None, none).currentLineWidth == natural,
+            "Stop at the first fitting width and honor the none override");
+  }
+  for (const auto* protectedWord : {u"بَٰرِ", u"رَبٌّ", u"بُو"})
+    require(textWidth(protectedWord) == advance(protectedWord, shrinkSteps, 2),
+            "Shrinking must preserve space for joined marks, low dots after reh and the join to waw");
 
   // Check the actual outlines after both mark and mkmk have positioned the stack.
   const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark, double minGap = 10) {
@@ -988,6 +1008,9 @@ feature test {
         require(liveLayout.lookupsIndexByName.contains("othercalt.l2") &&
                     !exportLayout.lookupsIndexByName.contains("othercalt.l2"),
             "Portable must skip othercalt.l2");
+        for (const auto* name : {"shrink.joins", "shrink.bodies"})
+          require(liveLayout.lookupsIndexByName.contains(name) && !exportLayout.lookupsIndexByName.contains(name),
+              "Natural shrinking belongs to the justification profile");
         for (const auto* name : {"MadinaShrinkBodies", "MadinaOpenDisconnected", "MadinaShrinkWordSpace", "MadinaShrinkLetterSpace"})
           require(!liveLayout.lookupsIndexByName.contains(name) && !exportLayout.lookupsIndexByName.contains(name),
               "The generated shrink lookups belong to the offline experiment");
