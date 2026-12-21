@@ -457,16 +457,24 @@ static void checkFeatureJustification(const fs::path& project) {
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
+  const auto naturalLineWidth = [&](const digitalkhatt::TextString& text) {
+    const LineToJustify input{text, 0, LineJustification::Distribute, LineType::Line};
+    return layout.justifyPage(1, width, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
+        {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
+  };
+
   // Page 330 line 12. The first long form is one nuqta narrower than
   // neutral. The join to alef stays fixed as more space becomes available.
   const digitalkhatt::TextString kafLine = u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ";
+  const auto kafWidth = naturalLineWidth(kafLine);
   const auto kafIndex = kafLine.rfind(u'ك');
   for (const auto shrink : {none, standard}) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
-    for (const auto& [target, expectedKaf, body] : {
-             std::tuple{12565, "kaf.init.beforelam", 0}, std::tuple{12595, "kaf.init.ii", -1},
-             std::tuple{13500, "kaf.init.ii", 0}}) {
+    for (const auto& [budget, expectedKaf, body] : {
+             std::tuple{1190, "kaf.init.beforelam", 0}, std::tuple{1220, "kaf.init.ii", -1},
+             std::tuple{2100, "kaf.init.ii", 0}}) {
+      const auto target = kafWidth + budget;
       const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
       const auto result = shape(input, JustStyle::None, shrink);
       require(result.currentLineWidth == target &&
@@ -477,12 +485,6 @@ static void checkFeatureJustification(const fs::path& project) {
               "Kaf body width must follow the available space without stretching the join");
     }
   }
-
-  const auto naturalLineWidth = [&](const digitalkhatt::TextString& text) {
-    const LineToJustify input{text, 0, LineJustification::Distribute, LineType::Line};
-    return layout.justifyPage(1, width, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
-        {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
-  };
 
   // Allow enough width for one paired extension. The meem-alef join
   // stays compact, so the connection into meem should take the stretch.
@@ -941,25 +943,21 @@ feature test {
       require(liveLayout.isOTVar, "Justification may export the SCLX axis");
       liveLayout.loadLookupFile("features.fea");
       checkMarkScheduling(liveLayout);
-      const auto minimum = liveLayout.expandableGlyphs.at("heh.isol").minLeft;
-      require(minimum < 0 && liveLayout.getGlyph("heh.isol", {.lefttatweel = minimum})->width <
-                                 liveLayout.getGlyph("heh.isol", {})->width,
-          "The isolated heh must have a real narrower outline at its declared minimum");
       const double neutralQafWidth = liveLayout.getGlyph("qaf.isol", {})->width;
       const double nuqta = font.internalNumericVariable("nuqta");
       checkDefaultAttachments(liveLayout, nuqta);
       liveLayout.loadLookupFile("features.fea");
       checkMarkScheduling(liveLayout);
       checkDefaultAttachments(liveLayout, nuqta);
-      for (const auto* name : {"dal.isol", "hamza.isol", "reh.isol"}) {
+      for (const auto* name : {"dal.isol", "hamza.isol", "reh.isol", "behshape.isol", "heh.isol"}) {
         const auto& limits = liveLayout.expandableGlyphs.at(name);
         const double neutral = liveLayout.getGlyph(name, {})->width;
         require(limits.minLeft < 0 && limits.maxLeft > 0,
-            "Isolated dal, hamza and reh must support both shrinking and stretching");
+            "Isolated width masters must support both shrinking and stretching");
         for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft}) {
           const double width = liveLayout.getGlyph(name, {.lefttatweel = left})->width;
           require(std::abs(width - neutral - left * nuqta) < 0.001,
-              "Isolated dal, hamza and reh must vary by one nuqta per unit");
+              "Isolated width masters must vary by one nuqta per unit");
         }
       }
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
