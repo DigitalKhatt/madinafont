@@ -478,19 +478,40 @@ static void checkFeatureJustification(const fs::path& project) {
     }
   }
 
-  // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.
-  const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
-  const auto medialKaf = beforeFeh.find(u'ك');
-  // Exercise the contextual width threshold and the full positive body range.
   const auto naturalLineWidth = [&](const digitalkhatt::TextString& text) {
     const LineToJustify input{text, 0, LineJustification::Distribute, LineType::Line};
     return layout.justifyPage(1, width, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
         {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
   };
+
+  // Allow enough width for one paired extension. The meem-alef join
+  // stays compact, so the connection into meem should take the stretch.
+  const digitalkhatt::TextString beforeMeem = u"فِيهِمَا";
+  const LineToJustify meemLine{beforeMeem, naturalLineWidth(beforeMeem) + 320,
+                              LineJustification::Distribute, LineType::Line};
+  const auto stretchedMeem = shape(meemLine, JustStyle::None, none);
+  require(std::any_of(stretchedMeem.glyphs.begin(), stretchedMeem.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "meem.medi" &&
+           glyph.parameters.righttatweel == 1 && glyph.parameters.lefttatweel == 0;
+  }), "Stretch the join into meem while keeping its exit to alef short");
+
+  const digitalkhatt::TextString finalNoon = u"مِنْ";
+  const LineToJustify noonLine{finalNoon, naturalLineWidth(finalNoon) + 650,
+                              LineJustification::Distribute, LineType::Line};
+  const auto stretchedNoon = shape(noonLine, JustStyle::None, none);
+  require(std::any_of(stretchedNoon.glyphs.begin(), stretchedNoon.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "noon.fina.expa" &&
+           glyph.parameters.righttatweel == 0 && glyph.parameters.lefttatweel > 0;
+  }), "Expand the final noon body without lengthening the incoming join");
+
+  // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.
+  const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
+  const auto medialKaf = beforeFeh.find(u'ك');
+  // Exercise the contextual width threshold and the full positive body range.
   const auto baseWidth = naturalLineWidth(beforeFeh);
   for (const auto& [budget, expectedKaf, body] : {
            std::tuple{1260, "kaf.medi.beforemeem", 0}, std::tuple{1280, "kaf.medi.ii", -1},
-           std::tuple{2020, "kaf.medi.ii", 0}, std::tuple{4740, "kaf.medi.ii", 1},
+           std::tuple{2020, "kaf.medi.ii", 0}, std::tuple{4220, "kaf.medi.ii", 1},
            std::tuple{4860, "kaf.medi.ii", 2}}) {
     const auto target = baseWidth + budget;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};

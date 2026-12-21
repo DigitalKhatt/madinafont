@@ -41,16 +41,17 @@ table(justdfa) madina.experimental {
     fact BehSecond position interior chars ["بتثنيم"];
     fact Waw chars ["وؤ"];
     fact Kaf chars ["ك"];
-    fact Qaf chars ["ق"];
+    fact CompactFinal position last chars ["بتثنق"];
     fact Heh chars ["ه"];
     fact Meem chars ["م"];
     fact Hah chars ["جحخ"];
     fact RehZay chars ["رز"];
     fact Sinna chars ["بتثنيئ"];
     fact YehGroup chars ["ئبتثنيى"];
-    fact TallFinal position last chars ["آادذٱأإكلهة"];
+    fact TallFinal position last chars ["آادذٱأإلهة"];
     fact FehQaf chars ["فق"];
     fact Ain chars ["عغ"];
+    fact Alef chars ["آاٱأإ"];
     fact Ascender chars ["آادذٱأإل"];
     fact HehFinal position last chars ["هة"];
     fact Seen chars ["سش"];
@@ -58,7 +59,6 @@ table(justdfa) madina.experimental {
     fact Tail position last chars ["رزن"];
     fact Lam chars ["ل"];
     fact Dal chars ["د"];
-    fact LamBlocked chars ["كة"];
     fact Alternate1 position last chars ["بتثكن"];
     fact Alternate2 position last chars ["ىصضسشفقيئ"];
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
@@ -101,8 +101,11 @@ table(justdfa) madina.experimental {
     action StretchPair {
       prepare {
         forbid has($2:cv01);
-        forbid isfact($2, Qaf) and isfact($2, LastBase);
-        forbid isfact($1, Lam) and (isfact($2, LamBlocked) or isfact($2, HehFinal));
+        # The 1441 artwork favors a wider terminal body over a longer
+        # incoming stroke here. Leave these forms to the alternate phases.
+        forbid isfact($2, CompactFinal);
+        forbid isfact($1, Meem) and isfact($2, Alef);
+        forbid isfact($1, Lam) and isfact($2, HehFinal);
         forbid isfact($1, YehGroup) and not isfact($1, FirstBase) and isfact($2, RehZay);
         add $1:cv01 1 clamp 6;
         clear $2;
@@ -139,6 +142,7 @@ table(justdfa) madina.experimental {
 
   opportunities {
     opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
+    opportunity MeemJoin { match [RightJoin Meem]; action StretchPair; }
     opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; }
     opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; }
     opportunity LongKaf { match [Kaf FollowingBase]; action ApplyKafPair; }
@@ -165,8 +169,9 @@ table(justdfa) madina.experimental {
     }
     selection Join {
       choose RehJoin last selected_only;
+      choose ToothJoin first selected_only;
+      choose MeemJoin last selected_only;
       choose TallJoin last selected_only;
-      choose ToothJoin last selected_only;
       choose PlainJoin last selected_only;
       # Do not stretch a second connection in a word with a long kaf.
       forbid_recorded [Kaf];
