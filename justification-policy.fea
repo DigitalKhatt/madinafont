@@ -39,6 +39,7 @@ table(justdfa) madina.experimental {
     fact FollowingBase position nonfirst;
     fact BehFirst position interior chars ["بتثنيسشصض"];
     fact BehSecond position interior chars ["بتثنيم"];
+    fact Waw chars ["وؤ"];
     fact Kaf chars ["ك"];
     fact Qaf chars ["ق"];
     fact Heh chars ["ه"];
@@ -57,7 +58,6 @@ table(justdfa) madina.experimental {
     fact Tail position last chars ["رزن"];
     fact Lam chars ["ل"];
     fact Dal chars ["د"];
-    fact Noon chars ["ن"];
     fact LamBlocked chars ["كة"];
     fact Alternate1 position last chars ["بتثكن"];
     fact Alternate2 position last chars ["ىصضسشفقيئ"];
@@ -81,10 +81,20 @@ table(justdfa) madina.experimental {
 
     action ApplyKafPair {
       prepare {
-        forbid isfact($2, Noon) and $2:cv01 > 0;
-        update $1:cv03 = 1;
+        # Keep the compact join before waw. Allow about six nuqtas for the long form.
+        forbid isfact($2, Waw);
+        forbid underfull() < 730;
+        # Start one nuqta below neutral. Only widen this body in later passes.
+        update $1:cv03 = 2;
         update $2:cv03 = 1;
-        replace $1@Fatha { cv01 = sum(1, floordiv($2:cv01, 3)); }
+        replace $1@Fatha { cv01 = 1; }
+      }
+    }
+
+    action ExtendKaf {
+      prepare {
+        forbid $1:cv03 < 2;
+        add $1:cv03 1 clamp 5;
       }
     }
 
@@ -128,102 +138,58 @@ table(justdfa) madina.experimental {
   }
 
   opportunities {
-    opportunity BehKashida { match [BehFirst BehSecond]; action StretchPair; }
-    opportunity OtherRehKashida { match [RightJoin RehZay]; action StretchPair; }
-    opportunity OtherJoinedKashida { match [RightJoin LeftJoin]; action StretchPair; }
-    opportunity KafAction { match [Kaf FollowingBase]; action ApplyKafPair; }
-    opportunity FinalAscendantKashida { match [RightOrLam TallFinal]; action StretchPair; }
-    opportunity SecondFinal { match [RightJoin TallFinal]; action StretchPair; }
+    opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
+    opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; }
+    opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; }
+    opportunity LongKaf { match [Kaf FollowingBase]; action ApplyKafPair; }
+    opportunity TallJoin { match [RightOrLam TallFinal]; action StretchPair; }
+    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
     opportunity AlternateGroup1 { match [Alternate1]; action IncrementAlternate; }
     opportunity AlternateGroup2 { match [Alternate2]; action IncrementAlternate; }
   }
 
   selections {
-    selection Beh {
-      choose BehKashida last selected_only;
-      traversal last_first;
-      record Beh;
-      forbid_recorded [FinalAscendant OtherKashidas];
-    }
-    selection AlternateGroup1 {
-      choose AlternateGroup1 last selected_only;
-      traversal last_first;
-    }
-    selection FinalAscendant {
-      choose FinalAscendantKashida last selected_only;
-      traversal last_first;
-      record FinalAscendant;
-      forbid_recorded [Beh OtherKashidas];
-    }
     selection Kaf {
-      choose KafAction last selected_only;
-      traversal last_first;
+      choose LongKaf last selected_only;
       record Kaf;
     }
-    selection Other {
-      choose OtherRehKashida last selected_only;
-      choose OtherJoinedKashida last selected_only;
-      traversal last_first;
-      record OtherKashidas;
-      forbid_recorded [Beh FinalAscendant];
+    selection KafWidth {
+      choose KafBody last selected_only;
+      require_recorded [Kaf];
     }
-    selection AlternateGroup2 {
-      choose AlternateGroup2 last selected_only;
-      traversal last_first;
-    }
-    selection AlternateAll {
+    selection Terminal {
       choose AlternateGroup1 last selected_only;
+    }
+    selection Bowls {
       choose AlternateGroup2 last selected_only;
-      traversal last_first;
     }
-    selection SecondKashidaDifferentSubword {
-      choose BehKashida last selected_only;
-      choose SecondFinal last selected_only;
-      choose OtherRehKashida last selected_only;
-      choose OtherJoinedKashida last selected_only;
-      traversal last_first;
-      record SecondKashidaDifferentSubword;
-      different_subword [Beh FinalAscendant OtherKashidas];
-    }
-    selection SecondKashidaSameSubword {
-      choose BehKashida last selected_only;
-      choose SecondFinal last selected_only;
-      choose OtherRehKashida first all_non_overlapping;
-      choose OtherJoinedKashida first all_non_overlapping;
-      traversal last_first;
-      record SecondKashidaSameSubword;
-      different_position [Beh FinalAscendant OtherKashidas SecondKashidaDifferentSubword];
+    selection Join {
+      choose RehJoin last selected_only;
+      choose TallJoin last selected_only;
+      choose ToothJoin last selected_only;
+      choose PlainJoin last selected_only;
+      # Do not stretch a second connection in a word with a long kaf.
+      forbid_recorded [Kaf];
     }
   }
 
   stages {
-    stage Experimental {
-      phase Beh 2;
-      phase AlternateGroup1 2;
-      phase FinalAscendant 3;
-      phase Other 2;
-      phase AlternateGroup2 2;
+    stage Balanced {
       phase Kaf 1;
-      phase Beh 1;
-      phase AlternateGroup1 1;
-      phase FinalAscendant 1;
-      phase Other 1;
-      phase AlternateGroup2 1;
-      phase AlternateGroup1 2;
-      phase AlternateAll 2;
-      phase Beh 1;
-      phase FinalAscendant 1;
-      phase Other 1;
-      phase AlternateAll 2;
-      phase SecondKashidaDifferentSubword 2;
-      phase SecondKashidaSameSubword 2;
+      phase Join 1;
+      phase KafWidth 1;
+      phase Terminal 3;
+      phase Join 2;
+      phase Bowls 2;
+      phase KafWidth 2;
     }
   }
 
   stretchpolicy experimental {
     candidate_width source_context;
-    cap_spaces 250 250;
-    stage Experimental;
+    # Limit initial spacing. Share the remainder after fitting letter shapes.
+    cap_spaces 150 150;
+    stage Balanced;
     fill_shaped_spaces;
   }
 

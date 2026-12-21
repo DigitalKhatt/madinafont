@@ -9,6 +9,7 @@
 #include <regex>
 #include <stdexcept>
 #include <string_view>
+#include <tuple>
 #include <utility>
 
 #include "digitalkhatt/geometry/geometry.h"
@@ -399,13 +400,17 @@ static void checkFeatureJustification(const fs::path& project) {
   const int width = 16400;
   const LineToJustify line{u"ٱلَّذِينَ ءَامَنُوا۟ ٱتَّبَعُوا۟ ٱلْحَقَّ مِن رَّبِّهِمْۚ كَذَٰلِكَ يَضْرِبُ ٱللَّهُ لِلنَّاسِ ا\u034Fٔ\u034Fَمْثَٰلَهُمْ ۝٣",
                            width, LineJustification::Distribute, LineType::Line};
-  const auto shape = [&](const LineToJustify& input, JustStyle style, ShrinkType shrink) {
+  const auto& catalog = layout.compiledJustificationCatalog.value();
+  const int none = catalog.shrinkPolicyIndex("none");
+  const int standard = catalog.shrinkPolicyIndex("standard");
+  require(none >= 0 && standard >= 0, "Missing declarative shrink policy");
+  const auto shape = [&](const LineToJustify& input, JustStyle style, int shrink) {
     return layout.justifyPage(1, width, {input}, true, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
-                              {JustType::Experimental, style, shrink}, "qpc_v4_layout").front();
+                              {JustType::DeclPolicy, style, ShrinkType::None, -1, shrink}, "qpc_v4_layout").front();
   };
-  const auto plain = shape(line, JustStyle::None, ShrinkType::None);
-  const auto compact = shape(line, JustStyle::None, ShrinkType::Standard);
-  const auto fitted = shape(line, JustStyle::XScale, ShrinkType::Standard);
+  const auto plain = shape(line, JustStyle::None, none);
+  const auto compact = shape(line, JustStyle::None, standard);
+  const auto fitted = shape(line, JustStyle::XScale, standard);
   require(plain.currentLineWidth > width && compact.currentLineWidth <= plain.currentLineWidth,
           "Standard shrinking must not widen this overfull line");
   require(compact.xscale == 1 && compact.overfull == compact.currentLineWidth - width,
@@ -452,43 +457,48 @@ static void checkFeatureJustification(const fs::path& project) {
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
                                     width, LineJustification::Distribute, LineType::Line};
-  // Page 330 line 12. Keeping the 50 FU alef exit before expanded noon
-  // leaves room for the longer kaf. With 50 FU less, the short kaf fits.
+  // Page 330 line 12. The first long form is one nuqta narrower than
+  // neutral. The join to alef stays fixed as more space becomes available.
   const digitalkhatt::TextString kafLine = u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ";
   const auto kafIndex = kafLine.rfind(u'ك');
-  for (const auto shrink : {ShrinkType::None, ShrinkType::Standard}) {
+  for (const auto shrink : {none, standard}) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
-    for (const auto& [target, expectedKaf] : {std::pair{width - 50, "kaf.init.beforelam"}, std::pair{width, "kaf.init.ii"}}) {
+    for (const auto& [target, expectedKaf, body] : {
+             std::tuple{12700, "kaf.init.beforelam", 0}, std::tuple{12725, "kaf.init.ii", -1},
+             std::tuple{13775, "kaf.init.ii", 0}}) {
       const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
       const auto result = shape(input, JustStyle::None, shrink);
       require(result.currentLineWidth == target &&
                   std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
-                    return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf;
+                    return glyph.cluster == kafIndex && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf &&
+                           glyph.parameters.third == body && glyph.parameters.lefttatweel == 0;
                   }),
-              "Kaf selection must include the final waw space adjustment and the alef exit before expanded noon");
+              "Kaf body width must follow the available space without stretching the join");
     }
   }
 
   // Page 268 line 11. The yeh of the following word selects fehshape.init.beforeyeh.
-  // Its interaction with the preceding meem changes the cost of cv03 from 945 to 1045.
   const digitalkhatt::TextString beforeFeh = u"يَعْقِلُونَ ۝١٢ وَمَا ذَرَا\u034Fٔ\u034Fَ لَكُمْ فِي ٱلْا\u034Fٔ\u034Fَرْضِ مُخْتَلِفًا";
   const auto medialKaf = beforeFeh.find(u'ك');
-  // Measure in the same layout as the original example. The reference line was
-  // 11,652 FU wide, so targets 16,530 and 16,590 leave 4,878 and 4,938 FU.
+  // Exercise the contextual width threshold and the full positive body range.
   const auto naturalLineWidth = [&](const digitalkhatt::TextString& text) {
     const LineToJustify input{text, 0, LineJustification::Distribute, LineType::Line};
     return layout.justifyPage(1, width, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
         {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
   };
   const auto baseWidth = naturalLineWidth(beforeFeh);
-  for (const auto& [budget, expectedKaf] : {std::pair{4878, "kaf.medi.beforemeem"}, std::pair{4938, "kaf.medi.ii"}}) {
+  for (const auto& [budget, expectedKaf, body] : {
+           std::tuple{1260, "kaf.medi.beforemeem", 0}, std::tuple{1280, "kaf.medi.ii", -1},
+           std::tuple{2020, "kaf.medi.ii", 0}, std::tuple{4740, "kaf.medi.ii", 1},
+           std::tuple{4860, "kaf.medi.ii", 2}}) {
     const auto target = baseWidth + budget;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
-        {JustType::Experimental, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front();
+        {JustType::DeclPolicy, JustStyle::None, ShrinkType::None, -1, none}, "qpc_v2_layout").front();
     require(result.currentLineWidth == target && std::any_of(result.glyphs.begin(), result.glyphs.end(), [&](const auto& glyph) {
-      return glyph.cluster == medialKaf && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf;
+      return glyph.cluster == medialKaf && layout.glyphNamePerCode.at(glyph.codepoint) == expectedKaf &&
+             glyph.parameters.third == body;
     }), "The stretch threshold must include the contextual form of the next word's first base on any layout");
   }
 
@@ -501,7 +511,7 @@ static void checkFeatureJustification(const fs::path& project) {
     const LineToJustify lineWithKerning{text, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {lineWithKerning}, false, false,
         HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
-        {JustType::Experimental, JustStyle::None, ShrinkType::Standard}, "qpc_v4_layout").front();
+        {JustType::DeclPolicy, JustStyle::None, ShrinkType::None, -1, standard}, "qpc_v4_layout").front();
     require(std::abs(result.currentLineWidth - target) <= 1,
             "Standard fitting must include contextual kerning");
   }

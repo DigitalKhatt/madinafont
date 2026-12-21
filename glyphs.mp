@@ -7482,22 +7482,28 @@ defchar(kaf.init.ii,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.init.ii.jpg,-1454,-903,1,0,0,1
 
 %%beginverbatim
+% Body width references (1441, short / neutral / long):
+% page387:l4-w9:c4, page056:l7-w7:c5, page440:l1-w6:c0.
 glyphParamRange[0] := (-2.5,20);
 glyphParamRange[1] := (0,0);
+glyphParamRange[2] := (-2,2);
+minA2 := -2; maxA2 := 2;
+pair kafBodyOffset;
+kafBodyOffset := axisdelta2((2nuqta,0),(-2nuqta,0));
 
 %%endverbatim
 
 %%beginpaths
 
 fill
-(1322,144) .. tension 5.21499 and 2.20804 ..
-bldmv ( (1015.12,99.76), (0,0), (0,0) ) .. tension 4.79831 and 1 ..
-bldmv ( (617.76,46.08), (0,0), (-4.32,-5.76) ) .. tension 1 and 4.79831 ..
+((1322,144) + kafBodyOffset) .. tension 5.21499 and 2.20804 ..
+(bldmv ( (1015.12,99.76), (0,0), (0,0) ) + 0.75 * kafBodyOffset) .. tension 4.79831 and 1 ..
+(bldmv ( (617.76,46.08), (0,0), (-4.32,-5.76) ) + 0.4 * kafBodyOffset) .. tension 1 and 4.79831 ..
 bldmv ( (117.28,2.68), (-1541.36,-206.594), (143.96,2.8) ) leftjoin
 bldmv ( (140.24,90.68), (-1597.36,-206.594), (142.56,2.36) ) .. tension 1 and 1 ..
-bldmv ( (640.28,130.248), (0,0), (-2.88,-4.32) ) .. tension 1 and 4.2278 ..
- {dir 13.5197}(1327.16,219.315) {dir 70.9668} .. tension 2.52555 and 1.32758 ..
- {left}(1228,283) .. tension 1.98777 and 0.821864 ..
+(bldmv ( (640.28,130.248), (0,0), (-2.88,-4.32) ) + 0.4 * kafBodyOffset) .. tension 1 and 4.2278 ..
+ {dir 13.5197}((1327.16,219.315) + kafBodyOffset) {dir 70.9668} .. tension 2.52555 and 1.32758 ..
+ {left}((1228,283) + kafBodyOffset) .. tension 1.98777 and 0.821864 ..
  {left}(208,195) .. tension 1.31763 and 1.87975 ..
  {up}(31,252) .. tension 1.47306 and 1.21903 ..
 (175,448) .. tension 1.59171 and 1.88264 ..
@@ -7506,8 +7512,8 @@ bldmv ( (640.28,130.248), (0,0), (-2.88,-4.32) ) .. tension 1 and 4.2278 ..
 (244,426) .. tension 1 and 2.98033 ..
  {down}(90,314) .. tension 4.01491 and 0.75 ..
  {right}(304,274) .. tension 0.934991 and 1.92006 ..
- {right}(1263,361) .. tension 1.08493 and 1.28104 ..
- {down}(1375,290) .. tension 0.75 and 4.28624 ..
+ {right}((1263,361) + kafBodyOffset) .. tension 1.08493 and 1.28104 ..
+ {down}((1375,290) + kafBodyOffset) .. tension 0.75 and 4.28624 ..
  cycle
 ;
 
@@ -7873,24 +7879,28 @@ defchar(kaf.medi.ii,-1,-1,-1,-1);
 %%beginverbatim
 glyphParamRange[0] := (-2,20);
 glyphParamRange[1] := (-0.5,20);
+glyphParamRange[2] := (-2,2);
+minA2 := -2; maxA2 := 2;
+pair kafBodyOffset;
+kafBodyOffset := axisdelta2((2nuqta,0),(-2nuqta,0));
 
 %%endverbatim
 
 %%beginpaths
 
 fill
-(1242,157) {dir -71.3871} ..
-brdmv ( (1335.77,96.624), (0,0), (-19,-11) ) setranchor
-(1406,0) rightjoinii
-brdmv ( (1311.31,15.168), (0,0), (-22,-16) ) ..
- {dir 88.8918}(1187,150) --
+((1242,157) + kafBodyOffset) {dir -71.3871} ..
+(brdmv ( (1335.77,96.624), (0,0), (-19,-11) ) + kafBodyOffset) setranchor
+((1406,0) + kafBodyOffset) rightjoinii
+(brdmv ( (1311.31,15.168), (0,0), (-22,-16) ) + kafBodyOffset) ..
+ {dir 88.8918}((1187,150) + kafBodyOffset) --
  cycle
 ;
 
 %%endpaths
 %%beginbody
 
-kaf.init.ii_(lefttatweel,righttatweel);
+kaf.init.ii$(params);
 smallLetterAnchor(0);
 enddefchar;
 defchar(kaf.fina,-1,-1,-1,-1);

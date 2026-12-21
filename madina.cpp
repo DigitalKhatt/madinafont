@@ -1941,35 +1941,27 @@ Lookup* Madina::glyphalternates() {
 
   AlternateSubtableWithTatweel* alternateSubtable = new AlternateSubtableWithTatweel(alternate);
   alternate->subtables.push_back(alternateSubtable);
-  alternate->name = alternate->name;
 
-  for (auto mapping : mappingsdecomp) {
-    std::vector<ExtendedGlyph> alternates;
-    int code = m_layout->glyphCodePerName[mapping.first];
-    int substcode = m_layout->glyphCodePerName[mapping.second];
-
-    ValueLimits valueLimits;
-
-    if (m_layout->expandableGlyphs.contains(mapping.first)) {
-      valueLimits = m_layout->expandableGlyphs[mapping.first];
-    }
-
-    if (code == 0 || substcode == 0) {
-      throw new std::runtime_error("Glyph name invalid");
-    }
-    alternates.push_back({substcode, 0, 0});
-    alternateSubtable->alternates[code] = alternates;
-
-    for (double leftTatweel = 0.5; leftTatweel <= std::min(valueLimits.maxLeft, 6.0); leftTatweel += 0.5) {
-      GlyphParameters parameters;
-      parameters.lefttatweel = leftTatweel;
-      parameters.righttatweel = 0.0;
-      GlyphVis* newglyph = m_layout->getAlternate(code, parameters, !isExtended, !isExtended);
-      if (newglyph != nullptr) {
-        std::vector<ExtendedGlyph> alternates2;
-        alternates2.push_back({substcode, leftTatweel, 0});
-        alternateSubtable->alternates[newglyph->charcode] = alternates2;
+  for (const auto& [source, target] : mappingsdecomp) {
+    const auto code = m_layout->glyphCodePerName.at(source);
+    const auto substcode = m_layout->glyphCodePerName.at(target);
+    // cv03 selects the long kaf and its body width in one step. Preserve
+    // the join already chosen by leftexpand, including in static exports.
+    const auto addForms = [&](int input, double left) {
+      auto& forms = alternateSubtable->alternates[input];
+      if (target == "kaf.init.ii" || target == "kaf.medi.ii") {
+        for (int body = -2; body <= 2; ++body)
+          forms.emplace_back(substcode, GlyphParameters{.lefttatweel = left, .third = double(body)});
+      } else {
+        forms.emplace_back(substcode, left, 0);
       }
+    };
+    addForms(code, 0);
+    if (isExtended || !m_layout->expandableGlyphs.contains(source)) continue;
+    const auto limit = std::min(m_layout->expandableGlyphs.at(source).maxLeft, 6.0);
+    for (double left = 0.5; left <= limit; left += 0.5) {
+      if (auto* glyph = m_layout->getAlternate(code, GlyphParameters{.lefttatweel = left}, true, true))
+        addForms(glyph->charcode, left);
     }
   }
 
@@ -2132,9 +2124,9 @@ Lookup* Madina::glyphalternates() {
     };
 
     if (valueLimits.maxLeft > 0 && valueLimits.maxRight > 0) {
-      // A medial join can already carry 3.5 or 4 units from leftexpand
-      // when cv02 stretches the opposite side.
-      const double maxLeft = std::min(valueLimits.maxLeft, glyph.first.find(".medi") != std::string::npos ? 4.0 : 3.0);
+      // Allow the combined left join before sad or tah (3) and a joined
+      // alef with maddah (2) when cv02 stretches the opposite side.
+      const double maxLeft = std::min(valueLimits.maxLeft, glyph.first.find(".medi") != std::string::npos ? 5.0 : 3.0);
       for (double leftTatweel = 0.5; leftTatweel <= maxLeft; leftTatweel += 0.5) {
         std::vector<ExtendedGlyph> alternates;
         GlyphParameters parameters;
