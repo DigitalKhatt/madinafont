@@ -267,6 +267,12 @@ static void checkFeatureJustification(const fs::path& project) {
   // preceding word's internal spacing. Keep the CGJs from the source.
   checkTailSpace(u"مَا", u"كَمَا", 200);
   checkTailSpace(u"مَا", u"كَانُوا۟", 0);
+  // Select the wide kaf directly, independently of the line's justification choices.
+  const hb_feature_t wideKaf[] = {
+      {HB_TAG('s', 's', '0', '1'), 1, HB_FEATURE_GLOBAL_START, HB_FEATURE_GLOBAL_END}, withoutKern};
+  for (const auto* text : {u"مَا كَمَا", u"بِمَا كَانُوا۟"})
+    require(advance(text, wideKaf, 1) == advance(text, wideKaf, 2),
+            "Wide kaf after alef and a space must keep its natural advance");
   checkTailSpace(u"إ\u034Fِلَّا", u"كَمَا", 50);
   checkTailSpace(u"إ\u034Fِلَّا", u"كَانُوا۟", -50);
   checkTailSpace(u"بِبَعْضِهَاۚ", u"كَذَٰلِكَ", 275);
