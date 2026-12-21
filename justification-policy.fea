@@ -162,38 +162,51 @@ table(justdfa) madina.experimental {
       require_recorded [Kaf];
     }
     selection Terminal {
+      traversal reverse_best;
       choose AlternateGroup1 last selected_only;
     }
     selection Bowls {
       choose AlternateGroup2 last selected_only;
     }
-    selection Join {
-      choose RehJoin last selected_only;
+    selection PriorityJoin {
       choose ToothJoin first selected_only;
       choose MeemJoin last selected_only;
+      forbid_recorded [Kaf];
+      record PriorityJoin;
+    }
+    selection Join {
+      traversal reverse_best;
+      choose RehJoin last selected_only;
       choose TallJoin last selected_only;
       choose PlainJoin last selected_only;
-      # Do not stretch a second connection in a word with a long kaf.
-      forbid_recorded [Kaf];
+      # Keep one stretched connection per word.
+      forbid_recorded [Kaf PriorityJoin];
     }
   }
 
   stages {
     stage Balanced {
       phase Kaf 1;
+      # Start with tooth and meem joins in reading order. Fit the other
+      # joins and terminals from the end so early words do not take all
+      # the remaining width.
+      phase PriorityJoin 1;
       phase Join 1;
       phase KafWidth 1;
       phase Terminal 3;
-      phase Join 2;
+      phase Join 1;
       phase Bowls 2;
       phase KafWidth 2;
+      # On loose lines, revisit joins only after widening the letter bodies.
+      phase PriorityJoin 1;
+      phase Join 1;
     }
   }
 
   stretchpolicy experimental {
     candidate_width source_context;
     # Limit initial spacing. Share the remainder after fitting letter shapes.
-    cap_spaces 150 150;
+    cap_spaces 145 145;
     stage Balanced;
     fill_shaped_spaces;
   }

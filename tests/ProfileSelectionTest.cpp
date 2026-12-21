@@ -465,8 +465,8 @@ static void checkFeatureJustification(const fs::path& project) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
     for (const auto& [target, expectedKaf, body] : {
-             std::tuple{12700, "kaf.init.beforelam", 0}, std::tuple{12725, "kaf.init.ii", -1},
-             std::tuple{13775, "kaf.init.ii", 0}}) {
+             std::tuple{12660, "kaf.init.beforelam", 0}, std::tuple{12690, "kaf.init.ii", -1},
+             std::tuple{13500, "kaf.init.ii", 0}}) {
       const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
       const auto result = shape(input, JustStyle::None, shrink);
       require(result.currentLineWidth == target &&
@@ -495,6 +495,16 @@ static void checkFeatureJustification(const fs::path& project) {
            glyph.parameters.righttatweel == 1 && glyph.parameters.lefttatweel == 0;
   }), "Stretch the join into meem while keeping its exit to alef short");
 
+  // Only one join fits. The general pass should start at the end of the line.
+  const digitalkhatt::TextString repeated = u"فِيهِ فِيهِ";
+  const LineToJustify repeatedLine{repeated, naturalLineWidth(repeated) + 320,
+                                  LineJustification::Distribute, LineType::Line};
+  const auto distributed = shape(repeatedLine, JustStyle::None, none);
+  const auto extended = [](const auto& glyph) { return glyph.parameters.lefttatweel > 0; };
+  require(std::count_if(distributed.glyphs.begin(), distributed.glyphs.end(), extended) == 1 &&
+              std::find_if(distributed.glyphs.begin(), distributed.glyphs.end(), extended)->cluster == repeated.rfind(u'ي'),
+          "Give the last word the available stretch when competing joins are equivalent");
+
   const digitalkhatt::TextString finalNoon = u"مِنْ";
   const LineToJustify noonLine{finalNoon, naturalLineWidth(finalNoon) + 650,
                               LineJustification::Distribute, LineType::Line};
@@ -510,9 +520,9 @@ static void checkFeatureJustification(const fs::path& project) {
   // Exercise the contextual width threshold and the full positive body range.
   const auto baseWidth = naturalLineWidth(beforeFeh);
   for (const auto& [budget, expectedKaf, body] : {
-           std::tuple{1260, "kaf.medi.beforemeem", 0}, std::tuple{1280, "kaf.medi.ii", -1},
-           std::tuple{2020, "kaf.medi.ii", 0}, std::tuple{4220, "kaf.medi.ii", 1},
-           std::tuple{4860, "kaf.medi.ii", 2}}) {
+           std::tuple{1220, "kaf.medi.beforemeem", 0}, std::tuple{1250, "kaf.medi.ii", -1},
+           std::tuple{1820, "kaf.medi.ii", 0}, std::tuple{3750, "kaf.medi.ii", 1},
+           std::tuple{3860, "kaf.medi.ii", 2}}) {
     const auto target = baseWidth + budget;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
