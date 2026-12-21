@@ -161,16 +161,19 @@ lookup rehwawvertical {
   # Raise the intervening waw and the following terminal on their own turns.
   # Both glyphs remain available for horizontal corrections.
   @afterRaisedWaw = [alef.isol noon.isol noon.isol.expa hah.isol lam.isol];
+  # Justification can open the heh-meem ligature into a regular join.
+  @hehBeforeMeem = [heh.init.beforemeem heh.init];
+  @meemAfterHeh = [meem.fina.afterheh meem.fina];
   lookup rehwawvertical.raisedWaw {
-    pos [waw.isol @afterRaisedWaw meem.fina.afterheh] <0 62 0 0>;
+    pos [waw.isol @afterRaisedWaw @meemAfterHeh] <0 62 0 0>;
     pos alef.fina <0 37 0 0>;
   } rehwawvertical.raisedWaw;
   pos reh.fina.afterbehshape waw.isol'lookup rehwawvertical.raisedWaw @afterRaisedWaw;
   pos reh.fina.afterbehshape waw.isol @afterRaisedWaw'lookup rehwawvertical.raisedWaw;
   pos reh.fina.afterbehshape waw.isol'lookup rehwawvertical.raisedWaw
-      heh.init.beforemeem meem.fina.afterheh;
-  pos reh.fina.afterbehshape waw.isol heh.init.beforemeem
-      meem.fina.afterheh'lookup rehwawvertical.raisedWaw;
+      @hehBeforeMeem @meemAfterHeh;
+  pos reh.fina.afterbehshape waw.isol @hehBeforeMeem
+      @meemAfterHeh'lookup rehwawvertical.raisedWaw;
   pos reh.fina.afterbehshape waw.isol'lookup rehwawvertical.raisedWaw behshape.init heh.medi alef.fina;
   pos reh.fina.afterbehshape waw.isol behshape.init heh.medi alef.fina'lookup rehwawvertical.raisedWaw;
 

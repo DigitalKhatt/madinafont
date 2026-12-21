@@ -157,7 +157,7 @@ static void checkFeatureJustification(const fs::path& project) {
   checkPair(u"ضر", u"ب", -350);
   checkPair(u"خنز", u"ير", -203);
   checkPair(u"ٱشْتَر", u"وُا۟", -104);
-  checkPair(u"ٱشْتَر", u"ر", -65);
+  checkPair(u"ٱشْتَر", u"ر", -40);
   checkPair(u"لو", u"ن", -150);
   checkPair(u"لو", u"ة", -183);
   checkPair(u"لو", u"كلْ", -400);
@@ -174,8 +174,8 @@ static void checkFeatureJustification(const fs::path& project) {
   checkPair(u"ر", u"يِكُمْ", -145);
   checkPair(u"مو", u"يِلࣰا", -155);
   // Zain shares the reh body and must also kern the following qaf.
-  checkPair(u"ر", u"ر", -109);
-  checkPair(u"ر", u"زْقِ", -109);
+  checkPair(u"ر", u"ر", -89);
+  checkPair(u"ر", u"زْقِ", -89);
   checkPair(u"ز", u"ق", -150);
   checkPair(u"ز", u"قْنَٰهُمْ", -150);
   checkPair(u"ر", u"و", -81);
@@ -465,7 +465,7 @@ static void checkFeatureJustification(const fs::path& project) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
     for (const auto& [target, expectedKaf, body] : {
-             std::tuple{12660, "kaf.init.beforelam", 0}, std::tuple{12690, "kaf.init.ii", -1},
+             std::tuple{12565, "kaf.init.beforelam", 0}, std::tuple{12595, "kaf.init.ii", -1},
              std::tuple{13500, "kaf.init.ii", 0}}) {
       const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
       const auto result = shape(input, JustStyle::None, shrink);
@@ -951,6 +951,17 @@ feature test {
       liveLayout.loadLookupFile("features.fea");
       checkMarkScheduling(liveLayout);
       checkDefaultAttachments(liveLayout, nuqta);
+      for (const auto* name : {"dal.isol", "hamza.isol", "reh.isol"}) {
+        const auto& limits = liveLayout.expandableGlyphs.at(name);
+        const double neutral = liveLayout.getGlyph(name, {})->width;
+        require(limits.minLeft < 0 && limits.maxLeft > 0,
+            "Isolated dal, hamza and reh must support both shrinking and stretching");
+        for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft}) {
+          const double width = liveLayout.getGlyph(name, {.lefttatweel = left})->width;
+          require(std::abs(width - neutral - left * nuqta) < 0.001,
+              "Isolated dal, hamza and reh must vary by one nuqta per unit");
+        }
+      }
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
       for (double left : {qafLimits.minLeft - 1, qafLimits.minLeft, narrowQafDelta / nuqta, -0.5,
                           0.5, wideQafDelta / nuqta, qafLimits.maxLeft, qafLimits.maxLeft + 1}) {

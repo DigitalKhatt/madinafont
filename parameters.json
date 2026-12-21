@@ -36,7 +36,7 @@
             "kasra": {
                 "baseparameters": {
                     "reh.isol": [
-                        138,
+                        105,
                         45
                     ]
                 }
@@ -1246,7 +1246,7 @@
                         -173
                     ],
                     "dal.isol": [
-                        33,
+                        -7,
                         11
                     ],
                     "feh.isol": [
@@ -1601,6 +1601,10 @@
         "shadda": {
             "shadda": {
                 "baseparameters": {
+                    "dal.isol": [
+                        15,
+                        0
+                    ],
                     "behshape.init.beforehah": [
                         41,
                         27

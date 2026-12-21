@@ -227,14 +227,14 @@ lookup rehwawhorizontal.entry {
   lookup rehwawhorizontal.corrections.rehisol {
     pos kaf.init.beforemeem <0 0 -155 0>;
     pos kaf.init.beforelam <0 0 -300 0>;
-    pos reh.isol <0 0 36 0>;
+    pos reh.isol <0 0 56 0>;
     pos waw.isol <0 0 64 0>;
     pos [fehshape.init qaf.isol qaf.isol.expa] <0 0 -5 0>;
   } rehwawhorizontal.corrections.rehisol;
 
   lookup rehwawhorizontal.corrections.rehafterbehshape {
     pos kaf.init.beforemeem <0 0 -155 0>;
-    pos reh.isol <0 0 85 0>;
+    pos reh.isol <0 0 110 0>;
     pos waw.isol <0 0 46 0>;
     pos behshape.init.beforereh <0 0 -53 0>;
   } rehwawhorizontal.corrections.rehafterbehshape;
