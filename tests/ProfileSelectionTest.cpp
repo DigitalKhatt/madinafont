@@ -865,6 +865,16 @@ static void checkDefaultAttachments(OtLayout& layout, double nuqta) {
     require(pause.getBaseAnchor("behshape.fina", "pauseAnchor", {.righttatweel = right}) == edge,
         "Lengthening the join must keep the pause over the left edge of the bowl");
 
+  for (double left : {join.minLeft, join.minLeft / 2, join.maxLeft / 2, join.maxLeft}) {
+    for (double right : {join.minRight, 0.0, join.maxRight}) {
+      const GlyphParameters size{.lefttatweel = left, .righttatweel = right};
+      const auto actual = pause.getBaseAnchor("behshape.fina", "pauseAnchor", size);
+      // The stored anchor and translation are quantized to whole font units.
+      require(std::abs(actual.x() - edge.x()) <= 1 && actual.y() == edge.y(),
+          "The pause must remain over the left edge as the body and join vary independently");
+    }
+  }
+
   // Contextual rows can use the same class name without opting into the point.
   const auto* contextual = layout.lookups.at(layout.lookupsIndexByName.at("adjusttopmarks.meemiqlab.1"));
   require(contextual->type == Lookup::mark2base, "Expected a contextual mark-to-base lookup");
@@ -969,15 +979,40 @@ feature test {
       liveLayout.loadLookupFile("features.fea");
       checkMarkScheduling(liveLayout);
       checkDefaultAttachments(liveLayout, nuqta);
-      for (const auto* name : {"dal.isol", "hamza.isol", "reh.isol", "behshape.isol", "heh.isol"}) {
+      // Sweep each body at a fixed incoming join. Rounding the entry
+      // stroke must never round away a fractional change to the body.
+      for (const auto* name : {
+            "ain.fina", "ain.isol", "alefmaksura.isol", "behshape.fina", "behshape.isol", "dal.fina",
+            "dal.fina.afterlam", "dal.isol", "feh.fina", "feh.isol", "hah.fina", "hah.isol",
+            "hamza.isol", "heh.fina", "heh.fina.afterlam", "heh.isol", "kaf.fina", "kaf.fina.afterlam",
+            "kaf.isol", "lam.fina", "lam.fina.afterkaf", "lam.isol", "meem.fina", "meem.fina.afterheh",
+            "meem.fina.afterkaf", "noon.fina.afterbeh", "qaf.fina", "reh.fina",
+            "reh.fina.afterbehshape", "reh.fina.afterseen", "reh.isol", "sad.fina", "sad.isol",
+            "seen.fina", "seen.isol", "tah.fina", "tah.isol", "waw.fina", "yehshape.fina",
+            "yehshape.fina.afterbeh", "yehshape.fina.ii", "yehshape.isol"}) {
         const auto& limits = liveLayout.expandableGlyphs.at(name);
-        const double neutral = liveLayout.getGlyph(name, {})->width;
         require(limits.minLeft < 0 && limits.maxLeft > 0,
-            "Isolated width masters must support both shrinking and stretching");
-        for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft}) {
-          const double width = liveLayout.getGlyph(name, {.lefttatweel = left})->width;
-          require(std::abs(width - neutral - left * nuqta) < 0.001,
-              "Isolated width masters must vary by one nuqta per unit");
+            "Body masters must support both shrinking and stretching");
+        const double neutral = liveLayout.getGlyph(name, {})->width;
+        const auto checkBody = [&](double right) {
+          const auto* base = liveLayout.getGlyph(name, {.righttatweel = right});
+          require(std::abs(base->width - neutral - right * nuqta) <= 1,
+              "The incoming join must vary by one nuqta per unit within whole-unit rounding");
+          for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft}) {
+            const auto* glyph = liveLayout.getGlyph(name, {.lefttatweel = left, .righttatweel = right});
+            require(std::abs(glyph->width - base->width - left * nuqta) < 0.001,
+                "Body width must vary by one nuqta per unit at every join length");
+            if (base->rightAnchor) {
+              require(glyph->rightAnchor && *glyph->rightAnchor == *base->rightAnchor,
+                  "Changing body width must preserve the incoming join in drawing coordinates");
+            }
+          }
+        };
+        checkBody(0);
+        for (double limit : {limits.minRight, limits.maxRight}) {
+          if (limit == 0) continue;
+          checkBody(limit / 2);
+          checkBody(limit);
         }
       }
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");

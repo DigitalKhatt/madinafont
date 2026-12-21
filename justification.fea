@@ -8,7 +8,7 @@ if isJustificationProfile {
   @joinMarks = [@joinedAbove smallhighwaw smallhighyeh smallhighnoon roundedfilledhigh meemiqlab];
   @keepJoin = [@joinMarks @medialHeh waw.fina qaf.fina /^sad[.](medi|fina)/ /^tah[.](medi|fina)/ /^kaf[.]medi/ fehshape.medi];
 
-  # First shorten one end of each eligible letter. Keep the incoming
+  # Shorten joins first, including the bowl of final beh. Keep the incoming
   # stroke of medial lam fixed where it forms part of a ligature.
   @shortenLeft = [behshape.init lam.medi fehshape.init ain.init hah.init];
   @shortenRight = [kaf.fina seen.fina];
@@ -19,7 +19,7 @@ if isJustificationProfile {
     lookup shrink.joins.reduce {
       sub lam.init add -0.375 0;
       sub @shortenLeft add -0.25 0;
-      sub behshape.fina add 0 -0.5;
+      sub behshape.fina add -0.5 -0.5;
       sub @shortenRight add 0 -0.25;
     } shrink.joins.reduce;
     sub @shortenJoins' @keepJoin;
@@ -28,16 +28,19 @@ if isJustificationProfile {
 
   # Only a line that still overflows reaches this second, disjoint set.
   # Split medial contraction equally and keep low dots clear of long tails.
-  @compactBowls = [behshape.isol feh.isol];
+  @compactBowls = [behshape.isol feh.isol feh.fina];
   @compactWide = [@compactBowls kaf.isol kaf.init kaf.init.ascent kaf.medi];
   @compactMedial = [behshape.medi behshape.medi.beforeseen meem.medi hah.medi];
-  @compactBodies = [@compactWide @compactMedial meem.fina];
+  @compactQuarter = [seen.isol reh.fina.afterbehshape meem.fina.afterheh meem.fina.afterkaf];
+  @compactBodies = [@compactWide @compactMedial @compactQuarter yehshape.fina.ii meem.fina];
   lookup shrink.bodies {
     feature inherited;
     lookupflag UseMarkFilteringSet [@joinMarks];
     lookup shrink.bodies.reduce {
       sub @compactWide add -0.5 0;
       sub @compactMedial add -0.125 -0.125;
+      sub @compactQuarter add -0.25 0;
+      sub yehshape.fina.ii add -0.125 0;
       sub meem.fina add 0 -0.125;
     } shrink.bodies.reduce;
     sub @compactBodies' @keepJoin;

@@ -18,6 +18,27 @@ boolean axes[]justificationOnly;
 axes[number_of_axes-1].justificationOnly := true;
 boolean useColoredAya;useColoredAya:=false;
 
+% Three artwork widths relative to the approved drawing, in font units.
+% The entry stroke uses righttatweel independently of the bowl or tail.
+def bodyWidths(expr narrow,wide) =
+  save minA,maxA,params;
+  minA0 := narrow / nuqta;
+  maxA0 := wide / nuqta;
+  glyphParamRange[0] := (minA0,maxA0);
+  params0 := max(minA0,min(maxA0,lefttatweel));
+enddef;
+
+% endchar rounds a joined glyph's left bearing. Round the neutral bearing
+% only, so fractional changes to the body survive at every join length.
+def finishBodyWidth =
+  if (vmfGlyphDepth = 1) and (known rightanchor) and (params0 <> 0):
+    save bodyLeft;
+    bodyLeft := -round(-xpart ulcorner currentpicture + leftbearing - params0*nuqta) - params0*nuqta;
+    charwd := xpart rightanchor - bodyLeft;
+    tr_ := tr_ shifted (-bodyLeft,0);
+  fi
+enddef;
+
 % Drawing coordinates before endchar aligns the glyph. For a joined form
 % the advance ends at the entry join, which can be inside the ink.
 vardef bodyRight =
