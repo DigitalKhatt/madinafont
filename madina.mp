@@ -18,25 +18,34 @@ boolean axes[]justificationOnly;
 axes[number_of_axes-1].justificationOnly := true;
 boolean useColoredAya;useColoredAya:=false;
 
-% Three artwork widths relative to the approved drawing, in font units.
-% The entry stroke uses righttatweel independently of the bowl or tail.
-def bodyWidths(expr narrow,wide) =
-  save minA,maxA,params;
-  minA0 := narrow / nuqta;
-  maxA0 := wide / nuqta;
-  glyphParamRange[0] := (minA0,maxA0);
-  params0 := max(minA0,min(maxA0,lefttatweel));
+% Quantize the body displacement before solving the curves. The entry
+% stroke has its own grid-aligned righttatweel. Positive growth moves left.
+def bodyMasters(expr narrow,wide) =
+  save minA,maxA,params,bodyNarrowX,bodyWideX;
+  bodyNarrowX := -round(narrow);
+  bodyWideX := -round(wide);
+  minA0 := -bodyNarrowX / nuqta;
+  maxA0 := -bodyWideX / nuqta;
+  params0 := round(lefttatweel * nuqta) / nuqta;
 enddef;
 
-% endchar rounds a joined glyph's left bearing. Round the neutral bearing
-% only, so fractional changes to the body survive at every join length.
-def finishBodyWidth =
-  if (vmfGlyphDepth = 1) and (known rightanchor) and (params0 <> 0):
-    save bodyLeft;
-    bodyLeft := -round(-xpart ulcorner currentpicture + leftbearing - params0*nuqta) - params0*nuqta;
-    charwd := xpart rightanchor - bodyLeft;
-    tr_ := tr_ shifted (-bodyLeft,0);
+% Optional override in nuqtas after bodyWidths, e.g. bodyRange(-1,1).
+% Keep the fitted knots fixed. Nested drawings follow the outer range.
+def bodyRange(expr lo,hi) =
+  glyphParamRange[0] := (lo,hi);
+  if vmfGlyphDepth = 1:
+    params0 := round(max(lo,min(hi,lefttatweel)) * nuqta) / nuqta;
   fi
+enddef;
+
+def bodyWidths(expr narrow,wide) =
+  bodyMasters(narrow,wide);
+  bodyRange(minA0,maxA0);
+enddef;
+
+% Place a composite head and its cursive anchor with the same horizontal shift.
+vardef joinShift(expr offset) =
+  (round(xpart offset), ypart offset)
 enddef;
 
 % Drawing coordinates before endchar aligns the glyph. For a joined form

@@ -61,18 +61,17 @@ z6 = (671,79);
 
 %%beginverbatim
 % 1441 narrow, middle, wide: page432:l10-w9:c8, page056:l2-w8:c10, page196:l13-w1:c7
-bodyWidths(-31.02143,32.75872);
-if vmfGlyphDepth = 1: glyphParamRange[0] := (0,0); fi
+bodyMasters(-31.02143,32.75872);
 z4 = z5 + (0,lineheight);;
 %%endverbatim
 
 %%beginpaths
 
 fill
-liii0 ( (26,42), (-32.75872,1.43111), (31.02143,2.04465) ) .. tension 0.96197 and 3.85272 ..
+liii0 ( (26,42), (bodyWideX,1.43111), (bodyNarrowX,2.04465) ) .. tension 0.96197 and 3.85272 ..
  {right}liii0 ( (105.572,246.168), (-30.85793,0.72817), (30.47798,1.04035) ) .. tension 1 and 1 ..
  {down}liii0 ( (110.991,234.764), (-29.97857,0.6803), (30.19477,0.97195) ) .. tension 14.0978 and 0.75 ..
- {down}liii0 ( (62.6163,90.9197), (-32.75872,1.10764), (31.02143,1.5825) ) .. tension 0.841317 and 1.17178 ..
+ {down}liii0 ( (62.6163,90.9197), (bodyWideX,1.10764), (bodyNarrowX,1.5825) ) .. tension 0.841317 and 1.17178 ..
  {right}liii0 ( (264.932,-77.4366), (-8.69602,0), (14.71534,0) ) .. tension 0.895529 and 15.9574 ..
  {up}(622,60) .. tension 4.33999 and 1.01053 ..
  {left}z2 .. tension 0.75 and 1.23646 ..
@@ -2827,11 +2826,11 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (4.24469,130.158), (-66.90421,-1.52685), (79.34274,-1.21674) ) .. tension 1.03303 and 5.35022 ..
- {right}liii0 ( (70.7347,275.578), (-66.90421,-1.24318), (79.34274,-0.99068) ) .. tension 1 and 1.1457 ..
- {down}liii0 ( (75.8457,267.285), (-66.90421,-1.22137), (79.34274,-0.97331) ) .. tension 1.69016 and 0.800285 ..
- {down}liii0 ( (53.3816,188.643), (-66.90421,-1.31722), (79.34274,-1.04968) ) .. tension 1.18049 and 1 ..
-liii0 ( (79,120.833), (-66.90421,-1.20792), (79.34274,-0.96258) ) .. tension 1.32404 and 0.790854 ..
+liii0 ( (4.24469,130.158), (bodyWideX,-1.52685), (bodyNarrowX,-1.21674) ) .. tension 1.03303 and 5.35022 ..
+ {right}liii0 ( (70.7347,275.578), (bodyWideX,-1.24318), (bodyNarrowX,-0.99068) ) .. tension 1 and 1.1457 ..
+ {down}liii0 ( (75.8457,267.285), (bodyWideX,-1.22137), (bodyNarrowX,-0.97331) ) .. tension 1.69016 and 0.800285 ..
+ {down}liii0 ( (53.3816,188.643), (bodyWideX,-1.31722), (bodyNarrowX,-1.04968) ) .. tension 1.18049 and 1 ..
+liii0 ( (79,120.833), (bodyWideX,-1.20792), (bodyNarrowX,-0.96258) ) .. tension 1.32404 and 0.790854 ..
  {right}liii0 ( (336.583,45.2049), (-36.01946,-0.10896), (54.46139,-0.08683) ) .. tension 0.75 and 2.67828 ..
 liii0 ( (676.917,115.278), (-2.08372,0), (6.25843,0) ) .. tension 1 and 2.05571 ..
 (746.556,170.757) .. tension 1.46476 and 2.77068 ..
@@ -2839,7 +2838,7 @@ liii0 ( (676.917,115.278), (-2.08372,0), (6.25843,0) ) .. tension 1 and 2.05571 
 (724.567,67.9856) .. tension 2.14982 and 1 ..
 liii0 ( (593.583,-2.77778), (-7.52504,0), (18.26416,0) ) .. tension 1.59841 and 1.02873 ..
  {left}liii0 ( (326.23,-44.412), (-37.53801,-0.15313), (55.89336,-0.12203) ) .. tension 0.998223 and 1.30223 ..
-liii0 ( (91.5,2.08333), (-66.90421,-1.15459), (79.34274,-0.92008) ) .. tension 1 and 1 ..
+liii0 ( (91.5,2.08333), (bodyWideX,-1.15459), (bodyNarrowX,-0.92008) ) .. tension 1 and 1 ..
  {up} cycle
 ;
 fill
@@ -2856,7 +2855,6 @@ brdmv ( (764.934,57.464), (28.7454,15.9077), (-3.85802,-8.1983) ) .. tension 1 a
 %%endpaths
 %%beginbody
 
-finishBodyWidth;
 pauseLandmark(bowlPause);
 enddefchar;
 defchar(behshape.fina.expa,-1,-1,-1,-1);
@@ -2919,10 +2917,10 @@ bodyWidths(-53.28168,41.40015);
 %%beginpaths
 
 fill
-liii0 ( (30.3702,-116.544), (-41.40015,-0.74072), (53.28168,0.79508) ) .. tension 0.904492 and 8.4763 ..
- {right}liii0 ( (95.536,91.3868), (-41.40015,-0.51602), (53.28168,0.55388) ) .. tension 0.75 and 1.92446 ..
- {down}liii0 ( (101.986,82.3584), (-41.40015,-0.49378), (53.28168,0.53001) ) .. tension 3.50408 and 0.75 ..
- {down}liii0 ( (71.2698,-58.9486), (-41.40015,-0.59969), (53.28168,0.6437) ) .. tension 0.90124 and 1.04924 ..
+liii0 ( (30.3702,-116.544), (bodyWideX,-0.74072), (bodyNarrowX,0.79508) ) .. tension 0.904492 and 8.4763 ..
+ {right}liii0 ( (95.536,91.3868), (bodyWideX,-0.51602), (bodyNarrowX,0.55388) ) .. tension 0.75 and 1.92446 ..
+ {down}liii0 ( (101.986,82.3584), (bodyWideX,-0.49378), (bodyNarrowX,0.53001) ) .. tension 3.50408 and 0.75 ..
+ {down}liii0 ( (71.2698,-58.9486), (bodyWideX,-0.59969), (bodyNarrowX,0.6437) ) .. tension 0.90124 and 1.04924 ..
  {right}liii0 ( (264.103,-215.288), (-29.22277,0), (31.25167,0) ) .. tension 0.75 and 10.2704 ..
  {dir 79.1591}(525.604,-92.7402) {dir 77.049} .. tension 0.896693 and 1 ..
 (528.71,-35.9906) .. tension 0.75 and 4.56126 ..
@@ -3258,10 +3256,10 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (58.6179,-177.535), (-48.65203,4.68071), (45.58233,1.31484) ) .. tension 0.869874 and 11.5928 ..
- {right}liii0 ( (121.327,42.711), (-48.65203,3.26744), (45.58233,0.91785) ) .. tension 1 and 1 ..
- {down}liii0 ( (128.112,30.9334), (-48.65203,3.11453), (45.58233,0.87489) ) .. tension 3.14407 and 1 ..
- {down}liii0 ( (98.7287,-104.468), (-48.65203,3.77674), (45.58233,1.06091) ) .. tension 0.86604 and 0.914254 ..
+liii0 ( (58.6179,-177.535), (bodyWideX,4.68071), (bodyNarrowX,1.31484) ) .. tension 0.869874 and 11.5928 ..
+ {right}liii0 ( (121.327,42.711), (bodyWideX,3.26744), (bodyNarrowX,0.91785) ) .. tension 1 and 1 ..
+ {down}liii0 ( (128.112,30.9334), (bodyWideX,3.11453), (bodyNarrowX,0.87489) ) .. tension 3.14407 and 1 ..
+ {down}liii0 ( (98.7287,-104.468), (bodyWideX,3.77674), (bodyNarrowX,1.06091) ) .. tension 0.86604 and 0.914254 ..
  {right}liii0 ( (281.971,-252.412), (-25.7408,0), (33.75551,0) ) .. tension 0.75 and 4.33228 ..
  {up}(538.389,-120.203) .. tension 0.75 and 1.6023 ..
 (508.299,30.1408) .. tension 1 and 9.60857 ..
@@ -3298,7 +3296,6 @@ brdmv ( (871.425,58.7849), (25.8429,-15.2937), (-3.46153,-31.3754) ) .. tension 
 %%endpaths
 %%beginbody
 
-finishBodyWidth;
 pauseLandmark(teethPause);
 enddefchar;
 defchar(lam.isol,1604,-1,-1,-1);
@@ -3312,10 +3309,10 @@ bodyWidths(-25.56755,24.36196);
 %%beginpaths
 
 fill
-liii0 ( (63.4104,37.7993), (-24.36196,4.17133), (25.56755,-2.12189) ) .. tension 1 and 8.01532 ..
+liii0 ( (63.4104,37.7993), (bodyWideX,4.17133), (bodyNarrowX,-2.12189) ) .. tension 1 and 8.01532 ..
  {right}liii0 ( (123.456,223.458), (-24.18701,2.29226), (25.09241,-1.16604) ) .. tension 1 and 1 ..
  {down}liii0 ( (129.689,213.088), (-23.896,2.09721), (24.36192,-1.06682) ) .. tension 10.8755 and 1 ..
- {down}liii0 ( (97.8327,88.3124), (-24.36196,3.09412), (25.56755,-1.57393) ) .. tension 0.879781 and 1.03981 ..
+ {down}liii0 ( (97.8327,88.3124), (bodyWideX,3.09412), (bodyNarrowX,-1.57393) ) .. tension 0.879781 and 1.03981 ..
  {right}liii0 ( (250.522,-50.0747), (-12.85714,0), (9.87178,0) ) .. tension 0.75 and 4.09457 ..
  {up}(460.681,55.8352) .. tension 3.93885 and 22.6982 ..
 (368.493,608.794) .. tension 0.75 and 1 ..
@@ -3760,10 +3757,10 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (108.556,-120.583), (-26.67773,-1.66317), (26.84845,-5.36969) ) .. tension 1 and 9.24347 ..
- {right}liii0 ( (159.863,64.6523), (-26.67773,-1.11519), (26.84845,-3.60049) ) .. tension 1 and 1 ..
- {down}liii0 ( (168.759,56.9036), (-26.67773,-1.02018), (26.84845,-3.29374) ) .. tension 1.11576 and 1 ..
- {down}liii0 ( (146.746,-62.4676), (-26.67773,-1.25529), (26.84845,-4.0528) ) .. tension 0.943093 and 0.873211 ..
+liii0 ( (108.556,-120.583), (bodyWideX,-1.66317), (bodyNarrowX,-5.36969) ) .. tension 1 and 9.24347 ..
+ {right}liii0 ( (159.863,64.6523), (bodyWideX,-1.11519), (bodyNarrowX,-3.60049) ) .. tension 1 and 1 ..
+ {down}liii0 ( (168.759,56.9036), (bodyWideX,-1.02018), (bodyNarrowX,-3.29374) ) .. tension 1.11576 and 1 ..
+ {down}liii0 ( (146.746,-62.4676), (bodyWideX,-1.25529), (bodyNarrowX,-4.0528) ) .. tension 0.943093 and 0.873211 ..
  {right}liii0 ( (299.276,-207.247), (-9.2425,0), (17.46789,0) ) .. tension 0.917005 and 2.14162 ..
  {up}(534.844,-75.4148) .. tension 2.18589 and 2.87278 ..
  {up}(438.26,564.461) .. tension 1.1566 and 7.54385 ..
@@ -3783,7 +3780,6 @@ brdmv ( (569.549,45.5454), (7.63889,-5.55556), (-3.01209,-33.052) ) .. tension 0
 
 %%endpaths
 %%beginbody
-finishBodyWidth;
 pauseLandmark((95,715));
 enddefchar;
 defchar(lam.medi.laf,-1,-1,-1,-1);
@@ -3852,7 +3848,6 @@ bodyWidths(-26.84845,26.67773);
 
 lam.fina_(lefttatweel,righttatweel-0.35);
 tr_ := tr_ shifted (0,-17);
-finishBodyWidth;
 pauseLandmark((90,845));
 enddefchar;
 beginchar(meem.isol,1605,-1,-1,-1);
@@ -4202,8 +4197,8 @@ brdmv ( (375.54,34.7334), (8.68056,-4.34028), (-0.775227,-0.58142) ) .. tension 
  {left}(353.758,-21.7421) .. tension 2.30825 and 4.94902 ..
  {dir 134.078}(192.752,23.7665) {dir -101.092} .. tension 0.799471 and 5.43489 ..
 liii0 ( (53.0306,-111.415), (-13.85239,0), (16.06611,0) ) .. tension 0.756484 and 18.3373 ..
- {left}liii0 ( (-138.027,-145.22), (-37.52109,2.66885), (34.93543,2.30741) ) .. tension 0.778731 and 1 ..
- {up}liii0 ( (-144.449,-137.626), (-37.52109,2.7946), (34.93543,2.41612) ) .. tension 5.82836 and 0.790578 ..
+ {left}liii0 ( (-138.027,-145.22), (bodyWideX,2.66885), (bodyNarrowX,2.30741) ) .. tension 0.778731 and 1 ..
+ {up}liii0 ( (-144.449,-137.626), (bodyWideX,2.7946), (bodyNarrowX,2.41612) ) .. tension 5.82836 and 0.790578 ..
 liii0 ( (66.9722,-35.5948), (-11.5901,0), (13.72786,0) ) .. tension 1.73988 and 7.47555 ..
  {up} cycle
 ;
@@ -4221,7 +4216,6 @@ fill
 
 setMarkAnchor(buttonmark,z.mark1);
 
-finishBodyWidth;
 pauseLandmark((260,735));
 enddefchar;
 defchar(meem.fina.ii,-1,-1,-1,-1);
@@ -4290,7 +4284,7 @@ which_in_baseline := 3;
 %%beginpaths
 
 fill
-liii0 ( (-506.25,-317.637), (-28.76404,0.26187), (47.38299,1.86271) ) .. tension 7.69477 and 1 ..
+liii0 ( (-506.25,-317.637), (bodyWideX,0.26187), (bodyNarrowX,1.86271) ) .. tension 7.69477 and 1 ..
 liii0 ( (-314.201,-206.136), (-15.22693,0), (25.50562,0) ) .. tension 1 and 8.32621 ..
  {up}(-163.663,-87.0808) .. tension 36.9526 and 0.75 ..
  {up}liii0 ( (-183.063,-44.7545), (-1.25312,0), (2.1382,0) ) .. tension 1.44916 and 0.836584 ..
@@ -4300,8 +4294,8 @@ liii0 ( (-314.201,-206.136), (-15.22693,0), (25.50562,0) ) .. tension 1 and 8.32
 (-136.528,-104.466) .. tension 0.879049 and 10000 ..
  {left}(-143.836,-100.683) .. tension 4.46135 and 0.75 ..
 (-149.88,-120.102) .. tension 1.33087 and 0.75 ..
-liii0 ( (-455.834,-313.034), (-28.76404,0.18311), (47.38299,1.30247) ) .. tension 1 and 3.4651 ..
- {left}liii0 ( (-501.634,-321.596), (-28.76404,0.25466), (47.38299,1.81141) ) .. tension 1 and 1 ..
+liii0 ( (-455.834,-313.034), (bodyWideX,0.18311), (bodyNarrowX,1.30247) ) .. tension 1 and 3.4651 ..
+ {left}liii0 ( (-501.634,-321.596), (bodyWideX,0.25466), (bodyNarrowX,1.81141) ) .. tension 1 and 1 ..
  {up} cycle
 ;
 fill
@@ -4391,18 +4385,17 @@ defchar(noon.isol,-1,-1,-1,-1);
 
 %%beginverbatim
 % 1441 narrow, middle, wide: page566:l3-w10:c5, page588:l14-w6:c7, page266:l8-w6:c8
-bodyWidths(-29.06352,27.2145);
-if vmfGlyphDepth = 1: glyphParamRange[0] := (0,0); fi
+bodyMasters(-29.06352,27.2145);
 %%endverbatim
 
 %%beginpaths
 
 fill
 liii0 ( (248.285,-126.676), (-10.60858,0), (19.42182,0) ) .. tension 0.961109 and 0.867346 ..
- {up}liii0 ( (47.1412,56.8905), (-27.2145,5.4429), (29.06352,-0.5451) ) .. tension 1.06554 and 3.15604 ..
- {right}liii0 ( (119.702,239.986), (-27.2145,3.21699), (29.06352,-0.32218) ) .. tension 0.75 and 1.12749 ..
+ {up}liii0 ( (47.1412,56.8905), (bodyWideX,5.4429), (bodyNarrowX,-0.5451) ) .. tension 1.06554 and 3.15604 ..
+ {right}liii0 ( (119.702,239.986), (bodyWideX,3.21699), (bodyNarrowX,-0.32218) ) .. tension 0.75 and 1.12749 ..
  {down}liii0 ( (124.584,231.702), (-26.75112,3.06723), (28.90573,-0.30718) ) .. tension 5.01017 and 0.75 ..
- {down}liii0 ( (84.0352,89.6727), (-27.2145,4.31112), (29.06352,-0.43175) ) .. tension 1.15479 and 0.75 ..
+ {down}liii0 ( (84.0352,89.6727), (bodyWideX,4.31112), (bodyNarrowX,-0.43175) ) .. tension 1.15479 and 0.75 ..
  {right}liii0 ( (252.489,-46.5559), (-10.17914,0), (19.00321,0) ) .. tension 0.80861 and 3.21811 ..
  {up}(500.866,88.3491) .. tension 2.07306 and 1 ..
 (467.717,204.288) .. tension 0.75 and 10000 ..
@@ -4722,10 +4715,10 @@ bodyWidths(-29.82278,38.26978);
 %%beginpaths
 
 fill
-liii0 ( (33.777,-56.6552), (-38.26978,7.65396), (29.82278,-3.17827) ) .. tension 1 and 7.93159 ..
- {right}liii0 ( (98.4888,144.499), (-38.26978,4.66321), (29.82278,-1.93638) ) .. tension 0.75 and 1 ..
+liii0 ( (33.777,-56.6552), (bodyWideX,7.65396), (bodyNarrowX,-3.17827) ) .. tension 1 and 7.93159 ..
+ {right}liii0 ( (98.4888,144.499), (bodyWideX,4.66321), (bodyNarrowX,-1.93638) ) .. tension 0.75 and 1 ..
  {down}liii0 ( (106.25,134.028), (-37.98425,4.30452), (29.4261,-1.78743) ) .. tension 7.13715 and 0.787603 ..
- {down}liii0 ( (75.3472,2.89355), (-38.26978,5.73273), (29.82278,-2.38049) ) .. tension 0.810445 and 1 ..
+ {down}liii0 ( (75.3472,2.89355), (bodyWideX,5.73273), (bodyNarrowX,-2.38049) ) .. tension 0.810445 and 1 ..
  {right}liii0 ( (276.351,-169.499), (-15.83089,0), (8.79631,0) ) .. tension 0.75 and 11.4409 ..
  {up}(548.807,-35.886) .. tension 1 and 4.47302 ..
 (541.124,31.7323) .. tension 1.51898 and 1 ..
@@ -4753,7 +4746,6 @@ z2 {left} .. tension 1.42542 and 1 ..
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
-finishBodyWidth;
 pauseLandmark((100,785));
 enddefchar;
 defchar(qaf.fina.expa,-1,-1,-1,-1);
@@ -5156,10 +5148,10 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (6.2,137), (-56.33981,9), (70.47717,4.30343) ) .. tension 1 and 4.4706 ..
- {right}liii0 ( (68.367,298), (-56.33981,7.23723), (70.47717,3.46054) ) .. tension 1 and 0.75 ..
- {down}liii0 ( (72.033,286), (-56.33981,7.13328), (70.47717,3.41084) ) .. tension 1.49403 and 1 ..
- {down}liii0 ( (45.2,201.5), (-56.33981,7.89414), (70.47717,3.77465) ) .. tension 1.15864 and 1.03567 ..
+liii0 ( (6.2,137), (bodyWideX,9), (bodyNarrowX,4.30343) ) .. tension 1 and 4.4706 ..
+ {right}liii0 ( (68.367,298), (bodyWideX,7.23723), (bodyNarrowX,3.46054) ) .. tension 1 and 0.75 ..
+ {down}liii0 ( (72.033,286), (bodyWideX,7.13328), (bodyNarrowX,3.41084) ) .. tension 1.49403 and 1 ..
+ {down}liii0 ( (45.2,201.5), (bodyWideX,7.89414), (bodyNarrowX,3.77465) ) .. tension 1.15864 and 1.03567 ..
  {right}liii0 ( (322.402714285714,27.523842857143), (-34.29873,0.03395), (35.39198,0.01623) ) .. tension 0.75 and itens0 ( 7.2085085714286, 7.9, 6.4 ) ..
 (682.333,102.833) .. tension 1 and 3.72582 ..
  {up}(828.667,200.833) .. tension 2.05893 and 1.07046 ..
@@ -5188,7 +5180,6 @@ brdmv ( (721.985,43.2363), (0,0), (0,-37) ) .. tension 1 and 0.900327 ..
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
-finishBodyWidth;
 pauseLandmark(bowlPause);
 enddefchar;
 defchar(feh.fina.expa,-1,-1,-1,-1);
@@ -5276,19 +5267,19 @@ bodyWidths(-38.15766,7.84738);
 %%beginpaths
 
 fill
-liii0 ( (93.0295,-190.795), (-7.84738,0.5926), (38.15766,-1.32411) ) .. tension 0.75 and 1.49116 ..
+liii0 ( (93.0295,-190.795), (bodyWideX,0.5926), (bodyNarrowX,-1.32411) ) .. tension 0.75 and 1.49116 ..
 liii0 ( (284.73,273.411), (-4.49575,0), (9.98423,0) ) .. tension 1 and 10.1678 ..
  {up}liii0 ( (333.973,309.082), (-2.36553,0), (3.70793,0) ) .. tension 216.254 and 1.16371 ..
-liii0 ( (141.314,283.262), (-7.84738,0.39248), (38.15766,-0.87698) ) .. tension 0.759437 and 1.66749 ..
- {left}liii0 ( (116.472,267.536), (-7.84738,0.49544), (38.15766,-1.10702) ) .. tension 1 and 1 ..
- {up}liii0 ( (113.638,274.271), (-7.84738,0.50719), (38.15766,-1.13327) ) .. tension 1.89402 and 0.75 ..
+liii0 ( (141.314,283.262), (bodyWideX,0.39248), (bodyNarrowX,-0.87698) ) .. tension 0.759437 and 1.66749 ..
+ {left}liii0 ( (116.472,267.536), (bodyWideX,0.49544), (bodyNarrowX,-1.10702) ) .. tension 1 and 1 ..
+ {up}liii0 ( (113.638,274.271), (bodyWideX,0.50719), (bodyNarrowX,-1.13327) ) .. tension 1.89402 and 0.75 ..
  {right}liii0 ( (239.654,397.376), (-6.02735,0), (17.76369,0) ) .. tension 4.23706 and 0.75 ..
  {right}(458.577,383.976) .. tension 0.75 and 13.5811 ..
  {right}(631.08,393.799) .. tension 0.75 and 1 ..
  {down}z1 .. tension 4.69515 and 1.37031 ..
 (600.053,312.885) {curl1} .. tension 1.1173 and 1 ..
 (379.598,263.615) .. tension 0.872451 and 1.07001 ..
- {down}liii0 ( (135.161,-98.1327), (-7.84738,0.41799), (38.15766,-0.93396) ) .. tension 0.83439 and 0.75 ..
+ {down}liii0 ( (135.161,-98.1327), (bodyWideX,0.41799), (bodyNarrowX,-0.93396) ) .. tension 0.83439 and 0.75 ..
  {right}(551.325,-445.102) .. tension 0.893248 and 16.7101 ..
  {right}(870.687,-426.413) .. tension 1 and 0.772486 ..
  {down}z2 .. tension 1.57183 and 0.75 ..
@@ -5718,20 +5709,20 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (93.7209,-250.701), (-20.9861,2.08522), (41.20239,2.8211) ) .. tension 0.891111 and 1.09859 ..
+liii0 ( (93.7209,-250.701), (bodyWideX,2.08522), (bodyNarrowX,2.8211) ) .. tension 0.891111 and 1.09859 ..
 liii0 ( (212.335,135.127), (-18.88022,0.53588), (28.49024,0.72499) ) .. tension 0.75 and 3.59496 ..
  {dir 35.0012}liii0 ( (291.727,211.649), (-13.44299,0), (13.22754,0) ) {dir 164.239} .. tension 1.50385 and 1.91629 ..
 liii0 ( (224.133,217.563), (-18.24058,0.38177), (25.89159,0.5165) ) .. tension 1 and 1 ..
-liii0 ( (156.537,206.288), (-20.9861,1.26472), (41.20239,1.71103) ) .. tension 1 and 1.82494 ..
- {left}liii0 ( (116.299,181.372), (-20.9861,1.79031), (41.20239,2.42211) ) .. tension 1 and 1 ..
- {up}liii0 ( (111.092,188.328), (-20.9861,1.85832), (41.20239,2.51413) ) .. tension 6.14666 and 0.75 ..
+liii0 ( (156.537,206.288), (bodyWideX,1.26472), (bodyNarrowX,1.71103) ) .. tension 1 and 1.82494 ..
+ {left}liii0 ( (116.299,181.372), (bodyWideX,1.79031), (bodyNarrowX,2.42211) ) .. tension 1 and 1 ..
+ {up}liii0 ( (111.092,188.328), (bodyWideX,1.85832), (bodyNarrowX,2.51413) ) .. tension 6.14666 and 0.75 ..
  {right}liii0 ( (220.467,302.928), (-18.44563,0.42966), (26.68671,0.58128) ) .. tension 1.59196 and 0.75 ..
  {right}(441.612,282.991) .. tension 0.75 and 5.45463 ..
  {dir 15.2503}(596.974,301.82) {dir -101.49} .. tension 0.75 and 8.01602 ..
 (569.227,222.792) .. tension 21.5682 and 1 ..
 (454.127,204.281) .. tension 1.21989 and 1 ..
 liii0 ( (239.86,97.6094), (-17.29654,0.17634), (22.60697,0.23858) ) .. tension 0.860448 and 1.82147 ..
- {down}liii0 ( (126.695,-200.242), (-20.9861,1.65451), (41.20239,2.23839) ) .. tension 0.75 and 1.18167 ..
+ {down}liii0 ( (126.695,-200.242), (bodyWideX,1.65451), (bodyNarrowX,2.23839) ) .. tension 0.75 and 1.18167 ..
  {right}(512.233,-459.462) .. tension 0.808216 and 6.11459 ..
  {right}(788.911,-451.903) .. tension 1 and 2.32433 ..
  {down}(840.866,-457.072) .. tension 6.68926 and 1 ..
@@ -5754,7 +5745,6 @@ brdmv ( (496.521,50.4521), (34.8,-21.6), (0,0) ) ..
 
 %%endpaths
 %%beginbody
-finishBodyWidth;
 pauseLandmark(bowlPause);
 enddefchar;
 defchar(dal.isol,1583,-1,-1,-1);
@@ -5808,10 +5798,10 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (58.7132,91.6601), (-25.77453,0.40435), (23.91938,0.36044) ) .. tension 1 and 2.34983 ..
-liii0 ( (67.2682,135.257), (-25.77453,0.37591), (23.91938,0.33509) ) .. tension 3.33499 and 1 ..
- {right}liii0 ( (79.1765,147.284), (-25.77453,0.33633), (23.91938,0.29981) ) .. tension 1 and 1 ..
-liii0 ( (104.095,128.936), (-25.77453,0.2535), (23.91938,0.22597) ) .. tension 1.48929 and 0.75 ..
+liii0 ( (58.7132,91.6601), (bodyWideX,0.40435), (bodyNarrowX,0.36044) ) .. tension 1 and 2.34983 ..
+liii0 ( (67.2682,135.257), (bodyWideX,0.37591), (bodyNarrowX,0.33509) ) .. tension 3.33499 and 1 ..
+ {right}liii0 ( (79.1765,147.284), (bodyWideX,0.33633), (bodyNarrowX,0.29981) ) .. tension 1 and 1 ..
+liii0 ( (104.095,128.936), (bodyWideX,0.2535), (bodyNarrowX,0.22597) ) .. tension 1.48929 and 0.75 ..
  {right}liii0 ( (153.285,118.373), (-19.08141,0.08999), (19.7958,0.08022) ) .. tension 0.75 and 3.73929 ..
  {up}(369.153,212.53) .. tension 8.9381 and 2.67789 ..
  {up}(317.95,455.441) .. tension 1.81803 and 4.66623 ..
@@ -5821,14 +5811,13 @@ brdmv ( (440.368,161.57), (20.831,32.8496), (29.8128,-120.573) ) setranchor
 (516,0) rightjoinii
 brdmv ( (380.196,168.775), (4.30098,-22.1417), (0,0) ) {dir -104.031} .. tension 0.922992 and 1.04923 ..
  {left}liii0 ( (134.849,32.3283), (-21.85771,0.15127), (21.63614,0.13484) ) .. tension 1.09722 and 1 ..
-liii0 ( (72.7347,54.9295), (-25.77453,0.35774), (23.91938,0.3189) ) .. tension 1 and 1 ..
+liii0 ( (72.7347,54.9295), (bodyWideX,0.35774), (bodyNarrowX,0.3189) ) .. tension 1 and 1 ..
  {up} cycle
 ;
 
 %%endpaths
 %%beginbody
 %show rightanchor;
-finishBodyWidth;
 pauseLandmark((55,955));
 enddefchar;
 defchar(dal.fina.afterlam,-1,-1,-1,-1);
@@ -5842,9 +5831,9 @@ bodyWidths(-17.18152,17.27647);
 %%beginpaths
 
 fill
-liii0 ( (0.48678,55.9092), (-17.27647,-0.44338), (17.18152,-0.75793) ) .. tension 1.59016 and 4.30613 ..
- {right}liii0 ( (13.2712,108.131), (-17.27647,-0.39197), (17.18152,-0.67005) ) .. tension 2.01428 and 1 ..
-liii0 ( (23.445,100.726), (-17.27647,-0.35106), (17.18152,-0.60011) ) .. tension 1.78245 and 1 ..
+liii0 ( (0.48678,55.9092), (bodyWideX,-0.44338), (bodyNarrowX,-0.75793) ) .. tension 1.59016 and 4.30613 ..
+ {right}liii0 ( (13.2712,108.131), (bodyWideX,-0.39197), (bodyNarrowX,-0.67005) ) .. tension 2.01428 and 1 ..
+liii0 ( (23.445,100.726), (bodyWideX,-0.35106), (bodyNarrowX,-0.60011) ) .. tension 1.78245 and 1 ..
  {right}liii0 ( (85.2326,92.1459), (-15.36583,-0.10259), (11.49953,-0.17537) ) .. tension 0.75 and 1.49802 ..
  {dir 57.7241}(270.83,172.814) {dir 96.959} .. tension 3.1472 and 1 ..
 (238.876,279.867) .. tension 1 and 2.94006 ..
@@ -5857,13 +5846,12 @@ liii0 ( (23.445,100.726), (-17.27647,-0.35106), (17.18152,-0.60011) ) .. tension
  {left}(284.606,136.236) {dir -115.484} .. tension 0.75 and 1 ..
 (225.219,50.2347) .. tension 1.17291 and 1 ..
  {left}liii0 ( (59.9113,7.95718), (-16.74549,-0.20442), (15.12223,-0.34943) ) .. tension 0.885773 and 1.55386 ..
-liii0 ( (8.11789,20.4957), (-17.27647,-0.4127), (17.18152,-0.70547) ) .. tension 1.50783 and 1.43928 ..
+liii0 ( (8.11789,20.4957), (bodyWideX,-0.4127), (bodyNarrowX,-0.70547) ) .. tension 1.50783 and 1.43928 ..
  {up} cycle
 ;
 
 %%endpaths
 %%beginbody
-finishBodyWidth;
 pauseLandmark((55,955));
 enddefchar;
 defchar(reh.isol,1585,-1,-1,-1);
@@ -5926,8 +5914,8 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (-232.567,-223.416), (-28.84393,4.59581), (33.79438,-6.75888) ) .. tension 1 and 1 ..
- {right}liii0 ( (-215.128,-212.276), (-28.84393,4.25077), (33.79438,-6.25144) ) .. tension 2.92944 and 0.75 ..
+liii0 ( (-232.567,-223.416), (bodyWideX,4.59581), (bodyNarrowX,-6.75888) ) .. tension 1 and 1 ..
+ {right}liii0 ( (-215.128,-212.276), (bodyWideX,4.25077), (bodyNarrowX,-6.25144) ) .. tension 2.92944 and 0.75 ..
  {right}liii0 ( (-74.5106,-229.309), (-23.01708,1.46861), (25.24621,-2.15983) ) .. tension 1.00996 and 1 ..
 liii0 ( (215.961,-107.024), (-0.93504,0), (0.57299,0) ) .. tension 1 and 3.12081 ..
  {up}brdmv ( (298.611,22.2222), (0,0), (-7.78866,-9.96948) ) .. tension 33.6013 and 0.792016 ..
@@ -5948,7 +5936,6 @@ brdmv ( (363.546,1.25381), (166,-49.2), (-65.0061,-1.88214) ) .. tension 1.3584 
 %%beginbody
 
 setMarkAnchor(dotabove,z.mark1);
-finishBodyWidth;
 pauseLandmark(tailPause);
 enddefchar;
 defchar(reh.fina.afterbehshape,-1,-1,-1,-1);
@@ -5969,8 +5956,8 @@ z1 .. tension 1.05194 and 4.90205 ..
  {dir -96.5917}(262,123) .. tension 1.2908 and 0.979248 ..
 liii0 ( (151,-141), (-4.61227,0), (2.43758,0) ) .. tension 0.971995 and 0.971995 ..
  {left}liii0 ( (-69,-231), (-19.9175,-0.04506), (18.23314,-0.1614) ) .. tension 1 and 5.76066 ..
- {up}liii0 ( (-339,-158), (-30.31365,-1.66705), (36.14672,-5.9718) ) .. tension 1 and 1 ..
- {right}liii0 ( (-326,-149), (-30.31365,-1.58896), (36.14672,-5.69204) ) .. tension 7.69896 and 0.75 ..
+ {up}liii0 ( (-339,-158), (bodyWideX,-1.66705), (bodyNarrowX,-5.9718) ) .. tension 1 and 1 ..
+ {right}liii0 ( (-326,-149), (bodyWideX,-1.58896), (bodyNarrowX,-5.69204) ) .. tension 7.69896 and 0.75 ..
  {right}liii0 ( (-174,-171), (-27.05598,-0.67583), (29.87852,-2.421) ) .. tension 1.86672 and 0.85716 ..
 liii0 ( (67,-117), (-10.51176,0), (7.09385,0) ) .. tension 0.750451 and 4.53521 ..
  {dir 91.0183}(230,118) .. tension 1.89688 and 0.880897 ..
@@ -6002,8 +5989,8 @@ z1 .. tension 0.75 and 1.38403 ..
  {dir -99.7185}(269.673,14.4089) .. tension 2.53485 and 0.980006 ..
 liii0 ( (153.156,-242.131), (-6.6918,0), (2.42364,0) ) .. tension 1 and 1 ..
  {left}liii0 ( (-33.4047,-312.271), (-22.36321,0.18785), (14.41094,-0.16653) ) .. tension 1 and 6.17979 ..
- {up}liii0 ( (-276.183,-258.324), (-32.11901,6.4238), (28.4749,-5.69498) ) .. tension 1 and 1 ..
- {right}liii0 ( (-261.689,-247.477), (-32.11901,6.05151), (28.4749,-5.36493) ) .. tension 7.69896 and 0.75 ..
+ {up}liii0 ( (-276.183,-258.324), (bodyWideX,6.4238), (bodyNarrowX,-5.69498) ) .. tension 1 and 1 ..
+ {right}liii0 ( (-261.689,-247.477), (bodyWideX,6.05151), (bodyNarrowX,-5.36493) ) .. tension 7.69896 and 0.75 ..
  {right}liii0 ( (-144.505,-260.019), (-30.35242,3.04155), (25.40942,-2.69646) ) .. tension 0.792798 and 1.29478 ..
 liii0 ( (138.589,-158.945), (-8.01723,0), (3.06721,0) ) .. tension 1 and 0.98525 ..
  {dir 68.1389}(239.653,5.98215) .. tension 1.65586 and 0.972019 ..
@@ -6031,8 +6018,8 @@ bodyWidths(-31.72331,35.90183);
 %%beginpaths
 
 fill
-liii0 ( (-175.572,-204.516), (-35.90183,2.30921), (31.72331,-6.34466) ) .. tension 1.31625 and 1.42228 ..
- {right}liii0 ( (-159.807,-195.319), (-35.90183,2.10328), (31.72331,-5.77887) ) .. tension 6.1768 and 1 ..
+liii0 ( (-175.572,-204.516), (bodyWideX,2.30921), (bodyNarrowX,-6.34466) ) .. tension 1.31625 and 1.42228 ..
+ {right}liii0 ( (-159.807,-195.319), (bodyWideX,2.10328), (bodyNarrowX,-5.77887) ) .. tension 6.1768 and 1 ..
  {right}liii0 ( (-10.7292,-211.267), (-23.70068,0.156), (16.98528,-0.42863) ) .. tension 0.75 and 3.55769 ..
  {up}(342.575,30.8851) .. tension 1.04407 and 2.17139 ..
  {left}(265.755,157.302) .. tension 2.31073 and 1.05579 ..
@@ -6053,7 +6040,6 @@ liii0 ( (-175.572,-204.516), (-35.90183,2.30921), (31.72331,-6.34466) ) .. tensi
 if vmfGlyphDepth = 1:
   setMarkAnchor(vowelbelow.hamzabelow,z.mark1);
 fi;
-finishBodyWidth;
 pauseLandmark(tailPause);
 enddefchar;
 beginchar(waw.isol,1608,-1,-1,-1);
@@ -6399,7 +6385,7 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (101.315,56.6198), (-17.98642,3.59728), (19.91794,1.47099) ) .. tension 1.4232 and 1 ..
+liii0 ( (101.315,56.6198), (bodyWideX,3.59728), (bodyNarrowX,1.47099) ) .. tension 1.4232 and 1 ..
 liii0 ( (175.89,234.1), (-14.86082,0.31943), (12.57214,0.13062) ) .. tension 1 and 11.9796 ..
  {up}(288.712,304.794) .. tension 0.910087 and 1 ..
 (284.658,367.718) .. tension 1 and 2.66582 ..
@@ -6428,7 +6414,6 @@ liii0 ( (180.649,133.806), (-14.34351,0.11026), (11.77144,0.04509) ) .. tension 
 
 %%endpaths
 %%beginbody
-finishBodyWidth;
 pauseLandmark((85,800));
 enddefchar;
 defchar(heh.fina.afterlam,-1,-1,-1,-1);
@@ -6442,7 +6427,7 @@ bodyWidths(-13.78585,17.70716);
 %%beginpaths
 
 fill
-liii0 ( (4,99), (-17.70716,1.38121), (13.78585,-2.75717) ) .. tension 1 and 1 ..
+liii0 ( (4,99), (bodyWideX,1.38121), (bodyNarrowX,-2.75717) ) .. tension 1 and 1 ..
 liii0 ( (149.578,298.469), (-7.71482,0), (5.8429,0) ) .. tension 1 and 10000 ..
  {up}(219.319,327.529) .. tension 1.36767 and 1 ..
 (215.182,400.511) .. tension 1 and 3.43775 ..
@@ -6469,14 +6454,13 @@ liii0 ( (119.615,163.856), (-11.67968,0), (8.89897,0) ) .. tension 0.75 and 5.67
 %%beginbody
 
 
-finishBodyWidth;
 pauseLandmark((55,955));
 enddefchar;
 defchar(sad.isol,1589,-1,-1,-1);
 %%backgroundimage:images/dad.isol.jpg,10,-1139.96,1,0,0,1
 %%beginparams
 z.mark1 = (782,7);
-z1 = (670.903,74.5169);
+z1 = (671,74.5169);
 
 %%beginverbatim
 % 1441 narrow, middle, wide: page163:l7-w3:c7, page518:l5-w8:c7, page292:l12-w5:c9
@@ -6488,10 +6472,10 @@ z2 = z1 + joinvector;
 %%beginpaths
 
 fill
-liii0 ( (59.6049,-34.9105), (-51.91091,3.26566), (54.66268,-1.36269) ) .. tension 1.00649 and 4.64871 ..
- {right}liii0 ( (124.042,154.548), (-51.91091,2.27632), (54.66268,-0.94986) ) .. tension 1 and 1 ..
- {down}liii0 ( (128.046,144.403), (-51.91091,2.21485), (54.66268,-0.92421) ) .. tension 2.57705 and 1 ..
- {down}liii0 ( (97.9768,26.0278), (-51.91091,2.67651), (54.66268,-1.11685) ) .. tension 0.909424 and 0.881354 ..
+liii0 ( (59.6049,-34.9105), (bodyWideX,3.26566), (bodyNarrowX,-1.36269) ) .. tension 1.00649 and 4.64871 ..
+ {right}liii0 ( (124.042,154.548), (bodyWideX,2.27632), (bodyNarrowX,-0.94986) ) .. tension 1 and 1 ..
+ {down}liii0 ( (128.046,144.403), (bodyWideX,2.21485), (bodyNarrowX,-0.92421) ) .. tension 2.57705 and 1 ..
+ {down}liii0 ( (97.9768,26.0278), (bodyWideX,2.67651), (bodyNarrowX,-1.11685) ) .. tension 0.909424 and 0.881354 ..
  {right}liii0 ( (262.072,-124.028), (-35.02662,0.15707), (37.79447,-0.06554) ) .. tension 1 and 1.59418 ..
  {up}(515.36,4.23723) .. tension 0.8134 and 15.5999 ..
  {up}liii0 ( (458.697,200.777), (-4.25401,0), (4.77385,0) ) .. tension 17.5816 and 4.07423 ..
@@ -6763,7 +6747,6 @@ rightanchor := z1;
 
 tr_ := tr_ shifted (0,-y1 );
 
-finishBodyWidth;
 pauseLandmark(teethPause);
 enddefchar;
 defchar(ain.isol,1593,-1,-1,-1);
@@ -6780,20 +6763,20 @@ bodyWidths(-34.89298,38.18399);
 %%beginpaths
 
 fill
-liii0 ( (57.0556,-206.556), (-38.18399,2.69366), (34.89298,-4.72714) ) .. tension 0.75 and 1.77668 ..
+liii0 ( (57.0556,-206.556), (bodyWideX,2.69366), (bodyNarrowX,-4.72714) ) .. tension 0.75 and 1.77668 ..
  {dir 45.5958}liii0 ( (195.084,195.411), (-28.52049,0.07773), (17.61965,-0.1364) ) {dir 179.402} .. tension 1.06188 and 1 ..
- {up}liii0 ( (51.3704,333.829), (-38.18399,2.80141), (34.89298,-4.91623) ) .. tension 1.22521 and 1 ..
+ {up}liii0 ( (51.3704,333.829), (bodyWideX,2.80141), (bodyNarrowX,-4.91623) ) .. tension 1.22521 and 1 ..
  {right}liii0 ( (211.218,543.681), (-26.14212,0), (14.85147,0) ) .. tension 1 and 3.62175 ..
  {down}(353.736,483.421) .. tension 1 and 1 ..
  {left}(348,475) .. tension 2.71859 and 1 ..
  {left}liii0 ( (274.588,494.106), (-15.30425,0), (6.04151,0) ) .. tension 1.01439 and 4.78679 ..
- {down}liii0 ( (84.7963,389.63), (-38.18399,2.16791), (34.89298,-3.8045) ) .. tension 2.009 and 0.75 ..
+ {down}liii0 ( (84.7963,389.63), (bodyWideX,2.16791), (bodyNarrowX,-3.8045) ) .. tension 2.009 and 0.75 ..
  {dir 8.00019}liii0 ( (277.097,274.153), (-14.82606,0), (5.76037,0) ) {dir 33.4352} .. tension 1.2724 and 31.075 ..
  {right}(452.009,403.642) .. tension 1 and 1 ..
  {down}z1 .. tension 3.63722 and 1.58977 ..
 (436.679,332.34) .. tension 3.43858 and 1 ..
 liii0 ( (224.628,164.879), (-24.04764,0), (12.71286,0) ) .. tension 0.93385 and 1.04253 ..
- {down}liii0 ( (94.9722,-168.639), (-38.18399,1.97506), (34.89298,-3.46606) ) .. tension 0.895552 and 0.949173 ..
+ {down}liii0 ( (94.9722,-168.639), (bodyWideX,1.97506), (bodyNarrowX,-3.46606) ) .. tension 0.895552 and 0.949173 ..
  {right}(436.73,-443.534) .. tension 0.75 and 5.65965 ..
  {right}(803.686,-416.215) .. tension 1 and 1 ..
  {down}z2 .. tension 6.23405 and 1 ..
@@ -7024,7 +7007,7 @@ glyphParamRange[1] := (-0.5,20);
 fill
 (440.706,-573.206) .. tension 1.14225 and 1 ..
 liii0 ( (163.694,-501.543), (-13.76672,0), (27.27354,0) ) .. tension 1 and 0.794672 ..
- {up}liii0 ( (58.3758,-248.459), (-28.79378,1.44083), (37.18385,-7.43677) ) .. tension 0.75 and 4.54086 ..
+ {up}liii0 ( (58.3758,-248.459), (bodyWideX,1.44083), (bodyNarrowX,-7.43677) ) .. tension 0.75 and 4.54086 ..
  {dir 26.0107}(217.975,132.924) {dir 117.121} .. tension 16.1876 and 1.24924 ..
  {left}(140.178,164.931) .. tension 0.75 and 1.75608 ..
  {left}(109.306,145.15) .. tension 1.4239 and 1 ..
@@ -7040,7 +7023,7 @@ brdmv ( (304.429,37.676), (31,-16), (-28.425,1.93807) ) .. tension 1 and 1 ..
 brdmv ( (259.909,77.6577), (0,0), (-4.52216,-0.323011) ) .. tension 1 and 10000 ..
 (252.702,85.7448) {left} .. tension 3.42166 and 1 ..
 liii0 ( (173.339,12.4582), (-11.88358,0), (25.06631,0) ) .. tension 1.25356 and 0.984331 ..
- {down}liii0 ( (96.7814,-218.426), (-28.79378,0.86925), (37.18385,-4.48658) ) .. tension 0.914717 and 0.75 ..
+ {down}liii0 ( (96.7814,-218.426), (bodyWideX,0.86925), (bodyNarrowX,-4.48658) ) .. tension 0.914717 and 0.75 ..
  {right}(499.566,-484.667) .. tension 1 and 4.60106 ..
  {right}(792.574,-461.657) .. tension 1 and 1 ..
  {down}(804.752,-471.799) .. tension 1.75313 and 1 ..
@@ -7051,7 +7034,6 @@ liii0 ( (173.339,12.4582), (-11.88358,0), (25.06631,0) ) .. tension 1.25356 and 
 %%endpaths
 %%beginbody
 
-finishBodyWidth;
 pauseLandmark(bowlPause);
 enddefchar;
 defchar(tah.isol,1591,-1,-1,-1);
@@ -7070,8 +7052,8 @@ z2 = z1 + joinvector;
 %%beginpaths
 
 fill
-liii0 ( (73.2214,123.036), (-55.27729,9), (35.40952,-7.0819) ) .. tension 1 and 1 ..
- {right}liii0 ( (85.4064,134.771), (-55.27729,8.29652), (35.40952,-6.52835) ) .. tension 9.94627 and 0.75 ..
+liii0 ( (73.2214,123.036), (bodyWideX,9), (bodyNarrowX,-7.0819) ) .. tension 1 and 1 ..
+ {right}liii0 ( (85.4064,134.771), (bodyWideX,8.29652), (bodyNarrowX,-6.52835) ) .. tension 9.94627 and 0.75 ..
 liii0 ( (223.668,101.078), (-38.81707,0.31422), (18.87783,-0.24726) ) .. tension 1 and 1.21526 ..
  {right}liii0 ( (374.63,84.4722), (-2.7931,0), (0.72059,0) ) .. tension 17.5873 and 1 ..
 (585.374,243.056) .. tension 1 and 0.867701 ..
@@ -7272,7 +7254,6 @@ tah.isol_(lefttatweel,righttatweel);
 
 rightanchor := z1;
 
-finishBodyWidth;
 pauseLandmark((170,870));
 enddefchar;
 beginchar(alefmaksura.isol.min,-1,-1,-1,-1);
@@ -7350,7 +7331,7 @@ if params0 <> 0:
   bowl := pathpart currentpicture;
   % Keep the head (points 6 to 15) fixed. Move each handle with its knot.
   for i = 0 upto length bowl: delta[i] := origin; endfor
-  delta0 := delta1 := delta2 := delta3 := delta17 := liii0(origin,(-31.10105,0.01115),(55.82891,-7.48137));
+  delta0 := delta1 := delta2 := delta3 := delta17 := liii0(origin,(bodyWideX,0.01115),(bodyNarrowX,-7.48137));
   delta4 := liii0(origin,(-28.56117,0.00825),(48.41721,-5.53622));
   delta5 := delta16 := liii0(origin,(-18.24604,-0.00045),(26.45814,0.29925));
   currentpicture := nullpicture;
@@ -7381,10 +7362,10 @@ z3 = z2 - (0,lineheight);
 %%beginpaths
 
 fill
-liii0 ( (102.681,-163.432), (-29.68956,-0.5288), (50.91019,-1.95656) ) .. tension 0.850085 and 11.919 ..
+liii0 ( (102.681,-163.432), (bodyWideX,-0.5288), (bodyNarrowX,-1.95656) ) .. tension 0.850085 and 11.919 ..
  {right}liii0 ( (192.048,77.0969), (-27.89734,-0.2527), (46.88737,-0.93499) ) .. tension 0.799227 and 1 ..
  {down}liii0 ( (199.123,67.5167), (-27.16696,-0.23084), (45.28791,-0.85411) ) .. tension 10.4449 and 0.75 ..
- {down}liii0 ( (143.517,-100.079), (-29.68956,-0.40264), (50.91019,-1.48975) ) .. tension 1.27532 and 0.756543 ..
+ {down}liii0 ( (143.517,-100.079), (bodyWideX,-0.40264), (bodyNarrowX,-1.48975) ) .. tension 1.27532 and 0.756543 ..
  {right}liii0 ( (355.934,-277.89), (-10.24155,0), (14.09247,0) ) .. tension 0.779361 and 13.5894 ..
  {up}(673.532,-143.362) .. tension 11.2408 and 1 ..
 (569.855,-111.567) .. tension 0.891928 and 19.1037 ..
@@ -7403,7 +7384,6 @@ z3 .. tension 1 and 30.6386 ..
 %%beginbody
 
 savepicture:=1;
-finishBodyWidth;
 pauseLandmark(yehPause);
 enddefchar;
 defchar(yehshape.isol,1610,-1,-1,-1);
@@ -7431,10 +7411,10 @@ bodyWidths(-33.42355,35.67607);
 %%beginpaths
 
 fill
-liii0 ( (-3,-1), (-35.67607,-2.42309), (33.42355,-1.77197) ) .. tension 1.15253 and 6.54169 ..
+liii0 ( (-3,-1), (bodyWideX,-2.42309), (bodyNarrowX,-1.77197) ) .. tension 1.15253 and 6.54169 ..
  {right}liii0 ( (88.6574,250.463), (-34.67545,-1.29856), (32.3383,-0.94962) ) .. tension 1 and 1 ..
  {down}liii0 ( (95.8334,241.551), (-33.85103,-1.21052), (31.4505,-0.88523) ) .. tension 278.696 and 0.905146 ..
- {down}liii0 ( (46.5278,57.7547), (-35.67607,-1.81544), (33.42355,-1.3276) ) .. tension 0.914391 and 0.915494 ..
+ {down}liii0 ( (46.5278,57.7547), (bodyWideX,-1.81544), (bodyNarrowX,-1.3276) ) .. tension 0.914391 and 0.915494 ..
  {right}liii0 ( (260.78,-143.702), (-14.95609,0), (12.68401,0) ) .. tension 0.927295 and 8.51532 ..
  {up}(614.727,-2.25926) .. tension 4.44227 and 1 ..
 (502.749,36.1046) .. tension 0.891928 and 2.76592 ..
@@ -8050,10 +8030,10 @@ glyphParamRange[1] := (-0.5,20);
 %%beginpaths
 
 fill
-liii0 ( (27.6111,125.635), (-52.90053,9), (47.77608,9) ) .. tension 0.818862 and 3.7157 ..
- {right}liii0 ( (88.6044,295.698), (-52.90053,6.82335), (47.77608,6.82335) ) .. tension 1 and 1 ..
- {down}liii0 ( (92.2303,286.925), (-52.90053,6.69395), (47.77608,6.69395) ) .. tension 4.23352 and 1.04539 ..
- {down}liii0 ( (63.9757,204.264), (-52.90053,7.70227), (47.77608,7.70227) ) .. tension 0.891707 and 0.914803 ..
+liii0 ( (27.6111,125.635), (bodyWideX,9), (bodyNarrowX,9) ) .. tension 0.818862 and 3.7157 ..
+ {right}liii0 ( (88.6044,295.698), (bodyWideX,6.82335), (bodyNarrowX,6.82335) ) .. tension 1 and 1 ..
+ {down}liii0 ( (92.2303,286.925), (bodyWideX,6.69395), (bodyNarrowX,6.69395) ) .. tension 4.23352 and 1.04539 ..
+ {down}liii0 ( (63.9757,204.264), (bodyWideX,7.70227), (bodyNarrowX,7.70227) ) .. tension 0.891707 and 0.914803 ..
  {right}liii0 ( (260.19,66.8611), (-30.47805,0.70002), (38.96836,0.70002) ) .. tension 0.75 and 5.93175 ..
  {up}(613.389,229.067) .. tension 10.9683 and 3.86612 ..
  {up}(541.824,683.588) .. tension 2.30568 and 4.5919 ..
@@ -8076,7 +8056,6 @@ brdmv ( (652.911,75.6614), (24.3056,-25.6944), (0,0) ) ..
 %%beginbody
 
 draw minikaf.pic shifted (z1 - (0.5params0*nuqta,0));
-finishBodyWidth;
 pauseLandmark((110,835));
 enddefchar;
 defchar(kaf.fina.afterlam,-1,-1,-1,-1);
@@ -8092,10 +8071,10 @@ bodyWidths(-57.39111,56.8911);
 %%beginpaths
 
 fill
-liii0 ( (54.122,160.928), (-56.8911,9), (57.39111,0.6844) ) .. tension 0.75 and 8.89073 ..
- {right}liii0 ( (112.957,329.172), (-56.8911,6.72681), (57.39111,0.51154) ) .. tension 1 and 1 ..
- {down}liii0 ( (115.811,321.979), (-56.8911,6.61654), (57.39111,0.50315) ) .. tension 3.52885 and 0.795267 ..
- {down}liii0 ( (91.4476,229.509), (-56.8911,7.55786), (57.39111,0.57473) ) .. tension 0.948597 and 0.914803 ..
+liii0 ( (54.122,160.928), (bodyWideX,9), (bodyNarrowX,0.6844) ) .. tension 0.75 and 8.89073 ..
+ {right}liii0 ( (112.957,329.172), (bodyWideX,6.72681), (bodyNarrowX,0.51154) ) .. tension 1 and 1 ..
+ {down}liii0 ( (115.811,321.979), (bodyWideX,6.61654), (bodyNarrowX,0.50315) ) .. tension 3.52885 and 0.795267 ..
+ {down}liii0 ( (91.4476,229.509), (bodyWideX,7.55786), (bodyNarrowX,0.57473) ) .. tension 0.948597 and 0.914803 ..
  {right}liii0 ( (285,95.0833), (-28.87854,0.07963), (42.79859,0.00606) ) .. tension 0.762606 and 5.63815 ..
  {up}(602.435,216.549) .. tension 5.82038 and 2.64594 ..
  {up}(525.777,668.639) .. tension 2.30568 and 4.5919 ..
@@ -8113,7 +8092,6 @@ liii0 ( (54.122,160.928), (-56.8911,9), (57.39111,0.6844) ) .. tension 0.75 and 
 %%beginbody
 
 draw minikaf.pic shifted (z1 - (0.5params0*nuqta,0));
-finishBodyWidth;
 pauseLandmark((100,805));
 enddefchar;
 defchar(kaf.fina.expa,-1,-1,-1,-1);
@@ -8861,8 +8839,6 @@ p := pathpart currentpicture;
 
 %currentpicture := nullpicture;
 
-show rightanchor;
-
 
 z10 = point 5 of p;
 z11 = point 15 of p;
@@ -8884,12 +8860,14 @@ expaform.i_(lefttatweel,0);
 points1 := z1;
 endgroup;
 
-draw pic shifted (points1 - z10);
+save headShift; pair headShift;
+headShift := joinShift(points1 - z10);
+draw pic shifted headShift;
 
 setAnchor(dbal,(600,-450));
 
-rightanchor := rightanchor shifted (points1 - z10);
-tr_ := identity shifted(0,ypart (z10 - points1)); 
+rightanchor := rightanchor + headShift;
+tr_ := identity shifted (0,-ypart headShift);
 
 bodyLandmark;
 pauseLandmark(yehPause);
@@ -8904,7 +8882,8 @@ glyphParamRange[1] := (0,0);
 %%endverbatim
 %%beginbody
 
-save pic,p;
+save pic,p,headShift;
+pair headShift;
 picture pic,pic[];
 
 
@@ -8936,9 +8915,8 @@ i := 1;
 for item within pic:
 p := pathpart item;
 if i = 1: 
-points10 := point 8 of p;
-points11 := point 14 of p;
-fill (points3  shifted (points11 -  points2 )){points4} .. subpath(9,14) of p -- cycle;
+headShift := joinShift(points2 - point 14 of p);
+fill (points3 - headShift){points4} .. subpath(9,14) of p -- cycle;
 else:
 fill p;
 fi;
@@ -8949,11 +8927,11 @@ endfor
 
 draw pic1;
 
-draw pic2 shifted (points2 -  points11 );
+draw pic2 shifted headShift;
 
 tr_ := tr_ shifted (0,-140);
 
-z1 = points12 shifted (points2 -  points11 );
+z1 = points12 + headShift;
 
 
 setMarkAnchor(vowelbelow,z.mark1);
@@ -8973,8 +8951,6 @@ sad.isol.expa_(lefttatweel,righttatweel);
 rightanchor := z1;
 
 tr_ := identity shifted (0,-y1);
-
-show y1;
 
 headLandmark(350,100);
 pauseLandmark(teethPause);
@@ -9090,11 +9066,10 @@ noon.isol.expa_(lefttatweel,0);
 points1 := z1;
 endgroup;
 
-points2 := points1 - z11 ;
-
-draw pic shifted points2;
-
-rightanchor := rightanchor + points2;
+save headShift; pair headShift;
+headShift := joinShift(points1 - z11);
+draw pic shifted headShift;
+rightanchor := rightanchor + headShift;
 
 tr_ := identity shifted  (0,-ypart rightanchor );
 

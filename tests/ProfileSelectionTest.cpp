@@ -27,6 +27,26 @@ static void require(bool condition, const char* message) {
   if (!condition) throw std::runtime_error(message);
 }
 
+// Inspect the solved knots, including the upper end of the diagonal join.
+// A rounded metric alone can hide a fractional shift of the entire contour.
+static void checkEntryJoin(const GlyphVis& glyph) {
+  const Point entry = glyph.getAnchor("rtlautocursive", GlyphVis::AnchorType::EntryAnchorRTL);
+  const auto hasKnot = [&](Point point) {
+    for (auto* part = glyph.mpPath(); part; part = part->nextPaint()) {
+      auto* knot = part->path;
+      if (!knot) continue;
+      do {
+        if (std::abs(knot->x_coord - point.x()) < 0.001 &&
+            std::abs(knot->y_coord - point.y()) < 0.001) return true;
+        knot = knot->next;
+      } while (knot && knot != part->path);
+    }
+    return false;
+  };
+  if (glyph.width != entry.x() || !hasKnot(entry) || !hasKnot(entry + Point(16, 88)))
+    throw std::runtime_error("Cursive entry, advance and contour disagree for " + glyph.name);
+}
+
 static std::string read(const fs::path& path) {
   std::ifstream file(path, std::ios::binary);
   if (!file) throw std::runtime_error("Cannot read " + path.string());
@@ -979,17 +999,26 @@ feature test {
       liveLayout.loadLookupFile("features.fea");
       checkMarkScheduling(liveLayout);
       checkDefaultAttachments(liveLayout, nuqta);
-      // Sweep each body at a fixed incoming join. Rounding the entry
-      // stroke must never round away a fractional change to the body.
+      // The earlier isolated designs retain their continuous width axes.
+      for (const auto* name : {"behshape.isol", "dal.isol", "feh.isol", "hamza.isol",
+                               "heh.isol", "kaf.isol", "reh.isol"}) {
+        const auto& limits = liveLayout.expandableGlyphs.at(name);
+        const double neutral = liveLayout.getGlyph(name, {})->width;
+        require(limits.minLeft < 0 && limits.maxLeft > 0, "Missing isolated width range");
+        for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft})
+          require(std::abs(liveLayout.getGlyph(name, {.lefttatweel = left})->width - neutral - left * nuqta) < 0.001,
+              "Continuous isolated widths must vary by one nuqta per unit");
+      }
+
+      // The body displacement is snapped to whole units before drawing.
       for (const auto* name : {
-            "ain.fina", "ain.isol", "alefmaksura.isol", "behshape.fina", "behshape.isol", "dal.fina",
-            "dal.fina.afterlam", "dal.isol", "feh.fina", "feh.isol", "hah.fina", "hah.isol",
-            "hamza.isol", "heh.fina", "heh.fina.afterlam", "heh.isol", "kaf.fina", "kaf.fina.afterlam",
-            "kaf.isol", "lam.fina", "lam.fina.afterkaf", "lam.isol", "meem.fina", "meem.fina.afterheh",
-            "meem.fina.afterkaf", "noon.fina.afterbeh", "qaf.fina", "reh.fina",
-            "reh.fina.afterbehshape", "reh.fina.afterseen", "reh.isol", "sad.fina", "sad.isol",
-            "seen.fina", "seen.isol", "tah.fina", "tah.isol", "waw.fina", "yehshape.fina",
-            "yehshape.fina.afterbeh", "yehshape.fina.ii", "yehshape.isol"}) {
+            "ain.fina", "ain.isol", "alefmaksura.isol", "behshape.fina", "dal.fina",
+            "dal.fina.afterlam", "feh.fina", "hah.fina", "hah.isol", "heh.fina", "heh.fina.afterlam",
+            "kaf.fina", "kaf.fina.afterlam", "lam.fina", "lam.fina.afterkaf", "lam.isol", "meem.fina",
+            "meem.fina.afterheh", "meem.fina.afterkaf", "noon.fina.afterbeh", "qaf.fina", "reh.fina",
+            "reh.fina.afterbehshape", "reh.fina.afterseen", "sad.fina", "sad.isol", "seen.fina",
+            "seen.isol", "tah.fina", "tah.isol", "waw.fina", "yehshape.fina", "yehshape.fina.afterbeh",
+            "yehshape.fina.ii", "yehshape.isol"}) {
         const auto& limits = liveLayout.expandableGlyphs.at(name);
         require(limits.minLeft < 0 && limits.maxLeft > 0,
             "Body masters must support both shrinking and stretching");
@@ -998,11 +1027,13 @@ feature test {
           const auto* base = liveLayout.getGlyph(name, {.righttatweel = right});
           require(std::abs(base->width - neutral - right * nuqta) <= 1,
               "The incoming join must vary by one nuqta per unit within whole-unit rounding");
-          for (double left : {limits.minLeft, limits.minLeft / 2, limits.maxLeft / 2, limits.maxLeft}) {
+          for (double left : {limits.minLeft, limits.minLeft / 2, 0.0, limits.maxLeft / 2, limits.maxLeft}) {
             const auto* glyph = liveLayout.getGlyph(name, {.lefttatweel = left, .righttatweel = right});
-            require(std::abs(glyph->width - base->width - left * nuqta) < 0.001,
-                "Body width must vary by one nuqta per unit at every join length");
+            const double delta = glyph->width - base->width;
+            require(std::abs(delta - left * nuqta) <= 0.5001 && std::abs(delta - std::round(delta)) < 0.001,
+                "Body displacement must be the nearest whole font unit at every join length");
             if (base->rightAnchor) {
+              checkEntryJoin(*glyph);
               require(glyph->rightAnchor && *glyph->rightAnchor == *base->rightAnchor,
                   "Changing body width must preserve the incoming join in drawing coordinates");
             }
@@ -1015,6 +1046,9 @@ feature test {
           checkBody(limit);
         }
       }
+      for (const auto* name : {"sad.fina.expa", "seen.fina.expa", "yehshape.fina.expa"})
+        for (double left : {0.0, 0.5, 1.0, 10.0, 20.0})
+          checkEntryJoin(*liveLayout.getGlyph(name, {.lefttatweel = left}));
       const auto& qafLimits = liveLayout.expandableGlyphs.at("qaf.isol");
       for (double left : {qafLimits.minLeft - 1, qafLimits.minLeft, narrowQafDelta / nuqta, -0.5,
                           0.5, wideQafDelta / nuqta, qafLimits.maxLeft, qafLimits.maxLeft + 1}) {
@@ -1056,12 +1090,28 @@ feature test {
     }
     {
       MPFont font;
-      const auto sources = read(project.parent_path() / "glyphs.mp");
+      auto sources = read(project.parent_path() / "glyphs.mp");
+      // Extrapolate a direct drawing and a composite without moving their masters.
+      for (const auto* name : {"behshape.fina", "sad.fina"}) {
+        const auto start = sources.find(std::string("defchar(") + name + ",");
+        const auto end = sources.find(';', sources.find("bodyWidths(", start));
+        require(end < sources.find("enddefchar;", start), "Missing body width declaration");
+        sources.insert(end + 1, "\nbodyRange(-1,1);");
+      }
       const std::regex setting(R"(^[ \t]*qafIsolLeftRange\s*:=[^;]+;)", std::regex_constants::multiline);
       require(std::regex_search(sources, setting), "Missing permitted range in the isolated qaf glyph");
       initialize(font, project, std::regex_replace(sources, setting, "qafIsolLeftRange := (-1,1);"));
       OtLayout layout(&font, false, true);
       const double nuqta = font.internalNumericVariable("nuqta");
+      for (const auto* name : {"behshape.fina", "sad.fina"}) {
+        const double neutral = layout.getGlyph(name, {})->width;
+        for (double left : {-1.25, -1.0, -0.75, 0.75, 1.0, 1.25}) {
+          const auto* glyph = layout.getGlyph(name, {.lefttatweel = left});
+          const auto delta = std::round(std::clamp(left, -1.0, 1.0) * nuqta);
+          require(glyph->width == neutral + delta, "Body extrapolation must stop at the declared range");
+          checkEntryJoin(*glyph);
+        }
+      }
       const auto& limits = layout.expandableGlyphs.at("qaf.isol");
       require(limits.minLeft == -1 && limits.maxLeft == 1, "The live layout must use the range from the qaf glyph");
       const double neutralFloor = layout.getGlyph("qaf.isol", {})->bbox.lly;
