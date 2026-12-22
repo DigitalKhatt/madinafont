@@ -73,8 +73,10 @@ table(justdfa) madina.experimental {
     fact Tail position last chars ["رزن"];
     fact Lam chars ["ل"];
     fact Dal chars ["د"];
-    fact Alternate1 position last chars ["بتثكن"];
-    fact Alternate2 position last chars ["ىصضسشفقيئ"];
+    # The final noon after a tooth needs more room than the regular final noon.
+    fact EarlyTerminal position last glyphs [noon.fina.afterbeh noon.isol kaf.fina kaf.fina.afterlam kaf.isol];
+    fact WideTerminal position last glyphs [noon.fina behshape.fina behshape.isol];
+    fact BowlTerminal position last chars ["ىصضسشفقيئ"];
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
     fact RightOrLam chars ["بتثنيئجحخسشصضطظعغفقمهل"];
     fact LeftJoin chars ["ئبتثنيجحخطظعغفقةلم"];
@@ -85,6 +87,13 @@ table(justdfa) madina.experimental {
   }
 
   actions {
+    action ExpandBody {
+      prepare {
+        forbid has($2:cv01);
+        update $2:bw01 = 1;
+      }
+    }
+
     action IncrementAlternate {
       prepare {
         forbid $self:cv02 > 0;
@@ -122,6 +131,9 @@ table(justdfa) madina.experimental {
         forbid isfact($1, Meem) and isfact($2, Alef);
         forbid isfact($1, Lam) and isfact($2, HehFinal);
         forbid isfact($1, YehGroup) and not isfact($1, FirstBase) and isfact($2, RehZay);
+        # A regular join grows on both sides. Only the shorter step into
+        # a tall final can take a third pass without exceeding the join limit.
+        forbid $1:cv01 > 1 and not isfact($2, TallFinal);
         add $1:cv01 1 clamp 6;
         clear $2;
         when isfact($1, Sinna) { update $1:cv10 = 1; }
@@ -189,8 +201,17 @@ table(justdfa) madina.experimental {
     }
     opportunity TallJoin { match [RightOrLam TallFinal]; action StretchPair; }
     opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
-    opportunity AlternateGroup1 { match [Alternate1]; action IncrementAlternate; }
-    opportunity AlternateGroup2 { match [Alternate2]; action IncrementAlternate; }
+    opportunity ExpandNoon {
+      match [{ glyphs [behshape.init.beforenoon] } { glyphs [noon.fina.afterbeh] }];
+      action ExpandBody;
+    }
+    opportunity ExpandWaw {
+      match [{ glyphs [heh.medi] } { glyphs [waw.fina] }];
+      action ExpandBody;
+    }
+    opportunity ExpandTerminal { match [EarlyTerminal]; action IncrementAlternate; }
+    opportunity ExpandWide { match [WideTerminal]; action IncrementAlternate; }
+    opportunity ExpandBowl { match [BowlTerminal]; action IncrementAlternate; }
   }
 
   selections {
@@ -202,12 +223,21 @@ table(justdfa) madina.experimental {
       choose KafBody last selected_only;
       require_recorded [Kaf];
     }
+    selection FineBody {
+      traversal reverse_best;
+      choose ExpandNoon last selected_only;
+      choose ExpandWaw last selected_only;
+    }
     selection Terminal {
       traversal reverse_best;
-      choose AlternateGroup1 last selected_only;
+      choose ExpandTerminal last selected_only;
+    }
+    selection Wide {
+      traversal reverse_best;
+      choose ExpandWide last selected_only;
     }
     selection Bowls {
-      choose AlternateGroup2 last selected_only;
+      choose ExpandBowl last selected_only;
     }
     selection PriorityJoin {
       choose IntoRaisedTooth first selected_only;
@@ -240,11 +270,18 @@ table(justdfa) madina.experimental {
       phase KafWidth 1;
       phase Terminal 3;
       phase Join 1;
-      phase Bowls 2;
       phase KafWidth 2;
-      # On loose lines, revisit joins only after widening the letter bodies.
       phase PriorityJoin 1;
+      # Give bowls a turn before adding width to an already wide beh or noon.
+      phase Wide 1;
+      phase Bowls 2;
+      phase Wide 2;
       phase Join 1;
+      # Share any remaining width across the other terminal forms.
+      phase Terminal 1;
+      phase Bowls 1;
+      # Resume below the normal 200 FU cutoff if one body step still fits.
+      phase FineBody 1 fixed_steps resume_minimum 15;
     }
   }
 

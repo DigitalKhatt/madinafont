@@ -3,6 +3,12 @@
 ## See LICENSE in this directory for the full license text.
 
 if isJustificationProfile {
+  # Add one eighth of a nuqta to the body without changing the incoming join.
+  lookup expand.body {
+    feature inherited;
+    sub [noon.fina.afterbeh waw.fina] add 0.125 0;
+  } expand.body;
+
   # Preserve the room reserved by leftexpand and the tall strokes of kaf
   # and feh. The other vowel and dot marks follow the moving anchors.
   @joinMarks = [@joinedAbove smallhighwaw smallhighyeh smallhighnoon roundedfilledhigh meemiqlab];

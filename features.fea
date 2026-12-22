@@ -96,6 +96,7 @@ if isJustificationProfile {
   feature cv01 {
     lookup glyphalternates;
   } cv01;
+  feature bw01 { lookup expand.body; } bw01;
   feature sk01 { lookup shrink.joins; } sk01;
   feature sk02 { lookup shrink.bodies; } sk02;
 }
