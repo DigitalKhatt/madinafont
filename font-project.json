@@ -957,6 +957,14 @@
     "sallallahualayhiwasallam.extrema": [
       "quranic-signs",
       "compatibility"
+    ],
+    "ornateparenleft": [
+      "punctuation-spacing",
+      "quranic-signs"
+    ],
+    "ornateparenright": [
+      "punctuation-spacing",
+      "quranic-signs"
     ]
   }
 }

@@ -337,6 +337,19 @@ lookup kern.context {
     pos [@meemExit meem.fina.afterkaf] <100 0 100 0>;
   } kern.ending;
 
+  # Give the closing ornament clearance only where the final mark
+  # projects into a tip. Keep the preceding word and its marks together.
+  lookup kern.ornament {
+    pos ornateparenleft <0 0 85 0>;
+  } kern.ornament;
+  lookup kern.ornament.seen {
+    pos ornateparenleft <0 0 150 0>;
+  } kern.ornament.seen;
+  pos dal.isol (shadda?) kasratanidgham ornateparenleft'lookup kern.ornament;
+  pos ain.isol onedotup dammatanidgham ornateparenleft'lookup kern.ornament;
+  pos twodotsup [fatha damma] meemiqlab ornateparenleft'lookup kern.ornament;
+  pos smallhighseen ornateparenleft'lookup kern.ornament.seen;
+
   # Inside a word.
   pos /^alef[.]isol/ maddahabove /^hamza[.]isol/'lookup alef.stacks dammatan;
   pos [alef.isol alef.fina] wasla kaf.init'lookup alef.stacks;

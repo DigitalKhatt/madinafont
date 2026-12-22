@@ -341,6 +341,84 @@ rightbearing := 50;
 
 enddefchar;
 
+% U+FD3E / U+FD3F. Both brackets share these controls on ornateparenleft.
+% flowerSize scales the curl. strokeWeight 100 restores the original strokes.
+defchar(ornateparenleft,64830,-1,-1,-1);
+%%beginparams
+flowerSize := 75;
+strokeWeight := 135;
+z.heart = (0,280);
+z.tip = (330,892);
+
+%%beginverbatim
+% The second pair is the displacement at weight 150. The curls gain less
+% than the arms to keep their counters open. The tips and advance stay put.
+save petal,tipControl,weightMix;
+weightMix := (max(75,min(150,strokeWeight)) - 100) / 50;
+vardef petal(expr offset,gain) =
+  z.heart + (flowerSize / 100) * (offset + weightMix * gain)
+enddef;
+vardef tipControl(expr offset,gain) = z.tip + offset + weightMix * gain enddef;
+picture ornament.arm;
+ornament.arm := nullpicture;
+%%endverbatim
+
+%%beginpaths
+
+controlledImage(ornament.arm)(
+fill
+petal((-284,0),(0,0)) .. controls petal((-236,42),(-4,6)) and petal((-195,39),(-4,7)) ..
+petal((-170,88),(-5,4)) .. controls petal((-153,58),(-4,9)) and petal((-117,29),(0,8)) ..
+petal((-70,29),(0,8)) .. controls petal((-12,29),(-6,8)) and petal((29,76),(-10,4)) ..
+petal((29,131),(-10,0)) .. controls petal((29,181),(-10,-4)) and petal((-6,217),(-4,-8)) ..
+petal((-54,217),(0,-8)) .. controls petal((-98,217),(4,-8)) and petal((-130,186),(7,-4)) ..
+petal((-130,148),(7,0)) .. controls petal((-130,124),(7,1)) and petal((-115,102),(6,4)) ..
+petal((-89,101),(2,4)) .. controls petal((-99,108),(1,4)) and petal((-103,119),(0,2)) ..
+petal((-103,130),(0,0)) .. controls petal((-103,151),(0,1)) and petal((-88,166),(0,2)) ..
+petal((-67,166),(0,2)) .. controls petal((-42,166),(2,2)) and petal((-28,149),(2,0)) ..
+petal((-28,128),(2,0)) .. controls petal((-28,99),(2,-3)) and petal((-51,74),(1,-4)) ..
+petal((-85,74),(0,-4)) .. controls petal((-127,74),(-3,-4)) and petal((-162,104),(-4,-2)) ..
+petal((-162,149),(-4,0)) .. controls petal((-162,202),(-4,2)) and petal((-114,248),(-2,3)) ..
+petal((-54,248),(0,3)) .. controls petal((-14,248),(-3,3)) and petal((25,227),(-8,5)) ..
+petal((45,196),(-12,4)) .. controls (petal((45,196),(-12,4))+(17,197)) and tipControl((-160,-58),(-16,12)) ..
+z.tip .. controls tipControl((-148,-109),(16,-12)) and (petal((107,183),(18,0))+(33,189)) ..
+petal((107,183),(18,0)) .. controls petal((87,71),(18,-10)) and petal((48,23),(14,-8)) ..
+petal((-35,0),(8,0)) -- cycle
+);
+
+%%endpaths
+%%beginbody
+% Omit the construction chord. Both halves share the editable endpoints,
+% even when a drag moves one off the reflection axis. Keep its handles paired.
+save arm,mirrorArm,lastKnot,outerShift,innerShift;
+path arm,mirrorArm;
+pair outerShift,innerShift;
+arm := pathpart ornament.arm;
+lastKnot := length arm - 1;
+arm := subpath (0,lastKnot) of arm;
+mirrorArm := arm reflectedabout (z.heart,z.heart+right);
+outerShift := point 0 of arm - point 0 of mirrorArm;
+innerShift := point lastKnot of arm - point lastKnot of mirrorArm;
+fill arm
+  .. controls (precontrol lastKnot of mirrorArm + innerShift)
+    and postcontrol (lastKnot-1) of mirrorArm ..
+  subpath (lastKnot-1,1) of mirrorArm
+  .. controls precontrol 1 of mirrorArm
+    and (postcontrol 0 of mirrorArm + outerShift) .. cycle;
+leftbearing := 45;
+rightbearing := 130;
+enddefchar;
+
+defchar(ornateparenright,64831,-1,-1,-1);
+%%beginbody
+ornateparenleft_(0,0);
+currentpicture := currentpicture xscaled -1;
+save outerBearing;
+outerBearing := leftbearing;
+leftbearing := rightbearing;
+rightbearing := outerBearing;
+enddefchar;
+
 % Next designs: punctuation/spacing, ASCII and Extended Arabic-Indic numerals,
 % additional Arabic-script letters and marks. Add only actual glyph definitions;
 % avoid encoding empty placeholders for the entire missing-character inventory.
