@@ -1826,7 +1826,10 @@ Lookup* Madina::glyphalternates() {
 
   std::vector<AltFeature> altfeatures;
 
-  altfeatures.push_back({"cv10", {{"behshape.medi", "behshape.medi.expa"}}});
+  altfeatures.push_back({"cv10", {{"behshape.medi", "behshape.medi.expa"},
+                                  {"behshape.init.beforebeh", "behshape.init"},
+                                  {"lam.init.beforebeh", "lam.init"},
+                                  {"behshape.medi.afterlam", "behshape.medi.expa"}}});
   altfeatures.push_back({"cv11", {{"heh.init.beforemeem", "heh.init"}, {"meem.fina.afterheh", "meem.fina"}}});
   altfeatures.push_back({"cv12", {{"behshape.init.beforehah", "behshape.init"}, {"hah.medi.afterbeh", "hah.medi"}, {"hah.medi.afterbeh.beforeyeh", "hah.medi.beforeyeh"}}});
   altfeatures.push_back({"cv13", {{"meem.init.beforehah", "meem.init"}, {"hah.medi.aftermeem", "hah.medi"}}});

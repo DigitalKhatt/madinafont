@@ -2,6 +2,7 @@
 ## SPDX-License-Identifier: OFL-1.1
 
 @toothExits = [behshape.init behshape.medi behshape.medi.afterlam seen.init seen.medi sad.init sad.medi];
+@finalKaf = [kaf.fina kaf.fina.afterlam];
 
 table(justdfa) madina.experimental {
   pagepolicy {
@@ -59,6 +60,7 @@ table(justdfa) madina.experimental {
     fact Meem chars ["م"];
     fact Hah chars ["جحخ"];
     fact RehZay chars ["رز"];
+    fact PlainTooth glyphs [behshape.medi];
     fact Sinna chars ["بتثنيئ"];
     fact FinalYeh position last chars ["يىئ"];
     fact YehGroup chars ["ئبتثنيى"];
@@ -74,7 +76,7 @@ table(justdfa) madina.experimental {
     fact Lam chars ["ل"];
     fact Dal chars ["د"];
     # The final noon after a tooth needs more room than the regular final noon.
-    fact EarlyTerminal position last glyphs [noon.fina.afterbeh noon.isol kaf.fina kaf.fina.afterlam kaf.isol];
+    fact EarlyTerminal position last glyphs [noon.fina.afterbeh noon.isol @finalKaf kaf.isol];
     fact WideTerminal position last glyphs [noon.fina behshape.fina behshape.isol];
     fact BowlTerminal position last chars ["ىصضسشفقيئ"];
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
@@ -136,7 +138,8 @@ table(justdfa) madina.experimental {
         forbid $1:cv01 > 1 and not isfact($2, TallFinal);
         add $1:cv01 1 clamp 6;
         clear $2;
-        when isfact($1, Sinna) { update $1:cv10 = 1; }
+        # The two cut halves must stay together unless OpenTooth selects them.
+        when isfact($1, PlainTooth) { update $1:cv10 = 1; }
 
         # Open only the ligature that spans the selected connection.
         when isfact($1, Heh) and isfact($2, Meem) and isfact($2, LastBase) {
@@ -177,7 +180,9 @@ table(justdfa) madina.experimental {
       action StretchPair;
     }
     opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
-    opportunity MeemJoin { match [RightJoin Meem]; action StretchPair; }
+    # Feh before meem remains eligible through PlainJoin. Giving it both
+    # priority passes tends to make the word too wide.
+    opportunity MeemJoin { match [{ chars ["بتثنيئجحخسشصضطظعغقمه"] } Meem]; action StretchPair; }
     opportunity SeenTooth {
       match [{ position first chars ["سش"] } { position interior chars ["بتثنيئ"] }];
       action StretchPair;
@@ -210,6 +215,22 @@ table(justdfa) madina.experimental {
       action ExpandBody;
     }
     opportunity ExpandTerminal { match [EarlyTerminal]; action IncrementAlternate; }
+    opportunity ExtendTerminal {
+      match [{ glyphs [noon.isol noon.fina.afterbeh @finalKaf] }];
+      action IncrementAlternate;
+    }
+    opportunity OpenTooth {
+      match [{ glyphs [behshape.init.beforebeh lam.init.beforebeh] } { glyphs [behshape.medi.afterlam] } LastBase];
+      prepare {
+        # Before waw the outgoing stroke already carries extra width.
+        forbid isfact($3, Waw);
+        update $1:cv10 = 1; update $2:cv10 = 1;
+        add $1:cv01 1 clamp 4;
+        update $2:cv02 = prod(2, $1:cv01);
+      }
+    }
+    opportunity ExpandIsolatedBeh { match [{ glyphs [behshape.isol] }]; action IncrementAlternate; }
+    opportunity ExtendFinalKaf { match [{ glyphs @finalKaf }]; action IncrementAlternate; }
     opportunity ExpandWide { match [WideTerminal]; action IncrementAlternate; }
     opportunity ExpandBowl { match [BowlTerminal]; action IncrementAlternate; }
   }
@@ -228,13 +249,37 @@ table(justdfa) madina.experimental {
       choose ExpandNoon last selected_only;
       choose ExpandWaw last selected_only;
     }
+    selection FirstTerminal {
+      traversal reverse_best;
+      choose ExpandTerminal last selected_only;
+      forbid_recorded [Kaf];
+    }
     selection Terminal {
       traversal reverse_best;
       choose ExpandTerminal last selected_only;
     }
+    selection LongTerminal {
+      traversal reverse_best;
+      choose ExtendTerminal last selected_only;
+    }
+    selection JoinedTooth {
+      traversal reverse_best;
+      choose OpenTooth last selected_only;
+      forbid_recorded [Kaf PriorityJoin Join Plain];
+    }
+    selection IsolatedBeh {
+      traversal reverse_best;
+      choose ExpandIsolatedBeh last selected_only;
+    }
+    selection FinalKaf {
+      traversal reverse_best;
+      choose ExtendFinalKaf last selected_only;
+    }
     selection Wide {
       traversal reverse_best;
       choose ExpandWide last selected_only;
+      # Give words without an extended join or kaf the first wide forms.
+      forbid_recorded [Kaf PriorityJoin Join Plain];
     }
     selection Bowls {
       choose ExpandBowl last selected_only;
@@ -246,6 +291,13 @@ table(justdfa) madina.experimental {
       forbid_recorded [Kaf];
       record PriorityJoin;
     }
+    # Whichever join succeeds first keeps the word on subsequent passes.
+    selection Plain {
+      traversal reverse_best;
+      choose PlainJoin last selected_only;
+      forbid_recorded [Kaf PriorityJoin Join];
+      record Plain;
+    }
     selection Join {
       traversal reverse_best;
       choose SeenTooth first selected_only;
@@ -253,9 +305,8 @@ table(justdfa) madina.experimental {
       choose TallJoin last selected_only;
       choose LamHah first selected_only;
       choose IntoRaisedTooth first selected_only;
-      choose PlainJoin last selected_only;
-      # Keep one stretched connection per word.
-      forbid_recorded [Kaf PriorityJoin];
+      forbid_recorded [Kaf PriorityJoin Plain];
+      record Join;
     }
   }
 
@@ -268,18 +319,28 @@ table(justdfa) madina.experimental {
       phase PriorityJoin 1;
       phase Join 1;
       phase KafWidth 1;
-      phase Terminal 3;
+      # Give a terminal outside a long-kaf word one turn before plain joins.
+      phase FirstTerminal 1;
+      phase Plain 1;
+      phase Terminal 2;
       phase Join 1;
       phase KafWidth 2;
       phase PriorityJoin 1;
+      # Give final kaf one more step before widening beh-shaped bowls.
+      phase FinalKaf 1;
       # Give bowls a turn before adding width to an already wide beh or noon.
       phase Wide 1;
       phase Bowls 2;
+      phase Plain 1;
       phase Wide 2;
       phase Join 1;
       # Share any remaining width across the other terminal forms.
       phase Terminal 1;
       phase Bowls 1;
+      phase LongTerminal 2;
+      phase JoinedTooth 4;
+      # A disconnected bowl can still grow after a join in another subword.
+      phase IsolatedBeh 6;
       # Resume below the normal 200 FU cutoff if one body step still fits.
       phase FineBody 1 fixed_steps resume_minimum 15;
     }

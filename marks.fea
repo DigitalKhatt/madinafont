@@ -100,7 +100,7 @@ lookup joinedsmallletters {
 
 lookup fatha.opening {
   pos base [hah.medi.lam_hah lam.init.beforedal behshape.init meem.medi.afterhah reh.isol heh.medi waw.isol
-    behshape.init.beforebeh behshape.medi.afterlam]
+    behshape.init.beforebeh behshape.medi.afterlam behshape.medi.expa]
     <anchor function defaulbaseanchorfortop> markClass fatha <anchor function defaultopmarkanchor> @fatha;
 } fatha.opening;
 
@@ -142,6 +142,7 @@ lookup adjusttopmarks {
   pos hah.medi.lam_hah fatha'lookup fatha.opening;
   pos lam.init.beforedal fatha'lookup fatha.opening heh.fina.afterlam;
   pos [behshape.init meem.medi.afterhah] fatha'lookup fatha.opening smallalef.joined;
+  pos [behshape.init lam.init] (@marks{0,3}) behshape.medi.expa fatha'lookup fatha.opening smallalef.joined;
   pos reh.isol fatha'lookup fatha.opening behshape.init.beforebeh shadda;
 
   # Clear the following base without widening the pair.
