@@ -4,13 +4,11 @@
 @toothExits = [behshape.init behshape.medi behshape.medi.afterlam seen.init seen.medi sad.init sad.medi];
 @finalKaf = [kaf.fina kaf.fina.afterlam];
 
-@commonExits = [
+@beforeAlef = [
   @toothExits behshape.init.beforebeh behshape.init.beforehah behshape.init.beforereh
   seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh
-  /^(tah|ain|hah|fehshape|heh)[.](init|medi)/
+  /^(tah|ain|hah|fehshape|heh|lam)[.](init|medi)/
 ];
-@lamExits = [/^lam[.](init|medi)/];
-@meemExits = [/^meem[.](init|medi)/];
 @tallEnds = [dal.fina dal.fina.afterlam lam.fina];
 
 table(justdfa) madina.experimental {
@@ -47,10 +45,8 @@ table(justdfa) madina.experimental {
 
   facts {
     # Eligible sides in the natural shape, before applying cv01 and cv02.
-    fact BeforeAlef glyphs [@commonExits @lamExits];
-    # Keep the tooth of alif maqsura for OpenTooth even when it looks like beh.
-    fact BeforeHeh chars ["بتثنيئجحخسشصضطظعغفقمه"] glyphs [@commonExits @meemExits];
-    fact StretchLeft glyphs [@commonExits @meemExits @lamExits];
+    fact BeforeAlef glyphs @beforeAlef;
+    fact StretchLeft glyphs [@beforeAlef /^meem[.](init|medi)/];
     fact StretchRight glyphs [
       /^behshape[.]medi/ /^(ain|hah|fehshape|meem|lam|tah)[.](medi|fina)/
       @tallEnds alef.fina feh.fina heh.fina
@@ -90,6 +86,7 @@ table(justdfa) madina.experimental {
     fact EarlyTerminal position last glyphs [noon.fina.afterbeh noon.isol @finalKaf kaf.isol];
     fact WideTerminal position last glyphs [noon.fina behshape.fina behshape.isol];
     fact BowlTerminal position last chars ["ىصضسشفقيئ"];
+    # Leave alif maqsura to OpenTooth even when it looks like beh.
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
     fact LeftJoin chars ["ئبتثنيجحخطظعغفقةلم"];
   }
@@ -210,26 +207,29 @@ table(justdfa) madina.experimental {
         update $1:cv15 = 1; update $2:cv15 = 1;
       }
     }
-    opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; }
+    opportunity PlainJoin {
+      match [RightJoin LeftJoin]
+          | [BeforeAlef { glyphs [alef.fina] chars ["ٱ"] }];
+      action StretchPair;
+    }
     opportunity LongKaf {
       match [Kaf FollowingBase];
       range body minimum 1 preferred 2;
       action ApplyKafPair(body);
     }
-    opportunity TallJoin { match [StretchLeft { glyphs @tallEnds }]; action StretchPair; }
-    opportunity WaslaJoin { match [BeforeAlef { glyphs [alef.fina] chars ["ٱ"] }]; action StretchPair; }
-    opportunity AlefJoin { match [BeforeAlef { glyphs [alef.fina] chars ["آاأإ"] }]; action StretchPair; }
-    # The joined small alef in إِلَٰه leaves both letters in their ordinary
-    # forms. Exclude compact lam–heh and Allah before ranking candidates.
-    opportunity LamHeh { match [{ glyphs [lam.init lam.medi] } { glyphs [heh.fina] }]; action StretchPair; }
-    opportunity HehJoin { match [BeforeHeh { glyphs [heh.fina] }]; action StretchPair; }
-    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
-    opportunity ExpandNoon {
-      match [{ glyphs [behshape.init.beforenoon] } { glyphs [noon.fina.afterbeh] }];
-      action ExpandBody;
+    # Before alef, skip meem. Wasla waits for the plain join phase.
+    opportunity TallJoin {
+      match [StretchLeft { glyphs @tallEnds }]
+          | [BeforeAlef { glyphs [alef.fina] chars ["آاأإ"] }]
+          | [RightJoin { glyphs [heh.fina] }];
+      action StretchPair;
     }
-    opportunity ExpandWaw {
-      match [{ glyphs [heh.medi] } { glyphs [waw.fina] }];
+    # The ordinary lam–heh in إِلَٰه can stretch late. Compact forms stay closed.
+    opportunity LamHeh { match [{ glyphs [lam.init lam.medi] } { glyphs [heh.fina] }]; action StretchPair; }
+    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
+    opportunity FineBody {
+      match [{ glyphs [behshape.init.beforenoon] } { glyphs [noon.fina.afterbeh] }]
+          | [{ glyphs [heh.medi] } { glyphs [waw.fina] }];
       action ExpandBody;
     }
     opportunity ExpandTerminal { match [EarlyTerminal]; action IncrementAlternate; }
@@ -269,8 +269,7 @@ table(justdfa) madina.experimental {
     }
     selection FineBody {
       traversal reverse_best;
-      choose ExpandNoon last selected_only;
-      choose ExpandWaw last selected_only;
+      choose FineBody last selected_only;
     }
     selection FirstTerminal {
       traversal reverse_best;
@@ -327,7 +326,6 @@ table(justdfa) madina.experimental {
     selection Plain {
       traversal reverse_best;
       choose PlainJoin last selected_only;
-      choose WaslaJoin last selected_only;
       forbid_recorded [Kaf PriorityJoin Join];
       record Plain;
     }
@@ -336,8 +334,6 @@ table(justdfa) madina.experimental {
       choose SeenTooth first selected_only;
       choose RehJoin last selected_only;
       choose TallJoin last selected_only;
-      choose AlefJoin last selected_only;
-      choose HehJoin last selected_only;
       choose LamHah first selected_only;
       choose IntoRaisedTooth first selected_only;
       forbid_recorded [Kaf PriorityJoin Plain];
