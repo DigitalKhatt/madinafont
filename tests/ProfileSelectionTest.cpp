@@ -556,6 +556,60 @@ static void checkFeatureJustification(const fs::path& project) {
            glyph.parameters.righttatweel == 1 && glyph.parameters.lefttatweel == 0;
   }), "Stretch the join into meem while keeping its exit to alef short");
 
+  const auto stretchWord = [&](const digitalkhatt::TextString& word, int extra) {
+    const LineToJustify input{word, naturalLineWidth(word) + extra, LineJustification::Distribute, LineType::Line};
+    return shape(input, JustStyle::None, none);
+  };
+  const auto seenTooth = stretchWord(u"سَبْعَ", 320);
+  require(std::any_of(seenTooth.glyphs.begin(), seenTooth.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.medi" &&
+           glyph.parameters.righttatweel == 1 && glyph.parameters.lefttatweel == 0;
+  }), "Prefer the join from initial seen into the tooth over the join after it");
+
+  for (int extra : {150, 320}) {
+    const auto teeth = stretchWord(u"ٱثْنَتَا", extra);
+    require(std::any_of(teeth.glyphs.begin(), teeth.glyphs.end(), [&](const auto& glyph) {
+      return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.medi.beforeseen" &&
+             glyph.parameters.lefttatweel == 0 && glyph.parameters.righttatweel == (extra == 320 ? 1 : 0);
+    }), "Stretch only into the raised tooth when the pair fits");
+    require(std::any_of(teeth.glyphs.begin(), teeth.glyphs.end(), [&](const auto& glyph) {
+      return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.medi" && glyph.parameters.righttatweel == 0;
+    }), "Keep the next tooth from extending the raised tooth's left join");
+  }
+
+  // Three tooth letters can shape without a raised tooth before final noon.
+  const auto yubayyin = stretchWord(u"يُبَيِّن", 320);
+  require(std::any_of(yubayyin.glyphs.begin(), yubayyin.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.medi.afterlam" &&
+           glyph.parameters.lefttatweel == 1;
+  }), "Keep the ordinary beh-yeh stretch in yubayyin");
+  require(std::any_of(yubayyin.glyphs.begin(), yubayyin.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.medi.beforenoon" &&
+           glyph.parameters.righttatweel == 1 && glyph.parameters.lefttatweel == 0;
+  }), "Stretch into the yeh and keep its join to final noon compact");
+
+  const auto ibn = stretchWord(u"ٱبْنَ", 650);
+  require(std::any_of(ibn.glyphs.begin(), ibn.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "behshape.init.beforenoon" && glyph.parameters.lefttatweel == 0;
+  }), "Keep initial beh before final noon compact");
+
+  for (int extra : {100, 600, 1100}) {
+    const auto lamHah = stretchWord(u"ٱلْحَقُّ", extra);
+    const bool open = extra >= 600;
+    require(std::any_of(lamHah.glyphs.begin(), lamHah.glyphs.end(), [&](const auto& glyph) {
+      return layout.glyphNamePerCode.at(glyph.codepoint) == (open ? "lam.init" : "lam.init.lam_hah") &&
+             glyph.parameters.lefttatweel == 0;
+    }), "Open lam-hah only when it fits and leave the lam at its natural width");
+    require(std::any_of(lamHah.glyphs.begin(), lamHah.glyphs.end(), [&](const auto& glyph) {
+      return layout.glyphNamePerCode.at(glyph.codepoint) == (open ? "hah.medi" : "hah.medi.lam_hah") &&
+             glyph.parameters.righttatweel == 0;
+    }), "Keep the incoming hah join at its natural width");
+  }
+  const auto lamHahYeh = stretchWord(u"ٱلْحَيِّ", 1100);
+  require(std::any_of(lamHahYeh.glyphs.begin(), lamHahYeh.glyphs.end(), [&](const auto& glyph) {
+    return layout.glyphNamePerCode.at(glyph.codepoint) == "lam.init.beforehahyeh" && glyph.parameters.lefttatweel == 0;
+  }), "Preserve the lam-hah-yeh ligature");
+
   // Only one join fits. The general pass should start at the end of the line.
   const digitalkhatt::TextString repeated = u"فِيهِ فِيهِ";
   const LineToJustify repeatedLine{repeated, naturalLineWidth(repeated) + 320,

@@ -2651,7 +2651,7 @@ defchar(behshape.medi.beforeseen,-1,-1,-1,-1);
 %%backgroundimage:images/behlongsenna.jpg,-1938.81,-1169.41,1,0,0,1
 
 %%beginverbatim
-glyphParamRange[0] := (-1,20);
+glyphParamRange[0] := (-1,0);
 glyphParamRange[1] := (-1,20);
 
 %%endverbatim

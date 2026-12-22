@@ -1,6 +1,8 @@
 ## Copyright (c) 2026 DigitalKhatt contributors
 ## SPDX-License-Identifier: OFL-1.1
 
+@toothExits = [behshape.init behshape.medi behshape.medi.afterlam seen.init seen.medi sad.init sad.medi];
+
 table(justdfa) madina.experimental {
   pagepolicy {
     measure [Line Sura Bism];
@@ -34,6 +36,17 @@ table(justdfa) madina.experimental {
   }
 
   facts {
+    # Eligible sides in the natural shape, before applying cv01 and cv02.
+    fact StretchLeft glyphs [
+      @toothExits behshape.init.beforebeh behshape.init.beforehah behshape.init.beforereh
+      seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh
+      /^(tah|ain|hah|fehshape|meem|heh|lam)[.](init|medi)/
+    ];
+    fact StretchRight glyphs [
+      /^behshape[.]medi/ /^(ain|hah|fehshape|meem|lam|tah)[.](medi|fina)/
+      alef.fina dal.fina dal.fina.afterlam feh.fina heh.fina heh.fina.afterlam
+      reh.fina reh.fina.afterseen yehshape.fina
+    ];
     fact FirstBase position first;
     fact LastBase position last;
     fact FollowingBase position nonfirst;
@@ -47,6 +60,7 @@ table(justdfa) madina.experimental {
     fact Hah chars ["جحخ"];
     fact RehZay chars ["رز"];
     fact Sinna chars ["بتثنيئ"];
+    fact FinalYeh position last chars ["يىئ"];
     fact YehGroup chars ["ئبتثنيى"];
     fact TallFinal position last chars ["آادذٱأإلهة"];
     fact FehQaf chars ["فق"];
@@ -99,6 +113,8 @@ table(justdfa) madina.experimental {
 
     action StretchPair {
       prepare {
+        # Check both halves before writing either cv01 or cv02.
+        forbid not isfact($1, StretchLeft) or not isfact($2, StretchRight);
         forbid has($2:cv01);
         # The 1441 artwork favors a wider terminal body over a longer
         # incoming stroke here. Leave these forms to the alternate phases.
@@ -142,9 +158,29 @@ table(justdfa) madina.experimental {
   opportunities {
     overflow continue minimum 200;
 
+    # Redirect the competing ToothJoin to the incoming stroke. A raised
+    # tooth before seen has no such competition and keeps its usual priority.
+    opportunity IntoRaisedTooth {
+      match [{ glyphs @toothExits } { glyphs [behshape.medi.beforeseen] } BehSecond];
+      action StretchPair;
+    }
     opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
     opportunity MeemJoin { match [RightJoin Meem]; action StretchPair; }
+    opportunity SeenTooth {
+      match [{ position first chars ["سش"] } { position interior chars ["بتثنيئ"] }];
+      action StretchPair;
+    }
     opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; }
+    opportunity LamHah {
+      match [{ position first chars ["ل"] } { position interior chars ["جحخ"] }];
+      prepare {
+        # Keep the separate lam–hah–yeh ligature and any occupied exit.
+        forbid isfact($3, FinalYeh);
+        forbid has($2:cv01);
+        # Open the ligature at its natural width, without lengthening the join.
+        update $1:cv15 = 1; update $2:cv15 = 1;
+      }
+    }
     opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; }
     opportunity LongKaf {
       match [Kaf FollowingBase];
@@ -174,6 +210,7 @@ table(justdfa) madina.experimental {
       choose AlternateGroup2 last selected_only;
     }
     selection PriorityJoin {
+      choose IntoRaisedTooth first selected_only;
       choose ToothJoin first selected_only;
       choose MeemJoin last selected_only;
       forbid_recorded [Kaf];
@@ -181,8 +218,11 @@ table(justdfa) madina.experimental {
     }
     selection Join {
       traversal reverse_best;
+      choose SeenTooth first selected_only;
       choose RehJoin last selected_only;
       choose TallJoin last selected_only;
+      choose LamHah first selected_only;
+      choose IntoRaisedTooth first selected_only;
       choose PlainJoin last selected_only;
       # Keep one stretched connection per word.
       forbid_recorded [Kaf PriorityJoin];
