@@ -79,13 +79,12 @@ table(justdfa) madina.experimental {
       }
     }
 
-    action ApplyKafPair {
+    action ApplyKafPair(bodyWidth) {
       prepare {
         # Keep the compact join before waw. Allow about six nuqtas for the long form.
         forbid isfact($2, Waw);
         forbid underfull() < 730;
-        # Start one nuqta below neutral. Only widen this body in later passes.
-        update $1:cv03 = 2;
+        update $1:cv03 = bodyWidth;
         update $2:cv03 = 1;
         replace $1@Fatha { cv01 = 1; }
       }
@@ -141,15 +140,20 @@ table(justdfa) madina.experimental {
   }
 
   opportunities {
-    opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
-    opportunity MeemJoin { match [RightJoin Meem]; action StretchPair; }
-    opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; }
-    opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; }
-    opportunity LongKaf { match [Kaf FollowingBase]; action ApplyKafPair; }
-    opportunity TallJoin { match [RightOrLam TallFinal]; action StretchPair; }
-    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
-    opportunity AlternateGroup1 { match [Alternate1]; action IncrementAlternate; }
-    opportunity AlternateGroup2 { match [Alternate2]; action IncrementAlternate; }
+    opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; overflow continue minimum 200; }
+    opportunity MeemJoin { match [RightJoin Meem]; action StretchPair; overflow continue minimum 200; }
+    opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; overflow continue minimum 200; }
+    opportunity PlainJoin { match [RightJoin LeftJoin]; action StretchPair; overflow continue minimum 200; }
+    opportunity LongKaf {
+      match [Kaf FollowingBase];
+      range body minimum 1 preferred 2;
+      action ApplyKafPair(body);
+      overflow continue minimum 200;
+    }
+    opportunity TallJoin { match [RightOrLam TallFinal]; action StretchPair; overflow continue minimum 200; }
+    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; overflow continue minimum 200; }
+    opportunity AlternateGroup1 { match [Alternate1]; action IncrementAlternate; overflow continue minimum 200; }
+    opportunity AlternateGroup2 { match [Alternate2]; action IncrementAlternate; overflow continue minimum 200; }
   }
 
   selections {

@@ -509,8 +509,8 @@ static void checkFeatureJustification(const fs::path& project) {
         {JustType::None, JustStyle::None, ShrinkType::None}, "qpc_v2_layout").front().currentLineWidth;
   };
 
-  // Page 330 line 12. The first long form is one nuqta narrower than
-  // neutral. The join to alef stays fixed as more space becomes available.
+  // Page 330 line 12. The narrowest body fits below the preferred
+  // width. The join to alef stays fixed as more space becomes available.
   const digitalkhatt::TextString kafLine = u"حَصَبُ جَهَنَّمَ ا\u034Fٔ\u034Fَنتُمْ لَهَا وَٰرِدُونَ ۝٩٨ لَوْ كَانَ";
   const auto kafWidth = naturalLineWidth(kafLine);
   const auto kafIndex = kafLine.rfind(u'ك');
@@ -518,8 +518,8 @@ static void checkFeatureJustification(const fs::path& project) {
     require(shape(stretchedLine, JustStyle::None, shrink).currentLineWidth == width,
             "Stretch spacing must distribute every remaining font unit regardless of shrink policy");
     for (const auto& [budget, expectedKaf, body] : {
-             std::tuple{1190, "kaf.init.beforelam", 0}, std::tuple{1220, "kaf.init.ii", -1},
-             std::tuple{2100, "kaf.init.ii", 0}}) {
+             std::tuple{1000, "kaf.init.beforelam", 0}, std::tuple{1190, "kaf.init.ii", -2},
+             std::tuple{1220, "kaf.init.ii", -1}, std::tuple{2100, "kaf.init.ii", 0}}) {
       const auto target = kafWidth + budget;
       const LineToJustify input{kafLine, target, LineJustification::Distribute, LineType::Line};
       const auto result = shape(input, JustStyle::None, shrink);
@@ -531,6 +531,19 @@ static void checkFeatureJustification(const fs::path& project) {
               "Kaf body width must follow the available space without stretching the join");
     }
   }
+
+  // Page 186 line 8. The preferred initial kaf exceeds the budget, but
+  // its smaller form fits before the medial kaf in word 5 is considered.
+  const digitalkhatt::TextString twoKafs = u"وَإ\u034Fِنِ ٱسْتَنصَرُوكُمْ فِي ٱلدِّينِ فَعَلَيْكُمُ ٱلنَّصْرُ إ\u034Fِلَّا عَلَىٰ قَوْمِۭ";
+  const auto competing = shape({twoKafs, width, LineJustification::Distribute, LineType::Line}, JustStyle::XScale, standard);
+  const auto hasKaf = [&](auto cluster, const char* name, int body) {
+    return std::any_of(competing.glyphs.begin(), competing.glyphs.end(), [&](const auto& glyph) {
+      return glyph.cluster == cluster && layout.glyphNamePerCode.at(glyph.codepoint) == name && glyph.parameters.third == body;
+    });
+  };
+  require(competing.currentLineWidth == width && hasKaf(twoKafs.find(u'ك'), "kaf.init.ii", -2) &&
+              hasKaf(twoKafs.rfind(u'ك'), "kaf.medi.beforemeem", 0),
+          "Try the smaller kaf before moving to another word");
 
   // Allow enough width for one paired extension. The meem-alef join
   // stays compact, so the connection into meem should take the stretch.
@@ -568,7 +581,8 @@ static void checkFeatureJustification(const fs::path& project) {
   // Exercise the contextual width threshold and the full positive body range.
   const auto baseWidth = naturalLineWidth(beforeFeh);
   for (const auto& [budget, expectedKaf, body] : {
-           std::tuple{1220, "kaf.medi.beforemeem", 0}, std::tuple{1250, "kaf.medi.ii", -1},
+           std::tuple{1000, "kaf.medi.beforemeem", 0}, std::tuple{1220, "kaf.medi.ii", -2},
+           std::tuple{1250, "kaf.medi.ii", -1},
            std::tuple{1820, "kaf.medi.ii", 0}, std::tuple{3750, "kaf.medi.ii", 1},
            std::tuple{3860, "kaf.medi.ii", 2}}) {
     const auto target = baseWidth + budget;

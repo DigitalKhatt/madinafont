@@ -392,8 +392,8 @@ lookup kern.context {
     pos alef.isol hamzaabove sukun space kaf.init'lookup alef.space.open;
     pos @alefSpaceExit (@marks?) @waqfmarks space @spaceKaf'lookup alef.space.open;
     pos alef.fina.lamalef (@marks{0,2}) space @spaceKaf'lookup lamAlef.space;
-    # Wide kaf and kaf joined to lam keep their natural spacing after ordinary alef.
-    pos @alefSpaceExit (@marks{0,2}) space /^kaf[.]init(?![.](beforelam|ii)$)/'lookup kern.space;
+    # Keep natural spacing for wide kaf and kaf before lam, including their width variants.
+    pos @alefSpaceExit (@marks{0,2}) space /^kaf[.]init(?![.](beforelam|ii)([.]|$))/'lookup kern.space;
 
     pos @dottedHeh twodotsup @topmarks @waqfmarks space @spaceKaf'lookup kern.stackedSpace;
     pos @dottedHeh twodotsup @topmarks (@waqfmarks?) space @kafInitial'lookup kern.space;
