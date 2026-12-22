@@ -4,6 +4,15 @@
 @toothExits = [behshape.init behshape.medi behshape.medi.afterlam seen.init seen.medi sad.init sad.medi];
 @finalKaf = [kaf.fina kaf.fina.afterlam];
 
+@commonExits = [
+  @toothExits behshape.init.beforebeh behshape.init.beforehah behshape.init.beforereh
+  seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh
+  /^(tah|ain|hah|fehshape|heh)[.](init|medi)/
+];
+@lamExits = [/^lam[.](init|medi)/];
+@meemExits = [/^meem[.](init|medi)/];
+@tallEnds = [dal.fina dal.fina.afterlam lam.fina];
+
 table(justdfa) madina.experimental {
   pagepolicy {
     measure [Line Sura Bism];
@@ -38,14 +47,13 @@ table(justdfa) madina.experimental {
 
   facts {
     # Eligible sides in the natural shape, before applying cv01 and cv02.
-    fact StretchLeft glyphs [
-      @toothExits behshape.init.beforebeh behshape.init.beforehah behshape.init.beforereh
-      seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh
-      /^(tah|ain|hah|fehshape|meem|heh|lam)[.](init|medi)/
-    ];
+    fact BeforeAlef glyphs [@commonExits @lamExits];
+    # Keep the tooth of alif maqsura for OpenTooth even when it looks like beh.
+    fact BeforeHeh chars ["بتثنيئجحخسشصضطظعغفقمه"] glyphs [@commonExits @meemExits];
+    fact StretchLeft glyphs [@commonExits @meemExits @lamExits];
     fact StretchRight glyphs [
       /^behshape[.]medi/ /^(ain|hah|fehshape|meem|lam|tah)[.](medi|fina)/
-      alef.fina dal.fina dal.fina.afterlam feh.fina heh.fina heh.fina.afterlam
+      @tallEnds alef.fina feh.fina heh.fina
       reh.fina reh.fina.afterseen yehshape.fina
     ];
     fact FirstBase position first;
@@ -60,14 +68,17 @@ table(justdfa) madina.experimental {
     fact Meem chars ["م"];
     fact Hah chars ["جحخ"];
     fact RehZay chars ["رز"];
+    fact LamBeforeYeh glyphs [lam.medi.beforeyeh];
     fact PlainTooth glyphs [behshape.medi];
     fact Sinna chars ["بتثنيئ"];
     fact FinalYeh position last chars ["يىئ"];
     fact YehGroup chars ["ئبتثنيى"];
-    fact TallFinal position last chars ["آادذٱأإلهة"];
+    fact TallFinal position last glyphs [@tallEnds alef.fina heh.fina];
     fact FehQaf chars ["فق"];
     fact Ain chars ["عغ"];
     fact Alef chars ["آاٱأإ"];
+    fact Finjani glyphs [ain.init.finjani];
+    fact InitialBeh glyphs [behshape.init] chars ["ب"];
     fact Ascender chars ["آادذٱأإل"];
     fact HehFinal position last chars ["هة"];
     fact Seen chars ["سش"];
@@ -80,7 +91,6 @@ table(justdfa) madina.experimental {
     fact WideTerminal position last glyphs [noon.fina behshape.fina behshape.isol];
     fact BowlTerminal position last chars ["ىصضسشفقيئ"];
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
-    fact RightOrLam chars ["بتثنيئجحخسشصضطظعغفقمهل"];
     fact LeftJoin chars ["ئبتثنيجحخطظعغفقةلم"];
   }
 
@@ -106,8 +116,7 @@ table(justdfa) madina.experimental {
 
     action ApplyKafPair(bodyWidth) {
       prepare {
-        # Keep the compact join before waw. Allow about six nuqtas for the long form.
-        forbid isfact($2, Waw);
+        # Allow about six nuqtas for the long form.
         forbid underfull() < 730;
         update $1:cv03 = bodyWidth;
         update $2:cv03 = 1;
@@ -130,9 +139,12 @@ table(justdfa) madina.experimental {
         # The 1441 artwork favors a wider terminal body over a longer
         # incoming stroke here. Leave these forms to the alternate phases.
         forbid isfact($2, CompactFinal);
-        forbid isfact($1, Meem) and isfact($2, Alef);
-        forbid isfact($1, Lam) and isfact($2, HehFinal);
         forbid isfact($1, YehGroup) and not isfact($1, FirstBase) and isfact($2, RehZay);
+        # Leave the second step for the final yeh, whose bowl can grow instead.
+        forbid isfact($2, LamBeforeYeh) and $1:cv01 > 0;
+        # Keep these short connections to a single step.
+        forbid isfact($1, Finjani) and isfact($2, Alef) and $1:cv01 > 0;
+        forbid isfact($1, InitialBeh) and isfact($2, RehZay) and $1:cv01 > 0;
         # A regular join grows on both sides. Only the shorter step into
         # a tall final can take a third pass without exceeding the join limit.
         forbid $1:cv01 > 1 and not isfact($2, TallFinal);
@@ -204,7 +216,13 @@ table(justdfa) madina.experimental {
       range body minimum 1 preferred 2;
       action ApplyKafPair(body);
     }
-    opportunity TallJoin { match [RightOrLam TallFinal]; action StretchPair; }
+    opportunity TallJoin { match [StretchLeft { glyphs @tallEnds }]; action StretchPair; }
+    opportunity WaslaJoin { match [BeforeAlef { glyphs [alef.fina] chars ["ٱ"] }]; action StretchPair; }
+    opportunity AlefJoin { match [BeforeAlef { glyphs [alef.fina] chars ["آاأإ"] }]; action StretchPair; }
+    # The joined small alef in إِلَٰه leaves both letters in their ordinary
+    # forms. Exclude compact lam–heh and Allah before ranking candidates.
+    opportunity LamHeh { match [{ glyphs [lam.init lam.medi] } { glyphs [heh.fina] }]; action StretchPair; }
+    opportunity HehJoin { match [BeforeHeh { glyphs [heh.fina] }]; action StretchPair; }
     opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
     opportunity ExpandNoon {
       match [{ glyphs [behshape.init.beforenoon] } { glyphs [noon.fina.afterbeh] }];
@@ -230,6 +248,11 @@ table(justdfa) madina.experimental {
       }
     }
     opportunity ExpandIsolatedBeh { match [{ glyphs [behshape.isol] }]; action IncrementAlternate; }
+    opportunity ExtendYeh {
+      match [{ glyphs [yehshape.fina yehshape.fina.ii yehshape.fina.afterbeh] }];
+      action IncrementAlternate;
+    }
+    opportunity ExtendIsolatedNoon { match [{ glyphs [noon.isol] }]; action IncrementAlternate; }
     opportunity ExtendFinalKaf { match [{ glyphs @finalKaf }]; action IncrementAlternate; }
     opportunity ExpandWide { match [WideTerminal]; action IncrementAlternate; }
     opportunity ExpandBowl { match [BowlTerminal]; action IncrementAlternate; }
@@ -261,6 +284,7 @@ table(justdfa) madina.experimental {
     selection LongTerminal {
       traversal reverse_best;
       choose ExtendTerminal last selected_only;
+      choose LamHeh last selected_only forbid_recorded [Kaf PriorityJoin Join Plain];
     }
     selection JoinedTooth {
       traversal reverse_best;
@@ -270,6 +294,14 @@ table(justdfa) madina.experimental {
     selection IsolatedBeh {
       traversal reverse_best;
       choose ExpandIsolatedBeh last selected_only;
+    }
+    selection LongYeh {
+      traversal reverse_best;
+      choose ExtendYeh last selected_only;
+    }
+    selection IsolatedNoon {
+      traversal reverse_best;
+      choose ExtendIsolatedNoon last selected_only;
     }
     selection FinalKaf {
       traversal reverse_best;
@@ -295,6 +327,7 @@ table(justdfa) madina.experimental {
     selection Plain {
       traversal reverse_best;
       choose PlainJoin last selected_only;
+      choose WaslaJoin last selected_only;
       forbid_recorded [Kaf PriorityJoin Join];
       record Plain;
     }
@@ -303,6 +336,8 @@ table(justdfa) madina.experimental {
       choose SeenTooth first selected_only;
       choose RehJoin last selected_only;
       choose TallJoin last selected_only;
+      choose AlefJoin last selected_only;
+      choose HehJoin last selected_only;
       choose LamHah first selected_only;
       choose IntoRaisedTooth first selected_only;
       forbid_recorded [Kaf PriorityJoin Plain];
@@ -341,8 +376,13 @@ table(justdfa) madina.experimental {
       phase JoinedTooth 4;
       # A disconnected bowl can still grow after a join in another subword.
       phase IsolatedBeh 6;
+      phase LongYeh 2;
       # Resume below the normal 200 FU cutoff if one body step still fits.
       phase FineBody 1 fixed_steps resume_minimum 15;
+    }
+    stage LongNoon {
+      # Five further steps take the isolated bowl to its ten-nuqta drawing.
+      phase IsolatedNoon 5;
     }
   }
 
@@ -351,6 +391,8 @@ table(justdfa) madina.experimental {
     # Limit initial spacing. Share the remainder after fitting letter shapes.
     cap_spaces 145 145;
     stage Balanced;
+    cap_spaces 325 325;
+    stage LongNoon;
     fill_shaped_spaces;
   }
 
