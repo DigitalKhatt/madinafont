@@ -3,6 +3,7 @@
 
 @toothExits = [behshape.init behshape.medi behshape.medi.afterlam seen.init seen.medi sad.init sad.medi];
 @finalKaf = [kaf.fina kaf.fina.afterlam];
+@longTerminals = [noon.isol noon.fina.afterbeh @finalKaf];
 
 @beforeAlef = [
   @toothExits behshape.init.beforebeh behshape.init.beforehah behshape.init.beforereh
@@ -54,41 +55,35 @@ table(justdfa) madina.experimental {
     ];
     fact FirstBase position first;
     fact LastBase position last;
-    fact FollowingBase position nonfirst;
-    fact BehFirst position interior chars ["بتثنيسشصض"];
     fact BehSecond position interior chars ["بتثنيم"];
     fact Waw chars ["وؤ"];
-    fact Kaf chars ["ك"];
     fact CompactFinal position last chars ["بتثنق"];
-    fact Heh chars ["ه"];
-    fact Meem chars ["م"];
-    fact Hah chars ["جحخ"];
     fact RehZay chars ["رز"];
     fact LamBeforeYeh glyphs [lam.medi.beforeyeh];
+
+    # The first glyph identifies the ligature at the selected join.
+    fact HehMeem glyphs [heh.init.beforemeem];
+    fact ToothHah glyphs [behshape.init.beforehah];
+    fact MeemHah glyphs [meem.init.beforehah];
+    fact FehHah glyphs [fehshape.init.beforehah];
+    fact HahOrFinjani glyphs [hah.init.ii hah.medi.ii ain.init.finjani];
+    fact BeforeReh glyphs [seen.init.beforereh seen.medi.beforereh sad.init.beforereh sad.medi.beforereh];
+    fact HahMeem glyphs [hah.init.beforemeem];
     fact PlainTooth glyphs [behshape.medi];
-    fact Sinna chars ["بتثنيئ"];
+
     fact FinalYeh position last chars ["يىئ"];
     fact YehGroup chars ["ئبتثنيى"];
     fact TallFinal position last glyphs [@tallEnds alef.fina heh.fina];
-    fact FehQaf chars ["فق"];
-    fact Ain chars ["عغ"];
     fact Alef chars ["آاٱأإ"];
     fact Finjani glyphs [ain.init.finjani];
     fact InitialBeh glyphs [behshape.init] chars ["ب"];
-    fact Ascender chars ["آادذٱأإل"];
-    fact HehFinal position last chars ["هة"];
-    fact Seen chars ["سش"];
-    fact SeenSad chars ["سشصض"];
-    fact Tail position last chars ["رزن"];
-    fact Lam chars ["ل"];
-    fact Dal chars ["د"];
-    # The final noon after a tooth needs more room than the regular final noon.
-    fact EarlyTerminal position last glyphs [noon.fina.afterbeh noon.isol @finalKaf kaf.isol];
-    fact WideTerminal position last glyphs [noon.fina behshape.fina behshape.isol];
-    fact BowlTerminal position last chars ["ىصضسشفقيئ"];
     # Leave alif maqsura to OpenTooth even when it looks like beh.
     fact RightJoin chars ["بتثنيئجحخسشصضطظعغفقمه"];
     fact LeftJoin chars ["ئبتثنيجحخطظعغفقةلم"];
+  }
+
+  patterns {
+    pattern KafPair [{ chars ["ك"] } { position nonfirst }];
   }
 
   attachments {
@@ -96,13 +91,6 @@ table(justdfa) madina.experimental {
   }
 
   actions {
-    action ExpandBody {
-      prepare {
-        forbid has($2:cv01);
-        update $2:bw01 = 1;
-      }
-    }
-
     action IncrementAlternate {
       prepare {
         forbid $self:cv02 > 0;
@@ -118,13 +106,6 @@ table(justdfa) madina.experimental {
         update $1:cv03 = bodyWidth;
         update $2:cv03 = 1;
         replace $1@Fatha { cv01 = 1; }
-      }
-    }
-
-    action ExtendKaf {
-      prepare {
-        forbid $1:cv03 < 2;
-        add $1:cv03 1 clamp 5;
       }
     }
 
@@ -151,29 +132,13 @@ table(justdfa) madina.experimental {
         when isfact($1, PlainTooth) { update $1:cv10 = 1; }
 
         # Open only the ligature that spans the selected connection.
-        when isfact($1, Heh) and isfact($2, Meem) and isfact($2, LastBase) {
-          update $1:cv11 = 1; update $2:cv11 = 1;
-        }
-        when isfact($1, FirstBase) and isfact($2, Hah) {
-          when isfact($1, Sinna) { update $1:cv12 = 1; update $2:cv12 = 1; }
-          when isfact($1, Meem) { update $1:cv13 = 1; update $2:cv13 = 1; }
-          when isfact($1, FehQaf) { update $1:cv14 = 1; update $2:cv14 = 1; }
-        }
-        when (isfact($1, Ain) and isfact($1, FirstBase) and
-              (isfact($2, Ascender) or (isfact($2, Sinna) and isfact($3, Seen))))
-          or (isfact($1, Hah) and (isfact($2, Ascender) or isfact($2, HehFinal)
-              or (isfact($2, Sinna) and isfact($3, Tail)))) {
-          update $1:cv16 = 1; update $2:cv16 = 1;
-        }
-        when isfact($1, SeenSad) and isfact($2, RehZay) {
-          update $1:cv17 = 1; update $2:cv17 = 1;
-        }
-        when isfact($1, Hah) and isfact($1, FirstBase) and isfact($2, Meem) {
-          update $1:cv18 = 1; update $2:cv18 = 1;
-        }
-        when isfact($1, Lam) and isfact($1, FirstBase) and isfact($2, Dal) {
-          update $1:cv19 = 1; update $2:cv19 = 1;
-        }
+        when isfact($1, HehMeem) { update $1:cv11 = 1; update $2:cv11 = 1; }
+        when isfact($1, ToothHah) { update $1:cv12 = 1; update $2:cv12 = 1; }
+        when isfact($1, MeemHah) { update $1:cv13 = 1; update $2:cv13 = 1; }
+        when isfact($1, FehHah) { update $1:cv14 = 1; update $2:cv14 = 1; }
+        when isfact($1, HahOrFinjani) { update $1:cv16 = 1; }
+        when isfact($1, BeforeReh) { update $1:cv17 = 1; update $2:cv17 = 1; }
+        when isfact($1, HahMeem) { update $1:cv18 = 1; update $2:cv18 = 1; }
         update $2:cv02 = select(isfact($2, TallFinal), $1:cv01, prod(2, $1:cv01));
       }
     }
@@ -188,15 +153,20 @@ table(justdfa) madina.experimental {
       match [{ glyphs @toothExits } { glyphs [behshape.medi.beforeseen] } BehSecond];
       action StretchPair;
     }
-    opportunity ToothJoin { match [BehFirst BehSecond]; action StretchPair; }
+    opportunity ToothJoin {
+      match [{ position interior chars ["بتثنيسشصض"] } BehSecond];
+      action StretchPair;
+    }
     # Feh before meem remains eligible through PlainJoin. Giving it both
     # priority passes tends to make the word too wide.
-    opportunity MeemJoin { match [{ chars ["بتثنيئجحخسشصضطظعغقمه"] } Meem]; action StretchPair; }
+    opportunity MeemJoin {
+      match [{ chars ["بتثنيئجحخسشصضطظعغقمه"] } { chars ["م"] }];
+      action StretchPair;
+    }
     opportunity SeenTooth {
       match [{ position first chars ["سش"] } { position interior chars ["بتثنيئ"] }];
       action StretchPair;
     }
-    opportunity RehJoin { match [RightJoin RehZay]; action StretchPair; }
     opportunity LamHah {
       match [{ position first chars ["ل"] } { position interior chars ["جحخ"] }];
       prepare {
@@ -213,28 +183,42 @@ table(justdfa) madina.experimental {
       action StretchPair;
     }
     opportunity LongKaf {
-      match [Kaf FollowingBase];
+      match KafPair;
       range body minimum 1 preferred 2;
       action ApplyKafPair(body);
     }
     # Before alef, skip meem. Wasla waits for the plain join phase.
-    opportunity TallJoin {
-      match [StretchLeft { glyphs @tallEnds }]
+    opportunity FinalJoin {
+      match [RightJoin RehZay]
+          | [StretchLeft { glyphs @tallEnds }]
           | [BeforeAlef { glyphs [alef.fina] chars ["آاأإ"] }]
           | [RightJoin { glyphs [heh.fina] }];
       action StretchPair;
     }
     # The ordinary lam–heh in إِلَٰه can stretch late. Compact forms stay closed.
     opportunity LamHeh { match [{ glyphs [lam.init lam.medi] } { glyphs [heh.fina] }]; action StretchPair; }
-    opportunity KafBody { match [Kaf FollowingBase]; action ExtendKaf; }
+    opportunity KafBody {
+      match KafPair;
+      prepare {
+        forbid $1:cv03 < 2;
+        add $1:cv03 1 clamp 5;
+      }
+    }
     opportunity FineBody {
       match [{ glyphs [behshape.init.beforenoon] } { glyphs [noon.fina.afterbeh] }]
           | [{ glyphs [heh.medi] } { glyphs [waw.fina] }];
-      action ExpandBody;
+      prepare {
+        forbid has($2:cv01);
+        update $2:bw01 = 1;
+      }
     }
-    opportunity ExpandTerminal { match [EarlyTerminal]; action IncrementAlternate; }
+    # The final noon after a tooth needs more room than the regular final noon.
+    opportunity ExpandTerminal {
+      match [{ position last glyphs [@longTerminals kaf.isol] }];
+      action IncrementAlternate;
+    }
     opportunity ExtendTerminal {
-      match [{ glyphs [noon.isol noon.fina.afterbeh @finalKaf] }];
+      match [{ glyphs @longTerminals }];
       action IncrementAlternate;
     }
     opportunity OpenTooth {
@@ -254,88 +238,73 @@ table(justdfa) madina.experimental {
     }
     opportunity ExtendIsolatedNoon { match [{ glyphs [noon.isol] }]; action IncrementAlternate; }
     opportunity ExtendFinalKaf { match [{ glyphs @finalKaf }]; action IncrementAlternate; }
-    opportunity ExpandWide { match [WideTerminal]; action IncrementAlternate; }
-    opportunity ExpandBowl { match [BowlTerminal]; action IncrementAlternate; }
+    opportunity ExpandWide {
+      match [{ position last glyphs [noon.fina behshape.fina behshape.isol] }];
+      action IncrementAlternate;
+    }
+    opportunity ExpandBowl {
+      match [{ position last chars ["ىصضسشفقيئ"] }];
+      action IncrementAlternate;
+    }
   }
 
   selections {
     selection Kaf {
-      choose LongKaf last selected_only;
+      choose LongKaf last;
       record Kaf;
     }
     selection KafWidth {
-      choose KafBody last selected_only;
+      choose KafBody last;
       require_recorded [Kaf];
     }
-    selection FineBody {
-      traversal reverse_best;
-      choose FineBody last selected_only;
-    }
+    selection FineBody { traversal reverse_best; choose FineBody last; }
     selection FirstTerminal {
       traversal reverse_best;
-      choose ExpandTerminal last selected_only;
+      choose ExpandTerminal last;
       forbid_recorded [Kaf];
     }
-    selection Terminal {
-      traversal reverse_best;
-      choose ExpandTerminal last selected_only;
-    }
+    selection Terminal { traversal reverse_best; choose ExpandTerminal last; }
     selection LongTerminal {
       traversal reverse_best;
-      choose ExtendTerminal last selected_only;
+      choose ExtendTerminal last;
       choose LamHeh last selected_only forbid_recorded [Kaf PriorityJoin Join Plain];
     }
     selection JoinedTooth {
       traversal reverse_best;
-      choose OpenTooth last selected_only;
+      choose OpenTooth last;
       forbid_recorded [Kaf PriorityJoin Join Plain];
     }
-    selection IsolatedBeh {
-      traversal reverse_best;
-      choose ExpandIsolatedBeh last selected_only;
-    }
-    selection LongYeh {
-      traversal reverse_best;
-      choose ExtendYeh last selected_only;
-    }
-    selection IsolatedNoon {
-      traversal reverse_best;
-      choose ExtendIsolatedNoon last selected_only;
-    }
-    selection FinalKaf {
-      traversal reverse_best;
-      choose ExtendFinalKaf last selected_only;
-    }
+    selection IsolatedBeh { traversal reverse_best; choose ExpandIsolatedBeh last; }
+    selection LongYeh { traversal reverse_best; choose ExtendYeh last; }
+    selection IsolatedNoon { traversal reverse_best; choose ExtendIsolatedNoon last; }
+    selection FinalKaf { traversal reverse_best; choose ExtendFinalKaf last; }
     selection Wide {
       traversal reverse_best;
-      choose ExpandWide last selected_only;
+      choose ExpandWide last;
       # Give words without an extended join or kaf the first wide forms.
       forbid_recorded [Kaf PriorityJoin Join Plain];
     }
-    selection Bowls {
-      choose ExpandBowl last selected_only;
-    }
+    selection Bowls { choose ExpandBowl last; }
     selection PriorityJoin {
-      choose IntoRaisedTooth first selected_only;
-      choose ToothJoin first selected_only;
-      choose MeemJoin last selected_only;
+      choose IntoRaisedTooth first;
+      choose ToothJoin first;
+      choose MeemJoin last;
       forbid_recorded [Kaf];
       record PriorityJoin;
     }
     # Whichever join succeeds first keeps the word on subsequent passes.
     selection Plain {
       traversal reverse_best;
-      choose PlainJoin last selected_only;
+      choose PlainJoin last;
       forbid_recorded [Kaf PriorityJoin Join];
       record Plain;
     }
     selection Join {
       traversal reverse_best;
-      choose SeenTooth first selected_only;
-      choose RehJoin last selected_only;
-      choose TallJoin last selected_only;
-      choose LamHah first selected_only;
-      choose IntoRaisedTooth first selected_only;
+      choose SeenTooth first;
+      choose FinalJoin last;
+      choose LamHah first;
+      choose IntoRaisedTooth first;
       forbid_recorded [Kaf PriorityJoin Plain];
       record Join;
     }
