@@ -419,6 +419,237 @@ leftbearing := rightbearing;
 rightbearing := outerBearing;
 enddefchar;
 
+% Tulip bow alternates of U+FD3E / U+FD3F, without code points. The arms
+% swell to ball terminals and roll into scrolls that close on their round
+% eyes. The side leaves grow from the scrolls into the tulip bud, which keeps
+% its almond eye. The outline and the bud eye are each drawn as an upper half
+% and reflected at the axis, as in ornateparenleft. The upper scroll eye is
+% drawn whole and reflected for the lower one. The eyes run opposite to the
+% outline so that they are counters.
+% Both brackets share these controls on ornateparenleft.tulip.
+% flowerSize scales the bud, leaves and scrolls. z.tip is the ball's centre.
+defchar(ornateparenleft.tulip,-1,-1,-1,-1);
+%%beginparams
+flowerSize := 100;
+strokeWeight := 100;
+z.heart = (0,280);
+z.tip = (207,869);
+
+%%beginverbatim
+% The second pair is the displacement at weight 150. The scrolls, leaves,
+% bud and balls gain less than the arms to keep the eyes open. The bud eye
+% narrows as the bud gains weight.
+save petal,tipControl,armHandle,weightMix,reflectedHalves;
+weightMix := (max(75,min(150,strokeWeight)) - 100) / 50;
+vardef petal(expr offset,gain) =
+  z.heart + (flowerSize / 100) * (offset + weightMix * gain)
+enddef;
+vardef tipControl(expr offset,gain) = z.tip + offset + weightMix * gain enddef;
+vardef armHandle(expr offset,gain) = offset + weightMix * gain enddef;
+% Join a half drawn from the axis to the axis with its reflection. Both halves
+% share the editable endpoints, even when a drag moves one off the axis.
+vardef reflectedHalves(expr halfPath) =
+  save mirrorHalf,lastKnot;
+  path mirrorHalf;
+  lastKnot := length halfPath;
+  mirrorHalf := halfPath reflectedabout (z.heart,z.heart+right);
+  halfPath
+    .. controls (precontrol lastKnot of mirrorHalf
+        + point lastKnot of halfPath - point lastKnot of mirrorHalf)
+      and postcontrol (lastKnot-1) of mirrorHalf ..
+    subpath (lastKnot-1,1) of mirrorHalf
+    .. controls precontrol 1 of mirrorHalf
+      and (postcontrol 0 of mirrorHalf + point 0 of halfPath - point 0 of mirrorHalf)
+    .. cycle
+enddef;
+picture ornament.tulip,ornament.tulipEye,ornament.scrollEye;
+ornament.tulip := nullpicture;
+ornament.tulipEye := nullpicture;
+ornament.scrollEye := nullpicture;
+%%endverbatim
+
+%%beginpaths
+
+controlledImage(ornament.tulip)(
+fill
+petal((-165,0),(0,0)) .. controls petal((-143,0),(-1,0)) and petal((-125,14),(-4,0)) ..
+petal((-104,15),(-5,3)) .. controls petal((-78,17),(-6,6)) and petal((-67,22),(-12,-2)) ..
+petal((-44,33),(-10,1)) .. controls petal((-23,43),(-13,1)) and petal((-6,50),(-14,5)) ..
+petal((17,47),(-18,11)) .. controls petal((0,62),(-12,11)) and petal((-12,81),(-11,8)) ..
+petal((-30,95),(-9,5)) .. controls petal((-41,104),(-13,5)) and petal((-75,124),(2,-1)) ..
+petal((-88,128),(0,0)) .. controls petal((-80,126),(-2,0)) and petal((-73,125),(-4,1)) ..
+petal((-65,124),(-5,1)) .. controls petal((-75,137),(-4,1)) and petal((-80,151),(-4,0)) ..
+petal((-82,168),(-3,0)) .. controls (petal((-82,168),(-3,0))+armHandle((-16,206),(-3,31))) and tipControl((-185,-105),(-39,-10)) ..
+tipControl((-25,-2),(-6,3)) .. controls tipControl((-26,14),(-4,5)) and tipControl((-12,27),(-1,6)) ..
+tipControl((4,25),(2,5)) .. controls tipControl((20,22),(4,4)) and tipControl((29,5),(6,2)) ..
+tipControl((23,-10),(6,0)) .. controls tipControl((17,-25),(6,-3)) and tipControl((-2,-30),(4,-6)) ..
+tipControl((-15,-20),(0,-7)) .. controls tipControl((-100,-89),(14,-2)) and (petal((-23,208),(8,7))+armHandle((17,108),(16,-16))) ..
+petal((-23,208),(8,7)) .. controls petal((-4,223),(9,2)) and petal((22,221),(6,-1)) ..
+petal((40,206),(4,-1)) .. controls petal((58,192),(2,-1)) and petal((64,167),(2,1)) ..
+petal((58,145),(3,2)) .. controls petal((52,123),(5,3)) and petal((35,106),(8,3)) ..
+petal((13,100),(10,1)) .. controls petal((62,82),(4,3)) and petal((67,57),(5,2)) ..
+petal((99,22),(-1,5)) .. controls petal((110,21),(0,4)) and petal((113,21),(-1,5)) ..
+petal((120,13),(1,6)) .. controls petal((132,24),(4,4)) and petal((151,16),(4,1)) ..
+petal((151,0),(4,0)) -- cycle
+);
+controlledImage(ornament.scrollEye)(
+fill
+petal((-6,187),(4,0)) .. controls petal((-5,177),(4,0)) and petal((-12,167),(5,-1)) ..
+petal((-23,166),(5,-3)) .. controls petal((-20,158),(6,-1)) and petal((-13,152),(5,2)) ..
+petal((-5,150),(3,3)) .. controls petal((4,148),(2,4)) and petal((12,152),(0,4)) ..
+petal((17,159),(-1,2)) .. controls petal((22,166),(-3,1)) and petal((21,176),(-3,-1)) ..
+petal((16,182),(-1,-2)) .. controls petal((11,189),(1,-3)) and petal((1,191),(3,-3)) .. cycle
+);
+controlledImage(ornament.tulipEye)(
+fill
+petal((45,0),(-2,0)) .. controls petal((45,6),(-2,-1)) and petal((26,9),(-3,-2)) ..
+petal((20,11),(-2,-3)) .. controls petal((8,15),(-1,-5)) and petal((4,12),(-1,-4)) ..
+petal((-7,7),(-1,-2)) .. controls petal((-10,6),(-2,-2)) and petal((-32,0),(1,0)) ..
+petal((-35,0),(0,0)) -- cycle
+);
+
+%%endpaths
+%%beginbody
+% Omit the construction chords. The eyes are filled after the outline.
+save arm,eye,scrollEye;
+path arm,eye,scrollEye;
+arm := pathpart ornament.tulip;
+arm := subpath (0,length arm - 1) of arm;
+eye := pathpart ornament.tulipEye;
+eye := subpath (0,length eye - 1) of eye;
+fill reflectedHalves(arm);
+fill reflectedHalves(eye);
+scrollEye := pathpart ornament.scrollEye;
+fill scrollEye;
+fill reverse (scrollEye reflectedabout (z.heart,z.heart+right));
+leftbearing := 45;
+rightbearing := 130;
+enddefchar;
+
+defchar(ornateparenright.tulip,-1,-1,-1,-1);
+%%beginbody
+ornateparenleft.tulip_(0,0);
+currentpicture := currentpicture xscaled -1;
+save outerBearing;
+outerBearing := leftbearing;
+leftbearing := rightbearing;
+rightbearing := outerBearing;
+enddefchar;
+
+% Diamond alternates of U+FD3E / U+FD3F, without code points. Each arm swells
+% to a ball terminal and rolls into a scroll that closes on its round eye, as
+% in ornateparenleft.tulip. The arms stand apart from the keel diamond, which
+% takes ornateparenleft's keel edge and mirrors it about the top point. The
+% paths give each knot its directions and each segment its tensions instead
+% of control points. Every knot has a direction on both sides.
+% Both brackets share these controls on ornateparenleft.diamond.
+% flowerSize scales the diamond and the scrolls. z.tip is the ball's centre.
+defchar(ornateparenleft.diamond,-1,-1,-1,-1);
+%%beginparams
+flowerSize := 100;
+strokeWeight := 100;
+z.heart = (0,280);
+z.tip = (207,869);
+
+%%beginverbatim
+% The second argument is the change at weight 150: a displacement for points,
+% a turn in degrees for directions and a change of tension. Tensions
+% interpolate through their reciprocals, as handle lengths do, and stay at
+% least 3/4. The scrolls and balls gain less than the arms to keep the eyes
+% open.
+save petal,tipControl,heading,tense,weightMix,reflectedHalves;
+weightMix := (max(75,min(150,strokeWeight)) - 100) / 50;
+vardef petal(expr offset,gain) =
+  z.heart + (flowerSize / 100) * (offset + weightMix * gain)
+enddef;
+vardef tipControl(expr offset,gain) = z.tip + offset + weightMix * gain enddef;
+vardef heading(expr angle,gain) = angle + weightMix * gain enddef;
+vardef tense(expr t,gain) =
+  max(3/4, 1 / (1/t + weightMix * (1/(t+gain) - 1/t)))
+enddef;
+% Join a half drawn from the axis to the axis with its reflection. Both halves
+% share the editable endpoints, even when a drag moves one off the axis.
+vardef reflectedHalves(expr halfPath) =
+  save mirrorHalf,lastKnot;
+  path mirrorHalf;
+  lastKnot := length halfPath;
+  mirrorHalf := halfPath reflectedabout (z.heart,z.heart+right);
+  halfPath
+    .. controls (precontrol lastKnot of mirrorHalf
+        + point lastKnot of halfPath - point lastKnot of mirrorHalf)
+      and postcontrol (lastKnot-1) of mirrorHalf ..
+    subpath (lastKnot-1,1) of mirrorHalf
+    .. controls precontrol 1 of mirrorHalf
+      and (postcontrol 0 of mirrorHalf + point 0 of halfPath - point 0 of mirrorHalf)
+    .. cycle
+enddef;
+picture ornament.arc,ornament.arcEye,ornament.keel;
+ornament.arc := nullpicture;
+ornament.arcEye := nullpicture;
+ornament.keel := nullpicture;
+%%endverbatim
+
+%%beginpaths
+
+controlledImage(ornament.arc)(
+fill
+petal((-82,168),(-3,0)) {dir heading(94.9,0.1)} .. tension tense(0.86,-0.11) and tense(0.96,-0.15) ..
+ {dir heading(32.9,-1.9)}tipControl((-25,-2),(-6,3)) {dir heading(93.7,-5.6)} .. tension tense(1,0) and tense(0.99,0) ..
+ {dir heading(-9,-1.5)}tipControl((4,25),(2,5)) .. tension tense(1,0) ..
+ {dir heading(-113,3.5)}tipControl((23,-10),(6,0)) .. tension tense(0.99,0) and tense(1,0) ..
+ {dir heading(144,7.9)}tipControl((-15,-20),(0,-7)) {dir heading(-140.8,3.3)} .. tension tense(1.32,0.1) and tense(1.32,0.08) ..
+ {dir heading(-99,-10.7)}petal((-23,208),(8,7)) {dir heading(36.6,-12.4)} .. tension tense(0.97,0) and tense(1.01,-0.01) ..
+ {dir heading(-56.2,-7.8)}petal((51,194),(6,-6)) .. tension tense(0.99,0) and tense(1.02,0) ..
+ {dir heading(-134.6,-4.2)}petal((42,117),(-2,-6)) .. tension tense(1,0) and tense(1.01,0) ..
+ {dir heading(156.8,-1.8)}petal((-36,103),(-4,-2)) .. tension tense(0.99,0) and tense(1,0) ..
+ {dir heading(94.9,0.1)}cycle
+);
+controlledImage(ornament.arcEye)(
+fill
+petal((-6,187),(4,0)) {dir heading(-82.5,-1.8)} .. tension tense(0.99,0) and tense(0.99,-0.01) ..
+ {dir heading(-172.1,12)}petal((-23,166),(5,-3)) {dir heading(-69.9,11.7)} .. tension tense(1,0) and tense(0.98,0) ..
+ {dir heading(-10.5,7.3)}petal((-5,150),(3,3)) .. tension tense(1,0) and tense(0.99,0) ..
+ {dir heading(56.6,2.2)}petal((17,159),(-1,2)) .. tension tense(1.01,0) and tense(1,0) ..
+ {dir heading(128.6,-5.2)}petal((16,182),(-1,-2)) .. tension tense(1,0) and tense(0.98,0) ..
+ {dir heading(-152.1,-14.8)}cycle
+);
+controlledImage(ornament.keel)(
+fill
+petal((-170,0),(0,0)) {dir heading(41.2,6.3)} .. tension tense(0.77,-0.02) and tense(0.9,0.04) ..
+ {dir heading(63,-0.5)}petal((-56,88),(-5,4)) {dir heading(-63,0.5)} .. tension tense(0.9,0.04) and tense(0.77,-0.02) ..
+ {dir heading(-41.2,-6.3)}petal((58,0),(-10,0)) -- cycle
+);
+
+%%endpaths
+%%beginbody
+% The upper arc and its scroll eye are reflected for the lower ones. The eyes
+% run opposite to the arcs so that they are counters. Omit the keel's
+% construction chord.
+save arc,eye,keel;
+path arc,eye,keel;
+arc := pathpart ornament.arc;
+eye := pathpart ornament.arcEye;
+keel := pathpart ornament.keel;
+keel := subpath (0,length keel - 1) of keel;
+fill arc;
+fill eye;
+fill reverse (arc reflectedabout (z.heart,z.heart+right));
+fill reverse (eye reflectedabout (z.heart,z.heart+right));
+fill reflectedHalves(keel);
+leftbearing := 45;
+rightbearing := 130;
+enddefchar;
+
+defchar(ornateparenright.diamond,-1,-1,-1,-1);
+%%beginbody
+ornateparenleft.diamond_(0,0);
+currentpicture := currentpicture xscaled -1;
+save outerBearing;
+outerBearing := leftbearing;
+leftbearing := rightbearing;
+rightbearing := outerBearing;
+enddefchar;
+
 % Next designs: punctuation/spacing, ASCII and Extended Arabic-Indic numerals,
 % additional Arabic-script letters and marks. Add only actual glyph definitions;
 % avoid encoding empty placeholders for the entire missing-character inventory.

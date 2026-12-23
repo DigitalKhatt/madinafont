@@ -965,6 +965,22 @@
     "ornateparenright": [
       "punctuation-spacing",
       "quranic-signs"
+    ],
+    "ornateparenleft.tulip": [
+      "punctuation-spacing",
+      "quranic-signs"
+    ],
+    "ornateparenright.tulip": [
+      "punctuation-spacing",
+      "quranic-signs"
+    ],
+    "ornateparenleft.diamond": [
+      "punctuation-spacing",
+      "quranic-signs"
+    ],
+    "ornateparenright.diamond": [
+      "punctuation-spacing",
+      "quranic-signs"
     ]
   }
 }
