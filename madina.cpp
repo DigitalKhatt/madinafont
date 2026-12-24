@@ -166,6 +166,7 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
       "smallhighroundedzero",
       "rectangularzero",
       "smallhighseen",
+      "smallhighseen.stacked",
       "smalllowseen",
       "smallhighnoon",
       "waqf.meem",
@@ -202,6 +203,7 @@ Madina::Madina(OtLayout* layout, MPFont* font, bool extended) : Automedina{layou
       "smallhighroundedzero",
       "rectangularzero",
       "smallhighseen",
+      "smallhighseen.stacked",
       "smallhighnoon",
       "roundedfilledhigh",
       "hamzaabove.joined",
@@ -696,7 +698,8 @@ Lookup* Madina::defaultmarkposition() {
   special(Above, "smallalefreplacement", {"alef|waw|yehshape|behshape"}, {"smallalef.replacement"});
   special(SmallLetter, "roundedfilledhigh", {"alef[.]isol.*|meem[.]init.*"});
   special(SmallLetter, "smallhighnoon", {"behshape[.]init.*"});
-  special(Above, "smallhighseen", {"sad[.]medi|^alef.fina|^heh.fina|^lam.fina|^noon.fina"});
+  special(Above, "smallhighseen", {"sad[.]medi|^alef.fina|^heh.fina|^lam.fina|^noon.fina"},
+          {"smallhighseen", "smallhighseen.stacked"});
   special(Above, "hamzaabove.lamalef", {"lam.init.lamalef", "^lam.medi.laf"}, {"hamzaabove.lamalef"}, "hamzaabove");
   special(Below, "hamzabelow", {"^alef[.]", "hamzabelowBases"});
   special(Above, "wasla", {"^alef[.]"});

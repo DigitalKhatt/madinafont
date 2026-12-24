@@ -498,6 +498,23 @@ static void checkFeatureJustification(const fs::path& project) {
   checkTailGap(u"قَالُوٓا۟", "alef.isol", "maddahabove");
   checkTailGap(u"بَلَٰٓو\u034Fٔ\u034Fࣱا۟", "alef.isol", "dammatanidgham");
 
+  // The sakt sign keeps its full form when alone. A following pause
+  // selects the compact form and attaches to it, even on another word.
+  checkTailGap(u"عِوَجَا\u06DC", "alef.fina", "smallhighseen", 40);
+  checkTailGap(u"عِوَجَا\u06DC\u06D7", "smallhighseen.stacked", "waqf.qaf", 40);
+  const auto sakt = u"مَّرْقَدِنَا\u06DC\u06D7";
+  const auto saktLine = shape({sakt, textWidth(sakt), LineJustification::Distribute, LineType::Line},
+                              JustStyle::None, none);
+  checkInkGap(saktLine, "alef.fina", "smallhighseen.stacked", 40);
+  checkInkGap(saktLine, "smallhighseen.stacked", "waqf.qaf", 40);
+  for (const auto& glyph : saktLine.glyphs) {
+    if (layout.glyphNamePerCode.at(glyph.codepoint) == "waqf.qaf")
+      require(glyph.y_offset + layout.getGlyph(glyph)->bbox.ury <= 1550,
+              "A pause above the sakt sign must leave headroom for the preceding line");
+  }
+  checkTailGap(u"حَقࣱّۖ", "dammatanidgham", "waqf.sad", 50);
+  checkTailGap(u"كَذَٰلِكَۖ", "fatha", "waqf.sad", 65);
+
   // Stretch into the expanded tooth and the decomposed heh–meem. The
   // last fatha belongs to beh and the last kasra belongs to heh.
   const auto stretchForMarks = [&](const char16_t* word, const char* expectedBase) {

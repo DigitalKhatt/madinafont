@@ -1029,7 +1029,7 @@ rightbearing := 0;
 tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
 
 pauseAbove((170,65));
-pauseLeft((45,50));
+pauseLeft((125,40));
 endchar;
 beginchar(shadda,1617,-1,-1,-1);
 %%backgroundimage:images/shadda.jpg,-342.279,-466.986,1,0,0,1
@@ -8092,7 +8092,7 @@ liii0 ( (54.122,160.928), (bodyWideX,9), (bodyNarrowX,0.6844) ) .. tension 0.75 
 %%beginbody
 
 draw minikaf.pic shifted (z1 - (0.5params0*nuqta,0));
-pauseLandmark((100,805));
+pauseLandmark((100,790));
 enddefchar;
 defchar(kaf.fina.expa,-1,-1,-1,-1);
 %%backgroundimage:images/kaf.fina.expa.jpg,-447.087,-998.215,1,0,0,1
@@ -8249,7 +8249,7 @@ drawcomp(minikaf,identity shifted (z0.1 + z101/2));
 setMarkAnchor(topmarks,z.mark1  + z101/2);
 
 bodyLandmark;
-pauseLandmark((100,805));
+pauseLandmark((100,790));
 enddefchar;
 beginchar(zeroindic,1632,-1,-1,-1);
 %%backgroundimage:images/10.jpg,-177.335,-359.197,1,0,0,1
@@ -9263,4 +9263,36 @@ enddefchar;
 % The glyph editor expects the numeric mark type (3 = GlyphTypeMark).
 beginchar(cgj.span.padding,-1,0,3,-1);
 %%beginbody
+endchar;
+
+% Madina 1441 page443:l12-w8:c11:g1 (l12-w8-p12), 66 FU per PDF point.
+beginchar(smallhighseen.stacked,-1,-1,-1,-1);
+%%backgroundimage:images/smallhighseen.stacked.jpg,-12,-289,0.25,0,0,0.25
+%%beginpaths
+
+fill
+(339.9,233.6) .. tension 0.75 and 4.78 ..
+ {left}(339,192.9) .. tension 2.64 and 1.1 ..
+ {dir 152}(285.2,207.2) {dir 75} .. tension 0.75 and 2.06 ..
+ {left}(288.9,258.7) .. tension 5.98 and 0.75 ..
+ {left}(221.7,189) .. tension 0.75 and 6.1 ..
+ {left}(171.5,229.7) .. tension 4.52 and 4.31 ..
+ {down}(161.8,175.8) .. tension 3.63 and 0.81 ..
+ {down}(191.7,99) {dir -117} .. tension 1.75 and 0.94 ..
+ {up}(22.2,102.5) .. tension 0.75 and 5.04 ..
+ {left}(31.7,157.8) .. tension 10 and 0.99 ..
+ {right}(79.5,0) .. tension 1.16 and 0.75 ..
+ {up}(212.4,141.5) {dir -12} .. tension 1.03 and 1.38 ..
+ {dir 42}(266.2,160.1) {dir -30} .. tension 2.32 and 9.02 ..
+ {right}(317.3,145.8) .. tension 2.49 and 3.32 ..
+ {left}(359.2,275.9) .. tension 5.48 and 3.89 ..
+ {down}cycle
+;
+
+%%endpaths
+%%beginbody
+leftbearing := 0;
+rightbearing := 0;
+tr_ := tr_ shifted (0,-ypart llcorner currentpicture);
+pauseAbove((230,30));
 endchar;

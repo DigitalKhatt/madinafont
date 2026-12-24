@@ -18,6 +18,15 @@
 @pauseDal = [dal.fina dal.fina.afterlam dal.isol];
 @pauseBowls = [/^(noon|behshape|feh|ain|hah)[.](fina|isol)/];
 
+# Keep the ordinary sīn unless it supports a second sign.
+lookup waqf.compactSeen {
+  feature rlig;
+  lookup waqf.compactSeen.form {
+    sub smallhighseen by smallhighseen.stacked;
+  } waqf.compactSeen.form;
+  sub smallhighseen'lookup waqf.compactSeen.form @waqfmarks;
+} waqf.compactSeen;
+
 lookup waqf.base {
   feature mark;
   # These endings use the origin of the pause. Their drawings supply
@@ -130,7 +139,7 @@ lookup waqf.context {
   # An isolated waw or a low joining letter leaves room for wider signs too.
   pos waw.isol alef.isol smallhighroundedzero @waqfmarks'lookup waqf.beside;
   pos [/^(ain|meem|sad|tah)[.](init|medi)/ onedotdown] damma waw.fina alef.isol smallhighroundedzero @waqfmarks'lookup waqf.beside;
-  pos [smallhighseen smallhighroundedzero] @waqfmarks'lookup waqf.stack;
+  pos [smallhighseen smallhighseen.stacked smallhighroundedzero] @waqfmarks'lookup waqf.stack;
   pos lam.fina damma waqf.jeem'lookup waqf.beside;
 
   # At a tall lam, keep the sign clear of the stem and of stacked vowels.

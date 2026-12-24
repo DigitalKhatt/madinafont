@@ -64,6 +64,7 @@ feature rlig {
   lookup behshape;
   lookup alefadjustmentgsub;
   lookup smalllalefreplacement;
+  lookup waqf.compactSeen;
   lookup ayanumbers;
 } rlig;
 
