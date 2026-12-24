@@ -458,25 +458,30 @@ static void checkFeatureJustification(const fs::path& project) {
             "Shrinking must preserve space for joined marks, low dots after reh and the join to waw");
 
   // Check the actual outlines after both mark and mkmk have positioned the stack.
+  const auto checkInkGap = [&](const LineLayoutInfo& shaped, const char* first, const char* second, double minGap) {
+    // Use the last occurrence of each glyph in reading order.
+    std::array<geometry::GeometrySet, 2> ink;
+    int pen = 0;
+    for (const auto& glyph : shaped.glyphs) {
+      pen -= glyph.x_advance;
+      const auto& name = layout.glyphNamePerCode.at(glyph.codepoint);
+      if (name != first && name != second) continue;
+      ink[name == first ? 0 : 1] =
+          geometry::buildConvexPartsFromCubics(geometry::getGlyphCubic(layout.getGlyph(glyph)->mpPath()), .1)
+              .translated(pen + glyph.x_offset, glyph.y_offset);
+    }
+    require(!ink[0].empty() && !ink[1].empty(), "Missing glyph in clearance check");
+    const auto contact = geometry::getDistance(ink[0], ink[1], 1000).contact;
+    if (contact.intersect || contact.depth_or_gap < minGap)
+      throw std::runtime_error(std::string("Insufficient clearance between ") + first + " and " + second);
+  };
   const auto checkTailGap = [&](const char16_t* word, const char* tail, const char* mark, double minGap = 10) {
     // A full line target can stretch a short word and decompose seen–reh.
     const LineToJustify input{word, textWidth(word), LineJustification::Distribute, LineType::Line};
     const auto natural = layout.justifyPage(1, width, {input}, false, false,
         HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES, {JustType::None, JustStyle::None, ShrinkType::None},
         "qpc_v2_layout").front();
-    std::array<geometry::GeometrySet, 2> ink;
-    int pen = 0;
-    for (const auto& glyph : natural.glyphs) {
-      pen -= glyph.x_advance;
-      const auto& name = layout.glyphNamePerCode.at(glyph.codepoint);
-      if (name != tail && name != mark) continue;
-      ink[name == tail ? 0 : 1] =
-          geometry::buildConvexPartsFromCubics(geometry::getGlyphCubic(layout.getGlyph(glyph)->mpPath()), .1)
-              .translated(pen + glyph.x_offset, glyph.y_offset);
-    }
-    require(!ink[0].empty() && !ink[1].empty(), "Missing tail or mark in clearance check");
-    const auto contact = geometry::getDistance(ink[0], ink[1], 1000).contact;
-    require(!contact.intersect && contact.depth_or_gap >= minGap, "Insufficient clearance between a body and a mark");
+    checkInkGap(natural, tail, mark, minGap);
   };
   checkTailGap(u"وَيَمُدُّهُمْ", "waw.isol", "twodotsdown", 50);
   checkTailGap(u"وَيَمُدُّهُمْ", "behshape.init", "twodotsdown", 50);
@@ -492,6 +497,20 @@ static void checkFeatureJustification(const fs::path& project) {
   checkTailGap(u"فُرُشِۭ", "reh.fina", "smalllowmeem");
   checkTailGap(u"قَالُوٓا۟", "alef.isol", "maddahabove");
   checkTailGap(u"بَلَٰٓو\u034Fٔ\u034Fࣱا۟", "alef.isol", "dammatanidgham");
+
+  // Stretch into the expanded tooth and the decomposed heh–meem. The
+  // last fatha belongs to beh and the last kasra belongs to heh.
+  const auto stretchForMarks = [&](const char16_t* word, const char* expectedBase) {
+    const auto result = shape({word, 3100, LineJustification::Distribute, LineType::Line}, JustStyle::None, standard);
+    require(std::ranges::any_of(result.glyphs, [&](const auto& glyph) {
+      return layout.glyphNamePerCode.at(glyph.codepoint) == expectedBase;
+    }), "Clearance test must exercise the stretched base");
+    return result;
+  };
+  checkInkGap(stretchForMarks(u"كَبَٰسِطِ", "behshape.medi.expa"), "fatha", "smallalef.joined", 50);
+  const auto heh = stretchForMarks(u"ا\u034Fٔ\u034Fَكْثَرِهِمْ", "heh.init");
+  checkInkGap(heh, "reh.fina.afterbehshape", "kasra", 50);
+  checkInkGap(heh, "heh.init", "kasra", 50);
 
   // Page 5 line 11 stretches with contextual kerning and six word spaces.
   const LineToJustify stretchedLine{u"فِي ٱلْا\u034Fٔ\u034Fَرْضِۚ ا\u034Fٔ\u034Fُو۟لَٰٓي\u034Fٔ\u034Fِكَ هُمُ ٱلْخَٰسِرُونَ ۝٢٧ كَيْفَ",
