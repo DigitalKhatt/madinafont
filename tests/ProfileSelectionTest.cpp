@@ -14,6 +14,7 @@
 
 #include "digitalkhatt/geometry/geometry.h"
 #include "digitalkhatt/project/FontProfile.h"
+#include "digitalkhatt/project/GlyphSources.h"
 #include "GlyphVis.h"
 #include "LookupPatterns.h"
 #include "MPFont.h"
@@ -53,26 +54,18 @@ static std::string read(const fs::path& path) {
   return {std::istreambuf_iterator<char>{file}, {}};
 }
 
-static void initialize(MPFont& font, const fs::path& project, std::string sources = {}) {
+static void initialize(MPFont& font, const fs::path& project, std::string glyphOverride = {}) {
   const fs::path resources{MADINA_METAFONT_RESOURCES};
   font.initialize("MPGUI:=1;" + read(resources / "mfplain.mp") +
       read(resources / "mpost.mp") + read(resources / "vmf.mp") + read(project), project);
-  if (sources.empty()) sources = read(project.parent_path() / "glyphs.mp");
-  for (std::size_t pos = 0; pos < sources.size();) {
-    const auto begin = sources.find("beginchar", pos), def = sources.find("defchar", pos);
-    const bool isDef = def != std::string::npos && (begin == std::string::npos || def < begin);
-    const auto start = isDef ? def : begin;
-    if (start == std::string::npos) break;
-    const std::string ending = isDef ? "enddefchar;" : "endchar;";
-    const auto end = sources.find(ending, start);
-    require(end != std::string::npos, "Unterminated glyph source");
-    const auto block = sources.substr(start, end + ending.size() - start);
-    const auto paren = block.find('('), first = block.find(',', paren), second = block.find(',', first + 1);
-    font.registerGlyphSource(block.substr(paren + 1, first - paren - 1), block,
-        isDef ? "defchar" : "beginchar", std::stoi(block.substr(first + 1, second - first - 1)));
-    font.execute("params[0]:=0;params[1]:=0;params[2]:=0;params[3]:=0;params[4]:=0;" + block);
-    pos = end + ending.size();
+  auto sources = digitalkhatt::project::ProjectGlyphSources::load(project);
+  if (!glyphOverride.empty()) {
+    // The range test replaces glyphs.mp in memory, preserving the rest of the project.
+    const auto file = std::ranges::find(sources.files, "glyphs.mp", &digitalkhatt::project::GlyphSourceFile::relativePath);
+    require(file != sources.files.end(), "Missing glyphs.mp in the test project");
+    file->document = digitalkhatt::project::GlyphSourceDocument::parse(std::move(glyphOverride));
   }
+  sources.registerWith(font);
 }
 
 // Clip the convex ink pieces above the top of a known cursive stroke for the shoulder proof.
@@ -637,8 +630,8 @@ static void checkFeatureJustification(const fs::path& project) {
   for (const auto& [budget, expectedKaf, body] : {
            std::tuple{1000, "kaf.medi.beforemeem", 0}, std::tuple{1220, "kaf.medi.ii", -2},
            std::tuple{1250, "kaf.medi.ii", -1},
-           std::tuple{1820, "kaf.medi.ii", 0}, std::tuple{3750, "kaf.medi.ii", 1},
-           std::tuple{3860, "kaf.medi.ii", 2}}) {
+           std::tuple{1820, "kaf.medi.ii", 0}, std::tuple{2750, "kaf.medi.ii", 1},
+           std::tuple{3750, "kaf.medi.ii", 2}, std::tuple{3860, "kaf.medi.ii", 2}}) {
     const auto target = baseWidth + budget;
     const LineToJustify input{beforeFeh, target, LineJustification::Distribute, LineType::Line};
     const auto result = layout.justifyPage(1, target, {input}, false, false, HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES,
